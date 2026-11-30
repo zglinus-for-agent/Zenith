@@ -1,25 +1,14 @@
-<?xml version="1.0" encoding="utf-8"?>
-<!--
-  屏幕时间 4×4（Details）。几何按掌心管家 Details 布局的真实 dp/sp：
-  卡 276×362、圆角 12dp、内容上边距 16dp；
-  头部与 4×2 完全一致（距卡片顶 16dp 内容区上边再 3dp、左 13dp / 右 13dp、20sp / 24sp / 10sp）；
-  柱状图 ImageView 距头部 16dp、左 13dp / 右 16dp。位图里：0/6/12/18 点的横向刻度标签
-  11sp 画在网格**下方**（距基线 6dp），竖向虚线从图表顶端画到基线；
-  图例 4 列 × 1 行（与 4×2 共用同一张掌心管家 item）、在图表下方、距底块 16dp、左右各 13dp；
-  底部块 135dp 贴卡片底部、浅色 #F4F4F4 / 深色 #1B1B1B、只圆下面两角 12dp；
-  块内 3 列 2 行、行间距 10dp、距上 13dp、左 16dp / 右 13dp，每格上下各 7dp；
-  每格 = 左侧图标 27dp（圆角 10dp）+ 距图标 9dp 的竖排两行
-  「名称 13sp（单行 ellipsize end）/ 时长 9sp」，格内左右各留 4dp，3 列等分 ——
-  文字列因此变宽，名称能放下 4~5 个字再省略。
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/widget_frame"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:paddingStart="5dp"
+    android:paddingEnd="5dp">
 
-  竖向合计：16 + 3 + 27(头部行) + 16 + 113(柱状图) + 36(图例一行) + 16 + 135(底块) = 362dp。
-  图例行要高到 36dp：13sp 名称 + 9sp 时长两行，旧的 24dp 会裁字；柱状图因此从 125dp 收到 113dp。
-  图例只有一行 4 项，类别不足 4 个时只画出来的那几格，整行 36dp 高度保留，底块仍然贴底。
--->
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+  <LinearLayout
     android:id="@+id/widget_root"
     android:layout_width="match_parent"
-    android:layout_height="362dp"
+    android:layout_height="355dp"
     android:background="@drawable/bg_screen_time_widget_card"
     android:orientation="vertical"
     android:paddingTop="16dp">
@@ -495,4 +484,5 @@
             android:textStyle="normal"
             android:visibility="gone" />
     </FrameLayout>
-</LinearLayout>
+  </LinearLayout>
+</FrameLayout>

@@ -1,17 +1,11 @@
-<?xml version="1.0" encoding="utf-8"?>
-<!--
-  屏幕时间 4×2（General）。几何按掌心管家 General 布局的真实 dp/sp：
-  卡 276×140、圆角 12dp、内容上边距 16dp；
-  头部 = 距卡片顶 16dp 内容区上边再 3dp，左 13dp，右 13dp；
-  「今天」20sp #D9000000（深色由 updater 改成 #FFFFFF）；时长数字 24sp、单位 10sp（紧跟数字右侧、底对齐）；
-  分段条 高 6dp、距头部 22dp、左右各 16dp、两端圆头；
-  图例 距条 20dp、左 13dp / 右 16dp、高 38dp（每项＝和 4×4 共用的那张掌心管家 item：
-  ⌀6dp 圆点 + 右侧「类别名 13sp（类别固定色）/ 时长 9sp」两行，项间距 14dp、整格 wrap_content、整行靠左）。
-  几何没动，只是图例字号/圆点跟 4×4 一起按 item 的真值收小了 —— 两处是同一段渲染代码。
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/widget_frame"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:paddingStart="5dp"
+    android:paddingEnd="5dp">
 
-  竖向合计 16 + 3 + 27(头部行) + 22 + 6(条) + 20 + 38(图例) + 8(底部留白) = 140dp。
--->
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+  <LinearLayout
     android:id="@+id/widget_root"
     android:layout_width="match_parent"
     android:layout_height="140dp"
@@ -128,4 +122,5 @@
         android:layout_marginEnd="16dp"
         android:contentDescription="@null"
         android:scaleType="fitXY" />
-</LinearLayout>
+  </LinearLayout>
+</FrameLayout>
