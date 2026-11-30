@@ -19,6 +19,7 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Matrix
 import androidx.compose.ui.graphics.Shape
@@ -123,6 +124,14 @@ fun AboutSettings(
                 val intent = android.content.Intent(android.content.Intent.ACTION_VIEW, android.net.Uri.parse("https://github.com/1372Slash/Zenith"))
                 context.startActivity(intent)
             }
+        )
+
+        Spacer(modifier = Modifier.height(4.dp))
+        ForkRepoCard(
+            title = "简体中文分支仓库",
+            subtitle = FORK_TRANSLATOR,
+            uri = FORK_REPO_URL,
+            shape = RoundedCornerShape(8.dp)
         )
 
         Spacer(modifier = Modifier.height(4.dp))
@@ -364,5 +373,153 @@ private fun QuickLinkButton(
                 tint = MaterialTheme.colorScheme.onSurfaceVariant
             )
         }
+    }
+}
+
+/** 本分支（简体中文构建）的源码仓库地址。 */
+private const val FORK_REPO_URL = "https://github.com/zglinus-for-agent/Zenith"
+
+/** 卡片副标题：这一版简体中文的译者署名。 */
+private const val FORK_TRANSLATOR = "简体中文本地化：ZGlinus"
+
+/**
+ * 本分支仓库入口：图标是自绘的「分叉」图形（一条主干分出两条支线、三个节点），
+ * 不走图标库，避免和上游的 Code 图标混用。
+ */
+@Composable
+private fun ForkRepoCard(
+    title: String,
+    subtitle: String,
+    uri: String,
+    shape: Shape
+) {
+    val context = LocalContext.current
+    val haptic = LocalHapticFeedback.current
+    val interactionSource = remember { MutableInteractionSource() }
+    val isPressed by interactionSource.collectIsPressedAsState()
+    val scale by animateFloatAsState(
+        targetValue = if (isPressed) 0.97f else 1f,
+        animationSpec = spring(
+            dampingRatio = Spring.DampingRatioMediumBouncy,
+            stiffness = Spring.StiffnessLow
+        ),
+        label = "forkCardScale"
+    )
+
+    Card(
+        modifier = Modifier
+            .fillMaxWidth()
+            .graphicsLayer {
+                scaleX = scale
+                scaleY = scale
+            }
+            .clip(shape)
+            .clickable(
+                interactionSource = interactionSource,
+                indication = ripple(),
+                onClick = {
+                    haptic.performHapticFeedback(androidx.compose.ui.hapticfeedback.HapticFeedbackType.LongPress)
+                    context.startActivity(
+                        android.content.Intent(
+                            android.content.Intent.ACTION_VIEW,
+                            android.net.Uri.parse(uri)
+                        )
+                    )
+                }
+            ),
+        shape = shape,
+        colors = CardDefaults.cardColors(
+            containerColor = MaterialTheme.colorScheme.surfaceContainerLow
+        )
+    ) {
+        Row(
+            modifier = Modifier
+                .padding(16.dp)
+                .fillMaxWidth(),
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            Box(
+                modifier = Modifier
+                    .size(40.dp)
+                    .background(MaterialTheme.colorScheme.primaryContainer, CircleShape),
+                contentAlignment = Alignment.Center
+            ) {
+                ForkGlyph(
+                    tint = MaterialTheme.colorScheme.onPrimaryContainer,
+                    modifier = Modifier.size(22.dp)
+                )
+            }
+
+            Spacer(modifier = Modifier.width(16.dp))
+
+            Column(modifier = Modifier.weight(1f)) {
+                Text(
+                    text = title,
+                    style = MaterialTheme.typography.titleMedium,
+                    fontWeight = FontWeight.Bold
+                )
+                Spacer(modifier = Modifier.height(2.dp))
+                Text(
+                    text = subtitle,
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                )
+            }
+
+            Icon(
+                imageVector = Icons.AutoMirrored.Filled.KeyboardArrowRight,
+                contentDescription = null,
+                tint = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.5f),
+                modifier = Modifier.size(24.dp)
+            )
+        }
+    }
+}
+
+/** 自绘「分叉」图标：主干从下往上，分成左右两条支线，三个实心节点。 */
+@Composable
+private fun ForkGlyph(tint: Color, modifier: Modifier = Modifier) {
+    androidx.compose.foundation.Canvas(modifier = modifier) {
+        val w = size.width
+        val h = size.height
+        val r = w * 0.16f
+        val stroke = w * 0.11f
+        val bottom = Offset(w / 2f, h - r)
+        val leftTop = Offset(r, r)
+        val rightTop = Offset(w - r, r)
+        val midY = h * 0.52f
+
+        val line = androidx.compose.ui.graphics.drawscope.Stroke(
+            width = stroke,
+            cap = androidx.compose.ui.graphics.StrokeCap.Round,
+            join = androidx.compose.ui.graphics.StrokeJoin.Round
+        )
+        // 主干：中间竖线（底部节点 → 分叉点）
+        drawLine(
+            color = tint,
+            start = Offset(w / 2f, midY),
+            end = bottom,
+            strokeWidth = stroke,
+            cap = androidx.compose.ui.graphics.StrokeCap.Round
+        )
+        // 左支线
+        drawLine(
+            color = tint,
+            start = Offset(w / 2f, midY),
+            end = Offset(leftTop.x, leftTop.y + r),
+            strokeWidth = stroke,
+            cap = androidx.compose.ui.graphics.StrokeCap.Round
+        )
+        // 右支线
+        drawLine(
+            color = tint,
+            start = Offset(w / 2f, midY),
+            end = Offset(rightTop.x, rightTop.y + r),
+            strokeWidth = stroke,
+            cap = androidx.compose.ui.graphics.StrokeCap.Round
+        )
+        drawCircle(color = tint, radius = r, center = leftTop)
+        drawCircle(color = tint, radius = r, center = rightTop)
+        drawCircle(color = tint, radius = r, center = bottom)
     }
 }
