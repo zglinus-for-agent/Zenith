@@ -107,7 +107,7 @@ fun GeneralSettings(
                     mins >= 60 -> "${mins / 60} 小时"
                     else -> "$mins 分钟"
                 }
-                "每 $label恢复 1 次"
+                "每 ${label}恢复 1 次"
             },
             onClick = { showEmergencyRechargeSheet = true },
             icon = Icons.Outlined.Shield,
