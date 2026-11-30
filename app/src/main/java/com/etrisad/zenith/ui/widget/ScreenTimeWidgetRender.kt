@@ -15,34 +15,47 @@ import android.text.TextPaint
  * 全部先画成 Bitmap，再用 setImageViewBitmap 塞进 ImageView。
  *
  * 位图宽度按 widget options 的宽度算，ImageView 用 fitXY 1:1 贴回去。
+ * 所有位图都是 ARGB_8888 且底色透明 —— 深浅两套配色下都不会在白卡/深卡之间露出白底。
+ *
+ * 分段条、图例、柱状图吃的都是同一份 [WidgetSlice] 列表（颜色也在里面，按名次给）。
  */
 internal object ScreenTimeWidgetRender {
-
-    /** 图例里的一格：圆点 + 类别名 + 时长。 */
-    internal data class LegendItem(val label: String, val color: Int, val durationText: String)
 
     private const val CHART_LABEL_DP = 13f
     private const val CHART_BOTTOM_PAD_DP = 2f
     private const val MIN_HOUR_MINUTES = 60f
+    private const val GOAL_STROKE_DP = 1.2f
+    private const val GRID_STROKE_DP = 1f
+    private const val BAR_WIDTH_DP = 6f
+    private const val BAR_CORNER_DP = 2f
 
-    // 图例几何（与掌心管家一致）：圆点 ⌀6dp、类别名 14sp、时长 12sp、列间距 4dp
-    private const val LEGEND_DOT_DP = 6f
-    private const val LEGEND_NAME_SP = 14f
-    private const val LEGEND_DURATION_SP = 12f
-    private const val COLUMN_GAP_DP = 4f
+    // 图例几何（对着掌心管家裁图量的）：圆点 ⌀4dp、类别名 14sp、时长 12sp、
+    // 圆点与名字之间 4dp、项与项之间 14dp（名字到下一个名字约 24dp）。
+    const val LEGEND_DOT_DP = 4f
+    const val LEGEND_NAME_SP = 14f
+    const val LEGEND_DURATION_SP = 12f
     private const val DOT_GAP_DP = 4f
+    private const val ITEM_GAP_DP = 14f
 
-    fun segmentBar(categories: List<WidgetCategory>, widthPx: Int, heightPx: Int): Bitmap {
-        val bitmap = Bitmap.createBitmap(
+    private fun bitmapOf(widthPx: Int, heightPx: Int): Bitmap =
+        Bitmap.createBitmap(
             widthPx.coerceAtLeast(1),
             heightPx.coerceAtLeast(1),
-            Bitmap.Config.RGB_565
+            Bitmap.Config.ARGB_8888
         )
+
+    private fun regularTypeface(): Typeface =
+        Typeface.create(Typeface.SANS_SERIF, Typeface.NORMAL)
+
+    /**
+     * 分段条：只画有效分段，不铺底 track；整条裁成圆角矩形（半径 = 高/2），
+     * 所以两端是圆头、中间的分界是直角，最后一段的右端自然收圆。
+     */
+    fun segmentBar(slices: List<WidgetSlice>, widthPx: Int, heightPx: Int): Bitmap {
+        val bitmap = bitmapOf(widthPx, heightPx)
         val canvas = Canvas(bitmap)
-        canvas.drawColor(WidgetPalette.CARD)
-        if (categories.isEmpty()) return bitmap
-        val total = categories.sumOf { it.millis }
-        if (total <= 0L) return bitmap
+        val total = slices.sumOf { it.millis }
+        if (slices.isEmpty() || total <= 0L) return bitmap
 
         val radius = bitmap.height / 2f
         val path = Path().apply {
@@ -57,12 +70,12 @@ internal object ScreenTimeWidgetRender {
         canvas.clipPath(path)
         val paint = Paint(Paint.ANTI_ALIAS_FLAG).apply { style = Paint.Style.FILL }
         var cursor = 0f
-        categories.forEachIndexed { index, category ->
-            paint.color = category.color
-            val end = if (index == categories.lastIndex) {
+        slices.forEachIndexed { index, slice ->
+            paint.color = slice.color
+            val end = if (index == slices.lastIndex) {
                 bitmap.width.toFloat()
             } else {
-                cursor + bitmap.width * (category.millis.toFloat() / total)
+                cursor + bitmap.width * (slice.millis.toFloat() / total)
             }
             canvas.drawRect(cursor, 0f, end, bitmap.height.toFloat(), paint)
             cursor = end
@@ -72,88 +85,97 @@ internal object ScreenTimeWidgetRender {
     }
 
     /**
-     * 24 小时堆叠柱。目标线只在设置了每日目标时画：把目标按 24 小时均摊成
-     * 每小时的「准点上限」，横向一条虚线。
+     * 24 小时堆叠柱 + 网格 + 目标线：
+     * - 竖向 4 条虚线，画在轴标签（0时/6时/12时/18时）正下方，跟标签同 x；
+     * - 横向 3 条虚线：顶部 / 中间 / 基线；
+     * - 目标线按每日目标均摊到每小时，绿色虚线（#6DD19A）。
+     * 柱子宽 6dp、圆角 2dp，按小时堆叠，颜色仍取 [slices] 的名次色。
      */
     fun hourlyChart(
         snapshot: WidgetSnapshot,
+        slices: List<WidgetSlice>,
+        palette: WidgetPalette,
         widthPx: Int,
         heightPx: Int,
         dp: Float,
         axisLabel: (String) -> String
     ): Bitmap {
-        val safeWidth = widthPx.coerceAtLeast(1)
-        val safeHeight = heightPx.coerceAtLeast(1)
-        val bitmap = Bitmap.createBitmap(safeWidth, safeHeight, Bitmap.Config.RGB_565)
+        val bitmap = bitmapOf(widthPx, heightPx)
         val canvas = Canvas(bitmap)
-        canvas.drawColor(WidgetPalette.CARD)
 
         val labelHeight = CHART_LABEL_DP * dp * 1.6f
         val plotTop = labelHeight
-        val plotBottom = safeHeight - CHART_BOTTOM_PAD_DP * dp
+        val plotBottom = bitmap.height - CHART_BOTTOM_PAD_DP * dp
         val plotHeight = (plotBottom - plotTop).coerceAtLeast(1f)
-        val slot = safeWidth / 24f
+        val slot = bitmap.width / 24f
 
-        // 只统计会在柱里画出来的类别，避免柱高与色块总高对不上。
-        val categoryKeys = snapshot.categories.map { it.key }.toSet()
-        val hourMinutes = FloatArray(24)
-        for (hour in 0 until 24) {
-            val millis = snapshot.hourly[hour]
-                ?.filterKeys { it in categoryKeys }
-                ?.values
-                ?.sum() ?: 0L
-            hourMinutes[hour] = millis / 60_000f
+        // 每个切片能吃到的原始类别：合并项含多个 key。
+        val keyToSlice = HashMap<String, Int>()
+        slices.forEachIndexed { index, slice ->
+            slice.memberKeys.forEach { key -> keyToSlice[key] = index }
         }
-        val maxMinutes = maxOf(MIN_HOUR_MINUTES, hourMinutes.maxOrNull() ?: 0f)
+        val sliceMinutes = Array(24) { FloatArray(slices.size) }
+        for (hour in 0 until 24) {
+            snapshot.hourly[hour]?.forEach { (key, millis) ->
+                val index = keyToSlice[key] ?: return@forEach
+                sliceMinutes[hour][index] += millis / 60_000f
+            }
+        }
+        val hourTotals = FloatArray(24) { hour -> sliceMinutes[hour].sum() }
+        val maxMinutes = maxOf(MIN_HOUR_MINUTES, hourTotals.maxOrNull() ?: 0f)
 
         val gridPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
             style = Paint.Style.STROKE
-            strokeWidth = 1f
-            color = WidgetPalette.GRID
-            pathEffect = DashPathEffect(floatArrayOf(2f * dp, 2f * dp), 0f)
+            strokeWidth = GRID_STROKE_DP * dp
+            color = palette.grid
+            pathEffect = DashPathEffect(floatArrayOf(3f * dp, 3f * dp), 0f)
         }
         val labelPaint = TextPaint(Paint.ANTI_ALIAS_FLAG).apply {
-            color = WidgetPalette.TEXT_MUTED
+            color = palette.textSecondary
             textSize = 11f * dp
-            typeface = Typeface.create(Typeface.SANS_SERIF, Typeface.NORMAL)
+            typeface = regularTypeface()
             textAlign = Paint.Align.CENTER
         }
 
+        // 横向 3 条：顶、中、基线。
+        val midY = (plotTop + plotBottom) / 2f
+        for (y in floatArrayOf(plotTop, midY, plotBottom)) {
+            canvas.drawLine(0f, y, bitmap.width.toFloat(), y, gridPaint)
+        }
+
+        // 竖向 4 条 + 轴标签，x 用标签自己的位置（6 小时一格里居中）。
         for (tick in intArrayOf(0, 6, 12, 18)) {
             val centerX = (tick + 0.5f) * slot
             canvas.drawLine(centerX, plotTop, centerX, plotBottom, gridPaint)
             val label = if (tick == 0) "0" else String.format(java.util.Locale.US, "%02d", tick)
-            canvas.drawText(
-                axisLabel(label),
-                centerX,
-                labelHeight - 4f * dp,
-                labelPaint
-            )
+            val text = axisLabel(label)
+            val half = labelPaint.measureText(text) / 2f
+            val x = centerX.coerceIn(half, (bitmap.width - half).coerceAtLeast(half))
+            canvas.drawText(text, x, labelHeight - 4f * dp, labelPaint)
         }
 
-        // 每日目标：按 24 小时均摊，画一条水平虚线；没设置就不画。
+        // 每日目标：按 24 小时均摊成每小时的「准点上限」，绿色虚线。
         val targetMinutes = snapshot.dailyTargetMinutes
         if (targetMinutes > 0) {
-            val perHour = targetMinutes / 24f
-            val ratio = (perHour / maxMinutes).coerceIn(0f, 1f)
+            val ratio = ((targetMinutes / 24f) / maxMinutes).coerceIn(0f, 1f)
             if (ratio > 0f && ratio < 1f) {
                 val y = plotBottom - ratio * plotHeight
                 val goalPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
                     style = Paint.Style.STROKE
-                    strokeWidth = 1f * dp
-                    color = WidgetPalette.PRODUCTIVE
+                    strokeWidth = GOAL_STROKE_DP * dp
+                    color = palette.goal
                     pathEffect = DashPathEffect(floatArrayOf(4f * dp, 3f * dp), 0f)
                 }
-                canvas.drawLine(0f, y, safeWidth.toFloat(), y, goalPaint)
+                canvas.drawLine(0f, y, bitmap.width.toFloat(), y, goalPaint)
             }
         }
 
         val barPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply { style = Paint.Style.FILL }
-        val barWidth = minOf(6f * dp, slot * 0.62f).coerceAtLeast(1f)
-        val corner = 2f * dp
+        val barWidth = minOf(BAR_WIDTH_DP * dp, slot * 0.62f).coerceAtLeast(1f)
+        val corner = BAR_CORNER_DP * dp
 
         for (hour in 0 until 24) {
-            val totalMinutes = hourMinutes[hour]
+            val totalMinutes = hourTotals[hour]
             if (totalMinutes <= 0f) continue
             val barHeight = (totalMinutes / maxMinutes) * plotHeight
             if (barHeight < 1f) continue
@@ -172,15 +194,13 @@ internal object ScreenTimeWidgetRender {
             }
             canvas.clipPath(clip)
 
-            val segments = snapshot.hourly[hour].orEmpty()
             var cursorY = plotBottom
-            for (category in snapshot.categories) {
-                val millis = segments[category.key] ?: 0L
-                if (millis <= 0L) continue
-                val segmentMinutes = millis / 60_000f
+            slices.forEachIndexed { index, slice ->
+                val segmentMinutes = sliceMinutes[hour][index]
+                if (segmentMinutes <= 0f) return@forEachIndexed
                 val segmentHeight = (segmentMinutes / maxMinutes) * plotHeight
-                if (segmentHeight <= 0f) continue
-                barPaint.color = category.color
+                if (segmentHeight <= 0f) return@forEachIndexed
+                barPaint.color = slice.color
                 canvas.drawRect(left, cursorY - segmentHeight, right, cursorY, barPaint)
                 cursorY -= segmentHeight
             }
@@ -190,71 +210,82 @@ internal object ScreenTimeWidgetRender {
     }
 
     /**
-     * 图例：[columns] 列、列间距 4dp，每列内容左对齐 ——
-     * 第一行「彩色圆点（⌀6dp）+ 类别名（14sp，字色=类别色）」，第二行时长（12sp，#99000000）。
+     * 图例：[slices] 从左往右按内容自然宽度紧排，项与项之间固定 [ITEM_GAP_DP]，
+     * 每项 = 「圆点（⌀4dp，与名字中线对齐）+ 右侧两行：类别名 14sp（字色 = 名次色）、
+     * 时长 12sp（次文字色）」，时长与名字左对齐。整行靠左，右边留白。
+     *
+     * 内容总宽超过位图宽度时才按比例截断（名字与时长都 ellipsize end），
+     * 保证任何时候都不会压到下一项。
      */
     fun legendRow(
-        items: List<LegendItem>,
+        slices: List<WidgetSlice>,
+        palette: WidgetPalette,
         widthPx: Int,
         heightPx: Int,
-        columns: Int,
         dp: Float,
         nameSp: Float = LEGEND_NAME_SP,
         durationSp: Float = LEGEND_DURATION_SP
     ): Bitmap {
-        val safeWidth = widthPx.coerceAtLeast(1)
-        val safeHeight = heightPx.coerceAtLeast(1)
-        val bitmap = Bitmap.createBitmap(safeWidth, safeHeight, Bitmap.Config.RGB_565)
+        val bitmap = bitmapOf(widthPx, heightPx)
         val canvas = Canvas(bitmap)
-        canvas.drawColor(WidgetPalette.CARD)
-        if (items.isEmpty()) return bitmap
-
-        val columnCount = columns.coerceAtLeast(1)
-        val columnGap = COLUMN_GAP_DP * dp
-        val columnWidth = ((safeWidth - columnGap * (columnCount - 1)) / columnCount)
-            .coerceAtLeast(1f)
+        if (slices.isEmpty()) return bitmap
 
         val namePaint = TextPaint(Paint.ANTI_ALIAS_FLAG).apply {
             textSize = nameSp * dp
-            typeface = Typeface.create(Typeface.SANS_SERIF, Typeface.NORMAL)
+            typeface = regularTypeface()
             textAlign = Paint.Align.LEFT
         }
         val durationPaint = TextPaint(Paint.ANTI_ALIAS_FLAG).apply {
             textSize = durationSp * dp
-            color = WidgetPalette.TEXT_DURATION
-            typeface = Typeface.create(Typeface.SANS_SERIF, Typeface.NORMAL)
+            color = palette.textSecondary
+            typeface = regularTypeface()
             textAlign = Paint.Align.LEFT
         }
         val dotPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply { style = Paint.Style.FILL }
-        val dotRadius = LEGEND_DOT_DP * dp / 2f
-        // 基线按行高比例定位：38dp 行用 14sp / 12sp，24dp 行用 12sp / 10sp 都不裁字。
-        val nameBaseline = safeHeight * 0.45f
-        val durationBaseline = safeHeight * 0.90f
-        val nameLeftPadding = dotRadius * 2f + DOT_GAP_DP * dp
+        val dotSize = LEGEND_DOT_DP * dp
+        val dotRadius = dotSize / 2f
+        val dotGap = DOT_GAP_DP * dp
+        val itemGap = ITEM_GAP_DP * dp
+        val textOffset = dotSize + dotGap
 
-        items.forEachIndexed { index, item ->
-            val left = index * (columnWidth + columnGap)
-            val maxNameWidth = columnWidth - nameLeftPadding
-            dotPaint.color = item.color
-            canvas.drawCircle(
-                left + dotRadius,
-                nameBaseline - 5f * dp,
-                dotRadius,
-                dotPaint
-            )
-            namePaint.color = item.color
+        val nameBaseline = bitmap.height * 0.45f
+        val durationBaseline = bitmap.height * 0.90f
+        val dotCenterY = nameBaseline - nameSp * 0.42f * dp
+
+        val width = bitmap.width.toFloat()
+        val totalGap = itemGap * (slices.size - 1)
+        val naturalText = slices.map {
+            maxOf(namePaint.measureText(it.label), durationPaint.measureText(it.durationText))
+        }
+        val naturalTotal = naturalText.sum() + textOffset * slices.size + totalGap
+        // 放得下就自然宽度；放不下就整体按比例收，绝不越界压到下一项。
+        val scale = if (naturalTotal > width && naturalTotal > 0f) {
+            val available = (width - totalGap - textOffset * slices.size).coerceAtLeast(1f)
+            val naturalTextTotal = naturalText.sum().coerceAtLeast(1f)
+            (available / naturalTextTotal).coerceAtMost(1f)
+        } else {
+            1f
+        }
+
+        var x = 0f
+        slices.forEachIndexed { index, slice ->
+            val textWidth = naturalText[index] * scale
+            dotPaint.color = slice.color
+            canvas.drawCircle(x + dotRadius, dotCenterY, dotRadius, dotPaint)
+            namePaint.color = slice.color
             canvas.drawText(
-                ellipsize(item.label, namePaint, maxNameWidth),
-                left + nameLeftPadding,
+                ellipsize(slice.label, namePaint, textWidth),
+                x + textOffset,
                 nameBaseline,
                 namePaint
             )
             canvas.drawText(
-                ellipsize(item.durationText, durationPaint, columnWidth),
-                left,
+                ellipsize(slice.durationText, durationPaint, textWidth),
+                x + textOffset,
                 durationBaseline,
                 durationPaint
             )
+            x += textOffset + textWidth + itemGap
         }
         return bitmap
     }

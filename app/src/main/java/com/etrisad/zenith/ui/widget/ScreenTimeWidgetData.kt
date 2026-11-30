@@ -16,41 +16,99 @@ import java.time.Instant
 import java.time.ZoneId
 
 /**
- * 小部件配色：四个内置类别固定色，未分类「其他」单列一项，
- * 自定义类别优先用自己的 colorArgb，没有就从后备色板按 id 序取。
+ * 小部件配色。RemoteViews 跑不了 Compose 主题，所以只在 updater 里读
+ * [android.content.res.Configuration.uiMode] 选一套：[LIGHT] 或 [DARK]。
+ *
+ * 类别色不跟主题变，也不绑类别本身 —— 掌心管家是「按名次取色」：
+ * 第 1 名蓝、第 2 名橙、第 3 名绿、第 4 名及以后灰（见 [rankColor]）。
  */
-internal object WidgetPalette {
-    val SOCIAL = 0xFF52A0EF.toInt()        // 社交 · 蓝
-    val LEISURE = 0xFFFFCC68.toInt()       // 娱乐 · 橙
-    val PRODUCTIVE = 0xFF6DD19A.toInt()    // 高效 · 绿
-    val UTILITIES = 0xFFB2B2BF.toInt()     // 工具 · 灰
-    val UNCATEGORIZED = 0xFFB2B2BF.toInt() // 未分类（其他）· 灰
-    val MERGED = 0xFF8E8E93.toInt()        // 「其余」· 深灰
+internal class WidgetPalette(
+    val textPrimary: Int,
+    val textUnit: Int,
+    val textSecondary: Int,
+    val grid: Int,
+    val goal: Int,
+    /** 卡片背景 shape（12dp 圆角）；深色单独一张。 */
+    val cardBackgroundRes: Int,
+    /** 4×4 底部块背景 shape（只圆下面两角）。 */
+    val panelBackgroundRes: Int
+) {
 
-    // 掌心管家的真实字色：标题/数字 #D9000000、单位 #70000000、时长 #99000000。
-    val TEXT_PRIMARY = 0xD9000000.toInt()
-    val TEXT_UNIT = 0x70000000.toInt()
-    val TEXT_DURATION = 0x99000000.toInt()
-    val TEXT_MUTED = 0x9E9E9E.toInt()
-    val GRID = 0xFFEDEDED.toInt()
-    val CARD = 0xFFFFFFFF.toInt()
-    val PANEL = 0xFFF4F4F4.toInt()
+    companion object {
+        private val RANK_BLUE = 0xFF52A0EF.toInt()
+        private val RANK_ORANGE = 0xFFFFCC68.toInt()
+        private val RANK_GREEN = 0xFF6DD19A.toInt()
+        private val RANK_GREY = 0xFFB2B2BF.toInt()
 
-    val FALLBACK = intArrayOf(
-        0xFFA78BFA.toInt(),
-        0xFFF472B6.toInt(),
-        0xFF38BDF8.toInt(),
-        0xFFFBBF24.toInt(),
-        0xFF34D399.toInt(),
-        0xFF94A3B8.toInt()
-    )
+        /** 名次色：0 蓝、1 橙、2 绿，3 及以后灰。分段条、图例、柱状图都用这一份。 */
+        fun rankColor(index: Int): Int = when (index) {
+            0 -> RANK_BLUE
+            1 -> RANK_ORANGE
+            2 -> RANK_GREEN
+            else -> RANK_GREY
+        }
+
+        /**
+         * 浅色：卡 #FFFFFF、底块 #F4F4F4、主字 #D9000000、单位 #70000000、次字 #99000000。
+         * 卡与底块的颜色在两张 shape drawable 里（背景不能用色值，得保留 12dp 圆角）。
+         */
+        val LIGHT = WidgetPalette(
+            textPrimary = 0xD9000000.toInt(),
+            textUnit = 0x70000000.toInt(),
+            textSecondary = 0x99000000.toInt(),
+            grid = 0xFFE0E0E0.toInt(),
+            goal = 0xFF6DD19A.toInt(),
+            cardBackgroundRes = R.drawable.bg_screen_time_widget_card,
+            panelBackgroundRes = R.drawable.bg_screen_time_widget_apps
+        )
+
+        /**
+         * 深色：卡 #373A4D、底块 #1B1B1B（比卡更暗）、主字 #FFFFFF、单位 #70FFFFFF、次字 #99FFFFFF。
+         * 网格 #4A4D63（深色卡上唯一比卡亮的中性色，浅色用 #E0E0E0）。
+         */
+        val DARK = WidgetPalette(
+            textPrimary = 0xFFFFFFFF.toInt(),
+            textUnit = 0x70FFFFFF.toInt(),
+            textSecondary = 0x99FFFFFF.toInt(),
+            grid = 0xFF4A4D63.toInt(),
+            goal = 0xFF6DD19A.toInt(),
+            cardBackgroundRes = R.drawable.bg_screen_time_widget_card_dark,
+            panelBackgroundRes = R.drawable.bg_screen_time_widget_apps_dark
+        )
+
+        fun resolve(context: Context): WidgetPalette {
+            val uiMode = context.resources.configuration.uiMode and
+                android.content.res.Configuration.UI_MODE_NIGHT_MASK
+            return if (uiMode == android.content.res.Configuration.UI_MODE_NIGHT_YES) DARK else LIGHT
+        }
+    }
 }
 
-/** 一个类别在今日的用量。key 是类别 id（"UNCATEGORIZED" 表示「其他」）。 */
-internal data class WidgetCategory(
+/**
+ * 有序切片：分段条、图例、柱状图共用的**同一份**列表（同一次排序、同一次 Top4 +
+ * 「其余」合并、同一套名次色）。key 是类别 id，合并项固定用 [MERGED_KEY]。
+ */
+internal data class WidgetSlice(
     val key: String,
     val label: String,
     val color: Int,
+    val millis: Long,
+    val durationText: String,
+    /** 参与这一片的原始类别 key；合并项含多个。 */
+    val memberKeys: Set<String>
+) {
+    companion object {
+        const val MERGED_KEY = "MERGED"
+    }
+}
+
+/**
+ * 一个类别在今日的用量。key 是类别 id（"UNCATEGORIZED" 表示「其他」）。
+ * 这里不带颜色：颜色按名次在 [WidgetSlice] 上给，避免数据层和图例各带一套色。
+ */
+internal data class WidgetCategory(
+    val key: String,
+    val label: String,
     val millis: Long
 )
 
@@ -117,12 +175,6 @@ internal object ScreenTimeWidgetData {
         val labelCache = HashMap<String, String>()
         fun labelOf(pkg: String): String = labelCache.getOrPut(pkg) { appLabel(appContext, pkg) }
 
-        val fallbackIndex = HashMap<String, Int>()
-        catalog.categories
-            .filter { it.isCustom }
-            .sortedBy { it.id }
-            .forEachIndexed { index, category -> fallbackIndex[category.id] = index }
-
         val totalsByKey = LinkedHashMap<String, Long>()
         for ((pkg, millis) in perPackage) {
             val key = bucketKey(catalog.resolve(pkg, labelOf(pkg)))
@@ -141,7 +193,6 @@ internal object ScreenTimeWidgetData {
                     } else {
                         category.label
                     },
-                    color = colorFor(category, fallbackIndex[category.id] ?: 0),
                     millis = millis
                 )
             }
@@ -183,16 +234,6 @@ internal object ScreenTimeWidgetData {
         AppCategory.UNCATEGORIZED.id -> category.id
 
         else -> if (category.isCustom) category.id else AppCategory.UNCATEGORIZED.id
-    }
-
-    private fun colorFor(category: AppCategory, fallbackIndex: Int): Int = when (category.id) {
-        AppCategory.PRODUCTIVE.id -> WidgetPalette.PRODUCTIVE
-        AppCategory.SOCIAL.id -> WidgetPalette.SOCIAL
-        AppCategory.LEISURE.id -> WidgetPalette.LEISURE
-        AppCategory.UTILITIES.id -> WidgetPalette.UTILITIES
-        AppCategory.UNCATEGORIZED.id -> WidgetPalette.UNCATEGORIZED
-        else -> category.colorArgb?.takeIf { it != 0 }
-            ?: WidgetPalette.FALLBACK[fallbackIndex % WidgetPalette.FALLBACK.size]
     }
 
     private fun launcherPackages(context: Context): Set<String> {

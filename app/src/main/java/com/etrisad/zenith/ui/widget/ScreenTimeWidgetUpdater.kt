@@ -25,6 +25,9 @@ import kotlin.math.roundToInt
  *
  * 几何全部照抄掌心管家布局 XML 的 dp/sp，位图按同样的 dp × density 生成，
  * ImageView 用 fitXY 1:1 贴回，所以不会被拉伸。
+ *
+ * 深浅配色在 [WidgetPalette.resolve] 里按系统 uiMode 选一套，这里负责把
+ * 背景 shape 与各 TextView 的字色都改成那套 —— RemoteViews 拿不到 Compose 主题。
  */
 internal object ScreenTimeWidgetUpdater {
 
@@ -36,9 +39,9 @@ internal object ScreenTimeWidgetUpdater {
 
     // 头部的 13dp 内边距在布局 XML 里，这里只放位图宽度要用到的左右合计
 
-    // 4×2：分段条 8dp，左右各 16dp；图例 38dp，左 13dp / 右 16dp
+    // 4×2：分段条 6dp，左右各 16dp；图例 38dp，左 13dp / 右 16dp
     private const val SEGMENT_BAR_INSET_DP = 32f
-    private const val SEGMENT_BAR_HEIGHT_DP = 8f
+    private const val SEGMENT_BAR_HEIGHT_DP = 6f
     private const val LEGEND_4X2_INSET_DP = 29f
     private const val LEGEND_4X2_HEIGHT_DP = 38f
 
@@ -62,6 +65,44 @@ internal object ScreenTimeWidgetUpdater {
 
     @Volatile
     private var lastFullRefreshAt = 0L
+
+    /** 两个布局都有的主文字控件。 */
+    private val BASE_PRIMARY_IDS = intArrayOf(
+        R.id.widget_header_title,
+        R.id.widget_value_hours,
+        R.id.widget_value_minutes
+    )
+
+    /** 4×4 独有：应用名也是主文字色。 */
+    private val APP_NAME_IDS = intArrayOf(
+        R.id.widget_app1_name,
+        R.id.widget_app2_name,
+        R.id.widget_app3_name,
+        R.id.widget_app4_name,
+        R.id.widget_app5_name,
+        R.id.widget_app6_name
+    )
+
+    private val BASE_UNIT_IDS = intArrayOf(
+        R.id.widget_value_hours_unit,
+        R.id.widget_value_minutes_unit
+    )
+
+    /** 两个布局都有的次文字控件。 */
+    private val BASE_SECONDARY_IDS = intArrayOf(
+        R.id.widget_value_placeholder
+    )
+
+    /** 4×4 独有：时长与「暂无数据」用次文字色。 */
+    private val APP_SECONDARY_IDS = intArrayOf(
+        R.id.widget_app1_time,
+        R.id.widget_app2_time,
+        R.id.widget_app3_time,
+        R.id.widget_app4_time,
+        R.id.widget_app5_time,
+        R.id.widget_app6_time,
+        R.id.widget_apps_empty
+    )
 
     // ---------------------------------------------------------------- 入口
 
@@ -128,14 +169,17 @@ internal object ScreenTimeWidgetUpdater {
         }
 
         val snapshot = ScreenTimeWidgetData.load(appContext)
+        val palette = WidgetPalette.resolve(appContext)
         for ((targetVariant, targetIds) in targets) {
+            // 同一次刷新里，分段条 / 图例 / 柱状图共用这一份有序切片。
+            val slices = orderedSlices(appContext, snapshot, targetVariant.legendLimit)
             for (id in targetIds) {
                 try {
                     val options = manager.getAppWidgetOptions(id)
                     val widthDp = options.getInt(AppWidgetManager.OPTION_APPWIDGET_MIN_WIDTH, 0)
                     manager.updateAppWidget(
                         id,
-                        buildViews(appContext, snapshot, targetVariant, widthDp)
+                        buildViews(appContext, snapshot, slices, palette, targetVariant, widthDp)
                     )
                 } catch (t: Throwable) {
                     Log.w(TAG, "update widget $id failed", t)
@@ -149,21 +193,51 @@ internal object ScreenTimeWidgetUpdater {
     private fun buildViews(
         context: Context,
         snapshot: WidgetSnapshot,
+        slices: List<WidgetSlice>,
+        palette: WidgetPalette,
         variant: ScreenTimeWidgetVariant,
         widthDp: Int
     ): RemoteViews {
         val views = RemoteViews(context.packageName, variant.layoutRes)
         views.setOnClickPendingIntent(R.id.widget_root, launchIntent(context))
+        applyPalette(views, palette, variant)
         bindHeader(context, views, snapshot)
-        val scale = context.resources.displayMetrics.density.coerceIn(1f, 2f)
+        // 位图按真实 density 生成、ImageView 用 fitXY 1:1 贴回。以前钳到 2x 再被拉伸到
+        // 3x，字被「加粗」、圆点看着变大、分段条看着变粗 —— 就是这个原因。
+        val scale = context.resources.displayMetrics.density
         when (variant) {
             ScreenTimeWidgetVariant.GENERAL ->
-                bindGeneral(context, views, snapshot, widthDp, scale)
+                bindGeneral(views, snapshot, slices, palette, widthDp, scale)
 
             ScreenTimeWidgetVariant.DETAILS ->
-                bindDetails(context, views, snapshot, widthDp, scale)
+                bindDetails(context, views, snapshot, slices, palette, widthDp, scale)
         }
         return views
+    }
+
+    /**
+     * 深色卡 / 深色底块 / 两套字色，全在这一处落到 RemoteViews 上。
+     * 字色走 setInt("setTextColor") 而不是 RemoteViews.setTextColor —— 后者 API 31 才有，
+     * 本工程 minSdk 30，走反射式 setInt 在 30/31+ 上行为一致。
+     */
+    private fun applyPalette(
+        views: RemoteViews,
+        palette: WidgetPalette,
+        variant: ScreenTimeWidgetVariant
+    ) {
+        views.setInt(R.id.widget_root, "setBackgroundResource", palette.cardBackgroundRes)
+        BASE_PRIMARY_IDS.forEach { views.setInt(it, "setTextColor", palette.textPrimary) }
+        BASE_UNIT_IDS.forEach { views.setInt(it, "setTextColor", palette.textUnit) }
+        BASE_SECONDARY_IDS.forEach { views.setInt(it, "setTextColor", palette.textSecondary) }
+        if (variant == ScreenTimeWidgetVariant.DETAILS) {
+            views.setInt(
+                R.id.widget_apps_block,
+                "setBackgroundResource",
+                palette.panelBackgroundRes
+            )
+            APP_NAME_IDS.forEach { views.setInt(it, "setTextColor", palette.textPrimary) }
+            APP_SECONDARY_IDS.forEach { views.setInt(it, "setTextColor", palette.textSecondary) }
+        }
     }
 
     private fun bindHeader(context: Context, views: RemoteViews, snapshot: WidgetSnapshot) {
@@ -217,11 +291,12 @@ internal object ScreenTimeWidgetUpdater {
         }
     }
 
-    /** 4×2：分段条 + 4 列图例。 */
+    /** 4×2：分段条 + 图例（同一份 [slices]）。 */
     private fun bindGeneral(
-        context: Context,
         views: RemoteViews,
         snapshot: WidgetSnapshot,
+        slices: List<WidgetSlice>,
+        palette: WidgetPalette,
         widthDp: Int,
         scale: Float
     ) {
@@ -235,14 +310,13 @@ internal object ScreenTimeWidgetUpdater {
         views.setImageViewBitmap(
             R.id.widget_segment_bar,
             ScreenTimeWidgetRender.segmentBar(
-                snapshot.categories,
+                slices,
                 contentWidthPx(widthDp, SEGMENT_BAR_INSET_DP, scale),
                 dpPx(SEGMENT_BAR_HEIGHT_DP, scale)
             )
         )
 
-        val items = legendItems(context, snapshot, ScreenTimeWidgetVariant.GENERAL.legendLimit)
-        if (items.isEmpty()) {
+        if (slices.isEmpty()) {
             views.setViewVisibility(R.id.widget_legend, View.GONE)
             return
         }
@@ -250,22 +324,24 @@ internal object ScreenTimeWidgetUpdater {
         views.setImageViewBitmap(
             R.id.widget_legend,
             ScreenTimeWidgetRender.legendRow(
-                items,
-                contentWidthPx(widthDp, LEGEND_4X2_INSET_DP, scale),
-                dpPx(LEGEND_4X2_HEIGHT_DP, scale),
-                LEGEND_COLUMNS,
-                scale,
-                LEGEND_4X2_NAME_SP,
-                LEGEND_4X2_DURATION_SP
+                slices,
+                palette = palette,
+                widthPx = contentWidthPx(widthDp, LEGEND_4X2_INSET_DP, scale),
+                heightPx = dpPx(LEGEND_4X2_HEIGHT_DP, scale),
+                dp = scale,
+                nameSp = LEGEND_4X2_NAME_SP,
+                durationSp = LEGEND_4X2_DURATION_SP
             )
         )
     }
 
-    /** 4×4：柱状图 + 4 列 × 1 行图例 + 3 列应用网格。 */
+    /** 4×4：柱状图 + 图例（同一份 [slices]）+ 3 列应用网格。 */
     private fun bindDetails(
         context: Context,
         views: RemoteViews,
         snapshot: WidgetSnapshot,
+        slices: List<WidgetSlice>,
+        palette: WidgetPalette,
         widthDp: Int,
         scale: Float
     ) {
@@ -290,35 +366,37 @@ internal object ScreenTimeWidgetUpdater {
         }
 
         views.setViewVisibility(chartId, View.VISIBLE)
+        // 柱状图是最大的一张位图（3x 下约 1.5MB，RemoteViews 走 Binder 不划算），
+        // 仍旧压在 2x 以内；它只有细线和 11sp 轴标签，被拉伸看不出来。
+        val chartScale = scale.coerceAtMost(2f)
         views.setImageViewBitmap(
             chartId,
             ScreenTimeWidgetRender.hourlyChart(
                 snapshot,
-                contentWidthPx(widthDp, CHART_INSET_DP, scale),
-                dpPx(CHART_HEIGHT_DP, scale),
-                scale
+                slices,
+                palette,
+                contentWidthPx(widthDp, CHART_INSET_DP, chartScale),
+                dpPx(CHART_HEIGHT_DP, chartScale),
+                chartScale
             ) { label -> context.getString(R.string.screen_time_widget_axis_hour, label) }
         )
 
         // 图例固定一行 4 项；类别不足 4 个时只画出来的那几格，整行高度保留、底块仍贴底。
-        val items = legendItems(context, snapshot, ScreenTimeWidgetVariant.DETAILS.legendLimit)
-        val legendWidth = contentWidthPx(widthDp, LEGEND_4X4_INSET_DP, scale)
-        val legendHeight = dpPx(LEGEND_4X4_HEIGHT_DP, scale)
         views.setViewVisibility(
             row1Id,
-            if (items.isEmpty()) View.INVISIBLE else View.VISIBLE
+            if (slices.isEmpty()) View.INVISIBLE else View.VISIBLE
         )
-        if (items.isNotEmpty()) {
+        if (slices.isNotEmpty()) {
             views.setImageViewBitmap(
                 row1Id,
                 ScreenTimeWidgetRender.legendRow(
-                    items.take(LEGEND_COLUMNS),
-                    legendWidth,
-                    legendHeight,
-                    LEGEND_COLUMNS,
-                    scale,
-                    LEGEND_4X4_NAME_SP,
-                    LEGEND_4X4_DURATION_SP
+                    slices.take(LEGEND_COLUMNS),
+                    palette = palette,
+                    widthPx = contentWidthPx(widthDp, LEGEND_4X4_INSET_DP, scale),
+                    heightPx = dpPx(LEGEND_4X4_HEIGHT_DP, scale),
+                    dp = scale,
+                    nameSp = LEGEND_4X4_NAME_SP,
+                    durationSp = LEGEND_4X4_DURATION_SP
                 )
             )
         }
@@ -377,26 +455,30 @@ internal object ScreenTimeWidgetUpdater {
     }
 
     /**
-     * 图例按时长降序；超过上限时：
-     * 1. 先保住「其他」（未分类）这一项；
-     * 2. 内置四类优先保留，自定义类别先被合并（最小的先合并）；
-     * 3. 合并出来的那一项叫「其余」，时长是剩余各项之和。
+     * 分段条 / 图例 / 柱状图共用的**唯一**有序列表：
+     * 1. 数据层已按时长降序；
+     * 2. 超过上限时先保住「其他」（未分类），再保内置四类，自定义类别里最小的先被合并；
+     * 3. 合并出来的那一项叫「其余」，时长是剩余各项之和，排在最后；
+     * 4. 最后按位置给色：第 1 名蓝、第 2 名橙、第 3 名绿、第 4 名及以后灰。
      */
-    private fun legendItems(
+    private fun orderedSlices(
         context: Context,
         snapshot: WidgetSnapshot,
         limit: Int
-    ): List<ScreenTimeWidgetRender.LegendItem> {
+    ): List<WidgetSlice> {
         val all = snapshot.categories
         if (all.isEmpty()) return emptyList()
-        val mapped = { category: WidgetCategory ->
-            ScreenTimeWidgetRender.LegendItem(
-                label = category.label,
-                color = category.color,
-                durationText = formatWidgetDuration(context, category.millis)
-            )
-        }
-        if (all.size <= limit) return all.map(mapped)
+
+        fun sliceOf(category: WidgetCategory, index: Int): WidgetSlice = WidgetSlice(
+            key = category.key,
+            label = category.label,
+            color = WidgetPalette.rankColor(index),
+            millis = category.millis,
+            durationText = formatWidgetDuration(context, category.millis),
+            memberKeys = setOf(category.key)
+        )
+
+        if (all.size <= limit) return all.mapIndexed { index, category -> sliceOf(category, index) }
 
         val budget = (limit - 1).coerceAtLeast(0)
         val builtInIds = setOf(
@@ -415,14 +497,18 @@ internal object ScreenTimeWidgetUpdater {
         val merged = all.filter { it.key !in keptKeys }
         val mergedMillis = merged.sumOf { it.millis }
 
-        val result = ArrayList<ScreenTimeWidgetRender.LegendItem>(limit)
-        kept.sortedByDescending { it.millis }.forEach { result.add(mapped(it)) }
+        val result = ArrayList<WidgetSlice>(limit)
+        kept.sortedByDescending { it.millis }
+            .forEach { result.add(sliceOf(it, result.size)) }
         if (merged.isNotEmpty() && mergedMillis > 0L) {
             result.add(
-                ScreenTimeWidgetRender.LegendItem(
+                WidgetSlice(
+                    key = WidgetSlice.MERGED_KEY,
                     label = context.getString(R.string.screen_time_widget_merged),
-                    color = WidgetPalette.MERGED,
-                    durationText = formatWidgetDuration(context, mergedMillis)
+                    color = WidgetPalette.rankColor(result.size),
+                    millis = mergedMillis,
+                    durationText = formatWidgetDuration(context, mergedMillis),
+                    memberKeys = merged.map { it.key }.toSet()
                 )
             )
         }

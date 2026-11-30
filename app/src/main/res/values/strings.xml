@@ -6,7 +6,7 @@
     <string name="screen_time_widget_label_4x4">屏幕时间 · 详情</string>
     <string name="screen_time_widget_description_4x2">今日屏幕时间与分类占比。</string>
     <string name="screen_time_widget_description_4x4">今日屏幕时间、分类占比与使用最多的应用。</string>
-    <string name="screen_time_widget_today">今日</string>
+    <string name="screen_time_widget_today">今天</string>
     <string name="screen_time_widget_unit_hour">小时</string>
     <string name="screen_time_widget_unit_minute">分钟</string>
     <string name="screen_time_widget_no_data">暂无数据</string>
