@@ -22,12 +22,12 @@ import android.text.TextPaint
  */
 internal object ScreenTimeWidgetRender {
 
-    // 轴标签 11sp，画在基线下方、间隔 6dp（掌心管家实测：标签在网格下面而不是上面）。
+    // 轴标签 11sp，画在基线下方、间隔 6dp（实测：标签在网格下面而不是上面）。
     private const val CHART_AXIS_SP = 11f
     private const val CHART_LABEL_GAP_DP = 6f
 
     // 绘图区（网格）钉死在位图里：顶部 18dp、基线 105dp（绘图区高 87dp）。
-    // 卡顶到柱图 ImageView 顶是 62dp，所以网格顶 80dp、基线 167dp，与掌心管家
+    // 卡顶到柱图 ImageView 顶是 62dp，所以网格顶 80dp、基线 167dp，与实测量值
     // 真机实测的 80.4 / 167.4 重合；位图总高 125dp，基线以下的 20dp 只放
     // 11sp 的 0/6/12/18 时标签 —— 不再拿整张 125dp 当绘图区。
     private const val CHART_PLOT_TOP_DP = 18f
@@ -39,7 +39,7 @@ internal object ScreenTimeWidgetRender {
     private const val BAR_WIDTH_DP = 6f
     private const val BAR_CORNER_DP = 2f
 
-    // 图例一格（4×2 与 4×4 共用同一张掌心管家 item 布局）：
+    // 图例一格（4×2 与 4×4 共用同一张 item 布局）：
     // 圆点 ⌀6dp、距左 3dp；类别名 13sp 紧贴圆点右侧 3dp、与圆点垂直居中；
     // 时长 9sp 在名字正下方、左对齐名字；项与项之间 14dp，整格 wrap_content。
     const val LEGEND_DOT_DP = 6f
@@ -97,13 +97,13 @@ internal object ScreenTimeWidgetRender {
     }
 
     /**
-     * 24 小时堆叠柱 + 网格 + 目标线（几何照掌心管家 Details 实测）：
+     * 24 小时堆叠柱 + 网格 + 目标线（几何按实测值）：
      * - 绘图区（网格）钉死在位图上部 **18dp → 105dp**（高 87dp）；位图高 125dp，
      *   基线以下那 20dp 只放轴标签；
      * - 竖轴刻度标签（0时/6时/12时/18时）画在**网格下方**、距基线 6dp，11sp、次文字色，
      *   分别居中对齐到 0/6/12/18 点的竖线（最左那条贴边时把字整体右移，不裁字）；
      * - 竖向虚线从绘图区顶端画到基线，落在 0/6/12/18/24 点的位置上（与标签同 x，
-     *   最后一条 24 点收右边的口，掌心管家也是这样合围的）；
+     *   最后一条 24 点收右边的口，右侧同样合围）；
      * - 横向 3 条虚线：顶部 / 中间 / 基线；
      * - 目标线按每日目标均摊到每小时，绿色虚线（#6DD19A）。
      * 柱子宽 6dp、圆角 2dp，按小时堆叠，颜色取切片自带的固定类别色。
@@ -245,7 +245,7 @@ internal object ScreenTimeWidgetRender {
     }
 
     /**
-     * 图例（4×2 与 4×4 共用同一张掌心管家 item 布局）：
+     * 图例（4×2 与 4×4 共用同一张 item 布局）：
      * 每一格 = 「左边距 3dp + 圆点 ⌀6dp + 3dp + 右侧两行」，两行是
      * 类别名 13sp（字色 = 该类别自己的固定色，与圆点垂直居中）/ 时长 9sp
      * （#89 次文字色，在名字正下方、左对齐名字）。整格 wrap_content、按内容

@@ -7,7 +7,7 @@ import android.content.Intent
 import android.os.Bundle
 
 /**
- * 「屏幕时间」4×4 入口（掌心管家的 Details）。
+ * 「屏幕时间」4×4 入口。
  *
  * 只是个薄壳：数据/渲染/刷新都在 [ScreenTimeWidgetUpdater]，与 4×2 共用同一份快照。
  */

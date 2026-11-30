@@ -205,7 +205,7 @@
         </receiver>
 
 
-        <!-- 屏幕时间 · 4×2（掌心管家 General） -->
+        <!-- 屏幕时间 · 4×2 -->
         <receiver
             android:name=".ui.widget.ScreenTimeWidget4x2Provider"
             android:label="@string/screen_time_widget_label_4x2"
@@ -219,7 +219,7 @@
                 android:resource="@xml/screen_time_widget_4x2_info" />
         </receiver>
 
-        <!-- 屏幕时间 · 4×4（掌心管家 Details） -->
+        <!-- 屏幕时间 · 4×4 -->
         <receiver
             android:name=".ui.widget.ScreenTimeWidget4x4Provider"
             android:label="@string/screen_time_widget_label_4x4"

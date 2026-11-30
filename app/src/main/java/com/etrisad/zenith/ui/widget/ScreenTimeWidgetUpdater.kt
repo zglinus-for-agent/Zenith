@@ -23,7 +23,7 @@ import kotlin.math.roundToInt
  * 一次刷新只采集一份 [WidgetSnapshot]，然后按 [ScreenTimeWidgetVariant] 分别渲染
  * 4×2（General）与 4×4（Details）两个入口。
  *
- * 几何全部照抄掌心管家布局 XML 的 dp/sp，位图按同样的 dp × density 生成，
+ * 几何全部取自实测的 dp/sp，位图按同样的 dp × density 生成，
  * ImageView 用 fitXY 1:1 贴回，所以不会被拉伸。
  *
  * 深浅配色在 [WidgetPalette.resolve] 里按系统 uiMode 选一套，这里负责把
@@ -51,10 +51,10 @@ internal object ScreenTimeWidgetUpdater {
     private const val LEGEND_4X4_INSET_DP = 26f
     private const val LEGEND_4X4_HEIGHT_DP = 36f
 
-    // 图例字号不在这里定：4×2 与 4×4 共用同一张掌心管家 item，
+    // 图例字号不在这里定：4×2 与 4×4 共用同一张 item，
     // 名称 13sp / 时长 9sp 只在 ScreenTimeWidgetRender 里有一份（legendRow 的默认值）。
 
-    // 4×4 底部块：图标 27dp、圆角 10dp（掌心管家 item 实测）
+    // 4×4 底部块：图标 27dp、圆角 10dp（item 实测）
     private const val APP_ICON_DP = 27f
     private const val APP_ICON_CORNER_DP = 10f
 

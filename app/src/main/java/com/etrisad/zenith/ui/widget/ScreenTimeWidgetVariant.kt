@@ -17,7 +17,7 @@ import com.etrisad.zenith.R
 internal enum class ScreenTimeWidgetVariant(
     val layoutRes: Int,
     val providerClass: Class<out AppWidgetProvider>,
-    /** 卡片根高度（掌心管家布局 XML 里的真实 dp）。 */
+    /** 卡片根高度（布局里的真实 dp）。 */
     val cardHeightDp: Float,
     /** 图例最多显示的类别数，超出的按「其余」合并。 */
     val legendLimit: Int
