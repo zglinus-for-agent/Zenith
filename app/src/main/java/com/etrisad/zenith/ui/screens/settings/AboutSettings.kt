@@ -380,7 +380,7 @@ private fun QuickLinkButton(
 private const val FORK_REPO_URL = "https://github.com/zglinus-for-agent/Zenith"
 
 /** 卡片副标题：这一版简体中文的译者署名。 */
-private const val FORK_TRANSLATOR = "简体中文本地化：ZGlinus"
+private const val FORK_TRANSLATOR = "简体中文本地化：ZGLinus"
 
 /**
  * 本分支仓库入口：图标是自绘的「分叉」图形（一条主干分出两条支线、三个节点），
