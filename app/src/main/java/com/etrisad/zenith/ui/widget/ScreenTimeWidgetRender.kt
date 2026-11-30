@@ -6,8 +6,6 @@ import android.graphics.Canvas
 import android.graphics.DashPathEffect
 import android.graphics.Paint
 import android.graphics.Path
-import android.graphics.PorterDuff
-import android.graphics.PorterDuffXfermode
 import android.graphics.Rect
 import android.graphics.RectF
 import android.graphics.Typeface
@@ -234,23 +232,10 @@ internal object ScreenTimeWidgetRender {
             }
             if (segColors.isEmpty()) continue
 
-            // 整根柱先按分段画成方角矩形，最后统一套一层「顶部圆角」的面罩。
-            // 这样圆角半径只跟柱宽/柱高有关，不再受「最上面那一段有多高」影响——
-            // 之前半径会被最上段的高度夹住，顶部那段只有 1~2px 的柱子就成了直角。
+            // 整根柱先算出轮廓（上面两角圆角、底部方角），再用它裁剪后逐段填充。
+            // 半径只跟柱宽/柱高有关，不再受「最上面那一段有多高」影响——
+            // 之前半径会被最上段高度夹住，顶部只有 1~2px 的柱子就成了直角。
             val barTop = segTops[segColors.size - 1]
-            val saveCount = canvas.saveLayer(
-                left - 1f,
-                barTop - 1f,
-                right + 1f,
-                plotBottom + 1f,
-                null
-            )
-            for (i in segColors.indices) {
-                barPaint.color = segColors[i]
-                canvas.drawRect(left, segTops[i], right, segBottoms[i], barPaint)
-            }
-
-            // 面罩：整根柱的轮廓，上面两个角圆角、底部方角（DST_IN 只保留面罩内像素）。
             val radius = minOf(barWidth / 4f, barHeight)
             val silhouette = Path().apply {
                 addRoundRect(
@@ -259,12 +244,12 @@ internal object ScreenTimeWidgetRender {
                     Path.Direction.CW
                 )
             }
-            val maskPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
-                style = Paint.Style.FILL
-                color = 0xFFFFFFFF.toInt()
-                xfermode = PorterDuffXfermode(PorterDuff.Mode.DST_IN)
+            val saveCount = canvas.save()
+            canvas.clipPath(silhouette)
+            for (i in segColors.indices) {
+                barPaint.color = segColors[i]
+                canvas.drawRect(left, segTops[i], right, segBottoms[i], barPaint)
             }
-            canvas.drawPath(silhouette, maskPaint)
             canvas.restoreToCount(saveCount)
         }
         return bitmap
