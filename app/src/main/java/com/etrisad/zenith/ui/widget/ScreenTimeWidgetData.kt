@@ -27,9 +27,11 @@ internal object WidgetPalette {
     val UNCATEGORIZED = 0xFFB2B2BF.toInt() // 未分类（其他）· 灰
     val MERGED = 0xFF8E8E93.toInt()        // 「其余」· 深灰
 
-    val TEXT_PRIMARY = 0xFF191919.toInt()
-    val TEXT_SECONDARY = 0xFF3C3C3C.toInt()
-    val TEXT_MUTED = 0xFF9E9E9E.toInt()
+    // 掌心管家的真实字色：标题/数字 #D9000000、单位 #70000000、时长 #99000000。
+    val TEXT_PRIMARY = 0xD9000000.toInt()
+    val TEXT_UNIT = 0x70000000.toInt()
+    val TEXT_DURATION = 0x99000000.toInt()
+    val TEXT_MUTED = 0x9E9E9E.toInt()
     val GRID = 0xFFEDEDED.toInt()
     val CARD = 0xFFFFFFFF.toInt()
     val PANEL = 0xFFF4F4F4.toInt()

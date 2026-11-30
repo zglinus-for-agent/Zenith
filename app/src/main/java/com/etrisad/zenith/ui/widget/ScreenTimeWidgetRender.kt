@@ -25,6 +25,13 @@ internal object ScreenTimeWidgetRender {
     private const val CHART_BOTTOM_PAD_DP = 2f
     private const val MIN_HOUR_MINUTES = 60f
 
+    // 图例几何（与掌心管家一致）：圆点 ⌀6dp、类别名 14sp、时长 12sp、列间距 4dp
+    private const val LEGEND_DOT_DP = 6f
+    private const val LEGEND_NAME_SP = 14f
+    private const val LEGEND_DURATION_SP = 12f
+    private const val COLUMN_GAP_DP = 4f
+    private const val DOT_GAP_DP = 4f
+
     fun segmentBar(categories: List<WidgetCategory>, widthPx: Int, heightPx: Int): Bitmap {
         val bitmap = Bitmap.createBitmap(
             widthPx.coerceAtLeast(1),
@@ -182,13 +189,18 @@ internal object ScreenTimeWidgetRender {
         return bitmap
     }
 
-    /** 图例：一行最多 [columns] 项，每项「圆点 + 类别名 + 时长」。 */
+    /**
+     * 图例：[columns] 列、列间距 4dp，每列内容左对齐 ——
+     * 第一行「彩色圆点（⌀6dp）+ 类别名（14sp，字色=类别色）」，第二行时长（12sp，#99000000）。
+     */
     fun legendRow(
         items: List<LegendItem>,
         widthPx: Int,
         heightPx: Int,
         columns: Int,
-        dp: Float
+        dp: Float,
+        nameSp: Float = LEGEND_NAME_SP,
+        durationSp: Float = LEGEND_DURATION_SP
     ): Bitmap {
         val safeWidth = widthPx.coerceAtLeast(1)
         val safeHeight = heightPx.coerceAtLeast(1)
@@ -196,32 +208,37 @@ internal object ScreenTimeWidgetRender {
         val canvas = Canvas(bitmap)
         canvas.drawColor(WidgetPalette.CARD)
         if (items.isEmpty()) return bitmap
-        val columnWidth = safeWidth.toFloat() / columns.coerceAtLeast(1)
+
+        val columnCount = columns.coerceAtLeast(1)
+        val columnGap = COLUMN_GAP_DP * dp
+        val columnWidth = ((safeWidth - columnGap * (columnCount - 1)) / columnCount)
+            .coerceAtLeast(1f)
+
         val namePaint = TextPaint(Paint.ANTI_ALIAS_FLAG).apply {
-            textSize = 14f * dp
+            textSize = nameSp * dp
             typeface = Typeface.create(Typeface.SANS_SERIF, Typeface.NORMAL)
             textAlign = Paint.Align.LEFT
         }
         val durationPaint = TextPaint(Paint.ANTI_ALIAS_FLAG).apply {
-            textSize = 12f * dp
-            color = WidgetPalette.TEXT_SECONDARY
+            textSize = durationSp * dp
+            color = WidgetPalette.TEXT_DURATION
             typeface = Typeface.create(Typeface.SANS_SERIF, Typeface.NORMAL)
             textAlign = Paint.Align.LEFT
         }
         val dotPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply { style = Paint.Style.FILL }
-        val dotRadius = 3f * dp
-        val nameBaseline = safeHeight * 0.42f
-        val durationBaseline = safeHeight * 0.86f
-        val nameLeftPadding = 12f * dp
+        val dotRadius = LEGEND_DOT_DP * dp / 2f
+        // 基线按行高比例定位：38dp 行用 14sp / 12sp，24dp 行用 12sp / 10sp 都不裁字。
+        val nameBaseline = safeHeight * 0.45f
+        val durationBaseline = safeHeight * 0.90f
+        val nameLeftPadding = dotRadius * 2f + DOT_GAP_DP * dp
 
         items.forEachIndexed { index, item ->
-            val left = index * columnWidth
-            val maxNameWidth = columnWidth - nameLeftPadding - 2f * dp
-            val maxDurationWidth = columnWidth - 2f * dp
+            val left = index * (columnWidth + columnGap)
+            val maxNameWidth = columnWidth - nameLeftPadding
             dotPaint.color = item.color
             canvas.drawCircle(
-                left + 3f * dp,
-                nameBaseline - 4f * dp,
+                left + dotRadius,
+                nameBaseline - 5f * dp,
                 dotRadius,
                 dotPaint
             )
@@ -233,7 +250,7 @@ internal object ScreenTimeWidgetRender {
                 namePaint
             )
             canvas.drawText(
-                ellipsize(item.durationText, durationPaint, maxDurationWidth),
+                ellipsize(item.durationText, durationPaint, columnWidth),
                 left,
                 durationBaseline,
                 durationPaint

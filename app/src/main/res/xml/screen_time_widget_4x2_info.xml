@@ -1,14 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- 屏幕时间 · 4×2（General）。尺寸固定，所以不写 resizeMode。 -->
 <appwidget-provider xmlns:android="http://schemas.android.com/apk/res/android"
-    android:description="@string/screen_time_widget_description"
+    android:description="@string/screen_time_widget_description_4x2"
     android:initialLayout="@layout/screen_time_widget_4x2"
-    android:maxResizeHeight="420dp"
-    android:maxResizeWidth="400dp"
     android:minHeight="110dp"
-    android:minResizeHeight="110dp"
-    android:minResizeWidth="250dp"
-    android:minWidth="250dp"
-    android:resizeMode="horizontal|vertical"
+    android:minWidth="276dp"
     android:targetCellHeight="2"
     android:targetCellWidth="4"
     android:updatePeriodMillis="1800000"

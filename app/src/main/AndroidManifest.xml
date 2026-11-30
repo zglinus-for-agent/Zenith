@@ -205,9 +205,10 @@
         </receiver>
 
 
+        <!-- 屏幕时间 · 4×2（掌心管家 General） -->
         <receiver
-            android:name=".ui.widget.ScreenTimeWidgetProvider"
-            android:label="@string/screen_time_widget_label"
+            android:name=".ui.widget.ScreenTimeWidget4x2Provider"
+            android:label="@string/screen_time_widget_label_4x2"
             android:exported="true">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
@@ -215,7 +216,21 @@
             </intent-filter>
             <meta-data
                 android:name="android.appwidget.provider"
-                android:resource="@xml/screen_time_widget_info" />
+                android:resource="@xml/screen_time_widget_4x2_info" />
+        </receiver>
+
+        <!-- 屏幕时间 · 4×4（掌心管家 Details） -->
+        <receiver
+            android:name=".ui.widget.ScreenTimeWidget4x4Provider"
+            android:label="@string/screen_time_widget_label_4x4"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+                <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/screen_time_widget_4x4_info" />
         </receiver>
 
     </application>

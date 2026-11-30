@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- 掌心管家卡片：白底 + 12dp 圆角（原版是 24dp，已按真实值改回）。 -->
 <shape xmlns:android="http://schemas.android.com/apk/res/android"
     android:shape="rectangle">
     <solid android:color="#FFFFFF" />
-    <corners android:radius="24dp" />
+    <corners android:radius="12dp" />
 </shape>

@@ -1,18 +1,29 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!--
+  屏幕时间 4×2（General）。几何按掌心管家 General 布局的真实 dp/sp：
+  卡 276×148、圆角 12dp、内容上边距 16dp；
+  头部 = 距卡片顶 16dp 内容区上边再 3dp，左 13dp，右 13dp；
+  「今日」20sp #D9000000；时长数字 24sp #D9000000、单位 10sp #70000000；
+  分段条 高 8dp、距头部 22dp、左右各 16dp；
+  图例 距条 21.2dp、左 13dp / 右 16dp、4 列 × 1 行（每格：圆点+类别名一行、时长一行）。
+  竖向合计 16 + 3 + 27(头部行) + 22 + 8 + 21.2 + 38(图例) + 12.8 = 148dp。
+-->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:id="@+id/widget_root"
     android:layout_width="match_parent"
-    android:layout_height="match_parent"
+    android:layout_height="148dp"
     android:background="@drawable/bg_screen_time_widget_card"
     android:orientation="vertical"
-    android:paddingLeft="16dp"
-    android:paddingTop="12dp"
-    android:paddingRight="16dp"
-    android:paddingBottom="12dp">
+    android:paddingTop="16dp"
+    android:paddingBottom="12.8dp">
 
     <LinearLayout
+        android:id="@+id/widget_header"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
+        android:layout_height="27dp"
+        android:layout_marginStart="13dp"
+        android:layout_marginTop="3dp"
+        android:layout_marginEnd="13dp"
         android:baselineAligned="false"
         android:gravity="bottom"
         android:orientation="horizontal">
@@ -22,13 +33,15 @@
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="1"
+            android:gravity="bottom"
             android:includeFontPadding="false"
             android:maxLines="1"
             android:text="@string/screen_time_widget_today"
-            android:textColor="#191919"
-            android:textSize="22sp" />
+            android:textColor="#D9000000"
+            android:textSize="20sp" />
 
         <LinearLayout
+            android:id="@+id/widget_value_row"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:baselineAligned="true"
@@ -40,39 +53,40 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:includeFontPadding="false"
-                android:textColor="#191919"
-                android:textSize="40sp"
+                android:textColor="#D9000000"
+                android:textSize="24sp"
                 android:visibility="gone" />
 
             <TextView
                 android:id="@+id/widget_value_hours_unit"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginLeft="2dp"
+                android:layout_marginStart="2dp"
                 android:includeFontPadding="false"
                 android:text="@string/screen_time_widget_unit_hour"
-                android:textColor="#3C3C3C"
-                android:textSize="14sp"
+                android:textColor="#70000000"
+                android:textSize="10sp"
                 android:visibility="gone" />
 
             <TextView
                 android:id="@+id/widget_value_minutes"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
+                android:layout_marginStart="5dp"
                 android:includeFontPadding="false"
-                android:textColor="#191919"
-                android:textSize="40sp"
+                android:textColor="#D9000000"
+                android:textSize="24sp"
                 android:visibility="gone" />
 
             <TextView
                 android:id="@+id/widget_value_minutes_unit"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginLeft="2dp"
+                android:layout_marginStart="2dp"
                 android:includeFontPadding="false"
                 android:text="@string/screen_time_widget_unit_minute"
-                android:textColor="#3C3C3C"
-                android:textSize="14sp"
+                android:textColor="#70000000"
+                android:textSize="10sp"
                 android:visibility="gone" />
 
             <TextView
@@ -80,8 +94,9 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:ellipsize="end"
-                android:maxLines="2"
-                android:textColor="#3C3C3C"
+                android:includeFontPadding="false"
+                android:maxLines="1"
+                android:textColor="#70000000"
                 android:textSize="13sp"
                 android:visibility="gone" />
         </LinearLayout>
@@ -90,8 +105,10 @@
     <ImageView
         android:id="@+id/widget_segment_bar"
         android:layout_width="match_parent"
-        android:layout_height="12dp"
-        android:layout_marginTop="10dp"
+        android:layout_height="8dp"
+        android:layout_marginStart="16dp"
+        android:layout_marginTop="22dp"
+        android:layout_marginEnd="16dp"
         android:contentDescription="@null"
         android:scaleType="fitXY" />
 
@@ -99,7 +116,9 @@
         android:id="@+id/widget_legend"
         android:layout_width="match_parent"
         android:layout_height="38dp"
-        android:layout_marginTop="8dp"
+        android:layout_marginStart="13dp"
+        android:layout_marginTop="21.2dp"
+        android:layout_marginEnd="16dp"
         android:contentDescription="@null"
         android:scaleType="fitXY" />
 </LinearLayout>
