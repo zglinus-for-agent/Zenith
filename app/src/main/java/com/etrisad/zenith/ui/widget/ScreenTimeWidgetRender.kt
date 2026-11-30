@@ -207,14 +207,15 @@ internal object ScreenTimeWidgetRender {
 
         val barPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply { style = Paint.Style.FILL }
         val barWidth = minOf(BAR_WIDTH_DP * dp, slot * 0.72f).coerceAtLeast(1f)
-        // 柱顶做成半圆：半径 = 柱宽一半，但不超过柱高（矮柱退化成圆角矩形）
-            val corner = minOf(barWidth / 2f, barHeight)
+        // 柱顶做成半圆：半径 = 柱宽一半；矮柱在循环里再按柱高收敛
+        val maxCorner = barWidth / 2f
 
         for (hour in 0 until 24) {
             val totalMinutes = hourTotals[hour]
             if (totalMinutes <= 0f) continue
             val barHeight = (totalMinutes / maxMinutes) * plotHeight
             if (barHeight < 1f) continue
+            val corner = minOf(maxCorner, barHeight)
             val left = hour * slot + (slot - barWidth) / 2f
             val right = left + barWidth
             val top = plotBottom - barHeight
