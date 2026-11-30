@@ -61,7 +61,7 @@ fun PomodoroStatsSection(
     val countsLine = remember(statByKey, offset, prefs) {
         if (offset != 0) {
             val sessions = dailyStats.sumOf { it.sessions }
-            "This period: $sessions ${if (sessions == 1) "session" else "sessions"}"
+            "本期：完成 $sessions ${if (sessions == 1) "次" else "次"}"
         } else {
             val todayKey = com.etrisad.zenith.util.DateTimeUtils.getDayStartDateString(
                 System.currentTimeMillis(), prefs.dayStartHour, prefs.dayStartMinute
@@ -72,8 +72,8 @@ fun PomodoroStatsSection(
             val todaySessions = today?.sessions ?: 0
             val weekSessions = weekStats.sumOf { it.sessions }
             val weekMillis = weekStats.sumOf { it.focusMillis }
-            "Today: $todaySessions ${if (todaySessions == 1) "session" else "sessions"} • " +
-                "This week: $weekSessions ${if (weekSessions == 1) "session" else "sessions"} • " +
+            "今天：完成 $todaySessions ${if (todaySessions == 1) "次" else "次"} · " +
+                "本周：完成 $weekSessions ${if (weekSessions == 1) "次" else "次"} · " +
                 formatPomodoroDuration(weekMillis)
         }
     }
@@ -85,7 +85,7 @@ fun PomodoroStatsSection(
             modifier = Modifier.fillMaxWidth()
         ) {
             LongTermSection(
-                title = "Session History",
+                title = "番茄钟历史",
                 accentColor = MaterialTheme.colorScheme.tertiary,
                 highlightColor = MaterialTheme.colorScheme.primary,
                 selectedRange = selectedRange,
@@ -97,14 +97,14 @@ fun PomodoroStatsSection(
                 totalMillis = totalForPeriod,
                 prevTotal = prevTotal,
                 dailyHistory = dailyHistory,
-                heatmapEmptyText = "No sessions yet - complete a focus session",
+                heatmapEmptyText = "还没有记录，完成一次专注时段即可",
                 formatDuration = ::formatPomodoroDuration,
                 higherIsBetter = true,
                 periodDays = periodDays,
                 detailExtraLine = { dayMillis ->
                     val count = dayCountByMillis[dayMillis] ?: 0
                     Text(
-                        text = if (count == 1) "1 session" else "$count sessions",
+                        text = if (count == 1) "1 次" else "$count 次",
                         style = MaterialTheme.typography.bodyMedium,
                         fontWeight = FontWeight.Bold,
                         color = MaterialTheme.colorScheme.tertiary
@@ -140,8 +140,8 @@ private fun mondayWeekKeys(keyFmt: SimpleDateFormat): Set<String> {
 }
 
 private fun formatPomodoroDuration(millis: Long): String {
-    if (millis <= 0L) return "0m"
+    if (millis <= 0L) return "0分钟"
     val mins = millis / 60000L
     val hrs = mins / 60
-    return if (hrs > 0) "${hrs}h ${mins % 60}m" else "${mins}m"
+    return if (hrs > 0) "${hrs}小时${mins % 60}分" else "${mins}分钟"
 }

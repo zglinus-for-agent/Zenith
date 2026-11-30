@@ -367,17 +367,17 @@ fun ShieldOverlaySheetContent(
 
     val motivationalMessages = remember {
         listOf(
-            "Time for a quick stretch!",
-            "Have you had enough water today?",
-            "Take 3 deep breaths...",
-            "Ready to crush your goals?",
-            "Productivity is a marathon, not a sprint.",
-            "Check your to-do list for a quick win!",
-            "A small step today is a big leap tomorrow.",
-            "Stay focused, stay mindful.",
-            "Remember your homework or tasks!",
-            "Do one small productive thing now.",
-            "Do 15 Pushup"
+            "该伸展一下了！",
+            "今天喝水够了吗？",
+            "做 3 次深呼吸……",
+            "准备好完成目标了吗？",
+            "效率是马拉松，不是短跑。",
+            "看看待办清单，先完成一件小事！",
+            "今天一小步，明天一大步。",
+            "保持专注，保持正念。",
+            "别忘了作业或待办！",
+            "现在做一件有意义的小事。",
+            "做 15 个俯卧撑"
         )
     }
     val randomMessage = remember(isDelaying) {
@@ -654,7 +654,7 @@ fun PortraitInterceptLayout(
                 verticalArrangement = Arrangement.spacedBy(4.dp)
             ) {
                 Text(
-                    text = "Mindful Pause",
+                    text = "正念停顿",
                     style = MaterialTheme.typography.labelLarge,
                     color = MaterialTheme.colorScheme.primary,
                     fontWeight = FontWeight.Bold
@@ -668,7 +668,7 @@ fun PortraitInterceptLayout(
                 )
 
                 Text(
-                    text = if (shield != null) "Zenith Shield is active for this app." else "Mindful Gateway is guarding your focus.",
+                    text = if (shield != null) "Zenith 屏蔽已在此应用生效。" else "正念入口正在守护你的专注。",
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
@@ -802,9 +802,9 @@ fun LandscapeInterceptLayout(
                         if (isIncentiveBlocked) {
                             val tier = incentiveTier ?: IncentiveTier.LOCKED
                             val displayText = when {
-                                tier == IncentiveTier.LOCKED -> "Locked"
-                                tier.bonusUses < Int.MAX_VALUE -> "$bonusUsesLeft left"
-                                else -> "Unlocked"
+                                tier == IncentiveTier.LOCKED -> "已锁定"
+                                tier.bonusUses < Int.MAX_VALUE -> "剩 $bonusUsesLeft 次"
+                                else -> "已解锁"
                             }
                             val icon = when {
                                 tier == IncentiveTier.LOCKED -> Icons.Outlined.Lock
@@ -888,7 +888,7 @@ fun LandscapeInterceptLayout(
                 Spacer(modifier = Modifier.height(4.dp))
 
                 Text(
-                    text = "Mindful Pause",
+                    text = "正念停顿",
                     style = MaterialTheme.typography.labelMedium,
                     color = MaterialTheme.colorScheme.primary,
                     fontWeight = FontWeight.Bold
@@ -897,7 +897,7 @@ fun LandscapeInterceptLayout(
                 Spacer(modifier = Modifier.height(4.dp))
 
                 Text(
-                    text = if (shield != null) "Zenith Shield is active for this app." else "Mindful Gateway is guarding your focus.",
+                    text = if (shield != null) "Zenith 屏蔽已在此应用生效。" else "正念入口正在守护你的专注。",
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     textAlign = TextAlign.Center
@@ -955,7 +955,7 @@ fun ShieldProgressSection(
     totalGlobalUsageToday: Long,
     userPrefs: UserPreferences
 ) {
-    val periodLabel = if (shield?.limitPeriod == LimitPeriod.WEEKLY) "this week" else "today"
+    val periodLabel = if (shield?.limitPeriod == LimitPeriod.WEEKLY) "本周" else "今天"
     val totalLimitMillis = shield?.let { it.timeLimitMinutes * 60 * 1000L } ?: 0L
     val remainingMillis = if (totalLimitMillis > 0) (totalLimitMillis - totalUsageToday).coerceAtLeast(0L) else 0L
     val progress = if (totalLimitMillis > 0) remainingMillis.toFloat() / totalLimitMillis else 0f
@@ -983,7 +983,7 @@ fun ShieldProgressSection(
                 TotalUsagePill(totalGlobalUsageToday, userPrefs)
                 if (totalLimitMillis > 0) {
                     Text(
-                        text = "${formatMillis(remainingMillis)} left $periodLabel",
+                        text = "${periodLabel}还剩 ${formatMillis(remainingMillis)}",
                         style = MaterialTheme.typography.labelMedium,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                         modifier = Modifier.align(Alignment.CenterEnd)
@@ -1042,7 +1042,7 @@ private fun ShieldFullScreenProgress(
             )
             Column(horizontalAlignment = Alignment.CenterHorizontally) {
                 Text(
-                    text = if (limitPeriod == LimitPeriod.WEEKLY) "used this week" else "used today",
+                    text = if (limitPeriod == LimitPeriod.WEEKLY) "本周使用" else "今日使用",
                     style = MaterialTheme.typography.titleSmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     fontWeight = FontWeight.Medium
@@ -1058,7 +1058,7 @@ private fun ShieldFullScreenProgress(
 
         if (totalLimitMillis > 0) {
             Text(
-                text = "${formatMillis(remainingMillis)} limit left",
+                text = "还剩 ${formatMillis(remainingMillis)}",
                 style = MaterialTheme.typography.titleMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 fontWeight = FontWeight.SemiBold
@@ -1098,7 +1098,7 @@ fun ShieldProgressMini(shield: ShieldEntity?, totalUsageToday: Long, totalGlobal
                 TotalUsagePill(totalGlobalUsageToday, userPrefs)
                 if (totalLimitMillis > 0) {
                     Text(
-                        text = "${formatMillis(remainingMillis)} left",
+                        text = "还剩 ${formatMillis(remainingMillis)}",
                         style = MaterialTheme.typography.labelSmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                         modifier = Modifier.align(Alignment.CenterEnd)
@@ -1151,7 +1151,7 @@ private fun ShieldFullScreenProgressMini(
             )
             Column(horizontalAlignment = Alignment.CenterHorizontally) {
                 Text(
-                    text = if (limitPeriod == LimitPeriod.WEEKLY) "used this week" else "used today",
+                    text = if (limitPeriod == LimitPeriod.WEEKLY) "本周使用" else "今日使用",
                     style = MaterialTheme.typography.labelSmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     fontWeight = FontWeight.Medium
@@ -1167,7 +1167,7 @@ private fun ShieldFullScreenProgressMini(
 
         if (totalLimitMillis > 0) {
             Text(
-                text = "${formatMillis(remainingMillis)} limit left",
+                text = "还剩 ${formatMillis(remainingMillis)}",
                 style = MaterialTheme.typography.labelLarge,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 fontWeight = FontWeight.SemiBold
@@ -1265,7 +1265,7 @@ fun ShieldLandscapeContent(
             ) {
                 Spacer(modifier = Modifier.weight(1f))
                 Text(
-                    text = if (isEmergencyUnlocked) "Emergency Use: Select Duration" else "How long do you want to use it?",
+                    text = if (isEmergencyUnlocked) "应急使用：选择时长" else "想用多久？",
                     style = MaterialTheme.typography.titleMedium,
                     fontWeight = FontWeight.SemiBold,
                     textAlign = TextAlign.Center
@@ -1338,7 +1338,7 @@ fun LimitReachedContent(
             when {
                 incentiveTier == IncentiveTier.LOCKED -> {
                     Text(
-                        text = "Incentive Lock Active",
+                        text = "激励解锁已启用",
                         style = MaterialTheme.typography.titleLarge,
                         color = MaterialTheme.colorScheme.error,
                         fontWeight = FontWeight.ExtraBold,
@@ -1346,14 +1346,14 @@ fun LimitReachedContent(
                     )
                     Spacer(modifier = Modifier.height(8.dp))
                     Text(
-                        text = "Complete all your app goals to unlock!\nCurrently at $percentage% completion.",
+                        text = "完成全部应用目标即可解锁！\n当前完成度 $percentage%。",
                         style = MaterialTheme.typography.bodyLarge,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                         textAlign = TextAlign.Center
                     )
                     Spacer(modifier = Modifier.height(16.dp))
                     Text(
-                        text = "Stay focused! You're making great progress.",
+                        text = "保持专注！你进展得很好。",
                         style = MaterialTheme.typography.bodyMedium,
                         color = MaterialTheme.colorScheme.primary,
                         fontWeight = FontWeight.Bold,
@@ -1362,7 +1362,7 @@ fun LimitReachedContent(
                 }
                 incentiveTier.bonusUses < Int.MAX_VALUE && bonusUsesLeft <= 0 -> {
                     Text(
-                        text = "No Bonus Uses Left",
+                        text = "奖励次数已用完",
                         style = MaterialTheme.typography.titleLarge,
                         color = MaterialTheme.colorScheme.error,
                         fontWeight = FontWeight.ExtraBold,
@@ -1370,7 +1370,7 @@ fun LimitReachedContent(
                     )
                     Spacer(modifier = Modifier.height(8.dp))
                     Text(
-                        text = "You used all your bonus uses for today.\nProgress: $percentage%, keep going to unlock more!",
+                        text = "今天的奖励次数已全部用完。\n进度：$percentage%，继续努力可解锁更多！",
                         style = MaterialTheme.typography.bodyLarge,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                         textAlign = TextAlign.Center
@@ -1399,7 +1399,7 @@ fun LimitReachedContent(
         }
 
         Text(
-            text = "Uses limit reached.\nRefresh in $countdownText",
+            text = "使用次数已达上限。\n$countdownText 后刷新",
             style = MaterialTheme.typography.bodyLarge,
             color = MaterialTheme.colorScheme.error,
             fontWeight = FontWeight.Bold,
@@ -1407,7 +1407,7 @@ fun LimitReachedContent(
         )
     } else {
         Text(
-            text = if (limitPeriod == LimitPeriod.WEEKLY) "Weekly limit reached.\nCome back next week." else "Daily limit reached.\nCome back tomorrow.",
+            text = if (limitPeriod == LimitPeriod.WEEKLY) "本周限额已用完。\n下周再来吧。" else "今日限额已用完。\n明天再来吧。",
             style = MaterialTheme.typography.bodyLarge,
             color = MaterialTheme.colorScheme.error,
             fontWeight = FontWeight.Bold,
@@ -1432,7 +1432,7 @@ fun IncentiveBonusUseSection(
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
         Text(
-            text = "Goals Progress: $percentage%",
+            text = "目标进度：$percentage%",
             style = MaterialTheme.typography.titleMedium,
             fontWeight = FontWeight.Bold,
             color = MaterialTheme.colorScheme.primary,
@@ -1449,7 +1449,7 @@ fun IncentiveBonusUseSection(
         )
         Spacer(modifier = Modifier.height(16.dp))
         Text(
-            text = "You have $bonusUsesLeft bonus use${if (bonusUsesLeft != 1) "s" else ""} remaining.",
+            text = "你还剩 $bonusUsesLeft 次奖励使用${if (bonusUsesLeft != 1) "" else ""}。",
             style = MaterialTheme.typography.bodyMedium,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
             textAlign = TextAlign.Center
@@ -1457,7 +1457,7 @@ fun IncentiveBonusUseSection(
         Spacer(modifier = Modifier.height(16.dp))
         ZenithButton(
             onClick = onConsumeBonusUse,
-            text = "Use with Bonus",
+            text = "用奖励次数",
             icon = Icons.Outlined.Bolt,
             type = ZenithButtonType.Filled,
             size = ZenithButtonSize.Medium,
@@ -1507,7 +1507,7 @@ fun DelayInProgressSection(
                 derivedStateOf { kotlin.math.ceil((1f - delayProgressAnimatable.value) * delayDurationSeconds).toInt() }
             }
             Text(
-                text = "${secondsLeft}s",
+                text = "${secondsLeft} 秒",
                 style = MaterialTheme.typography.headlineSmall,
                 fontWeight = FontWeight.Black,
                 color = MaterialTheme.colorScheme.tertiary
@@ -1528,7 +1528,7 @@ fun DurationSelectionSection(
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
         Text(
-            text = if (isEmergencyUnlocked) "Emergency Use: Select Duration" else "How long do you want to use it?",
+            text = if (isEmergencyUnlocked) "应急使用：选择时长" else "想用多久？",
             style = MaterialTheme.typography.titleMedium,
             fontWeight = FontWeight.SemiBold
         )

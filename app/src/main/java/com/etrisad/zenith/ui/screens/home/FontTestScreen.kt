@@ -42,9 +42,9 @@ fun FontTestScreen(
             .padding(top = innerPadding.calculateTopPadding())
     ) {
         PrimaryTabRow(selectedTabIndex = selectedTab) {
-            Tab(selected = selectedTab == 0, onClick = { selectedTab = 0 }, text = { Text("Custom") })
-            Tab(selected = selectedTab == 1, onClick = { selectedTab = 1 }, text = { Text("Scale") })
-            Tab(selected = selectedTab == 2, onClick = { selectedTab = 2 }, text = { Text("Presets") })
+            Tab(selected = selectedTab == 0, onClick = { selectedTab = 0 }, text = { Text("自定义") })
+            Tab(selected = selectedTab == 1, onClick = { selectedTab = 1 }, text = { Text("字号") })
+            Tab(selected = selectedTab == 2, onClick = { selectedTab = 2 }, text = { Text("预设") })
         }
 
         Column(
@@ -61,7 +61,7 @@ fun FontTestScreen(
                     OutlinedTextField(
                         value = customText,
                         onValueChange = { customText = it },
-                        label = { Text("Interactive Text") },
+                        label = { Text("可编辑文本") },
                         modifier = Modifier.fillMaxWidth(),
                         leadingIcon = { Icon(Icons.Outlined.Edit, contentDescription = null) },
                         shape = MaterialTheme.shapes.large
@@ -84,7 +84,7 @@ fun FontTestScreen(
                                 )
                             )
                             Text(
-                                text = "Custom Editorial Treatment",
+                                text = "自定义标题排印",
                                 style = dynamicTypography.titleMedium,
                                 color = MaterialTheme.colorScheme.primary
                             )
@@ -92,12 +92,12 @@ fun FontTestScreen(
                     }
                 }
                 1 -> {
-                    Text("Dynamic Typescale", style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.primary)
-                    TypescaleItem("Display Large", dynamicTypography.displayLarge)
-                    TypescaleItem("Headline Medium", dynamicTypography.headlineMedium)
-                    TypescaleItem("Title Large", dynamicTypography.titleLarge)
-                    TypescaleItem("Body Large", dynamicTypography.bodyLarge)
-                    TypescaleItem("Label Small", dynamicTypography.labelSmall)
+                    Text("动态字号阶梯", style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.primary)
+                    TypescaleItem("大号展示", dynamicTypography.displayLarge)
+                    TypescaleItem("中号标题", dynamicTypography.headlineMedium)
+                    TypescaleItem("大号标题", dynamicTypography.titleLarge)
+                    TypescaleItem("大号正文", dynamicTypography.bodyLarge)
+                    TypescaleItem("小号标签", dynamicTypography.labelSmall)
                 }
                 2 -> {
                     ZenithProposeContent(
@@ -110,7 +110,7 @@ fun FontTestScreen(
 
             if (selectedTab != 2) {
                 HorizontalDivider(modifier = Modifier.padding(vertical = 8.dp))
-                Text("Global Axis Override (Simple Custom)", style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.secondary)
+                Text("全局轴覆盖（简易自定义）", style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.secondary)
                 
                 val currentAxes = settings.display
                 fun updateGlobal(newVal: (com.etrisad.zenith.ui.theme.FontAxes) -> com.etrisad.zenith.ui.theme.FontAxes) {
@@ -122,12 +122,12 @@ fun FontTestScreen(
                     )
                 }
 
-                VariableSlider(label = "Weight", value = currentAxes.weight, range = 100f..1000f, onValueChange = { w -> updateGlobal { it.copy(weight = w) } })
-                VariableSlider(label = "Width", value = currentAxes.width, range = 25f..150f, onValueChange = { w -> updateGlobal { it.copy(width = w) } })
-                VariableSlider(label = "Optical Size", value = currentAxes.opsz, range = 6f..72f, onValueChange = { v -> updateGlobal { it.copy(opsz = v) } })
-                VariableSlider(label = "Grade", value = currentAxes.grade, range = -200f..200f, onValueChange = { v -> updateGlobal { it.copy(grade = v) } })
-                VariableSlider(label = "Slant", value = currentAxes.slant, range = -10f..0f, onValueChange = { v -> updateGlobal { it.copy(slant = v) } })
-                VariableSlider(label = "Roundness", value = currentAxes.roundness, range = 0f..100f, onValueChange = { v -> updateGlobal { it.copy(roundness = v) } })
+                VariableSlider(label = "字重", value = currentAxes.weight, range = 100f..1000f, onValueChange = { w -> updateGlobal { it.copy(weight = w) } })
+                VariableSlider(label = "字宽", value = currentAxes.width, range = 25f..150f, onValueChange = { w -> updateGlobal { it.copy(width = w) } })
+                VariableSlider(label = "光学尺寸", value = currentAxes.opsz, range = 6f..72f, onValueChange = { v -> updateGlobal { it.copy(opsz = v) } })
+                VariableSlider(label = "等级", value = currentAxes.grade, range = -200f..200f, onValueChange = { v -> updateGlobal { it.copy(grade = v) } })
+                VariableSlider(label = "倾斜", value = currentAxes.slant, range = -10f..0f, onValueChange = { v -> updateGlobal { it.copy(slant = v) } })
+                VariableSlider(label = "圆润度", value = currentAxes.roundness, range = 0f..100f, onValueChange = { v -> updateGlobal { it.copy(roundness = v) } })
             }
 
             Spacer(modifier = Modifier.height(innerPadding.calculateBottomPadding() + 32.dp))
@@ -150,7 +150,7 @@ fun ZenithProposeContent(
 
     Column(verticalArrangement = Arrangement.spacedBy(24.dp)) {
         Column(modifier = Modifier.padding(vertical = 8.dp)) {
-            Text("Pro Presets", style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.primary)
+            Text("专业预设", style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.primary)
             Spacer(Modifier.height(12.dp))
             ZenithToggleButtonGroup(
                 options = presetOptions.map { ZenithToggleOption(text = it.second) },
@@ -175,7 +175,7 @@ fun ZenithProposeContent(
                 }
                 Spacer(Modifier.height(8.dp))
                 Text(
-                    text = "Material 3 Expressive preset optimized for the Zenith design system.",
+                    text = "为 Zenith 设计系统优化的 Material 3 Expressive 预设。",
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
@@ -183,21 +183,21 @@ fun ZenithProposeContent(
         }
 
         ZenithProposeItem(
-            level = "Display (Impact)",
+            level = "展示（冲击）",
             style = typography.displayLarge,
-            description = "Editorial hero treatments."
+            description = "主视觉标题排印。"
         )
 
         ZenithProposeItem(
-            level = "Headline (Expressive)",
+            level = "标题（表现力）",
             style = typography.headlineMedium,
-            description = "Section headers and navigation."
+            description = "分区标题与导航。"
         )
 
         ZenithProposeItem(
-            level = "Body (Optimized)",
+            level = "正文（优化）",
             style = typography.bodyMedium,
-            description = "Primary reading experience."
+            description = "主要阅读体验。"
         )
     }
 }
@@ -211,7 +211,7 @@ fun ZenithProposeItem(
     Column(modifier = Modifier.fillMaxWidth()) {
         Text(text = level, style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.secondary, fontWeight = FontWeight.Bold)
         Text(
-            text = "Zenith Design",
+            text = "Zenith 设计",
             style = style
         )
         Text(text = description, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.outline)

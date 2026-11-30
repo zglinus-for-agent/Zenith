@@ -114,11 +114,11 @@ fun GoalSettingsBottomSheet(
     }
 
     val goalReminderOptions = listOf(
-        "Every 1 Hour" to 60,
-        "Every 2 Hours" to 120,
-        "Every 4 Hours" to 240,
-        "Every 8 Hours" to 480,
-        "Once a Day" to 1440
+        "每 1 小时" to 60,
+        "每 2 小时" to 120,
+        "每 4 小时" to 240,
+        "每 8 小时" to 480,
+        "每天一次" to 1440
     )
 
     ModalBottomSheet(
@@ -182,12 +182,12 @@ fun GoalSettingsBottomSheet(
                         )
                         Spacer(modifier = Modifier.height(4.dp))
                         Text(
-                            text = "Goal Settings",
+                            text = "目标设置",
                             style = MaterialTheme.typography.bodyMedium,
                             color = MaterialTheme.colorScheme.primary
                         )
                         Text(
-                            text = "Today: ${formatRemainingTime(usageToday)}",
+                            text = "今日：${formatRemainingTime(usageToday)}",
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                             fontWeight = FontWeight.Medium
@@ -212,7 +212,7 @@ fun GoalSettingsBottomSheet(
                             val isDaily = selectedPeriod == LimitPeriod.DAILY
                             ZenithButtonWeighted(
                                 onClick = { selectedPeriod = LimitPeriod.DAILY },
-                                text = "Daily",
+                                text = "每日",
                                 type = if (isDaily) ZenithButtonType.Filled else ZenithButtonType.Tonal,
                                 selected = isDaily,
                                 size = ZenithButtonSize.Medium,
@@ -224,7 +224,7 @@ fun GoalSettingsBottomSheet(
                             )
                             ZenithButtonWeighted(
                                 onClick = { selectedPeriod = LimitPeriod.WEEKLY },
-                                text = "Weekly",
+                                text = "每周",
                                 type = if (!isDaily) ZenithButtonType.Filled else ZenithButtonType.Tonal,
                                 selected = !isDaily,
                                 size = ZenithButtonSize.Medium,
@@ -252,7 +252,7 @@ fun GoalSettingsBottomSheet(
                                     horizontalAlignment = Alignment.CenterHorizontally
                                 ) {
                                     Text(
-                                        text = "Hours",
+                                        text = "小时",
                                         style = MaterialTheme.typography.labelMedium,
                                         color = MaterialTheme.colorScheme.primary,
                                         fontWeight = FontWeight.Bold
@@ -288,7 +288,7 @@ fun GoalSettingsBottomSheet(
                                     horizontalAlignment = Alignment.CenterHorizontally
                                 ) {
                                     Text(
-                                        text = "Minutes",
+                                        text = "分钟",
                                         style = MaterialTheme.typography.labelMedium,
                                         color = MaterialTheme.colorScheme.primary,
                                         fontWeight = FontWeight.Bold
@@ -350,7 +350,7 @@ fun GoalSettingsBottomSheet(
 
                 Spacer(modifier = Modifier.height(24.dp))
 
-                PreferenceCategory(title = "Nudges")
+                PreferenceCategory(title = "提醒")
 
                 CardGroup(shape = RoundedCornerShape(28.dp), containerColor = containerColor) {
                     Row(
@@ -375,12 +375,12 @@ fun GoalSettingsBottomSheet(
                         Spacer(modifier = Modifier.width(16.dp))
                         Column(modifier = Modifier.weight(1f)) {
                             Text(
-                                text = "Remind of Goal",
+                                text = "目标提醒",
                                 style = MaterialTheme.typography.titleMedium,
                                 fontWeight = FontWeight.Bold
                             )
                             Text(
-                                text = "Daily target nudges",
+                                text = "每日目标进度提醒",
                                 style = MaterialTheme.typography.bodySmall,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant
                             )
@@ -396,12 +396,12 @@ fun GoalSettingsBottomSheet(
 
                 Spacer(modifier = Modifier.height(24.dp))
 
-                PreferenceCategory(title = "Settings")
+                PreferenceCategory(title = "设置")
 
                 CardGroup(shape = topShape, containerColor = containerColor) {
                     SettingsToggle(
-                        title = "Goal Reminders",
-                        description = "Receive notifications to reach your daily target",
+                        title = "目标提醒",
+                        description = "推送通知，帮你达成每日目标",
                         checked = remindersEnabled,
                         onCheckedChange = { remindersEnabled = it },
                         icon = Icons.Outlined.NotificationsActive,
@@ -413,8 +413,8 @@ fun GoalSettingsBottomSheet(
 
                 CardGroup(shape = middleShape, containerColor = containerColor) {
                     SettingsToggle(
-                        title = "Floating HUD",
-                        description = "Show remaining time pill when app is open",
+                        title = "悬浮窗",
+                        description = "打开该应用时显示剩余时间",
                         checked = isHUDEnabled,
                         onCheckedChange = { isHUDEnabled = it },
                         icon = Icons.Outlined.Timer,
@@ -426,8 +426,8 @@ fun GoalSettingsBottomSheet(
 
                 CardGroup(shape = middleShape, containerColor = containerColor) {
                     SettingsToggle(
-                        title = "Goal Overlay",
-                        description = "Show an in-app goal check-in when you open this app",
+                        title = "目标打卡浮层",
+                        description = "打开该应用时，在应用内弹出目标打卡",
                         checked = isGoalOverlayEnabled,
                         onCheckedChange = { isGoalOverlayEnabled = it },
                         icon = Icons.Outlined.Flag,
@@ -442,8 +442,8 @@ fun GoalSettingsBottomSheet(
                     containerColor = containerColor
                 ) {
                     SettingsToggle(
-                        title = "Goal Caller Overlay",
-                        description = "Wake device with a dialer-like UI for this app",
+                        title = "目标来电浮层",
+                        description = "以拨号盘界面唤醒设备并引导回该应用",
                         checked = isGoalCallerEnabled,
                         onCheckedChange = { isGoalCallerEnabled = it },
                         icon = Icons.Outlined.PhoneInTalk,
@@ -469,7 +469,7 @@ fun GoalSettingsBottomSheet(
                                     .padding(16.dp)
                             ) {
                                 Text(
-                                    text = "Caller Configuration",
+                                    text = "来电设置",
                                     style = MaterialTheme.typography.titleSmall,
                                     fontWeight = FontWeight.Bold,
                                     color = MaterialTheme.colorScheme.primary
@@ -487,7 +487,7 @@ fun GoalSettingsBottomSheet(
                                     )
                                     Spacer(modifier = Modifier.width(12.dp))
                                     Text(
-                                        text = "Enable Sound",
+                                        text = "开启声音",
                                         style = MaterialTheme.typography.bodyLarge,
                                         modifier = Modifier.weight(1f)
                                     )
@@ -551,7 +551,7 @@ fun GoalSettingsBottomSheet(
                                         Spacer(modifier = Modifier.height(16.dp))
                                         
                                         Text(
-                                            text = "Sound Source",
+                                            text = "声音来源",
                                             style = MaterialTheme.typography.bodyLarge,
                                             fontWeight = FontWeight.Bold
                                         )
@@ -567,19 +567,19 @@ fun GoalSettingsBottomSheet(
                                             val isFile = goalCallerSoundUri != null && goalCallerSoundUri?.startsWith("content://media") == false
 
                                             GroupedOptionButton(
-                                                label = "Default",
+                                                label = "默认",
                                                 selected = isDefault,
                                                 onClick = { goalCallerSoundUri = null },
                                                 isFirst = true,
                                                 isLast = false
                                             )
                                             GroupedOptionButton(
-                                                label = "System",
+                                                label = "系统",
                                                 selected = isSystem,
                                                 onClick = {
                                                     val intent = android.content.Intent(android.media.RingtoneManager.ACTION_RINGTONE_PICKER).apply {
                                                         putExtra(android.media.RingtoneManager.EXTRA_RINGTONE_TYPE, android.media.RingtoneManager.TYPE_ALL)
-                                                        putExtra(android.media.RingtoneManager.EXTRA_RINGTONE_TITLE, "Select System Sound")
+                                                        putExtra(android.media.RingtoneManager.EXTRA_RINGTONE_TITLE, "选择系统声音")
                                                         putExtra(android.media.RingtoneManager.EXTRA_RINGTONE_EXISTING_URI, goalCallerSoundUri?.toUri())
                                                         putExtra(android.media.RingtoneManager.EXTRA_RINGTONE_SHOW_DEFAULT, true)
                                                         putExtra(android.media.RingtoneManager.EXTRA_RINGTONE_SHOW_SILENT, false)
@@ -590,7 +590,7 @@ fun GoalSettingsBottomSheet(
                                                 isLast = false
                                             )
                                             GroupedOptionButton(
-                                                label = "File",
+                                                label = "文件",
                                                 selected = isFile,
                                                 onClick = { filePickerLauncher.launch(arrayOf("audio/*")) },
                                                 isFirst = false,
@@ -601,7 +601,7 @@ fun GoalSettingsBottomSheet(
                                         if (goalCallerSoundUri != null) {
                                             Spacer(modifier = Modifier.height(8.dp))
                                             Text(
-                                                text = "Custom sound selected",
+                                                text = "已选自定义声音",
                                                 style = MaterialTheme.typography.labelSmall,
                                                 color = MaterialTheme.colorScheme.primary
                                             )
@@ -660,7 +660,7 @@ fun GoalSettingsBottomSheet(
                         }
                     },
                     modifier = Modifier.fillMaxWidth(),
-                    text = "Set Goal"
+                    text = "设置目标"
                 )
             }
         }

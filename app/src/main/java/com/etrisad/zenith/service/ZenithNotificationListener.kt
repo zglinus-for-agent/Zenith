@@ -154,7 +154,7 @@ class ZenithNotificationListener : NotificationListenerService() {
                 if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.O) {
                     val channel = NotificationChannel(
                         channelId,
-                        "Restored Notifications",
+                        "已恢复的通知",
                         NotificationManager.IMPORTANCE_DEFAULT
                     )
                     notificationManager.createNotificationChannel(channel)
@@ -231,7 +231,7 @@ class ZenithNotificationListener : NotificationListenerService() {
                 if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.O) {
                     val channel = NotificationChannel(
                         channelId,
-                        "Restored Notifications",
+                        "已恢复的通知",
                         NotificationManager.IMPORTANCE_DEFAULT
                     )
                     notificationManager.createNotificationChannel(channel)

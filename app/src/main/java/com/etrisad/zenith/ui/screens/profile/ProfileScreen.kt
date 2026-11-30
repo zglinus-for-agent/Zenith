@@ -277,7 +277,7 @@ fun ProfileScreen(
                 if (path != null) {
                     preferencesRepository.setUserAvatarUri(path)
                 } else {
-                    Toast.makeText(context, "Could not save photo", Toast.LENGTH_SHORT).show()
+                    Toast.makeText(context, "无法保存照片", Toast.LENGTH_SHORT).show()
                 }
             }
         }
@@ -291,7 +291,7 @@ fun ProfileScreen(
                 if (path != null) {
                     preferencesRepository.setUserBannerUri(path)
                 } else {
-                    Toast.makeText(context, "Could not save banner", Toast.LENGTH_SHORT).show()
+                    Toast.makeText(context, "无法保存横幅", Toast.LENGTH_SHORT).show()
                 }
             }
         }
@@ -438,8 +438,8 @@ fun ProfileScreen(
                                 shape = RoundedCornerShape(20.dp)
                             ) {
                                 SettingsToggle(
-                                    title = "Show banner on Home",
-                                    description = "Use your profile banner in the Daily Screen Time card",
+                                    title = "在首页显示横幅",
+                                    description = "在「今日屏幕时间」卡片中使用个人资料横幅",
                                     checked = preferences.profileBannerOnHome,
                                     onCheckedChange = {
                                         scope.launch {
@@ -465,7 +465,7 @@ fun ProfileScreen(
                     state.achievements.count { it.earnedTier != null }
                 }
                 Column(modifier = Modifier.onboardingAnchor("profile.xp")) {
-                    PreferenceCategory(title = "Progress")
+                    PreferenceCategory(title = "进度")
                     XpCard(
                         level = state.level,
                         levelProgress = state.levelProgress,
@@ -485,7 +485,7 @@ fun ProfileScreen(
                 modifier = Modifier.padding(horizontal = 16.dp)
             ) {
                 Column {
-                    PreferenceCategory(title = "Statistics")
+                    PreferenceCategory(title = "统计")
                     Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
                         LifetimeTopAppsCard(
                             topApps = state.topApps,
@@ -546,12 +546,12 @@ fun ProfileScreen(
                         Spacer(modifier = Modifier.width(16.dp))
                         Column(modifier = Modifier.weight(1f)) {
                             Text(
-                                text = "Guided Path Hub",
+                                text = "引导路径中心",
                                 style = MaterialTheme.typography.titleSmall,
                                 fontWeight = FontWeight.Bold
                             )
                             Text(
-                                text = "Explore chapters, review badges & mastery",
+                                text = "探索章节，回顾徽章与精通度",
                                 style = MaterialTheme.typography.bodySmall,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant
                             )
@@ -577,7 +577,7 @@ fun ProfileScreen(
                         modifier = Modifier.padding(top = 16.dp, bottom = 8.dp)
                     ) {
                         Text(
-                            text = "Achievements",
+                            text = "成就",
                             style = MaterialTheme.typography.labelLarge,
                             color = MaterialTheme.colorScheme.onSurface,
                             modifier = Modifier.weight(1f)
@@ -588,7 +588,7 @@ fun ProfileScreen(
                         ) {
                             Icon(
                                 imageVector = Icons.Outlined.ChevronRight,
-                                contentDescription = "See all achievements",
+                                contentDescription = "查看全部成就",
                                 tint = MaterialTheme.colorScheme.primary,
                                 modifier = Modifier.size(20.dp)
                             )
@@ -652,7 +652,7 @@ fun ProfileScreen(
                             val ok = withContext(Dispatchers.IO) {
                                 renderAndShareProfile(
                                     context = context,
-                                    userName = preferences.userName.ifBlank { "User" },
+                                    userName = preferences.userName.ifBlank { "用户" },
                                     level = state.level,
                                     xpTotal = state.xpTotal,
                                     userTitle = LEVEL_TITLES.find { it.id == preferences.userTitle }
@@ -664,13 +664,13 @@ fun ProfileScreen(
                             }
                             isSharing = false
                             if (!ok) {
-                                Toast.makeText(context, "Could not share profile", Toast.LENGTH_SHORT).show()
+                                Toast.makeText(context, "无法分享资料", Toast.LENGTH_SHORT).show()
                             } else {
                                 preferencesRepository.setUserSharedProfile(true)
                             }
                         }
                     },
-                    text = if (isSharing) "Rendering card..." else "Share Your Profile",
+                    text = if (isSharing) "正在生成卡片…" else "分享资料",
                     icon = Icons.Outlined.Share,
                     size = ZenithButtonSize.Large,
                     fillMaxWidth = true,
@@ -696,7 +696,7 @@ fun ProfileScreen(
     ) {
         Icon(
             imageVector = if (isEditing) Icons.Outlined.Close else Icons.Outlined.Edit,
-            contentDescription = if (isEditing) "Done editing" else "Edit profile"
+            contentDescription = if (isEditing) "完成编辑" else "编辑资料"
         )
     }
 
@@ -705,10 +705,10 @@ fun ProfileScreen(
     pendingLifetimeRemoval?.let { app ->
         AlertDialog(
             onDismissRequest = { pendingLifetimeRemoval = null },
-            title = { Text("Remove from lifetime stats?") },
+            title = { Text("从累计统计中移除？") },
             text = {
                 Text(
-                    "\"${app.appName}\" is no longer installed on this device. Removing it deletes its lifetime usage history and frees the slot for the next app."
+                    "「${app.appName}」已不在本设备上。移除会删除它的累计使用记录，并把位置让给下一个应用。"
                 )
             },
             confirmButton = {
@@ -718,12 +718,12 @@ fun ProfileScreen(
                         pendingLifetimeRemoval = null
                     }
                 ) {
-                    Text("Remove", color = MaterialTheme.colorScheme.error)
+                    Text("移除", color = MaterialTheme.colorScheme.error)
                 }
             },
             dismissButton = {
                 TextButton(onClick = { pendingLifetimeRemoval = null }) {
-                    Text("Cancel")
+                    Text("取消")
                 }
             }
         )
@@ -735,25 +735,25 @@ fun ProfileScreen(
         }
         AlertDialog(
             onDismissRequest = { showNameDialog = false },
-            title = { Text("Display name") },
+            title = { Text("显示名称") },
             text = {
                 OutlinedTextField(
                     value = draft,
                     onValueChange = { draft = it.take(MAX_PROFILE_NAME_LENGTH) },
                     singleLine = true,
-                    placeholder = { Text("How should we call you?") },
+                    placeholder = { Text("怎么称呼你？") },
                     shape = RoundedCornerShape(16.dp),
                     modifier = Modifier.fillMaxWidth()
                 )
             },
             confirmButton = {
                 TextButton(onClick = {
-                    scope.launch { preferencesRepository.setUserName(draft.trim().ifBlank { "User" }) }
+                    scope.launch { preferencesRepository.setUserName(draft.trim().ifBlank { "用户" }) }
                     showNameDialog = false
-                }) { Text("Save") }
+                }) { Text("保存") }
             },
             dismissButton = {
-                TextButton(onClick = { showNameDialog = false }) { Text("Cancel") }
+                TextButton(onClick = { showNameDialog = false }) { Text("取消") }
             }
         )
     }
@@ -764,12 +764,12 @@ fun ProfileScreen(
         }
         AlertDialog(
             onDismissRequest = { showBioDialog = false },
-            title = { Text("Bio") },
+            title = { Text("简介") },
             text = {
                 OutlinedTextField(
                     value = draft,
                     onValueChange = { draft = it.take(MAX_PROFILE_BIO_LENGTH) },
-                    placeholder = { Text("A line about you (optional)") },
+                    placeholder = { Text("一句话介绍自己（选填）") },
                     shape = RoundedCornerShape(16.dp),
                     modifier = Modifier.fillMaxWidth(),
                     minLines = 2,
@@ -780,10 +780,10 @@ fun ProfileScreen(
                 TextButton(onClick = {
                     scope.launch { preferencesRepository.setUserBio(draft.trim()) }
                     showBioDialog = false
-                }) { Text("Save") }
+                }) { Text("保存") }
             },
             dismissButton = {
-                TextButton(onClick = { showBioDialog = false }) { Text("Cancel") }
+                TextButton(onClick = { showBioDialog = false }) { Text("取消") }
             }
         )
     }
@@ -838,14 +838,14 @@ fun AchievementUnlockBanner(
             Spacer(modifier = Modifier.width(12.dp))
             Column(modifier = Modifier.weight(1f)) {
                 Text(
-                    text = "Achievement unlocked",
+                    text = "成就已解锁",
                     style = MaterialTheme.typography.labelSmall,
                     fontWeight = FontWeight.Bold,
                     color = MaterialTheme.colorScheme.primary
                 )
                 Text(
                     text = state?.def?.let { tierDisplayName(it, unlock.tierLevel) }
-                        ?: "New badge",
+                        ?: "新徽章",
                     style = MaterialTheme.typography.titleSmall,
                     fontWeight = FontWeight.Black,
                     maxLines = 1,
@@ -865,7 +865,7 @@ fun AchievementUnlockBanner(
             ) {
                 Icon(
                     imageVector = Icons.Outlined.Close,
-                    contentDescription = "Dismiss",
+                    contentDescription = "关闭",
                     tint = MaterialTheme.colorScheme.onSurfaceVariant,
                     modifier = Modifier.size(18.dp)
                 )
@@ -910,9 +910,9 @@ private fun RecapEntryRow(
             }
             Spacer(Modifier.width(16.dp))
             Column(modifier = Modifier.weight(1f)) {
-                Text("Recap", fontWeight = FontWeight.Bold)
+                Text("回顾", fontWeight = FontWeight.Bold)
                 Text(
-                    "Your month and year, told as a story",
+                    "用故事讲述你的每月与每年",
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
@@ -1068,7 +1068,7 @@ private fun ProfileHero(
                 ) {
                     Icon(
                         imageVector = Icons.Outlined.Delete,
-                        contentDescription = "Remove banner",
+                        contentDescription = "移除横幅",
                         tint = MaterialTheme.colorScheme.onErrorContainer,
                         modifier = Modifier.size(20.dp)
                     )
@@ -1081,7 +1081,7 @@ private fun ProfileHero(
                 ) {
                     Icon(
                         imageVector = Icons.Outlined.Image,
-                        contentDescription = "Change banner",
+                        contentDescription = "更换横幅",
                         tint = MaterialTheme.colorScheme.onSurface,
                         modifier = Modifier.size(20.dp)
                     )
@@ -1169,7 +1169,7 @@ private fun ProfileHero(
                 ) {
                     Icon(
                         imageVector = Icons.Outlined.Edit,
-                        contentDescription = "Change photo",
+                        contentDescription = "更换照片",
                         tint = MaterialTheme.colorScheme.onPrimary,
                         modifier = Modifier.size(16.dp)
                     )
@@ -1183,7 +1183,7 @@ private fun ProfileHero(
                 ) {
                     Icon(
                         imageVector = Icons.Outlined.Delete,
-                        contentDescription = "Remove photo",
+                        contentDescription = "移除照片",
                         tint = MaterialTheme.colorScheme.onErrorContainer,
                         modifier = Modifier.size(14.dp)
                     )
@@ -1195,7 +1195,7 @@ private fun ProfileHero(
                 horizontalArrangement = Arrangement.Center
             ) {
                 Text(
-                    text = userName.ifBlank { "User" },
+                    text = userName.ifBlank { "用户" },
                     style = MaterialTheme.typography.headlineMedium,
                     fontWeight = FontWeight.Black,
                     textAlign = TextAlign.Center
@@ -1221,7 +1221,7 @@ private fun ProfileHero(
                     ) {
                         Icon(
                             imageVector = Icons.Outlined.Edit,
-                            contentDescription = "Edit name",
+                            contentDescription = "编辑名称",
                             tint = MaterialTheme.colorScheme.primary,
                             modifier = Modifier.size(20.dp)
                         )
@@ -1239,7 +1239,7 @@ private fun ProfileHero(
                     shape = CircleShape
                 ) {
                     Text(
-                        text = "Level $level",
+                        text = "等级 $level",
                         style = MaterialTheme.typography.labelMedium,
                         fontWeight = FontWeight.Bold,
                         modifier = Modifier.padding(horizontal = 12.dp, vertical = 4.dp)
@@ -1263,7 +1263,7 @@ private fun ProfileHero(
             Spacer(modifier = Modifier.height(8.dp))
             Box(modifier = Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
                 Text(
-                    text = userBio.ifBlank { "Add a bio..." },
+                    text = userBio.ifBlank { "添加简介…" },
                     style = MaterialTheme.typography.bodyMedium,
                     color = if (userBio.isBlank()) {
                         MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.6f)
@@ -1284,7 +1284,7 @@ private fun ProfileHero(
                 ) {
                     Icon(
                         imageVector = Icons.Outlined.Edit,
-                        contentDescription = "Edit bio",
+                        contentDescription = "编辑简介",
                         tint = MaterialTheme.colorScheme.onSurfaceVariant,
                         modifier = Modifier.size(18.dp)
                     )
@@ -1315,7 +1315,7 @@ private fun LifetimeTopAppsCard(
         Column(modifier = Modifier.padding(20.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Text(
-                    text = "Most Used - Lifetime",
+                    text = "最常使用 · 累计",
                     style = MaterialTheme.typography.titleMedium,
                     fontWeight = FontWeight.Bold,
                     modifier = Modifier.weight(1f)
@@ -1327,9 +1327,9 @@ private fun LifetimeTopAppsCard(
             Spacer(modifier = Modifier.height(4.dp))
             Text(
                 text = if (lifetimeAppCount > 0) {
-                    "$lifetimeAppCount apps - ${formatDuration(lifetimeTotal)} total"
+                    "$lifetimeAppCount 个应用 · 共 ${formatDuration(lifetimeTotal)}"
                 } else {
-                    "Cumulative totals build up as you use your phone"
+                    "累计数据会随使用逐步累积"
                 },
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant
@@ -1337,7 +1337,7 @@ private fun LifetimeTopAppsCard(
             Spacer(modifier = Modifier.height(12.dp))
             if (topApps.isEmpty() && !isLoading) {
                 Text(
-                    text = "No lifetime data yet",
+                    text = "暂无累计数据",
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
@@ -1527,7 +1527,7 @@ private fun PodiumColumn(
                     Box(contentAlignment = Alignment.Center) {
                         Icon(
                             imageVector = Icons.Outlined.Close,
-                            contentDescription = "Remove ${app.appName} from lifetime stats",
+                            contentDescription = "从累计统计中移除 ${app.appName}",
                             tint = MaterialTheme.colorScheme.onErrorContainer,
                             modifier = Modifier.size(14.dp)
                         )
@@ -1595,7 +1595,7 @@ private fun ProfileHeatmapCard(
         modifier = Modifier.fillMaxWidth()
     ) {
         LongTermSection(
-            title = "Activity Heatmap",
+            title = "活动热力图",
             accentColor = MaterialTheme.colorScheme.primary,
             highlightColor = MaterialTheme.colorScheme.tertiary,
             selectedRange = selectedRange,
@@ -1607,7 +1607,7 @@ private fun ProfileHeatmapCard(
             totalMillis = totalPeriod,
             prevTotal = prevTotal,
             dailyHistory = dailyHistory,
-            heatmapEmptyText = "No daily data",
+            heatmapEmptyText = "暂无每日数据",
             formatDuration = homeViewModel::formatLongDuration,
             periodDays = periodDays,
             dayAppLoader = homeViewModel::getDayAppBreakdown,
@@ -1701,7 +1701,7 @@ private fun XpCard(
                     }
                     Spacer(modifier = Modifier.height(8.dp))
                     Text(
-                        text = "level",
+                        text = "等级",
                         style = MaterialTheme.typography.labelLarge,
                         fontWeight = FontWeight.ExtraBold,
                         color = MaterialTheme.colorScheme.secondary
@@ -1710,7 +1710,7 @@ private fun XpCard(
                 Spacer(modifier = Modifier.width(16.dp))
                 Column(modifier = Modifier.weight(1f)) {
                     Text(
-                        text = "Level Progress",
+                        text = "等级进度",
                         style = MaterialTheme.typography.labelLarge,
                         color = MaterialTheme.colorScheme.primary,
                         fontWeight = FontWeight.ExtraBold
@@ -1739,7 +1739,7 @@ private fun XpCard(
                     )
                     Spacer(modifier = Modifier.height(8.dp))
                     Text(
-                        text = "${formatXp(xpToNext)} XP to Lvl ${level + 1} • ${nextReward?.let { (_, name) -> "Next: $name" } ?: "Max level"}",
+                        text = "${formatXp(xpToNext)} XP 升至 ${level + 1} 级 • ${nextReward?.let { (_, name) -> "下一个：$name" } ?: "已满级"}",
                         style = MaterialTheme.typography.labelMedium,
                         color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.7f),
                         fontWeight = FontWeight.Medium,
@@ -1750,7 +1750,7 @@ private fun XpCard(
                 Spacer(modifier = Modifier.width(8.dp))
                 Icon(
                     imageVector = Icons.AutoMirrored.Filled.KeyboardArrowRight,
-                    contentDescription = "Open level",
+                    contentDescription = "打开等级",
                     tint = MaterialTheme.colorScheme.onSurfaceVariant,
                     modifier = Modifier.size(22.dp)
                 )
@@ -1841,7 +1841,7 @@ private fun AchievementSquareCard(
                 }
             } else {
                 Text(
-                    text = "Locked",
+                    text = "未解锁",
                     style = MaterialTheme.typography.labelSmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.6f),
                     textAlign = TextAlign.Center,
@@ -1933,7 +1933,7 @@ fun AchievementDetailSheet(
                 ) {
                     Icon(Icons.Outlined.Explore, contentDescription = null, modifier = Modifier.size(18.dp))
                     Spacer(modifier = Modifier.width(8.dp))
-                    Text("Open Guided Path Hub")
+                    Text("打开引导路径中心")
                 }
             }
             Spacer(modifier = Modifier.height(20.dp))
@@ -1964,7 +1964,7 @@ fun AchievementDetailSheet(
             )
             Spacer(modifier = Modifier.height(20.dp))
             Text(
-                text = "Tiers",
+                text = "等级",
                 style = MaterialTheme.typography.labelLarge,
                 fontWeight = FontWeight.Bold,
                 color = MaterialTheme.colorScheme.primary
@@ -1978,7 +1978,7 @@ fun AchievementDetailSheet(
                 horizontalArrangement = Arrangement.spacedBy(4.dp)
             ) {
                 TierMiniCard(
-                    label = "Before",
+                    label = "之前",
                     threshold = thresholdAtOrNull(achievement.def, beforeLevel),
                     tierLevel = beforeLevel,
                     tierName = tierDisplayName(achievement.def, beforeLevel)
@@ -1990,7 +1990,7 @@ fun AchievementDetailSheet(
                     modifier = Modifier.weight(1f).fillMaxHeight()
                 )
                 TierMiniCard(
-                    label = "Current",
+                    label = "当前",
                     threshold = thresholdAtOrNull(achievement.def, level),
                     tierLevel = level,
                     tierName = tierDisplayName(achievement.def, level)
@@ -2002,7 +2002,7 @@ fun AchievementDetailSheet(
                     modifier = Modifier.weight(1f).fillMaxHeight()
                 )
                 TierMiniCard(
-                    label = "Next",
+                    label = "下一个",
                     threshold = thresholdAtOrNull(achievement.def, nextLevel),
                     tierLevel = nextLevel,
                     tierName = tierDisplayName(achievement.def, nextLevel),
@@ -2015,7 +2015,7 @@ fun AchievementDetailSheet(
             }
             Spacer(modifier = Modifier.height(20.dp))
             Text(
-                text = "Unlock history",
+                text = "解锁记录",
                 style = MaterialTheme.typography.labelLarge,
                 fontWeight = FontWeight.Bold,
                 color = MaterialTheme.colorScheme.primary
@@ -2027,7 +2027,7 @@ fun AchievementDetailSheet(
             }.sortedBy { it.first }
             if (history.isEmpty()) {
                 Text(
-                    text = "No tier unlocked yet",
+                    text = "还没有解锁任何等级",
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
@@ -2390,7 +2390,7 @@ private fun TierMiniCard(
                 )
                 Text(
                     text = date?.let { prettyProfileDate(it) }
-                        ?: if (highlighted) "In progress" else "Locked",
+                        ?: if (highlighted) "进行中" else "未解锁",
                     style = MaterialTheme.typography.labelSmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.7f),
                     maxLines = 1
@@ -2462,7 +2462,7 @@ private fun renderAndShareProfile(
         canvas.drawRect(0f, 0f, width.toFloat(), height.toFloat(), bg)
         canvas.drawRect(0f, 0f, width.toFloat(), 300f, banner)
         var y = 140f
-        canvas.drawText("ZENITH PROFILE", 64f, y, accent)
+        canvas.drawText("ZENITH 个人资料", 64f, y, accent)
         y += 100f
         canvas.drawText(userName.take(24), 64f, y, title)
         y += 70f
@@ -2470,13 +2470,13 @@ private fun renderAndShareProfile(
             canvas.drawText(userTitle, 64f, y, accent)
             y += 70f
         }
-        canvas.drawText("Level $level  -  ${formatXp(xpTotal)} XP  -  Best streak $streakBest days", 64f, y, sub)
+        canvas.drawText("等级 $level  -  ${formatXp(xpTotal)} XP  -  最长连续 $streakBest 天", 64f, y, sub)
 
         y += 120f
-        canvas.drawText("TOP APPS (LIFETIME)", 64f, y, section)
+        canvas.drawText("最常使用（累计）", 64f, y, section)
         y += 70f
         if (topApps.isEmpty()) {
-            canvas.drawText("No data yet", 64f, y, faint)
+            canvas.drawText("暂无数据", 64f, y, faint)
             y += rowH
         } else {
             topApps.forEachIndexed { i, app ->
@@ -2489,7 +2489,7 @@ private fun renderAndShareProfile(
         }
         y += 40f
         val unlocked = achievements.count { it.earnedTier != null }
-        canvas.drawText("ACHIEVEMENTS  $unlocked/${achievements.size}", 64f, y, section)
+        canvas.drawText("成就  $unlocked/${achievements.size}", 64f, y, section)
         y += 70f
         achievements.filter { it.earnedTier != null }.take(6).forEach { ach ->
             canvas.drawText(
@@ -2498,7 +2498,7 @@ private fun renderAndShareProfile(
             )
             y += rowH.toFloat()
         }
-        canvas.drawText("Tracked 100% offline with Zenith", 64f, height - 64f, faint)
+        canvas.drawText("100% 离线记录 · 由 Zenith 提供", 64f, height - 64f, faint)
 
         val file = File(context.cacheDir, "zenith-profile.png")
         file.outputStream().use { out -> bitmap.compress(Bitmap.CompressFormat.PNG, 100, out) }
@@ -2510,11 +2510,11 @@ private fun renderAndShareProfile(
             putExtra(Intent.EXTRA_STREAM, uri)
             putExtra(
                 Intent.EXTRA_TEXT,
-                "$userName${if (userTitle.isNotBlank()) " ($userTitle)" else ""} - Zenith Level $level ($xpTotal XP), best streak $streakBest days"
+                "$userName${if (userTitle.isNotBlank()) "（$userTitle）" else ""} - Zenith 等级 $level（$xpTotal XP），最长连续 $streakBest 天"
             )
             addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
         }
-        context.startActivity(Intent.createChooser(intent, "Share Your Profile").apply {
+        context.startActivity(Intent.createChooser(intent, "分享资料").apply {
             addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
         })
         true

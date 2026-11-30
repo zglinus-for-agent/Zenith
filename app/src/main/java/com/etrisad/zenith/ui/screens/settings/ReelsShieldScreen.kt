@@ -158,8 +158,8 @@ fun ReelsShieldScreen(
                 }
                 showAppsSheet = false
             },
-            title = "Short Video Apps",
-            subtitle = "Apps are categorized as fully supported, partial support, or untested based on detection accuracy. Only apps capable of short video detection are listed.",
+            title = "短视频应用",
+            subtitle = "应用按识别准确度分为完全支持、部分支持、未测试，只列出可识别短视频的应用。",
             allowedPackages = ReelsShieldDefaults.SUPPORTED_PACKAGES,
             priorityPackages = ReelsShieldDefaults.PRIORITY_PACKAGES
         )
@@ -254,8 +254,8 @@ fun ReelsShieldScreen(
                         Column {
                             if (!accessibilityEnabled) {
                                 SettingsActionItem(
-                                    title = "Accessibility Service Off",
-                                    summary = "Turn on Zenith's accessibility service so short-video reels can be detected",
+                                    title = "无障碍服务未开启",
+                                    summary = "开启 Zenith 的无障碍服务，才能识别短视频",
                                     onClick = {
                                         context.startActivity(Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS))
                                     },
@@ -273,7 +273,7 @@ fun ReelsShieldScreen(
                                     )
                                 ) {
                                     Text(
-                                        text = "Zenith's limited accessibility mode hides scroll events, so reels cannot be counted. Turn it off in Privacy for this feature to work.",
+                                        text = "受限无障碍模式会屏蔽滚动事件，无法统计短视频。请在隐私设置中关闭它，本功能才能使用。",
                                         style = MaterialTheme.typography.bodySmall,
                                         color = MaterialTheme.colorScheme.onErrorContainer,
                                         modifier = Modifier.padding(16.dp)
@@ -288,7 +288,7 @@ fun ReelsShieldScreen(
 
             item(key = "reels_limits_header") {
                 Column(modifier = Modifier.animateItem()) {
-                    ReelsSectionHeader(title = "Limits")
+                    ReelsSectionHeader(title = "限制")
                 }
             }
 
@@ -322,8 +322,8 @@ fun ReelsShieldScreen(
             item(key = "reels_apps") {
                 Column(modifier = Modifier.animateItem()) {
                     SettingsActionItem(
-                        title = "Tracked Apps",
-                        summary = "${preferences.reelsShieldPackages.size} tracked short-video apps",
+                        title = "追踪的应用",
+                        summary = "已追踪 ${preferences.reelsShieldPackages.size} 个短视频应用",
                         onClick = { showAppsSheet = true },
                         icon = Icons.Outlined.Apps,
                         shape = RoundedCornerShape(24.dp)
@@ -334,7 +334,7 @@ fun ReelsShieldScreen(
 
             item(key = "reels_insights_header") {
                 Column(modifier = Modifier.animateItem()) {
-                    ReelsSectionHeader(title = "Insights")
+                    ReelsSectionHeader(title = "洞察")
                 }
             }
             val detail = selectedHistoryDetail
@@ -467,16 +467,16 @@ private fun ReelsShieldToggleCard(enabled: Boolean, onToggle: (Boolean) -> Unit)
             Spacer(modifier = Modifier.width(16.dp))
             Column(modifier = Modifier.weight(1f)) {
                 Text(
-                    text = "Reels Shield",
+                    text = "短视频屏蔽",
                     style = MaterialTheme.typography.titleMedium,
                     fontWeight = FontWeight.Bold,
                     color = MaterialTheme.colorScheme.onSurface
                 )
                 Text(
                     text = if (enabled) {
-                        "Counting short-video reels"
+                        "正在统计短视频"
                     } else {
-                        "Currently disabled · turn on to count Reels and Shorts"
+                        "已关闭 · 开启后可统计 Reels 和 Shorts"
                     },
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
@@ -622,7 +622,7 @@ private fun ReelsShieldHero(
                     color = MaterialTheme.colorScheme.onSurface
                 )
                 Text(
-                    text = if (poolEmpty) "limit reached" else "reels left",
+                    text = if (poolEmpty) "已达上限" else "剩余条数",
                     style = MaterialTheme.typography.labelMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
@@ -658,17 +658,17 @@ private fun ReelsShieldStatsGrid(
             horizontalArrangement = Arrangement.spacedBy(4.dp)
         ) {
             ReelsHeroStatCard(
-                label = "Used today",
+                label = "今日已用",
                 value = "$todayCount / $limit",
-                subtitle = "Reels watched",
+                subtitle = "已看短视频",
                 icon = Icons.Outlined.SwapVert,
                 shape = RoundedCornerShape(topStart = 24.dp, topEnd = 8.dp, bottomStart = 8.dp, bottomEnd = 8.dp),
                 modifier = Modifier.weight(1f)
             )
             ReelsHeroStatCard(
-                label = "Apps today",
+                label = "今日应用",
                 value = "$todayByAppCount",
-                subtitle = if (todayByAppCount == 1) "Active app" else "Active apps",
+                subtitle = if (todayByAppCount == 1) "活跃应用" else "活跃应用",
                 icon = Icons.Outlined.Apps,
                 shape = RoundedCornerShape(topEnd = 24.dp, topStart = 8.dp, bottomStart = 8.dp, bottomEnd = 8.dp),
                 modifier = Modifier.weight(1f)
@@ -679,18 +679,18 @@ private fun ReelsShieldStatsGrid(
             horizontalArrangement = Arrangement.spacedBy(4.dp)
         ) {
             ReelsHeroStatCard(
-                label = "Reels left",
+                label = "剩余条数",
                 value = "$remaining",
-                subtitle = if (poolEmpty) "Limit reached" else "Remaining limit",
+                subtitle = if (poolEmpty) "已达上限" else "剩余额度",
                 icon = if (poolEmpty) Icons.Outlined.HourglassEmpty else Icons.Outlined.Shield,
                 shape = RoundedCornerShape(bottomStart = 24.dp, topStart = 8.dp, topEnd = 8.dp, bottomEnd = 8.dp),
                 modifier = Modifier.weight(1f),
                 iconTint = if (poolEmpty) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.primary
             )
             ReelsHeroStatCard(
-                label = "Lifetime",
+                label = "累计",
                 value = formatCompactCount(totalCount),
-                subtitle = "Total reels",
+                subtitle = "短视频总数",
                 icon = Icons.Outlined.History,
                 shape = RoundedCornerShape(bottomEnd = 24.dp, topStart = 8.dp, topEnd = 8.dp, bottomStart = 24.dp),
                 modifier = Modifier.weight(1f),

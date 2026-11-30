@@ -273,7 +273,7 @@ fun PortraitGoalLayout(
                 verticalArrangement = Arrangement.spacedBy(4.dp)
             ) {
                 Text(
-                    text = "Goal Pursuit",
+                    text = "目标达成",
                     style = MaterialTheme.typography.labelLarge,
                     color = MaterialTheme.colorScheme.primary,
                     fontWeight = FontWeight.Bold
@@ -287,7 +287,7 @@ fun PortraitGoalLayout(
                 )
 
                 Text(
-                    text = "You're working towards your usage goal.",
+                    text = "正在朝你的使用目标前进。",
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
@@ -297,7 +297,7 @@ fun PortraitGoalLayout(
         }
         ZenithButton(
             onClick = onGoalDismiss,
-            text = "Got it, let's continue",
+            text = "知道了，继续",
             icon = Icons.Outlined.CheckCircle,
             fillMaxWidth = true
         )
@@ -386,7 +386,7 @@ fun LandscapeGoalLayout(
                 Spacer(modifier = Modifier.height(4.dp))
 
                 Text(
-                    text = "Goal Pursuit",
+                    text = "目标达成",
                     style = MaterialTheme.typography.labelMedium,
                     color = MaterialTheme.colorScheme.primary,
                     fontWeight = FontWeight.Bold
@@ -395,7 +395,7 @@ fun LandscapeGoalLayout(
                 Spacer(modifier = Modifier.height(4.dp))
 
                 Text(
-                    text = "You're working towards your usage goal.",
+                    text = "正在朝你的使用目标前进。",
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     textAlign = TextAlign.Center
@@ -479,7 +479,7 @@ private fun GoalProgressHeaderRow(
         contentAlignment = Alignment.Center
     ) {
         Text(
-            text = if (progress >= 1f) "Goal Achieved" else "${(progress * 100).toInt()}% Done",
+            text = if (progress >= 1f) "目标已达成" else "已完成 ${(progress * 100).toInt()}%",
             style = MaterialTheme.typography.labelMedium,
             fontWeight = FontWeight.Bold,
             color = MaterialTheme.colorScheme.primary,
@@ -487,7 +487,7 @@ private fun GoalProgressHeaderRow(
         )
         TotalUsagePill(totalGlobalUsageToday, userPrefs)
         Text(
-            text = "Target: ${shield.timeLimitMinutes}m",
+            text = "目标：${shield.timeLimitMinutes} 分钟",
             style = MaterialTheme.typography.labelMedium,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
             modifier = Modifier.align(Alignment.CenterEnd)
@@ -536,13 +536,13 @@ private fun GoalResultSection(
 private fun GoalAchievedMessage() {
     val achievedMessages = remember {
         listOf(
-            "Target reached! Keep the momentum going.",
-            "Goal achieved! You're doing great.",
-            "Mission accomplished! Stay focused.",
-            "Limit reached! Time to level up.",
-            "You made it! Keep up the good work.",
-            "Goal unlocked! Stay productive.",
-            "Outstanding! You've met your target."
+            "达成目标！继续保持势头。",
+            "目标达成！干得漂亮。",
+            "任务完成！保持专注。",
+            "已达上限！是时候更进一步了。",
+            "你做到了！继续保持。",
+            "目标已解锁！保持高效。",
+            "太棒了！你已达成目标。"
         )
     }
     val randomAchievedMessage = remember { achievedMessages.random() }
@@ -587,7 +587,7 @@ private fun GoalEstimatedFinish(remainingMillis: Long) {
     )
     Spacer(modifier = Modifier.height(8.dp))
     Text(
-        text = "Estimated finish",
+        text = "预计完成时间",
         style = MaterialTheme.typography.labelLarge,
         color = MaterialTheme.colorScheme.onSurfaceVariant,
         fontWeight = FontWeight.Medium
@@ -629,7 +629,7 @@ private fun GoalFullScreenProgress(
             )
             Column(horizontalAlignment = Alignment.CenterHorizontally) {
                 Text(
-                    text = "used today",
+                    text = "今日已用",
                     style = MaterialTheme.typography.titleSmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     fontWeight = FontWeight.Medium
@@ -644,7 +644,7 @@ private fun GoalFullScreenProgress(
         }
 
         Text(
-            text = "Target: ${shield.timeLimitMinutes}m",
+            text = "目标：${shield.timeLimitMinutes} 分钟",
             style = MaterialTheme.typography.titleMedium,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
             fontWeight = FontWeight.SemiBold
@@ -671,7 +671,7 @@ fun GoalProgressMini(shield: ShieldEntity, totalUsageToday: Long, totalGlobalUsa
                 contentAlignment = Alignment.Center
             ) {
                 Text(
-                    text = if (progress >= 1f) "Achieved" else "${(progress * 100).toInt()}%",
+                    text = if (progress >= 1f) "已达成" else "${(progress * 100).toInt()}%",
                     style = MaterialTheme.typography.labelSmall,
                     fontWeight = FontWeight.Bold,
                     color = MaterialTheme.colorScheme.primary,
@@ -679,7 +679,7 @@ fun GoalProgressMini(shield: ShieldEntity, totalUsageToday: Long, totalGlobalUsa
                 )
                 TotalUsagePill(totalGlobalUsageToday, userPrefs)
                 Text(
-                    text = "${shield.timeLimitMinutes}m",
+                    text = "${shield.timeLimitMinutes} 分钟",
                     style = MaterialTheme.typography.labelSmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     modifier = Modifier.align(Alignment.CenterEnd)
@@ -727,7 +727,7 @@ private fun GoalFullScreenProgressMini(
             )
             Column(horizontalAlignment = Alignment.CenterHorizontally) {
                 Text(
-                    text = "used today",
+                    text = "今日已用",
                     style = MaterialTheme.typography.labelSmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     fontWeight = FontWeight.Medium
@@ -742,7 +742,7 @@ private fun GoalFullScreenProgressMini(
         }
 
         Text(
-            text = "Target: ${shield.timeLimitMinutes}m",
+            text = "目标：${shield.timeLimitMinutes} 分钟",
             style = MaterialTheme.typography.labelLarge,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
             fontWeight = FontWeight.SemiBold
@@ -766,14 +766,14 @@ fun GoalLandscapeContent(onGoalDismiss: () -> Unit) {
         )
         Spacer(modifier = Modifier.height(16.dp))
         Text(
-            text = "Keep it up!",
+            text = "继续保持！",
             style = MaterialTheme.typography.headlineSmall,
             fontWeight = FontWeight.Bold
         )
         Spacer(modifier = Modifier.weight(1f))
         ZenithButton(
             onClick = onGoalDismiss,
-            text = "Continue",
+            text = "继续",
             modifier = Modifier.fillMaxWidth(0.8f)
         )
     }

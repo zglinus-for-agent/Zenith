@@ -124,13 +124,13 @@ fun NotificationExcludedAppsBottomSheet(
                         .padding(top = 24.dp)
                 ) {
                     Text(
-                        text = "Exclude Notifications",
+                        text = "排除通知",
                         style = MaterialTheme.typography.titleLarge,
                         fontWeight = FontWeight.Bold,
                         modifier = Modifier.padding(bottom = 8.dp)
                     )
                     Text(
-                        text = "Notifications from selected apps will never be intercepted, silenced, or logged by Zenith during focus sessions or schedules. Saving deletes stored intercepted notifications for newly added apps.",
+                        text = "所选应用的通知，在专注时段或计划期间不会被 Zenith 拦截、静音或记录。保存后，会删除新添加应用已存的拦截通知。",
                         style = MaterialTheme.typography.bodyMedium,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                         modifier = Modifier.padding(bottom = 12.dp)
@@ -144,12 +144,12 @@ fun NotificationExcludedAppsBottomSheet(
                                 onSearch = { },
                                 expanded = false,
                                 onExpandedChange = {},
-                                placeholder = { Text("Search apps...") },
+                                placeholder = { Text("搜索应用…") },
                                 leadingIcon = { Icon(Icons.Outlined.Search, contentDescription = null) },
                                 trailingIcon = {
                                     if (searchQuery.isNotEmpty()) {
                                         IconButton(onClick = { searchQuery = "" }) {
-                                            Icon(Icons.Outlined.Close, contentDescription = "Clear search")
+                                            Icon(Icons.Outlined.Close, contentDescription = "清除搜索")
                                         }
                                     }
                                 }
@@ -206,7 +206,7 @@ fun NotificationExcludedAppsBottomSheet(
                             if (userApps.isNotEmpty()) {
                                 item(key = "user_apps_header") {
                                     Text(
-                                        "User Apps",
+                                        "用户应用",
                                         style = MaterialTheme.typography.labelLarge,
                                         fontWeight = FontWeight.Bold,
                                         color = MaterialTheme.colorScheme.primary,
@@ -236,7 +236,7 @@ fun NotificationExcludedAppsBottomSheet(
                             if (preinstalledApps.isNotEmpty()) {
                                 item(key = "preinstalled_apps_header") {
                                     Text(
-                                        "Preinstalled Apps",
+                                        "预装应用",
                                         style = MaterialTheme.typography.labelLarge,
                                         fontWeight = FontWeight.Bold,
                                         color = MaterialTheme.colorScheme.secondary,
@@ -276,13 +276,13 @@ fun NotificationExcludedAppsBottomSheet(
                                         ListItem(
                                             headlineContent = {
                                                 Text(
-                                                    "System Apps",
+                                                    "系统应用",
                                                     style = MaterialTheme.typography.titleMedium,
                                                     fontWeight = FontWeight.SemiBold
                                                 )
                                             },
                                             supportingContent = {
-                                                Text("${systemApps.size} apps hidden by default")
+                                                Text("${systemApps.size} 个应用默认隐藏")
                                             },
                                             trailingContent = {
                                                 Icon(
@@ -334,7 +334,7 @@ fun NotificationExcludedAppsBottomSheet(
                     .padding(24.dp),
                 containerColor = MaterialTheme.colorScheme.primary
             ) {
-                Icon(Icons.AutoMirrored.Outlined.ArrowForward, contentDescription = "Save notification exclusions")
+                Icon(Icons.AutoMirrored.Outlined.ArrowForward, contentDescription = "保存通知排除项")
             }
         }
     }

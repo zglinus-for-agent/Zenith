@@ -73,7 +73,7 @@ fun AppPickerBottomSheet(
                         .padding(horizontal = 16.dp)
                         .padding(top = 24.dp)
                 ) {
-                    val defaultTitle = if (uiState.selectedFocusType == FocusType.GOAL) "Select Productive App" else "Select App to Shield"
+                    val defaultTitle = if (uiState.selectedFocusType == FocusType.GOAL) "选择效率应用" else "选择要屏蔽的应用"
                     Text(
                         text = title ?: defaultTitle,
                         style = MaterialTheme.typography.titleLarge,
@@ -90,12 +90,12 @@ fun AppPickerBottomSheet(
                         Tab(
                             selected = uiState.pickerTab == PickerTab.APPS,
                             onClick = { onTabChange?.invoke(PickerTab.APPS) },
-                            text = { Text("Apps", fontWeight = FontWeight.Bold) }
+                            text = { Text("应用", fontWeight = FontWeight.Bold) }
                         )
                         Tab(
                             selected = uiState.pickerTab == PickerTab.WEBSITES,
                             onClick = { onTabChange?.invoke(PickerTab.WEBSITES) },
-                            text = { Text("Websites", fontWeight = FontWeight.Bold) }
+                            text = { Text("网站", fontWeight = FontWeight.Bold) }
                         )
                     }
 
@@ -115,12 +115,12 @@ fun AppPickerBottomSheet(
                                 modifier = Modifier.fillMaxWidth(),
                                 singleLine = true,
                                 shape = RoundedCornerShape(24.dp),
-                                placeholder = { Text("Search apps...") },
+                                placeholder = { Text("搜索应用…") },
                                 leadingIcon = { Icon(Icons.Outlined.Search, contentDescription = null) },
                                 trailingIcon = {
                                     if (uiState.searchQuery.isNotEmpty()) {
                                         IconButton(onClick = { onSearchQueryChange("") }) {
-                                            Icon(Icons.Outlined.Close, contentDescription = "Clear")
+                                            Icon(Icons.Outlined.Close, contentDescription = "清空")
                                         }
                                     }
                                 }
@@ -132,12 +132,12 @@ fun AppPickerBottomSheet(
                                 modifier = Modifier.fillMaxWidth(),
                                 singleLine = true,
                                 shape = RoundedCornerShape(24.dp),
-                                placeholder = { Text("Enter website URL...") },
+                                placeholder = { Text("输入网站网址…") },
                                 leadingIcon = { Icon(Icons.Outlined.Language, contentDescription = null) },
                                 trailingIcon = {
                                     if (uiState.websiteSearchQuery.isNotEmpty()) {
                                         IconButton(onClick = { onWebsiteSearchChange?.invoke("") }) {
-                                            Icon(Icons.Outlined.Close, contentDescription = "Clear")
+                                            Icon(Icons.Outlined.Close, contentDescription = "清空")
                                         }
                                     }
                                 }
@@ -196,7 +196,7 @@ private fun AppsContent(
         ) {
             if (uiState.topApps.isNotEmpty() && uiState.searchQuery.isEmpty()) {
                 item {
-                    PickerSectionHeader(title = "Top Used Apps")
+                    PickerSectionHeader(title = "最常用应用")
                     Spacer(modifier = Modifier.height(16.dp))
                 }
 
@@ -235,7 +235,7 @@ private fun AppsContent(
 
             item {
                 PickerSectionHeader(
-                    title = if (uiState.searchQuery.isEmpty()) "All Apps" else "Search Results"
+                    title = if (uiState.searchQuery.isEmpty()) "全部应用" else "搜索结果"
                 )
                 Spacer(modifier = Modifier.height(16.dp))
             }
@@ -255,13 +255,13 @@ private fun AppsContent(
                         ) {
                             Column(horizontalAlignment = Alignment.CenterHorizontally) {
                                 Text(
-                                    text = "No apps found",
+                                    text = "没有找到应用",
                                     style = MaterialTheme.typography.bodyMedium,
                                     color = MaterialTheme.colorScheme.outline
                                 )
                                 Spacer(modifier = Modifier.height(4.dp))
                                 Text(
-                                    text = "Core system apps are hidden",
+                                    text = "系统核心应用已隐藏",
                                     style = MaterialTheme.typography.bodySmall,
                                     color = MaterialTheme.colorScheme.outline
                                 )
@@ -331,7 +331,7 @@ private fun WebsitesContent(
             val recentWebsites = uiState.recentWebsites
             if (uiState.websiteSearchQuery.isBlank() && recentWebsites.isNotEmpty()) {
                 item {
-                    PickerSectionHeader(title = "Recently Opened")
+                    PickerSectionHeader(title = "最近打开")
                     Spacer(modifier = Modifier.height(16.dp))
                 }
                 itemsIndexed(
@@ -408,7 +408,7 @@ private fun WebsitesContent(
                             trailingContent = {
                                 Icon(
                                     imageVector = Icons.Outlined.Language,
-                                    contentDescription = "Select",
+                                    contentDescription = "选择",
                                     tint = MaterialTheme.colorScheme.primary
                                 )
                             },
@@ -423,7 +423,7 @@ private fun WebsitesContent(
 
             if (uiState.websiteSuggestions.isNotEmpty()) {
             item {
-                PickerSectionHeader(title = "Suggestions")
+                PickerSectionHeader(title = "推荐")
                 Spacer(modifier = Modifier.height(16.dp))
             }
 
@@ -565,7 +565,7 @@ private fun WebsitesContent(
                             trailingContent = {
                                 Icon(
                                     imageVector = Icons.Outlined.Search,
-                                    contentDescription = "Open",
+                                    contentDescription = "打开",
                                     tint = MaterialTheme.colorScheme.primary
                                 )
                             },
@@ -587,7 +587,7 @@ private fun WebsitesContent(
                             contentAlignment = Alignment.Center
                         ) {
                             Text(
-                                text = "Type a website domain or URL",
+                                text = "输入网站域名或网址",
                                 style = MaterialTheme.typography.bodyMedium,
                                 color = MaterialTheme.colorScheme.outline
                             )
@@ -617,13 +617,13 @@ private fun WebsitesContent(
                             )
                             Spacer(modifier = Modifier.height(16.dp))
                             Text(
-                                text = "Type a website name to get suggestions",
+                                text = "输入网站名称获取推荐",
                                 style = MaterialTheme.typography.bodyMedium,
                                 color = MaterialTheme.colorScheme.outline
                             )
                             Spacer(modifier = Modifier.height(4.dp))
                             Text(
-                                text = "e.g. youtube, twitter, notion",
+                                text = "例如 youtube、twitter、notion",
                                 style = MaterialTheme.typography.bodySmall,
                                 color = MaterialTheme.colorScheme.outline
                             )

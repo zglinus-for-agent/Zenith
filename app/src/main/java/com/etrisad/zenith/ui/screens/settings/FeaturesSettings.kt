@@ -138,11 +138,11 @@ fun FeaturesSettings(
     }
 
     Column {
-        PreferenceCategory(title = "Interface Overlays")
+        PreferenceCategory(title = "界面浮层")
 
         SettingsToggle(
-            title = "Total Usage Pill",
-            description = "Show your total screen time in the mindful pause overlay",
+            title = "总时长胶囊",
+            description = "在正念停顿浮层里显示总屏幕时间",
             checked = preferences.totalUsagePillEnabled,
             onCheckedChange = onTotalUsagePillEnabledChange,
             icon = Icons.Outlined.Public,
@@ -151,8 +151,8 @@ fun FeaturesSettings(
 
         Spacer(modifier = Modifier.height(4.dp))
         SettingsToggle(
-            title = "Session Usage Overlay",
-            description = "Show a floating HUD with remaining time when an app is allowed",
+            title = "会话用量浮层",
+            description = "应用被允许时用悬浮窗显示剩余时间",
             checked = preferences.sessionUsageOverlayEnabled,
             onCheckedChange = onSessionUsageOverlayEnabledChange,
             icon = Icons.Outlined.Timer,
@@ -178,8 +178,8 @@ fun FeaturesSettings(
 
         Spacer(modifier = Modifier.height(4.dp))
         SettingsToggle(
-            title = "Usage Glimpse",
-            description = "Briefly show your total screen time every 5 minutes in a corner HUD",
+            title = "使用速览",
+            description = "每 5 分钟在角落浮层短暂显示总屏幕时间",
             checked = preferences.usageGlimpseEnabled,
             onCheckedChange = onUsageGlimpseEnabledChange,
             icon = Icons.Outlined.Visibility,
@@ -188,14 +188,14 @@ fun FeaturesSettings(
 
         Spacer(modifier = Modifier.height(4.dp))
         SettingsToggle(
-            title = "Show Current Event",
-            description = if (calendarPermissionGranted) "Show your current calendar event with progress during app delay" else "Grant Calendar Access permission in Settings to enable",
+            title = "显示当前日程",
+            description = if (calendarPermissionGranted) "延迟开启应用时显示当前日程及其进度" else "请到系统设置授予日历权限后启用",
             checked = preferences.showCurrentEvent,
             onCheckedChange = { enabled ->
                 if (calendarPermissionGranted) {
                     onShowCurrentEventEnabledChange(enabled)
                 } else {
-                    Toast.makeText(context, "Please enable Calendar Access permission in Settings", Toast.LENGTH_SHORT).show()
+                    Toast.makeText(context, "请到系统设置授予日历权限", Toast.LENGTH_SHORT).show()
                 }
             },
             icon = Icons.Outlined.CalendarMonth,
@@ -204,7 +204,7 @@ fun FeaturesSettings(
         )
 
         Spacer(modifier = Modifier.height(16.dp))
-        PreferenceCategory(title = "Notifications")
+        PreferenceCategory(title = "通知")
 
         ForegroundNotificationStatusSelector(
             selectedMode = preferences.foregroundNotificationStatusMode,
@@ -214,8 +214,8 @@ fun FeaturesSettings(
 
         Spacer(modifier = Modifier.height(4.dp))
         SettingsToggle(
-            title = "Daily Focus Recap",
-            description = "Receive a daily summary of your total focus time and screen usage each evening",
+            title = "每日专注回顾",
+            description = "每晚收到当天的专注时长与屏幕使用小结",
             checked = preferences.dailyRecapEnabled,
             onCheckedChange = onDailyRecapEnabledChange,
             icon = Icons.Outlined.Today,
@@ -224,8 +224,8 @@ fun FeaturesSettings(
 
         Spacer(modifier = Modifier.height(4.dp))
         SettingsToggle(
-            title = "Weekly Insight",
-            description = "Get a weekly breakdown comparing your focus trends across the week",
+            title = "每周洞察",
+            description = "每周收到一周专注趋势的对比拆解",
             checked = preferences.weeklyInsightEnabled,
             onCheckedChange = onWeeklyInsightEnabledChange,
             icon = Icons.Outlined.Assessment,
@@ -234,8 +234,8 @@ fun FeaturesSettings(
 
         Spacer(modifier = Modifier.height(4.dp))
         SettingsToggle(
-            title = "Trend Milestones",
-            description = "Celebrate achievements like focus streaks and usage milestones",
+            title = "趋势里程碑",
+            description = "为专注连续天数与使用里程碑等成就喝彩",
             checked = preferences.trendMilestoneEnabled,
             onCheckedChange = onTrendMilestoneEnabledChange,
             icon = Icons.Outlined.EmojiEvents,
@@ -243,11 +243,11 @@ fun FeaturesSettings(
         )
 
         Spacer(modifier = Modifier.height(16.dp))
-        PreferenceCategory(title = "Recap")
+        PreferenceCategory(title = "回顾")
 
         SettingsToggle(
-            title = "Monthly Recap",
-            description = "Tell me on the 3rd when last month's recap card is ready to scratch",
+            title = "每月回顾",
+            description = "每月 3 日提醒你上月回顾卡已可刮开",
             checked = preferences.recapNotificationEnabled,
             onCheckedChange = onRecapNotificationEnabledChange,
             icon = Icons.Outlined.AutoAwesome,
@@ -255,12 +255,12 @@ fun FeaturesSettings(
         )
 
         Spacer(modifier = Modifier.height(16.dp))
-        PreferenceCategory(title = "Entry Control")
+        PreferenceCategory(title = "入口管控")
 
         Box(modifier = Modifier.onboardingAnchor("features.mindful_gateway")) {
             SettingsToggle(
-                title = "Mindful Gateway",
-                description = "Interrupt every restricted app with a mindful pause, even without a specific shield",
+                title = "正念入口",
+                description = "即使没单独设屏蔽，也会用正念停顿拦下每个受限应用",
                 checked = preferences.mindfulGatewayEnabled,
                 onCheckedChange = onMindfulGatewayEnabledChange,
                 icon = Icons.Outlined.AutoFixHigh,
@@ -276,8 +276,8 @@ fun FeaturesSettings(
             Column {
                 Spacer(modifier = Modifier.height(4.dp))
                 SettingsActionItem(
-                    title = "Mindful Gateway Defaults",
-                    summary = "Default uses, emergency, and pause behavior for every gateway shield",
+                    title = "正念入口默认值",
+                    summary = "每个正念入口屏蔽的默认次数、应急额度与停顿行为",
                     onClick = { showGatewayDefaultsSheet = true },
                     icon = Icons.Outlined.Tune,
                     shape = RoundedCornerShape(8.dp)
@@ -289,15 +289,15 @@ fun FeaturesSettings(
         val isDisablingIncentiveLock = preferences.incentiveLockDisableRequestTimestamp > 0
 
         SettingsToggle(
-            title = "Incentive Lock",
-            description = "Progressively unlock shields as you complete app goals. Bonus uses are awarded at 25% and 50% progress.",
+            title = "激励解锁",
+            description = "完成应用目标就逐步解锁屏蔽；进度到 25% 与 50% 时各送一次额外使用。",
             checked = preferences.incentiveLockEnabled,
             onCheckedChange = { enabled ->
                 if (enabled) {
                     if (goalCount > 0) {
                         onIncentiveLockEnabledChange(true)
                     } else {
-                        Toast.makeText(context, "Please add at least one app goal first", Toast.LENGTH_SHORT).show()
+                        Toast.makeText(context, "请先添加至少一个应用目标", Toast.LENGTH_SHORT).show()
                     }
                 } else {
                     showConfirmSheet = true
@@ -352,7 +352,7 @@ fun FeaturesSettings(
                         Spacer(modifier = Modifier.width(16.dp))
                         Column(modifier = Modifier.weight(1f)) {
                             Text(
-                                "Disabling Incentive Lock...",
+                                "正在关闭激励解锁…",
                                 style = MaterialTheme.typography.titleSmall,
                                 color = MaterialTheme.colorScheme.onErrorContainer
                             )
@@ -361,13 +361,13 @@ fun FeaturesSettings(
                             val timeStr = String.format("%02d:%02d", minutesLeft, secondsLeft)
                             val targetTimeStr = java.text.SimpleDateFormat("HH:mm", java.util.Locale.getDefault()).format(java.util.Date(deactivationTime))
                             Text(
-                                "Feature will be disabled in $timeStr (around $targetTimeStr)",
+                                "该功能将在 $timeStr 后关闭（约 $targetTimeStr）",
                                 style = MaterialTheme.typography.bodySmall,
                                 color = MaterialTheme.colorScheme.onErrorContainer.copy(alpha = 0.7f)
                             )
                         }
                         IconButton(onClick = onIncentiveLockCancelDisableRequest) {
-                            Icon(Icons.Outlined.Close, contentDescription = "Cancel", tint = MaterialTheme.colorScheme.error)
+                            Icon(Icons.Outlined.Close, contentDescription = "取消", tint = MaterialTheme.colorScheme.error)
                         }
                     }
                 }
@@ -377,8 +377,8 @@ fun FeaturesSettings(
         Spacer(modifier = Modifier.height(4.dp))
         Box(modifier = Modifier.onboardingAnchor("features.grace_period")) {
             SettingsActionItem(
-                title = "Grace Period",
-                summary = "Set a daily window where all restrictions are lifted (max 2 h; optional weekly edit lock)",
+                title = "宽限期",
+                summary = "每天设一段解除所有限制的时间窗（最多 2 小时；可选每周编辑锁定）",
                 onClick = onNavigateToGracePeriod,
                 icon = Icons.Outlined.FreeBreakfast,
                 shape = RoundedCornerShape(8.dp)
@@ -388,8 +388,8 @@ fun FeaturesSettings(
         Spacer(modifier = Modifier.height(4.dp))
         Box(modifier = Modifier.onboardingAnchor("features.eye_care")) {
             SettingsActionItem(
-                title = "Eye Care",
-                summary = "Remind you to look away every ${preferences.eyeCareWorkMinutes} minutes to reduce eye strain",
+                title = "护眼",
+                summary = "每 ${preferences.eyeCareWorkMinutes} 分钟提醒你远眺，缓解眼疲劳",
                 onClick = onNavigateToEyeCare,
                 icon = Icons.Outlined.RemoveRedEye,
                 shape = RoundedCornerShape(8.dp)
@@ -399,8 +399,8 @@ fun FeaturesSettings(
         Spacer(modifier = Modifier.height(4.dp))
         Box(modifier = Modifier.onboardingAnchor("features.pomodoro")) {
             SettingsActionItem(
-                title = "Pomodoro",
-                summary = "Lock down distractions and take puzzle-guided breaks",
+                title = "番茄钟",
+                summary = "锁定干扰，用解谜引导休息",
                 onClick = onNavigateToPomodoro,
                 icon = Icons.Outlined.Visibility,
                 shape = RoundedCornerShape(8.dp)
@@ -410,8 +410,8 @@ fun FeaturesSettings(
         Spacer(modifier = Modifier.height(4.dp))
         Box(modifier = Modifier.onboardingAnchor("features.lockdown")) {
             SettingsActionItem(
-                title = "Lockdown",
-                summary = if (preferences.lockdownEnabled && preferences.isInLockdown()) "Editing is currently restricted" else "Restrict editing during specific hours",
+                title = "锁定模式",
+                summary = if (preferences.lockdownEnabled && preferences.isInLockdown()) "当前处于编辑受限状态" else "在指定时段限制编辑",
                 onClick = onNavigateToLockdown,
                 icon = Icons.Outlined.Lock,
                 shape = RoundedCornerShape(topStart = 8.dp, topEnd = 8.dp, bottomStart = 24.dp, bottomEnd = 24.dp)
@@ -419,15 +419,15 @@ fun FeaturesSettings(
         }
 
         Spacer(modifier = Modifier.height(16.dp))
-        PreferenceCategory(title = "Short Video")
+        PreferenceCategory(title = "短视频")
 
         Box(modifier = Modifier.onboardingAnchor("features.reels_shield")) {
             SettingsActionItem(
-                title = "Reels Shield",
+                title = "短视频屏蔽",
                 summary = if (preferences.reelsShieldEnabled) {
-                    "On · ${preferences.reelsShieldDailyLimit} reels per day shared across ${preferences.reelsShieldPackages.size} apps"
+                    "已开启 · 每天 ${preferences.reelsShieldDailyLimit} 条短视频，由 ${preferences.reelsShieldPackages.size} 个应用共用"
                 } else {
-                    "Count short videos watched across apps, then press back when the daily limit is reached"
+                    "统计跨应用观看的短视频数，到每日上限时按返回键退出"
                 },
                 onClick = onNavigateToReelsShield,
                 icon = Icons.Outlined.SwapVert,
@@ -436,14 +436,14 @@ fun FeaturesSettings(
         }
 
         Spacer(modifier = Modifier.height(16.dp))
-        PreferenceCategory(title = "Protection")
+        PreferenceCategory(title = "防护")
 
         SettingsActionItem(
-            title = "Redirect Shield",
+            title = "重定向屏蔽",
             summary = if (preferences.redirectShieldEnabled) {
-                "On · ${preferences.redirectShieldApps.size} shielded apps · ${preferences.redirectShieldTriggerApps.size} trigger apps"
+                "已开启 · ${preferences.redirectShieldApps.size} 个受屏蔽应用 · ${preferences.redirectShieldTriggerApps.size} 个触发应用"
             } else {
-                "Bounce back to home when a shielded app is opened from a trigger app"
+                "从触发应用打开受屏蔽应用时弹回桌面"
             },
             onClick = onNavigateToRedirectShield,
             icon = Icons.Outlined.Security,
@@ -453,24 +453,24 @@ fun FeaturesSettings(
         Spacer(modifier = Modifier.height(4.dp))
 
         SettingsActionItem(
-            title = "Tamper Protection",
-            summary = if (preferences.tamperProtectionEnabled) "On. PIN required to turn it off" else "Add an extra Android step before Zenith can be uninstalled",
+            title = "防篡改",
+            summary = if (preferences.tamperProtectionEnabled) "已开启。关闭需输入 PIN" else "卸载 Zenith 前多加一道 Android 确认",
             onClick = onNavigateToTamperProtection,
             icon = Icons.Outlined.AdminPanelSettings,
             shape = RoundedCornerShape(topStart = 8.dp, topEnd = 8.dp, bottomStart = 24.dp, bottomEnd = 24.dp)
         )
 
         Spacer(modifier = Modifier.height(16.dp))
-        PreferenceCategory(title = "Pause Point")
+        PreferenceCategory(title = "停顿点")
 
         Box(modifier = Modifier.onboardingAnchor("features.pause_point")) {
             SettingsActionItem(
-                title = "Pause Point",
+                title = "停顿点",
                 summary = if (preferences.pausePointEnabled) {
                     val count = preferences.pausePointTaskTypes.size
-                    if (count == 0) "Enabled (no task types selected)"
-                    else "Random tasks enabled ($count types)"
-                } else "Disabled",
+                    if (count == 0) "已开启（未选择任务类型）"
+                    else "已开启随机任务（$count 种）"
+                } else "已关闭",
                 onClick = onNavigateToPausePoint,
                 icon = Icons.Outlined.PauseCircle,
                 shape = RoundedCornerShape(topStart = 24.dp, topEnd = 24.dp, bottomStart = 24.dp, bottomEnd = 24.dp)
@@ -478,11 +478,11 @@ fun FeaturesSettings(
         }
 
         Spacer(modifier = Modifier.height(16.dp))
-        PreferenceCategory(title = "Triggers")
+        PreferenceCategory(title = "触发")
 
         SettingsToggle(
-            title = "Pause Media",
-            description = "Automatically pause media when an overlay appears",
+            title = "暂停媒体",
+            description = "浮层出现时自动暂停媒体播放",
             checked = preferences.interceptAudioFocusEnabled,
             onCheckedChange = onInterceptAudioFocusEnabledChange,
             icon = Icons.Outlined.MusicNote,
@@ -492,8 +492,8 @@ fun FeaturesSettings(
         Spacer(modifier = Modifier.height(4.dp))
         Box(modifier = Modifier.onboardingAnchor("features.early_kick")) {
             SettingsToggle(
-                title = "Early Kick",
-                description = "Eject you from an app 5 minutes before its time limit expires, as an advance warning",
+                title = "提前提醒",
+                description = "时限到前 5 分钟把你退出应用，先给一次预警",
                 checked = preferences.earlyKickEnabled,
                 onCheckedChange = onEarlyKickEnabledChange,
                 icon = Icons.Outlined.ExitToApp,
@@ -503,8 +503,8 @@ fun FeaturesSettings(
 
         Spacer(modifier = Modifier.height(4.dp))
         SettingsToggle(
-            title = "Battery Usage Reset",
-            description = "Track app usage since last charge and provide a reset option in app details",
+            title = "充电后重置用量",
+            description = "按上次充电起算应用用量，并在应用详情里提供重置选项",
             checked = preferences.batteryStatsResetEnabled,
             onCheckedChange = onBatteryStatsResetEnabledChange,
             icon = Icons.Outlined.BatteryChargingFull,
@@ -512,12 +512,12 @@ fun FeaturesSettings(
         )
 
         Spacer(modifier = Modifier.height(16.dp))
-        PreferenceCategory(title = "Website")
+        PreferenceCategory(title = "网站")
 
         Box(modifier = Modifier.onboardingAnchor("features.website_tracking")) {
             SettingsToggle(
-                title = "Auto Track Websites",
-                description = "Automatically record time spent on all websites (not just shielded ones) and show them in usage stats",
+                title = "自动统计网站",
+                description = "自动记录所有网站（不只受屏蔽的）停留时间，并在使用情况里显示",
                 checked = preferences.websiteAutoTrackingEnabled,
                 onCheckedChange = onWebsiteAutoTrackingEnabledChange,
                 icon = Icons.Outlined.Language,
@@ -528,8 +528,8 @@ fun FeaturesSettings(
         Spacer(modifier = Modifier.height(4.dp))
 
         SettingsToggle(
-            title = "Block Adult Websites",
-            description = "Automatically block known adult content websites",
+            title = "屏蔽成人网站",
+            description = "自动屏蔽已知的成人内容网站",
             checked = preferences.websiteBlockerBlockAdult,
             onCheckedChange = onWebsiteBlockerBlockAdultChange,
             icon = Icons.Outlined.Security,
@@ -539,22 +539,22 @@ fun FeaturesSettings(
         Spacer(modifier = Modifier.height(4.dp))
 
         SettingsActionItem(
-            title = "Blocked Keywords & Patterns",
-            summary = "${preferences.websiteBlockerKeywords.size} custom keywords/patterns configured",
+            title = "屏蔽关键词与规则",
+            summary = "已配置 ${preferences.websiteBlockerKeywords.size} 个自定义关键词/规则",
             onClick = { showKeywordsSheet = true },
             icon = Icons.Outlined.Description,
             shape = RoundedCornerShape(topStart = 8.dp, topEnd = 8.dp, bottomStart = 24.dp, bottomEnd = 24.dp)
         )
 
         Spacer(modifier = Modifier.height(16.dp))
-        PreferenceCategory(title = "Usage Tracking")
+        PreferenceCategory(title = "使用情况统计")
 
         SettingsActionItem(
-            title = "App Categories",
+            title = "应用分类",
             summary = if (preferences.appCategories.isEmpty()) {
-                "Built-in suggestions for common apps — or create your own categories"
+                "常用应用有内置建议，也可以自建分类"
             } else {
-                "${preferences.appCategories.size} manual ${if (preferences.appCategories.size == 1) "override" else "overrides"} · suggestions applied automatically"
+                "${preferences.appCategories.size} 个手动${if (preferences.appCategories.size == 1) "覆盖" else "覆盖"} · 建议规则自动生效"
             },
             onClick = onNavigateToAppCategories,
             icon = Icons.AutoMirrored.Outlined.Label,
@@ -602,12 +602,12 @@ fun ForegroundNotificationStatusSelector(
 
                 Column(modifier = Modifier.weight(1f)) {
                     Text(
-                        text = "Status Notification",
+                        text = "状态通知",
                         style = MaterialTheme.typography.titleMedium,
                         fontWeight = androidx.compose.ui.text.font.FontWeight.Bold
                     )
                     Text(
-                        text = "Choose what Zenith shows while monitoring is active",
+                        text = "选择监控开启时 Zenith 显示的内容",
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
@@ -617,9 +617,9 @@ fun ForegroundNotificationStatusSelector(
             Spacer(modifier = Modifier.height(16.dp))
 
             val modeOptions = listOf(
-                ForegroundNotificationStatusMode.DAILY_USAGE to "Usage",
-                ForegroundNotificationStatusMode.ACTIVE_FOCUS to "Focus",
-                ForegroundNotificationStatusMode.DEFAULT to "Default"
+                ForegroundNotificationStatusMode.DAILY_USAGE to "用量",
+                ForegroundNotificationStatusMode.ACTIVE_FOCUS to "专注",
+                ForegroundNotificationStatusMode.DEFAULT to "默认"
             )
 
             ZenithToggleButtonGroup(
@@ -663,7 +663,7 @@ fun HUDAppearanceSettings(
     ) {
         Column(modifier = Modifier.padding(16.dp)) {
             Text(
-                text = "HUD Appearance",
+                text = "悬浮窗外观",
                 style = MaterialTheme.typography.titleSmall,
                 fontWeight = androidx.compose.ui.text.font.FontWeight.Bold,
                 color = MaterialTheme.colorScheme.primary
@@ -683,7 +683,7 @@ fun HUDAppearanceSettings(
                 Icon(Icons.Outlined.PhotoSizeSelectLarge, contentDescription = null, tint = MaterialTheme.colorScheme.onSurfaceVariant)
             }
             Text(
-                text = "Size: ${localSize.toInt()}%",
+                text = "大小：${localSize.toInt()}%",
                 style = MaterialTheme.typography.labelMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 modifier = Modifier.align(Alignment.CenterHorizontally)
@@ -703,7 +703,7 @@ fun HUDAppearanceSettings(
                 Icon(Icons.Outlined.Contrast, contentDescription = null, tint = MaterialTheme.colorScheme.onSurfaceVariant)
             }
             Text(
-                text = "Opacity: ${localOpacity.toInt()}%",
+                text = "透明度：${localOpacity.toInt()}%",
                 style = MaterialTheme.typography.labelMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 modifier = Modifier.align(Alignment.CenterHorizontally)
@@ -712,7 +712,7 @@ fun HUDAppearanceSettings(
             Spacer(modifier = Modifier.height(24.dp))
             
             Text(
-                text = "Preview",
+                text = "预览",
                 style = MaterialTheme.typography.labelSmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.6f),
                 modifier = Modifier.align(Alignment.CenterHorizontally)
@@ -816,12 +816,12 @@ fun MindfulGatewayDefaultsBottomSheet(
     var autoQuitEnabled by remember { mutableStateOf(initialAutoQuitEnabled) }
 
     val refreshOptions = listOf(
-        "Every 30 Minutes" to 30,
-        "Every 1 Hour" to 60,
-        "Every 2 Hours" to 120,
-        "Every 6 Hours" to 360,
-        "Every 12 Hours" to 720,
-        "Every 24 Hours" to 1440
+        "每 30 分钟" to 30,
+        "每 1 小时" to 60,
+        "每 2 小时" to 120,
+        "每 6 小时" to 360,
+        "每 12 小时" to 720,
+        "每 24 小时" to 1440
     )
 
     val currentMaxUses = maxUsesText.toIntOrNull() ?: initialMaxUses
@@ -876,20 +876,20 @@ fun MindfulGatewayDefaultsBottomSheet(
                         }
                         Spacer(modifier = Modifier.height(12.dp))
                         Text(
-                            text = "Mindful Gateway Defaults",
+                            text = "正念入口默认值",
                             style = MaterialTheme.typography.headlineSmall,
                             fontWeight = FontWeight.Bold,
                             textAlign = TextAlign.Center
                         )
                         Spacer(modifier = Modifier.height(4.dp))
                         Text(
-                            text = "Default behavior for every mindful pause",
+                            text = "每次正念停顿的默认行为",
                             style = MaterialTheme.typography.bodyMedium,
                             color = MaterialTheme.colorScheme.primary,
                             textAlign = TextAlign.Center
                         )
                         Text(
-                            text = "Zenith ships with these defaults, so nothing changes until you edit them",
+                            text = "Zenith 默认就用这套设置，不改动就不会有变化",
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                             fontWeight = FontWeight.Medium,
@@ -907,7 +907,7 @@ fun MindfulGatewayDefaultsBottomSheet(
                     ) {
                         Spacer(modifier = Modifier.height(24.dp))
 
-                        PreferenceCategory(title = "Limits")
+                        PreferenceCategory(title = "限额")
 
                         CardGroup(shape = topShape, containerColor = containerColor) {
                             Row(
@@ -932,12 +932,12 @@ fun MindfulGatewayDefaultsBottomSheet(
                                 Spacer(modifier = Modifier.width(16.dp))
                                 Column(modifier = Modifier.weight(1f)) {
                                     Text(
-                                        text = "Times of Uses",
+                                        text = "可用次数",
                                         style = MaterialTheme.typography.titleMedium,
                                         fontWeight = FontWeight.Bold
                                     )
                                     Text(
-                                        text = "Skip allowance per refresh period",
+                                        text = "每个刷新周期可跳过的次数",
                                         style = MaterialTheme.typography.bodySmall,
                                         color = MaterialTheme.colorScheme.onSurfaceVariant
                                     )
@@ -991,12 +991,12 @@ fun MindfulGatewayDefaultsBottomSheet(
                                 Spacer(modifier = Modifier.width(16.dp))
                                 Column(modifier = Modifier.weight(1f)) {
                                     Text(
-                                        text = "Refresh Period",
+                                        text = "刷新周期",
                                         style = MaterialTheme.typography.titleMedium,
                                         fontWeight = FontWeight.Bold
                                     )
                                     Text(
-                                        text = "Usage reset interval",
+                                        text = "用量重置间隔",
                                         style = MaterialTheme.typography.bodySmall,
                                         color = MaterialTheme.colorScheme.onSurfaceVariant
                                     )
@@ -1035,12 +1035,12 @@ fun MindfulGatewayDefaultsBottomSheet(
                                 Spacer(modifier = Modifier.width(16.dp))
                                 Column(modifier = Modifier.weight(1f)) {
                                     Text(
-                                        text = "Emergency Uses",
+                                        text = "应急次数",
                                         style = MaterialTheme.typography.titleMedium,
                                         fontWeight = FontWeight.Bold
                                     )
                                     Text(
-                                        text = "Emergency access uses",
+                                        text = "应急使用额度",
                                         style = MaterialTheme.typography.bodySmall,
                                         color = MaterialTheme.colorScheme.onSurfaceVariant
                                     )
@@ -1071,12 +1071,12 @@ fun MindfulGatewayDefaultsBottomSheet(
 
                         Spacer(modifier = Modifier.height(24.dp))
 
-                        PreferenceCategory(title = "Settings")
+                        PreferenceCategory(title = "设置")
 
                         CardGroup(shape = topShape, containerColor = containerColor) {
                             SettingsToggle(
-                                title = "Show Reminders",
-                                description = "Get notified before limit is reached",
+                                title = "显示提醒",
+                                description = "快到上限时提前通知",
                                 checked = remindersEnabled,
                                 onCheckedChange = { remindersEnabled = it },
                                 icon = Icons.Outlined.NotificationsActive,
@@ -1088,8 +1088,8 @@ fun MindfulGatewayDefaultsBottomSheet(
 
                         CardGroup(shape = middleShape, containerColor = containerColor) {
                             SettingsToggle(
-                                title = "Strict Mode",
-                                description = "No extensions allowed after limit",
+                                title = "严格模式",
+                                description = "到上限后不再允许延期",
                                 checked = strictModeEnabled,
                                 onCheckedChange = { strictModeEnabled = it },
                                 icon = Icons.Outlined.GppGood,
@@ -1101,8 +1101,8 @@ fun MindfulGatewayDefaultsBottomSheet(
 
                         CardGroup(shape = middleShape, containerColor = containerColor) {
                             SettingsToggle(
-                                title = "Pause Point",
-                                description = "Guard each app open with a Pause Point task",
+                                title = "停顿点",
+                                description = "每次打开应用都要先做一个停顿点任务",
                                 checked = pausePointEnabled,
                                 onCheckedChange = { pausePointEnabled = it },
                                 icon = Icons.Outlined.PauseCircle,
@@ -1114,8 +1114,8 @@ fun MindfulGatewayDefaultsBottomSheet(
 
                         CardGroup(shape = middleShape, containerColor = containerColor) {
                             SettingsToggle(
-                                title = "End Overlay",
-                                description = "Show shield screen when a session ends",
+                                title = "结束浮层",
+                                description = "会话结束时显示屏蔽页面",
                                 checked = endOverlayEnabled,
                                 onCheckedChange = { value ->
                                     endOverlayEnabled = value
@@ -1130,8 +1130,8 @@ fun MindfulGatewayDefaultsBottomSheet(
 
                         CardGroup(shape = bottomShape, containerColor = containerColor) {
                             SettingsToggle(
-                                title = "Auto Quit",
-                                description = "Exit app automatically when session ends",
+                                title = "自动退出",
+                                description = "会话结束时自动退出应用",
                                 checked = autoQuitEnabled,
                                 onCheckedChange = { value ->
                                     autoQuitEnabled = value
@@ -1194,7 +1194,7 @@ fun MindfulGatewayDefaultsBottomSheet(
                                 MindfulGatewayDefaults.AUTO_QUIT_ENABLED
                             )
                         },
-                        text = "Reset",
+                        text = "重置",
                         type = ZenithButtonType.Tonal,
                         containerColor = MaterialTheme.colorScheme.errorContainer,
                         contentColor = MaterialTheme.colorScheme.onErrorContainer,
@@ -1219,7 +1219,7 @@ fun MindfulGatewayDefaultsBottomSheet(
                                 onDismiss()
                             }
                         },
-                        text = "Save Defaults",
+                        text = "保存默认值",
                         weight = 1.5f,
                         isFirst = false,
                         isLast = true,

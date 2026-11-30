@@ -113,7 +113,7 @@ fun ReelsShieldPoolCard(
                 horizontalAlignment = Alignment.CenterHorizontally
             ) {
                 Text(
-                    text = "Reels per day",
+                    text = "每日短视频数",
                     style = MaterialTheme.typography.labelMedium,
                     color = MaterialTheme.colorScheme.primary,
                     fontWeight = FontWeight.Bold
@@ -192,7 +192,7 @@ fun ReelsShieldPoolCard(
 
         Spacer(modifier = Modifier.height(8.dp))
         Text(
-            text = "Each app can be capped below this limit. The stricter limit is the one enforced.",
+            text = "每个应用可设更低上限，实际按更严的那个执行。",
             style = MaterialTheme.typography.bodySmall,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
             modifier = Modifier.padding(horizontal = 8.dp)
@@ -251,13 +251,13 @@ fun ReelsShieldAppsCard(
                     Spacer(modifier = Modifier.width(16.dp))
                     Column(modifier = Modifier.weight(1f)) {
                         Text(
-                            text = "Per-app limits",
+                            text = "单应用上限",
                             style = MaterialTheme.typography.titleMedium,
                             fontWeight = FontWeight.Bold,
                             color = MaterialTheme.colorScheme.onSurface
                         )
                         Text(
-                            text = "Today by app · tap an app to set its cap",
+                            text = "今日分应用 · 点按应用设置上限",
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
@@ -267,7 +267,7 @@ fun ReelsShieldAppsCard(
                         color = MaterialTheme.colorScheme.surfaceContainerHighest
                     ) {
                         Text(
-                            text = if (customCaps == 0) "Limit only" else "$customCaps custom",
+                            text = if (customCaps == 0) "仅共享上限" else "$customCaps 个自定义",
                             style = MaterialTheme.typography.labelSmall,
                             fontWeight = FontWeight.Bold,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -278,7 +278,7 @@ fun ReelsShieldAppsCard(
 
                 if (packages.isEmpty()) {
                     Text(
-                        text = "No installed tracked apps yet. Pick apps under Tracked Apps first.",
+                        text = "还没有已安装的跟踪应用，请先在「跟踪应用」里选择。",
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                         modifier = Modifier.padding(start = 16.dp, end = 16.dp, bottom = 16.dp)
@@ -311,7 +311,7 @@ fun ReelsShieldAppsCard(
                     },
                     supportingContent = {
                         Text(
-                            text = if (used == 1) "1 reel today" else "$used reels today",
+                            text = if (used == 1) "今日 1 条" else "今日 $used 条",
                             style = MaterialTheme.typography.bodySmall,
                             color = if (used >= cap) MaterialTheme.colorScheme.error
                             else MaterialTheme.colorScheme.onSurfaceVariant
@@ -333,7 +333,7 @@ fun ReelsShieldAppsCard(
                                     else MaterialTheme.colorScheme.surfaceContainerHighest
                                 ) {
                                     Text(
-                                        text = if (capped) "$cap / day" else "Limit only",
+                                        text = if (capped) "$cap 条/天" else "仅共享上限",
                                         style = MaterialTheme.typography.labelSmall,
                                         fontWeight = FontWeight.Bold,
                                         color = if (capped) MaterialTheme.colorScheme.onPrimaryContainer
@@ -348,7 +348,7 @@ fun ReelsShieldAppsCard(
                                         color = MaterialTheme.colorScheme.surfaceContainerHighest.copy(alpha = 0.7f)
                                     ) {
                                         Text(
-                                            text = "Untested",
+                                            text = "未测试",
                                             style = MaterialTheme.typography.labelSmall,
                                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                                             modifier = Modifier.padding(horizontal = 6.dp, vertical = 1.dp)
@@ -361,7 +361,7 @@ fun ReelsShieldAppsCard(
                                         color = MaterialTheme.colorScheme.tertiaryContainer.copy(alpha = 0.5f)
                                     ) {
                                         Text(
-                                            text = "Partial",
+                                            text = "部分支持",
                                             style = MaterialTheme.typography.labelSmall,
                                             color = MaterialTheme.colorScheme.onTertiaryContainer,
                                             modifier = Modifier.padding(horizontal = 6.dp, vertical = 1.dp)
@@ -477,12 +477,12 @@ fun ReelsShieldAppLimitSheet(
                     textAlign = TextAlign.Center
                 )
                 Text(
-                    text = "Reels Shield limit",
+                    text = "短视频屏蔽上限",
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.primary
                 )
                 Text(
-                    text = if (usedToday == 1) "1 reel today" else "$usedToday reels today",
+                    text = if (usedToday == 1) "今日 1 条" else "今日 $usedToday 条",
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     fontWeight = FontWeight.Medium
@@ -506,7 +506,7 @@ fun ReelsShieldAppLimitSheet(
                     horizontalAlignment = Alignment.CenterHorizontally
                 ) {
                     Text(
-                        text = "Reels per day",
+                        text = "每日短视频数",
                         style = MaterialTheme.typography.labelMedium,
                         color = MaterialTheme.colorScheme.primary,
                         fontWeight = FontWeight.Bold
@@ -583,7 +583,7 @@ fun ReelsShieldAppLimitSheet(
 
             Spacer(modifier = Modifier.height(8.dp))
             Text(
-                text = "Shared limit: $pool per day. Set $pool to use only the shared limit; values are clamped to 1–$pool.",
+                text = "共享上限：每天 $pool 条。设为 $pool 即只用共享上限；可设范围 1–$pool。",
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 modifier = Modifier.padding(horizontal = 4.dp)
@@ -600,7 +600,7 @@ fun ReelsShieldAppLimitSheet(
                     }
                 },
                 modifier = Modifier.fillMaxWidth(),
-                text = "Save Limit",
+                text = "保存上限",
                 enabled = parsed != null
             )
             Spacer(modifier = Modifier.height(16.dp))
@@ -697,14 +697,14 @@ fun ReelsShieldHistoryCard(
         selectedDateMillis = selectedDateMillis ?: Long.MIN_VALUE,
         formatDuration = { millis ->
             val count = millis / 60_000L
-            if (count == 1L) "1 reel" else "$count reels"
+            if (count == 1L) "1 条" else "$count 条"
         },
         onDaySelected = { usage -> onDaySelected(usage?.date) },
         axisLabelFormatter = { millis -> (millis / 60_000L).toString() },
         showGoalMarkers = false,
         shape = shape,
         containerColor = containerColor,
-        title = "Reels History",
+        title = "短视频记录",
         modifier = modifier
     )
 }
@@ -718,7 +718,7 @@ fun ReelsShieldHistoryDetailHeader(
 ) {
     val accentColor = MaterialTheme.colorScheme.primary
     val dateLabel = remember(detail.date, detail.isToday) {
-        if (detail.isToday) "Today"
+        if (detail.isToday) "今天"
         else SimpleDateFormat("d MMM", Locale.getDefault()).format(Date(detail.date))
     }
 
@@ -742,14 +742,14 @@ fun ReelsShieldHistoryDetailHeader(
             )
             Spacer(modifier = Modifier.width(8.dp))
             Text(
-                text = "Apps scrolled · $dateLabel",
+                text = "浏览过的应用 · $dateLabel",
                 style = MaterialTheme.typography.labelMedium,
                 fontWeight = FontWeight.Bold,
                 color = accentColor,
                 modifier = Modifier.weight(1f)
             )
             Text(
-                text = if (detail.dayCount == 1) "1 reel" else "${detail.dayCount} reels",
+                text = if (detail.dayCount == 1) "1 条" else "${detail.dayCount} 条",
                 style = MaterialTheme.typography.labelSmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant
             )
@@ -772,9 +772,9 @@ fun ReelsShieldHistoryEmptyDetail(
     ) {
         Text(
             text = if (detail.dayCount > 0) {
-                "Per-app detail wasn't recorded for this day."
+                "该日没有记录分应用明细。"
             } else {
-                "No reels on this day."
+                "该日没有短视频。"
             },
             style = MaterialTheme.typography.bodyMedium,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -813,7 +813,7 @@ fun ReelsShieldHistoryAppRow(
             trailingContent = {
                 Column(horizontalAlignment = Alignment.End) {
                     Text(
-                        text = if (count == 1) "1 reel" else "$count reels",
+                        text = if (count == 1) "1 条" else "$count 条",
                         style = MaterialTheme.typography.bodyMedium,
                         fontWeight = FontWeight.Bold,
                         color = accentColor
@@ -826,7 +826,7 @@ fun ReelsShieldHistoryAppRow(
                             shape = CircleShape
                         ) {
                             Text(
-                                text = "Untested",
+                                text = "未测试",
                                 style = MaterialTheme.typography.labelSmall,
                                 fontWeight = FontWeight.Bold,
                                 modifier = Modifier.padding(horizontal = 8.dp, vertical = 2.dp)
@@ -840,7 +840,7 @@ fun ReelsShieldHistoryAppRow(
                             shape = CircleShape
                         ) {
                             Text(
-                                text = "Partial",
+                                text = "部分支持",
                                 style = MaterialTheme.typography.labelSmall,
                                 fontWeight = FontWeight.Bold,
                                 modifier = Modifier.padding(horizontal = 8.dp, vertical = 2.dp)

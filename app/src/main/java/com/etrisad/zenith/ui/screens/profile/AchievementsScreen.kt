@@ -123,7 +123,7 @@ fun AchievementsScreen(
                     )
                     Spacer(modifier = Modifier.width(12.dp))
                     Text(
-                        text = "of ${state.achievements.size} badges unlocked",
+                        text = "枚已解锁 · 共 ${state.achievements.size} 枚",
                         style = MaterialTheme.typography.titleSmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                         modifier = Modifier.weight(1f)
@@ -152,7 +152,7 @@ fun AchievementsScreen(
 
         item(key = "acc_label") {
             Text(
-                text = "Accumulation - grow over time",
+                text = "累积 · 随时间成长",
                 style = MaterialTheme.typography.titleMedium,
                 fontWeight = FontWeight.Bold,
                 color = MaterialTheme.colorScheme.tertiary,
@@ -273,7 +273,7 @@ private fun AchievementFullRow(
                     )
                 } else {
                     Text(
-                        text = "Locked",
+                        text = "未解锁",
                         style = MaterialTheme.typography.labelSmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.6f)
                     )

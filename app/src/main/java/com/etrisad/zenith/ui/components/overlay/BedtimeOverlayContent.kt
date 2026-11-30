@@ -322,7 +322,7 @@ private fun BedtimeHeader(appName: String, appIcon: androidx.compose.ui.graphics
         }
 
         Text(
-            text = "Bedtime Mode",
+            text = "睡眠模式",
             style = MaterialTheme.typography.labelLarge,
             color = MaterialTheme.colorScheme.primary,
             fontWeight = FontWeight.Bold
@@ -368,7 +368,7 @@ private fun BedtimeProgress(bedtimeUiState: Triple<Float, String, String>, isSma
                 color = MaterialTheme.colorScheme.tertiary
             )
             Text(
-                text = "Until ${bedtimeUiState.third}",
+                text = "直到 ${bedtimeUiState.third}",
                 style = MaterialTheme.typography.titleMedium,
                 fontWeight = FontWeight.Bold,
                 color = MaterialTheme.colorScheme.onSurfaceVariant
@@ -380,7 +380,7 @@ private fun BedtimeProgress(bedtimeUiState: Triple<Float, String, String>, isSma
 @Composable
 private fun BedtimeDescription() {
     Text(
-        text = "Rest is productive too. This app is restricted until your bedtime ends.",
+        text = "休息也是正事。睡眠时段结束前，这个应用会保持受限。",
         style = MaterialTheme.typography.bodyLarge,
         color = MaterialTheme.colorScheme.onSurfaceVariant,
         textAlign = TextAlign.Center,

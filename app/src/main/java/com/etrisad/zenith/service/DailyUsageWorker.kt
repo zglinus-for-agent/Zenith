@@ -260,13 +260,13 @@ class DailyUsageWorker(context: Context, params: WorkerParameters) : CoroutineWo
         val channelId = "zenith_usage_sync"
         val manager = applicationContext.getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
         if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.O && manager.getNotificationChannel(channelId) == null) {
-            val channel = NotificationChannel(channelId, "Usage Sync", NotificationManager.IMPORTANCE_LOW).apply {
+            val channel = NotificationChannel(channelId, "使用情况同步", NotificationManager.IMPORTANCE_LOW).apply {
                 setShowBadge(false)
             }
             manager.createNotificationChannel(channel)
         }
         manager.notify(999, NotificationCompat.Builder(applicationContext, channelId)
-            .setContentTitle("Daily Report Prepared").setContentText("Your usage has been safely saved.")
+            .setContentTitle("日报已生成").setContentText("使用数据已妥善保存。")
             .setSmallIcon(R.drawable.ic_calendar).setPriority(NotificationCompat.PRIORITY_LOW).setAutoCancel(true).setGroup("zenith_system").build())
     }
 

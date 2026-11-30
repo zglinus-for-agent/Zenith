@@ -374,8 +374,8 @@ private fun ReelsShieldPill(
     val caption = scheme.onSurfaceVariant
     val badge = scheme.onSurface.copy(alpha = 0.08f)
     val chipContainer = scheme.surfaceContainerHighest
-    val remainingLabel = if (remaining < 0) "∞ left" else "$remaining left"
-    val sessionCaption = if (atLimit) "Limit reached" else label.ifBlank { "This session" }
+    val remainingLabel = if (remaining < 0) "∞" else "剩 $remaining"
+    val sessionCaption = if (atLimit) "已达上限" else label.ifBlank { "本次会话" }
     val sessionAccent = if (atLimit) scheme.error else content
 
     Row(
@@ -397,7 +397,7 @@ private fun ReelsShieldPill(
             icon = Icons.Outlined.SwapVert,
             iconTint = content,
             value = if (limit > 0) "$pool/$limit" else "$pool",
-            caption = "Limit",
+            caption = "上限",
             chipText = null,
             chipColor = chipContainer,
             chipContentColor = content

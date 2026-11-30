@@ -87,7 +87,7 @@ fun PausePointScreen(
     }
 
     if (showExitWarning) {
-        val onlyTypeName = preferences.pausePointTaskTypes.firstOrNull()?.displayName ?: "Unknown"
+        val onlyTypeName = preferences.pausePointTaskTypes.firstOrNull()?.displayName ?: "未知"
         ModalBottomSheet(
             onDismissRequest = { hideWarningSheet() },
             sheetState = sheetState
@@ -117,7 +117,7 @@ fun PausePointScreen(
                 Spacer(modifier = Modifier.height(16.dp))
 
                 Text(
-                    text = "Only one task type?",
+                    text = "只启用一种任务？",
                     style = MaterialTheme.typography.headlineSmall,
                     fontWeight = FontWeight.Bold,
                     textAlign = TextAlign.Center
@@ -126,10 +126,10 @@ fun PausePointScreen(
                 Spacer(modifier = Modifier.height(8.dp))
 
                 Text(
-                    text = "\u201C$onlyTypeName\u201D is your only enabled type, " +
-                        "that can make Pause Point too hard if something unexpected happens, " +
-                        "like a lost tag, a missing code, or a failing sensor. " +
-                        "Add one more type as a backup plan before leaving.",
+                    text = "「$onlyTypeName」是你唯一启用的方式，" +
+                        "万一标签丢失、代码失效或传感器故障，" +
+                        "停顿点会把你卡在外面。" +
+                        "离开前请再加一种方式备用。",
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     textAlign = TextAlign.Center
@@ -139,7 +139,7 @@ fun PausePointScreen(
 
                 ZenithButton(
                     onClick = { hideWarningSheet() },
-                    text = "Add another type",
+                    text = "再加一种",
                     type = ZenithButtonType.Filled,
                     size = ZenithButtonSize.ExtraLarge,
                     fillMaxWidth = true,
@@ -150,7 +150,7 @@ fun PausePointScreen(
 
                 ZenithButton(
                     onClick = { hideWarningSheet { onBack() } },
-                    text = "Leave anyway",
+                    text = "仍然退出",
                     type = ZenithButtonType.Text,
                     contentColor = MaterialTheme.colorScheme.error,
                     size = ZenithButtonSize.ExtraLarge,
@@ -190,7 +190,7 @@ fun PausePointScreen(
         }
 
         if (preferences.pausePointEnabled) {
-            PreferenceCategory(title = "Task Type")
+            PreferenceCategory(title = "任务类型")
             val toastContext = androidx.compose.ui.platform.LocalContext.current
 
             PausePointTaskType.entries.forEachIndexed { index, taskType ->
@@ -205,12 +205,12 @@ fun PausePointScreen(
                         val blockReason = when (taskType) {
                             com.etrisad.zenith.ui.components.pausepoint.PausePointTaskType.QR_SCAN ->
                                 if (preferences.pausePointQrCodes.none { it.trim().isNotEmpty() })
-                                    "Register a QR code first" else null
+                                    "请先登记二维码" else null
                             com.etrisad.zenith.ui.components.pausepoint.PausePointTaskType.NFC_SCAN ->
                                 if (preferences.pausePointNfcTagIds.none {
                                         com.etrisad.zenith.ui.components.pausepoint.PausePointEngine.normalizeNfcId(it).isNotEmpty()
                                     }
-                                ) "Register an NFC tag first" else null
+                                ) "请先登记 NFC 标签" else null
                             else -> null
                         }
                         if (blockReason != null) {
@@ -283,12 +283,12 @@ private fun PausePointToggleCard(enabled: Boolean, onToggle: (Boolean) -> Unit) 
             Spacer(modifier = Modifier.width(16.dp))
             Column(modifier = Modifier.weight(1f)) {
                 Text(
-                    text = "Pause Point",
+                    text = "停顿点",
                     style = MaterialTheme.typography.titleMedium,
                     fontWeight = FontWeight.Bold
                 )
                 Text(
-                    text = if (enabled) "Require a task before a block overlay lets you through" else "Currently disabled",
+                    text = if (enabled) "拦截浮层放行前先完成任务" else "当前已关闭",
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
@@ -336,17 +336,17 @@ private fun PausePointToggleCard(enabled: Boolean, onToggle: (Boolean) -> Unit) 
 }
 
 private fun pausePointSummary(taskType: PausePointTaskType, preferences: UserPreferences): String = when (taskType) {
-    PausePointTaskType.WAITING -> "${preferences.pausePointWaitingVariants.size} sub task${if (preferences.pausePointWaitingVariants.size == 1) "" else "s"}"
-    PausePointTaskType.BREATHING -> "${preferences.pausePointBreathingVariants.size} sub task${if (preferences.pausePointBreathingVariants.size == 1) "" else "s"}"
-    PausePointTaskType.WALK -> "${preferences.pausePointWalkVariants.size} sub task${if (preferences.pausePointWalkVariants.size == 1) "" else "s"}"
-    PausePointTaskType.QR_SCAN -> "${preferences.pausePointQrCodes.count { it.isNotBlank() }} saved code${if (preferences.pausePointQrCodes.count { it.isNotBlank() } == 1) "" else "s"}"
-    PausePointTaskType.NFC_SCAN -> "${preferences.pausePointNfcTagIds.count { com.etrisad.zenith.ui.components.pausepoint.PausePointEngine.normalizeNfcId(it).isNotEmpty() }} saved tag${if (preferences.pausePointNfcTagIds.count { com.etrisad.zenith.ui.components.pausepoint.PausePointEngine.normalizeNfcId(it).isNotEmpty() } == 1) "" else "s"}"
-    PausePointTaskType.NUMBER_SLIDE -> "${preferences.pausePointNumberSlideVariants.size} sub task${if (preferences.pausePointNumberSlideVariants.size == 1) "" else "s"}"
-    PausePointTaskType.SWITCH -> "${preferences.pausePointSwitchVariants.size} sub task${if (preferences.pausePointSwitchVariants.size == 1) "" else "s"}"
-    PausePointTaskType.MATH -> "${preferences.pausePointMathVariants.size} sub task${if (preferences.pausePointMathVariants.size == 1) "" else "s"}"
-    PausePointTaskType.COUNTING -> "${preferences.pausePointCountingVariants.size} sub task${if (preferences.pausePointCountingVariants.size == 1) "" else "s"}"
-    PausePointTaskType.TYPING -> "${preferences.pausePointTypingVariants.size} text${if (preferences.pausePointTypingVariants.size == 1) "" else "s"}"
-    PausePointTaskType.CHOOSE_APP -> "Uses goal apps automatically"
+    PausePointTaskType.WAITING -> "${preferences.pausePointWaitingVariants.size} 个子任务${if (preferences.pausePointWaitingVariants.size == 1) "" else ""}"
+    PausePointTaskType.BREATHING -> "${preferences.pausePointBreathingVariants.size} 个子任务${if (preferences.pausePointBreathingVariants.size == 1) "" else ""}"
+    PausePointTaskType.WALK -> "${preferences.pausePointWalkVariants.size} 个子任务${if (preferences.pausePointWalkVariants.size == 1) "" else ""}"
+    PausePointTaskType.QR_SCAN -> "${preferences.pausePointQrCodes.count { it.isNotBlank() }} 个已登记二维码${if (preferences.pausePointQrCodes.count { it.isNotBlank() } == 1) "" else ""}"
+    PausePointTaskType.NFC_SCAN -> "${preferences.pausePointNfcTagIds.count { com.etrisad.zenith.ui.components.pausepoint.PausePointEngine.normalizeNfcId(it).isNotEmpty() }} 个已登记标签${if (preferences.pausePointNfcTagIds.count { com.etrisad.zenith.ui.components.pausepoint.PausePointEngine.normalizeNfcId(it).isNotEmpty() } == 1) "" else ""}"
+    PausePointTaskType.NUMBER_SLIDE -> "${preferences.pausePointNumberSlideVariants.size} 个子任务${if (preferences.pausePointNumberSlideVariants.size == 1) "" else ""}"
+    PausePointTaskType.SWITCH -> "${preferences.pausePointSwitchVariants.size} 个子任务${if (preferences.pausePointSwitchVariants.size == 1) "" else ""}"
+    PausePointTaskType.MATH -> "${preferences.pausePointMathVariants.size} 个子任务${if (preferences.pausePointMathVariants.size == 1) "" else ""}"
+    PausePointTaskType.COUNTING -> "${preferences.pausePointCountingVariants.size} 个子任务${if (preferences.pausePointCountingVariants.size == 1) "" else ""}"
+    PausePointTaskType.TYPING -> "${preferences.pausePointTypingVariants.size} 段文字${if (preferences.pausePointTypingVariants.size == 1) "" else ""}"
+    PausePointTaskType.CHOOSE_APP -> "自动使用目标应用"
 }
 
 @Composable

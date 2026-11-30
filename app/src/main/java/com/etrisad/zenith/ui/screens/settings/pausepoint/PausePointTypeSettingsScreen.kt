@@ -82,7 +82,7 @@ fun PausePointTypeSettingsScreen(
                 onGoalDismiss = {}
             )
         } else {
-            Toast.makeText(context, "Allow display over other apps to test", Toast.LENGTH_SHORT).show()
+            Toast.makeText(context, "测试前请允许显示在其他应用上层", Toast.LENGTH_SHORT).show()
         }
     }
 
@@ -140,8 +140,8 @@ fun PausePointTypeSettingsScreen(
                     item {
                         EmptyVariantsHintCard(
                             hint = when (taskType) {
-                                PausePointTaskType.TYPING -> "No custom texts yet. The default sentences will be picked randomly."
-                                else -> "No custom sub tasks yet. The default value will be used."
+                                PausePointTaskType.TYPING -> "还没有自定义文字。将随机选用默认句子。"
+                                else -> "还没有自定义子任务。将使用默认值。"
                             }
                         )
                     }
@@ -204,7 +204,7 @@ internal fun PausePointTestButton(
     ZenithButton(
         onClick = onClick,
         modifier = modifier.fillMaxWidth(),
-        text = "Test",
+        text = "测试",
         icon = Icons.Filled.PlayArrow,
         type = ZenithButtonType.Tonal,
         size = ZenithButtonSize.Large
@@ -257,14 +257,14 @@ private fun PausePointTypeHeader(taskType: PausePointTaskType, variantCount: Int
         ) {
             Text(
                 text = when {
-                    variantCount < 0 -> "Uses goal apps automatically"
+                    variantCount < 0 -> "自动使用目标应用"
                     taskType == com.etrisad.zenith.ui.components.pausepoint.PausePointTaskType.QR_SCAN ->
-                        if (variantCount == 1) "1 saved code" else "$variantCount saved codes"
+                        if (variantCount == 1) "已保存 1 个二维码" else "已保存 $variantCount 个二维码"
                     taskType == com.etrisad.zenith.ui.components.pausepoint.PausePointTaskType.NFC_SCAN ->
-                        if (variantCount == 1) "1 saved tag" else "$variantCount saved tags"
-                    variantCount == 0 -> "Default value"
-                    variantCount == 1 -> "1 sub task • picked randomly"
-                    else -> "$variantCount sub tasks • picked randomly"
+                        if (variantCount == 1) "已保存 1 个标签" else "已保存 $variantCount 个标签"
+                    variantCount == 0 -> "默认值"
+                    variantCount == 1 -> "1 个子任务 • 随机选择"
+                    else -> "$variantCount 个子任务 • 随机选择"
                 },
                 modifier = Modifier.padding(horizontal = 12.dp, vertical = 4.dp),
                 style = MaterialTheme.typography.labelMedium,
@@ -348,7 +348,7 @@ private fun PausePointVariantCard(
             ) {
                 Icon(
                     imageVector = Icons.Filled.Close,
-                    contentDescription = "Delete sub task",
+                    contentDescription = "删除子任务",
                     modifier = Modifier.size(18.dp)
                 )
             }
@@ -422,7 +422,7 @@ private fun AddVariantEditor(
                 Spacer(modifier = Modifier.width(12.dp))
                 Column {
                     Text(
-                        text = "Add Sub Task",
+                        text = "添加子任务",
                         style = MaterialTheme.typography.titleMedium,
                         fontWeight = FontWeight.Bold
                     )
@@ -438,31 +438,31 @@ private fun AddVariantEditor(
 
             when (taskType) {
                 PausePointTaskType.WAITING -> EditorSlider(
-                    title = "Duration",
+                    title = "时长",
                     value = sliderValue,
                     valueRange = 5f..60f,
                     steps = 54,
-                    unit = "sec",
+                    unit = "秒",
                     onValueChange = { sliderValue = it }
                 )
                 PausePointTaskType.BREATHING -> EditorSlider(
-                    title = "Breathing Rounds",
+                    title = "呼吸轮数",
                     value = sliderValue,
                     valueRange = 1f..10f,
                     steps = 8,
-                    unit = "rounds",
+                    unit = "轮",
                     onValueChange = { sliderValue = it }
                 )
                 PausePointTaskType.WALK -> EditorSlider(
-                    title = "Steps",
+                    title = "步数",
                     value = sliderValue,
                     valueRange = 1f..50f,
                     steps = 48,
-                    unit = "steps",
+                    unit = "步",
                     onValueChange = { sliderValue = it }
                 )
                 PausePointTaskType.NUMBER_SLIDE -> EditorSlider(
-                    title = "Grid Size",
+                    title = "网格大小",
                     value = sliderValue,
                     valueRange = 3f..6f,
                     steps = 3,
@@ -471,11 +471,11 @@ private fun AddVariantEditor(
                 )
                 PausePointTaskType.SWITCH -> {
                     EditorSlider(
-                        title = "Lever Count",
+                        title = "拉杆数量",
                         value = sliderValue,
                         valueRange = 2f..8f,
                         steps = 6,
-                        unit = "levers",
+                        unit = "个拉杆",
                         onValueChange = { sliderValue = it }
                     )
                     Spacer(modifier = Modifier.height(12.dp))
@@ -485,12 +485,12 @@ private fun AddVariantEditor(
                     ) {
                         Column(modifier = Modifier.weight(1f)) {
                             Text(
-                                text = "Time limit",
+                                text = "时间限制",
                                 style = MaterialTheme.typography.titleMedium,
                                 fontWeight = FontWeight.Bold
                             )
                             Text(
-                                text = "Reset the puzzle if not solved in time",
+                                text = "超时未解出会重置谜题",
                                 style = MaterialTheme.typography.bodySmall,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant
                             )
@@ -543,11 +543,11 @@ private fun AddVariantEditor(
                     if (switchTimeEnabled) {
                         Spacer(modifier = Modifier.height(12.dp))
                         EditorSlider(
-                            title = "Time Limit",
+                            title = "时间限制",
                             value = switchTimeValue,
                             valueRange = 5f..60f,
                             steps = 54,
-                            unit = "sec",
+                            unit = "秒",
                             onValueChange = { switchTimeValue = it }
                         )
                     }
@@ -564,7 +564,7 @@ private fun AddVariantEditor(
                     )
                     Spacer(modifier = Modifier.height(12.dp))
                     EditorSlider(
-                        title = "Max Operand",
+                        title = "最大操作数",
                         value = sliderValue,
                         valueRange = 1f..100f,
                         steps = 98,
@@ -579,7 +579,7 @@ private fun AddVariantEditor(
                 }
                 PausePointTaskType.COUNTING -> {
                     EditorSlider(
-                        title = "Target Number",
+                        title = "目标数字",
                         value = sliderValue,
                         valueRange = 5f..30f,
                         steps = 24,
@@ -591,8 +591,8 @@ private fun AddVariantEditor(
                         value = label,
                         onValueChange = { label = it },
                         modifier = Modifier.fillMaxWidth(),
-                        label = { Text("Exercise name (optional)") },
-                        placeholder = { Text("e.g. push-ups") },
+                        label = { Text("动作名称（可选）") },
+                        placeholder = { Text("如：俯卧撑") },
                         singleLine = true,
                         shape = RoundedCornerShape(16.dp),
                         colors = OutlinedTextFieldDefaults.colors(
@@ -608,8 +608,8 @@ private fun AddVariantEditor(
                         value = text,
                         onValueChange = { text = it },
                         modifier = Modifier.fillMaxWidth(),
-                        label = { Text("Sentence to type") },
-                        placeholder = { Text("e.g. Stay focused and mindful.") },
+                        label = { Text("要输入的句子") },
+                        placeholder = { Text("如：保持专注与正念。") },
                         minLines = 2,
                         shape = RoundedCornerShape(16.dp),
                         colors = OutlinedTextFieldDefaults.colors(
@@ -650,7 +650,7 @@ private fun AddVariantEditor(
                     text = ""
                 },
                 modifier = Modifier.fillMaxWidth(),
-                text = "Add Sub Task",
+                text = "添加子任务",
                 icon = Icons.Filled.Add,
                 size = ZenithButtonSize.Large,
                 enabled = canAdd
@@ -666,7 +666,7 @@ private fun MathOperatorSelector(
 ) {
     Column {
         Text(
-            text = "Operator",
+            text = "运算符",
             style = MaterialTheme.typography.titleMedium,
             fontWeight = FontWeight.Bold,
             color = MaterialTheme.colorScheme.onSurface
@@ -733,14 +733,14 @@ private fun EditorSlider(
 }
 
 private fun addEditorHint(taskType: PausePointTaskType): String = when (taskType) {
-    PausePointTaskType.WAITING -> "Pick a duration to add to the rotation"
-    PausePointTaskType.BREATHING -> "Pick a round count to add to the rotation"
-    PausePointTaskType.WALK -> "Pick a step count to add to the rotation"
-    PausePointTaskType.NUMBER_SLIDE -> "Pick a grid size to add to the rotation"
-    PausePointTaskType.SWITCH -> "Pick a lever count and an optional time limit"
-    PausePointTaskType.MATH -> "Pick an operator (+ − × ÷) and max operand for a new sub task"
-    PausePointTaskType.COUNTING -> "Give it a name (like push-ups) or leave it plain"
-    PausePointTaskType.TYPING -> "Write your own sentence to type"
+    PausePointTaskType.WAITING -> "选一个时长，加入轮换"
+    PausePointTaskType.BREATHING -> "选一个轮数，加入轮换"
+    PausePointTaskType.WALK -> "选一个步数，加入轮换"
+    PausePointTaskType.NUMBER_SLIDE -> "选一个网格大小，加入轮换"
+    PausePointTaskType.SWITCH -> "选拉杆数量，可加时间限制"
+    PausePointTaskType.MATH -> "为新子任务选择运算符（+ − × ÷）和最大操作数"
+    PausePointTaskType.COUNTING -> "给它起个名字（如俯卧撑），或留空"
+    PausePointTaskType.TYPING -> "写一句你自己要输入的句子"
     else -> ""
 }
 
@@ -756,21 +756,21 @@ private fun defaultEditorValue(taskType: PausePointTaskType): Int = when (taskTy
 }
 
 private fun variantSummary(taskType: PausePointTaskType, variant: PausePointVariant): String = when (taskType) {
-    PausePointTaskType.WAITING -> "Wait ${variant.seconds} sec"
-    PausePointTaskType.BREATHING -> "${variant.rounds} breath${if (variant.rounds == 1) "" else "s"}"
-    PausePointTaskType.WALK -> "Walk ${variant.steps} steps"
-    PausePointTaskType.NUMBER_SLIDE -> "${variant.size}x${variant.size} slide puzzle"
+    PausePointTaskType.WAITING -> "等待 ${variant.seconds} 秒"
+    PausePointTaskType.BREATHING -> "${variant.rounds} 次呼吸${if (variant.rounds == 1) "" else ""}"
+    PausePointTaskType.WALK -> "走 ${variant.steps} 步"
+    PausePointTaskType.NUMBER_SLIDE -> "${variant.size}x${variant.size} 滑块拼图"
     PausePointTaskType.SWITCH ->
-        if (variant.seconds > 0) "${variant.levers} lever puzzle • ${variant.seconds}s limit"
-        else "${variant.levers} lever puzzle"
+        if (variant.seconds > 0) "${variant.levers} 杆谜题 • ${variant.seconds} 秒限制"
+        else "${variant.levers} 杆谜题"
     PausePointTaskType.MATH -> {
         val op = MathOperator.fromSymbol(variant.mathOperator)
-        "${op.displaySymbol} • Max ${variant.maxOperand}"
+        "${op.displaySymbol} • 最大 ${variant.maxOperand}"
     }
     PausePointTaskType.COUNTING ->
-        if (variant.label.isNotBlank()) "${variant.target} ${variant.label}" else "Count to ${variant.target}"
-    PausePointTaskType.TYPING -> "\u201C${variant.text}\u201D"
-    else -> "Default"
+        if (variant.label.isNotBlank()) "${variant.target} ${variant.label}" else "数到 ${variant.target}"
+    PausePointTaskType.TYPING -> "「${variant.text}」"
+    else -> "默认"
 }
 
 @Composable
@@ -794,7 +794,7 @@ private fun ChooseAppConfigCard() {
             )
             Spacer(modifier = Modifier.width(12.dp))
             Text(
-                text = "This task suggests one of your goal apps from the Focus tab whenever you pause. No extra settings are needed here.",
+                text = "每次停顿时，这个任务会从专注页里挑一个目标应用推荐给你。这里无需额外设置。",
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant
             )

@@ -94,12 +94,12 @@ fun EyeCareScreen(
                             Spacer(modifier = Modifier.width(16.dp))
                             Column {
                                 Text(
-                                    "Work Time",
+                                    "工作时长",
                                     style = MaterialTheme.typography.titleMedium,
                                     fontWeight = FontWeight.Bold
                                 )
                                 Text(
-                                    "How long until a break reminder",
+                                    "多久提醒一次休息",
                                     style = MaterialTheme.typography.bodySmall,
                                     color = MaterialTheme.colorScheme.onSurfaceVariant
                                 )
@@ -119,7 +119,7 @@ fun EyeCareScreen(
                             modifier = Modifier.fillMaxWidth()
                         )
                         Text(
-                            "${localWorkMinutes.toInt()} min",
+                            "${localWorkMinutes.toInt()} 分钟",
                             style = MaterialTheme.typography.labelMedium,
                             fontWeight = FontWeight.Bold,
                             color = MaterialTheme.colorScheme.primary,
@@ -154,12 +154,12 @@ fun EyeCareScreen(
                             Spacer(modifier = Modifier.width(16.dp))
                             Column {
                                 Text(
-                                    "Rest Time",
+                                    "休息时长",
                                     style = MaterialTheme.typography.titleMedium,
                                     fontWeight = FontWeight.Bold
                                 )
                                 Text(
-                                    "How long the break overlay stays",
+                                    "休息浮层停留时长",
                                     style = MaterialTheme.typography.bodySmall,
                                     color = MaterialTheme.colorScheme.onSurfaceVariant
                                 )
@@ -179,7 +179,7 @@ fun EyeCareScreen(
                             modifier = Modifier.fillMaxWidth()
                         )
                         Text(
-                            "${localRestSeconds.toInt()} sec",
+                            "${localRestSeconds.toInt()} 秒",
                             style = MaterialTheme.typography.labelMedium,
                             fontWeight = FontWeight.Bold,
                             color = MaterialTheme.colorScheme.primary,
@@ -208,7 +208,7 @@ fun EyeCareScreen(
                         )
                         Spacer(modifier = Modifier.width(12.dp))
                         Text(
-                            text = "The 20-20-20 rule: every ${preferences.eyeCareWorkMinutes} minutes of screen time, look away for ${preferences.eyeCareRestSeconds} seconds to reduce eye strain. The break overlay is unskippable for your eye health.",
+                            text = "20-20-20 法则：每看屏 ${preferences.eyeCareWorkMinutes} 分钟，远眺 ${preferences.eyeCareRestSeconds} 秒，缓解眼部疲劳。为了你的眼睛，休息浮层无法跳过。",
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
@@ -259,12 +259,12 @@ fun EyeCareToggleCard(enabled: Boolean, onToggle: (Boolean) -> Unit) {
             Spacer(modifier = Modifier.width(16.dp))
             Column(modifier = Modifier.weight(1f)) {
                 Text(
-                    text = "Eye Care (20-20-20)",
+                    text = "护眼（20-20-20）",
                     style = MaterialTheme.typography.titleMedium,
                     fontWeight = FontWeight.Bold
                 )
                 Text(
-                    text = if (enabled) "Break reminders are active" else "Currently disabled",
+                    text = if (enabled) "休息提醒已开启" else "当前已关闭",
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )

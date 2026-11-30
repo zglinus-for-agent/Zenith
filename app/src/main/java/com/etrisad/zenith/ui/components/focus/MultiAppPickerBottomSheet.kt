@@ -47,7 +47,7 @@ fun MultiAppPickerBottomSheet(
     onWebsiteSearchChange: ((String) -> Unit)? = null,
     onWebsiteToggled: ((String) -> Unit)? = null,
     showTabs: Boolean = true,
-    title: String = "Select Apps for Schedule",
+    title: String = "选择计划应用",
     maxSelection: Int? = null,
     allowEmptySelection: Boolean = false
 ) {
@@ -110,12 +110,12 @@ fun MultiAppPickerBottomSheet(
                             Tab(
                                 selected = uiState.pickerTab == PickerTab.APPS,
                                 onClick = { onTabChange?.invoke(PickerTab.APPS) },
-                                text = { Text("Apps", fontWeight = FontWeight.Bold) }
+                                text = { Text("应用", fontWeight = FontWeight.Bold) }
                             )
                             Tab(
                                 selected = uiState.pickerTab == PickerTab.WEBSITES,
                                 onClick = { onTabChange?.invoke(PickerTab.WEBSITES) },
-                                text = { Text("Websites", fontWeight = FontWeight.Bold) }
+                                text = { Text("网站", fontWeight = FontWeight.Bold) }
                             )
                         }
                     }
@@ -136,12 +136,12 @@ fun MultiAppPickerBottomSheet(
                                 modifier = Modifier.fillMaxWidth(),
                                 singleLine = true,
                                 shape = RoundedCornerShape(24.dp),
-                                placeholder = { Text("Search apps...") },
+                                placeholder = { Text("搜索应用…") },
                                 leadingIcon = { Icon(Icons.Outlined.Search, contentDescription = null) },
                                 trailingIcon = {
                                     if (uiState.searchQuery.isNotEmpty()) {
                                         IconButton(onClick = { onSearchQueryChange("") }) {
-                                            Icon(Icons.Outlined.Close, contentDescription = "Clear")
+                                            Icon(Icons.Outlined.Close, contentDescription = "清除")
                                         }
                                     }
                                 }
@@ -153,12 +153,12 @@ fun MultiAppPickerBottomSheet(
                                 modifier = Modifier.fillMaxWidth(),
                                 singleLine = true,
                                 shape = RoundedCornerShape(24.dp),
-                                placeholder = { Text("Enter website URL...") },
+                                placeholder = { Text("输入网站地址…") },
                                 leadingIcon = { Icon(Icons.Outlined.Language, contentDescription = null) },
                                 trailingIcon = {
                                     if (uiState.websiteSearchQuery.isNotEmpty()) {
                                         IconButton(onClick = { onWebsiteSearchChange?.invoke("") }) {
-                                            Icon(Icons.Outlined.Close, contentDescription = "Clear")
+                                            Icon(Icons.Outlined.Close, contentDescription = "清除")
                                         }
                                     }
                                 }
@@ -212,7 +212,7 @@ fun MultiAppPickerBottomSheet(
             ) {
                 Icon(
                     Icons.AutoMirrored.Outlined.ArrowForward,
-                    contentDescription = "Next",
+                    contentDescription = "下一步",
                     tint = if (canConfirm) MaterialTheme.colorScheme.onPrimary
                         else MaterialTheme.colorScheme.onSurfaceVariant
                 )
@@ -251,7 +251,7 @@ private fun MultiAppsContent(
                 .map { pkg ->
                     AppInfo(
                         packageName = pkg,
-                        appName = "Deleted App"
+                        appName = "已删除的应用"
                     )
                 }
         }
@@ -290,7 +290,7 @@ private fun MultiAppsContent(
                         contentAlignment = Alignment.Center
                     ) {
                         Text(
-                            text = "No apps found for \"${uiState.searchQuery.trim()}\"",
+                            text = "未找到「${uiState.searchQuery.trim()}」相关应用",
                             style = MaterialTheme.typography.bodyMedium,
                             color = MaterialTheme.colorScheme.outline
                         )
@@ -373,7 +373,7 @@ private fun MultiWebsitesContent(
         if (uiState.websiteSearchQuery.isBlank() && recentWebsites.isNotEmpty()) {
             item {
                 Text(
-                    text = "Recently Opened",
+                    text = "最近打开",
                     style = MaterialTheme.typography.titleMedium,
                     fontWeight = FontWeight.Bold,
                     color = MaterialTheme.colorScheme.primary,
@@ -465,7 +465,7 @@ private fun MultiWebsitesContent(
         if (uiState.websiteSuggestions.isNotEmpty()) {
             item {
                 Text(
-                    text = "Suggestions",
+                    text = "推荐",
                     style = MaterialTheme.typography.titleMedium,
                     fontWeight = FontWeight.Bold,
                     color = MaterialTheme.colorScheme.primary,
@@ -572,7 +572,7 @@ private fun MultiWebsitesContent(
             } else if (selectedWebsites.isNotEmpty()) {
             item {
                 Text(
-                    text = "Selected Websites",
+                    text = "已选网站",
                     style = MaterialTheme.typography.titleMedium,
                     fontWeight = FontWeight.Bold,
                     color = MaterialTheme.colorScheme.primary,
@@ -639,7 +639,7 @@ private fun MultiWebsitesContent(
                         trailingContent = {
                             Icon(
                                 imageVector = Icons.Outlined.Close,
-                                contentDescription = "Remove",
+                                contentDescription = "移除",
                                 tint = MaterialTheme.colorScheme.error
                             )
                         },
@@ -665,7 +665,7 @@ private fun MultiWebsitesContent(
                             contentAlignment = Alignment.Center
                         ) {
                             Text(
-                                text = "Type a website name to add more",
+                                text = "输入网站名称以添加更多",
                                 style = MaterialTheme.typography.bodyMedium,
                                 color = MaterialTheme.colorScheme.outline
                             )
@@ -687,7 +687,7 @@ private fun MultiWebsitesContent(
                         contentAlignment = Alignment.Center
                     ) {
                         Text(
-                            text = "No suggestions found",
+                            text = "未找到推荐",
                             style = MaterialTheme.typography.bodyMedium,
                             color = MaterialTheme.colorScheme.outline
                         )
@@ -716,7 +716,7 @@ private fun MultiWebsitesContent(
                             )
                             Spacer(modifier = Modifier.height(16.dp))
                             Text(
-                                text = "Type a website name to get suggestions",
+                                text = "输入网站名称获取推荐",
                                 style = MaterialTheme.typography.bodyMedium,
                                 color = MaterialTheme.colorScheme.outline
                             )

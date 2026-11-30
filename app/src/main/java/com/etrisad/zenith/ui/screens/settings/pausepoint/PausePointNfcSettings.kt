@@ -116,7 +116,7 @@ fun PausePointNfcManagerContent(
             if (normalized.isEmpty()) return@EnableNfcReaderMode
             lastScanned = normalized
             if (normalized in tags) {
-                scanError = "Tag already registered"
+                scanError = "标签已登记"
             } else {
                 scanError = null
                 tags = tags + normalized
@@ -135,7 +135,7 @@ fun PausePointNfcManagerContent(
             scanError = null
             manualInput = ""
         } else if (normalized in tags) {
-            scanError = "Tag already registered"
+            scanError = "标签已登记"
         }
     }
 
@@ -178,12 +178,12 @@ fun PausePointNfcManagerContent(
         ) {
             Column(modifier = Modifier.padding(20.dp)) {
                 Text(
-                    text = "Add tag manually",
+                    text = "手动添加标签",
                     style = MaterialTheme.typography.titleMedium,
                     fontWeight = FontWeight.Bold
                 )
                 Text(
-                    text = "Paste a tag ID (e.g. 04A13B8C5D80) if you already know it.",
+                    text = "已知标签 ID 可直接粘贴（如 04A13B8C5D80）。",
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
@@ -195,8 +195,8 @@ fun PausePointNfcManagerContent(
                         if (scanError != null) scanError = null
                     },
                     modifier = Modifier.fillMaxWidth(),
-                    label = { Text("Tag ID") },
-                    placeholder = { Text("e.g. 04A13B8C5D80") },
+                    label = { Text("标签 ID") },
+                    placeholder = { Text("如 04A13B8C5D80") },
                     singleLine = true,
                     shape = RoundedCornerShape(16.dp),
                     colors = OutlinedTextFieldDefaults.colors(
@@ -209,7 +209,7 @@ fun PausePointNfcManagerContent(
                 Spacer(modifier = Modifier.height(12.dp))
                 ZenithButton(
                     onClick = addManual,
-                    text = "Add Tag",
+                    text = "添加标签",
                     icon = Icons.Outlined.TouchApp,
                     type = ZenithButtonType.Filled,
                     size = ZenithButtonSize.Large,
@@ -240,7 +240,7 @@ fun PausePointNfcManagerContent(
                     )
                     Spacer(modifier = Modifier.width(8.dp))
                     Text(
-                        text = "Tag saved!",
+                        text = "标签已保存",
                         style = MaterialTheme.typography.labelLarge,
                         fontWeight = FontWeight.Bold,
                         color = MaterialTheme.colorScheme.onPrimaryContainer,
@@ -252,7 +252,7 @@ fun PausePointNfcManagerContent(
             Spacer(modifier = Modifier.height(16.dp))
         }
 
-        PreferenceCategory(title = "Saved Tags (${tags.size})")
+        PreferenceCategory(title = "已保存标签（${tags.size}）")
 
         if (tags.isEmpty()) {
             EmptyNfcCard()
@@ -310,19 +310,19 @@ private fun NfcStatusCard(
                 Column(modifier = Modifier.weight(1f)) {
                     Text(
                         text = when {
-                            !supported -> "NFC not supported"
-                            !enabled -> "NFC is turned off"
-                            else -> "Ready to scan"
+                            !supported -> "不支持 NFC"
+                            !enabled -> "NFC 已关闭"
+                            else -> "准备扫描"
                         },
                         style = MaterialTheme.typography.titleMedium,
                         fontWeight = FontWeight.Bold
                     )
                     Text(
                         text = when {
-                            !supported -> "This device has no NFC hardware. You can still add tag IDs manually."
-                            !enabled -> "Turn on NFC to scan tags directly."
-                            scanningEnabled -> "Hold an NFC tag near your phone to register it."
-                            else -> "Scanning paused. Turn it on to register tags."
+                            !supported -> "该设备没有 NFC 硬件，仍可手动添加标签 ID。"
+                            !enabled -> "开启 NFC 后可直接扫描标签。"
+                            scanningEnabled -> "把 NFC 标签贴近手机即可登记。"
+                            else -> "扫描已暂停，开启后可登记标签。"
                         },
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
@@ -332,7 +332,7 @@ private fun NfcStatusCard(
             if (!supported || !enabled) {
                 Spacer(modifier = Modifier.height(16.dp))
                 Button(onClick = onOpenSettings, modifier = Modifier.fillMaxWidth()) {
-                    Text(if (!supported) "Open Wireless Settings" else "Turn On NFC")
+                    Text(if (!supported) "打开无线设置" else "开启 NFC")
                 }
             }
             if (supported && enabled) {
@@ -343,12 +343,12 @@ private fun NfcStatusCard(
                 ) {
                     Column(modifier = Modifier.weight(1f)) {
                         Text(
-                            text = "Scan to register",
+                            text = "扫描登记",
                             style = MaterialTheme.typography.titleSmall,
                             fontWeight = FontWeight.Bold
                         )
                         Text(
-                            text = "Listen for NFC tags on this screen",
+                            text = "在该页面监听 NFC 标签",
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
@@ -402,7 +402,7 @@ private fun NfcStatusCard(
             if (lastScanned != null) {
                 Spacer(modifier = Modifier.height(12.dp))
                 Text(
-                    text = "Last read: $lastScanned",
+                    text = "最近读取：$lastScanned",
                     style = MaterialTheme.typography.labelMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
@@ -479,14 +479,14 @@ private fun NfcTagRow(
             }) {
                 Icon(
                     imageVector = Icons.Outlined.ContentCopy,
-                    contentDescription = "Copy",
+                    contentDescription = "复制",
                     tint = MaterialTheme.colorScheme.onSurfaceVariant
                 )
             }
             IconButton(onClick = onRemove) {
                 Icon(
                     imageVector = Icons.Outlined.Delete,
-                    contentDescription = "Delete",
+                    contentDescription = "删除",
                     tint = MaterialTheme.colorScheme.error
                 )
             }
@@ -517,14 +517,14 @@ private fun EmptyNfcCard() {
             )
             Spacer(modifier = Modifier.height(8.dp))
             Text(
-                text = "No tags saved yet",
+                text = "还没有保存的标签",
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 textAlign = TextAlign.Center
             )
             Spacer(modifier = Modifier.height(4.dp))
             Text(
-                text = "Hold a tag near your phone or add its ID manually.",
+                text = "把标签贴近手机，或手动添加它的 ID。",
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.7f),
                 textAlign = TextAlign.Center

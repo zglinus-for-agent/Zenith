@@ -311,7 +311,7 @@ private fun HeyPage(s: StoryState, data: RecapStoryData) {
     val av = geo.avatar(P_HEY)
     val colors = LocalRecapColors.current
     Text(
-        text = "Hey, ${data.name}!",
+        text = "嗨，${data.name}！",
         style = MaterialTheme.typography.displaySmall.copy(
             fontWeight = FontWeight.Bold,
             color = colors.text
@@ -441,7 +441,7 @@ private fun JourneyPage(s: StoryState, data: RecapStoryData) {
                 )
                 Spacer(Modifier.height(3.dp))
                 Text(
-                    text = started?.format(DateTimeFormatter.ofPattern("d MMMM")) ?: "Day 1",
+                    text = started?.format(DateTimeFormatter.ofPattern("d MMMM")) ?: "第 1 天",
                     style = MaterialTheme.typography.labelMedium.copy(
                         fontWeight = FontWeight.Bold,
                         color = highContrastText.copy(alpha = 0.85f)
@@ -460,7 +460,7 @@ private fun JourneyPage(s: StoryState, data: RecapStoryData) {
                 }
         ) {
             Text(
-                text = "${data.name}, since day one,",
+                text = "${data.name}，从第一天起",
                 style = MaterialTheme.typography.titleMedium.copy(
                     fontWeight = FontWeight.Medium,
                     color = colors.dim
@@ -469,7 +469,7 @@ private fun JourneyPage(s: StoryState, data: RecapStoryData) {
             )
             Spacer(Modifier.height(4.dp))
             Text(
-                text = "The Lifetime Story",
+                text = "一生的故事",
                 style = MaterialTheme.typography.headlineLarge.copy(
                     fontWeight = FontWeight.Black,
                     letterSpacing = (-0.5).sp,
@@ -502,7 +502,7 @@ private fun JourneyPage(s: StoryState, data: RecapStoryData) {
             )
             Spacer(Modifier.height(6.dp))
             Text(
-                text = "total lifetime hours across all screens",
+                text = "所有屏幕累计的总时长",
                 style = MaterialTheme.typography.titleLarge.copy(
                     fontWeight = FontWeight.Bold,
                     color = colors.text
@@ -511,7 +511,7 @@ private fun JourneyPage(s: StoryState, data: RecapStoryData) {
             )
             Spacer(Modifier.height(8.dp))
             Text(
-                text = "Every focused minute accumulated since your very first session.",
+                text = "从第一次使用起累积的每一分钟。",
                 style = MaterialTheme.typography.bodyLarge.copy(
                     fontWeight = FontWeight.Normal,
                     color = colors.dim
@@ -556,7 +556,7 @@ private fun PeriodPage(s: StoryState, data: RecapStoryData, time: RecapTime) {
                 }
         ) {
             Text(
-                text = "For this chapter,",
+                text = "这一章，",
                 style = MaterialTheme.typography.titleMedium.copy(
                     fontWeight = FontWeight.Medium,
                     color = colors.dim
@@ -632,7 +632,7 @@ private fun PeriodPage(s: StoryState, data: RecapStoryData, time: RecapTime) {
                 )
                 Spacer(Modifier.height(2.dp))
                 Text(
-                    text = "Period passed",
+                    text = "本期已过",
                     style = MaterialTheme.typography.labelMedium.copy(
                         fontWeight = FontWeight.Bold,
                         color = colors.dim
@@ -662,7 +662,7 @@ private fun PeriodPage(s: StoryState, data: RecapStoryData, time: RecapTime) {
             )
             Spacer(Modifier.height(4.dp))
             Text(
-                text = "Screen time logged so far",
+                text = "已记录的屏幕时间",
                 style = MaterialTheme.typography.bodyLarge.copy(
                     fontWeight = FontWeight.SemiBold,
                     color = colors.dim
@@ -679,7 +679,7 @@ private fun PeriodPage(s: StoryState, data: RecapStoryData, time: RecapTime) {
                     .padding(horizontal = 16.dp, vertical = 8.dp)
             ) {
                 Text(
-                    text = "${daysLabel(data.stats.daysActive)} active · ${appsLabel(data.stats.appCount)} used",
+                    text = "活跃${daysLabel(data.stats.daysActive)} · 使用${appsLabel(data.stats.appCount)}",
                     style = MaterialTheme.typography.labelMedium.copy(
                         fontWeight = FontWeight.Bold,
                         color = highContrastText
@@ -820,7 +820,7 @@ private fun WeekdayPage(s: StoryState, data: RecapStoryData) {
                 )
                 Spacer(Modifier.height(3.dp))
                 Text(
-                    text = "Peak Day",
+                    text = "高峰日",
                     style = MaterialTheme.typography.labelMedium.copy(
                         fontWeight = FontWeight.ExtraBold,
                         color = highContrastText.copy(alpha = 0.85f)
@@ -839,7 +839,7 @@ private fun WeekdayPage(s: StoryState, data: RecapStoryData) {
                 }
         ) {
             Text(
-                text = "And this is the day you give it the most,",
+                text = "而这一天，你投入最多，",
                 style = MaterialTheme.typography.titleMedium.copy(
                     fontWeight = FontWeight.Medium,
                     color = colors.dim
@@ -856,7 +856,7 @@ private fun WeekdayPage(s: StoryState, data: RecapStoryData) {
             )
             Spacer(Modifier.height(4.dp))
             Text(
-                text = "Every week, without fail.",
+                text = "每周如此，从未间断。",
                 style = MaterialTheme.typography.titleMedium.copy(
                     fontWeight = FontWeight.SemiBold,
                     color = colors.text
@@ -896,7 +896,7 @@ private fun WeekdayPage(s: StoryState, data: RecapStoryData) {
                         .padding(horizontal = 14.dp, vertical = 7.dp)
                 ) {
                     Text(
-                        text = "+$more% more than 2nd place",
+                        text = "比第二名多 $more%",
                         style = MaterialTheme.typography.labelMedium.copy(
                             fontWeight = FontWeight.Bold,
                             color = highContrastText
@@ -906,7 +906,7 @@ private fun WeekdayPage(s: StoryState, data: RecapStoryData) {
                 Spacer(Modifier.height(10.dp))
             }
             Text(
-                text = if (more >= 0) "Your undeniable peak rhythm of the week." else "Nothing else came close.",
+                text = if (more >= 0) "这一周，高峰无可争议。" else "别的时段都远不及此。",
                 style = MaterialTheme.typography.bodyLarge.copy(
                     fontWeight = FontWeight.Normal,
                     color = colors.dim
@@ -957,7 +957,7 @@ private fun CategoryPage(s: StoryState, data: RecapStoryData, time: RecapTime) {
                 .padding(horizontal = 24.dp)
         ) {
             Text(
-                "Most of your time went to",
+                "你的时间大多花在",
                 style = MaterialTheme.typography.titleMedium.copy(
                     fontWeight = FontWeight.SemiBold,
                     color = colors.dim
@@ -987,7 +987,7 @@ private fun CategoryPage(s: StoryState, data: RecapStoryData, time: RecapTime) {
                     }
                 }
                 Text(
-                    text = heroCategory?.label ?: "No Category",
+                    text = heroCategory?.label ?: "未分类",
                     style = MaterialTheme.typography.displaySmall.copy(
                         color = heroColor
                     ),
@@ -1010,7 +1010,7 @@ private fun CategoryPage(s: StoryState, data: RecapStoryData, time: RecapTime) {
                     )
                     Spacer(Modifier.width(12.dp))
                     Text(
-                        "${formatHoursMinutes(hero.totalMs)} total",
+                        "共${formatHoursMinutes(hero.totalMs)}",
                         style = MaterialTheme.typography.titleMedium.copy(
                             fontWeight = FontWeight.Bold,
                             color = colors.dim
@@ -1019,7 +1019,7 @@ private fun CategoryPage(s: StoryState, data: RecapStoryData, time: RecapTime) {
                     )
                 }
                 Text(
-                    "${appsLabel(hero.appCount)} tracked in this category",
+                    "此分类共${appsLabel(hero.appCount)}",
                     style = MaterialTheme.typography.bodyMedium.copy(
                         color = colors.dim
                     ),
@@ -1246,7 +1246,7 @@ private fun AppSequence(s: StoryState, data: RecapStoryData) {
     Box(modifier = Modifier.fillMaxSize().slideAway { reveal.exit.value }) {
         if (visible(spinAnim)) {
             Text(
-                "Again\nand\nagain",
+                "一遍\n又\n一遍",
                 style = MaterialTheme.typography.displaySmall.copy(
                     fontWeight = FontWeight.Bold,
                     lineHeight = 42.sp,
@@ -1259,7 +1259,7 @@ private fun AppSequence(s: StoryState, data: RecapStoryData) {
                     .lineMotion(spinAnim, 0, 2, exitToDp = -140f)
             )
             Text(
-                "this\napp..",
+                "这个\n应用…",
                 style = MaterialTheme.typography.displayMedium.copy(
                     fontWeight = FontWeight.ExtraBold,
                     lineHeight = 50.sp,
@@ -1352,7 +1352,7 @@ private fun AppReveal(s: StoryState, hero: RecapApp, anim: PageAnim, cx: Float, 
             .padding(horizontal = 24.dp)
     ) {
         Text(
-            "Recognize\nthis one?",
+            "认出\n它了吗？",
             style = MaterialTheme.typography.headlineLarge.copy(
                 fontWeight = FontWeight.Bold,
                 color = colors.text
@@ -1360,7 +1360,7 @@ private fun AppReveal(s: StoryState, hero: RecapApp, anim: PageAnim, cx: Float, 
             modifier = Modifier.lineMotion(anim, 0, n, enterFromDp = 90f, drag = drag)
         )
         Text(
-            "that's where the hours went this ${if (hero.daysUsed == 1) "day" else "month"}",
+            "这${if (hero.daysUsed == 1) "一天" else "一个月"}的时长都花在了这里",
             style = MaterialTheme.typography.titleMedium.copy(color = colors.dim),
             modifier = Modifier
                 .padding(top = 4.dp)
@@ -1620,7 +1620,7 @@ private fun TopFiveSequence(s: StoryState, data: RecapStoryData, time: RecapTime
                 .graphicsLayer { translationX = drag() }
         ) {
             Text(
-                text = "Here is your",
+                text = "这是你的",
                 style = MaterialTheme.typography.titleLarge.copy(
                     fontWeight = FontWeight.Medium,
                     color = colors.text
@@ -1633,7 +1633,7 @@ private fun TopFiveSequence(s: StoryState, data: RecapStoryData, time: RecapTime
             )
             Spacer(Modifier.height(2.dp))
             Text(
-                text = "TOP 5",
+                text = "前五名",
                 style = MaterialTheme.typography.displayMedium.copy(
                     fontWeight = FontWeight.Black,
                     fontSize = lerpF(54f, 44f, morphT).sp,
@@ -1648,7 +1648,7 @@ private fun TopFiveSequence(s: StoryState, data: RecapStoryData, time: RecapTime
             )
             Spacer(Modifier.height(2.dp))
             Text(
-                text = "In ${data.periodName}",
+                text = "${data.periodName}里",
                 style = MaterialTheme.typography.titleMedium.copy(
                     fontWeight = FontWeight.Medium,
                     color = colors.text.copy(alpha = 0.85f)
@@ -1983,7 +1983,7 @@ private fun PeakSequence(s: StoryState, data: RecapStoryData, time: RecapTime) {
                             modifier = Modifier.graphicsLayer { alpha = teaserAlpha }
                         ) {
                             Text(
-                                "When your day\nreaches its peak...",
+                                "当一天的使用\n到达顶峰…",
                                 style = MaterialTheme.typography.headlineMedium.copy(
                                     fontWeight = FontWeight.Bold,
                                     color = colors.text
@@ -1992,7 +1992,7 @@ private fun PeakSequence(s: StoryState, data: RecapStoryData, time: RecapTime) {
                             )
                             Spacer(Modifier.height(8.dp))
                             Text(
-                                "which app rules the clock?",
+                                "哪个应用主导了时间？",
                                 style = MaterialTheme.typography.titleLarge.copy(color = colors.dim),
                                 modifier = Modifier.lineMotion(tilesAnim, 1, 2, enterFromDp = 120f)
                             )
@@ -2007,7 +2007,7 @@ private fun PeakSequence(s: StoryState, data: RecapStoryData, time: RecapTime) {
                             }
                         ) {
                             Text(
-                                "It's ${hero.appName}.",
+                                "是${hero.appName}。",
                                 style = MaterialTheme.typography.headlineMedium.copy(
                                     fontWeight = FontWeight.Bold,
                                     color = colors.text
@@ -2015,7 +2015,7 @@ private fun PeakSequence(s: StoryState, data: RecapStoryData, time: RecapTime) {
                             )
                             Spacer(Modifier.height(6.dp))
                             Text(
-                                "Dominating your daily rhythm.",
+                                "主宰着你的日常节奏。",
                                 style = MaterialTheme.typography.titleMedium.copy(color = colors.dim)
                             )
                         }
@@ -2066,7 +2066,7 @@ private fun PeakSequence(s: StoryState, data: RecapStoryData, time: RecapTime) {
                 )
                 Spacer(Modifier.height(3.dp))
                 Text(
-                    text = "${formatShort(hero.totalMs)} with it this period",
+                    text = "本期在它上面花了${formatShort(hero.totalMs)}",
                     style = MaterialTheme.typography.bodyMedium.copy(
                         color = colors.dim,
                         fontWeight = FontWeight.Medium
@@ -2100,7 +2100,7 @@ private fun PeakSequence(s: StoryState, data: RecapStoryData, time: RecapTime) {
                         progress = { s.hours.value }
                     )
                     Text(
-                        "${formatShort(stats.peakHourMs)} in sixty minutes",
+                        "60 分钟里${formatShort(stats.peakHourMs)}",
                         style = MaterialTheme.typography.titleSmall.copy(
                             fontWeight = FontWeight.Medium,
                             color = colors.dim
@@ -2122,7 +2122,7 @@ private fun PeakSequence(s: StoryState, data: RecapStoryData, time: RecapTime) {
                     )
                     Spacer(Modifier.height(8.dp))
                     Row(modifier = Modifier.width(chartWidth)) {
-                        listOf("12 AM", "6 AM", "12 PM", "6 PM", "12 AM").forEachIndexed { i, label ->
+                        listOf("0 点", "6 点", "12 点", "18 点", "0 点").forEachIndexed { i, label ->
                             Text(
                                 label,
                                 style = MaterialTheme.typography.labelSmall.copy(color = colors.dim),
@@ -2138,7 +2138,7 @@ private fun PeakSequence(s: StoryState, data: RecapStoryData, time: RecapTime) {
 
                     Spacer(Modifier.height(16.dp))
                     Text(
-                        "${sharePct.roundToInt()}% of your screen time, in a single hour",
+                        "一小时就占了你屏幕时间的${sharePct.roundToInt()}%",
                         style = MaterialTheme.typography.titleMedium.copy(
                             fontWeight = FontWeight.Bold,
                             color = colors.text
@@ -2147,13 +2147,13 @@ private fun PeakSequence(s: StoryState, data: RecapStoryData, time: RecapTime) {
                     )
                     Spacer(Modifier.height(3.dp))
                     Text(
-                        "each dot is one hour of your day",
+                        "每个点代表你一天中的一小时",
                         style = MaterialTheme.typography.labelSmall.copy(color = colors.dim),
                         textAlign = TextAlign.Center
                     )
                 } else {
                     Text(
-                        "and your hourly detail\nhas already been cleaned up",
+                        "按小时的明细\n已经清理掉了",
                         style = MaterialTheme.typography.headlineSmall.copy(
                             fontWeight = FontWeight.Bold,
                             color = colors.text
@@ -2162,7 +2162,7 @@ private fun PeakSequence(s: StoryState, data: RecapStoryData, time: RecapTime) {
                     )
                     Spacer(Modifier.height(8.dp))
                     Text(
-                        "Zenith keeps three weeks of it, so the peak hour is only in the newest recaps.",
+                        "Zenith 只保留三周，所以高峰时段只在最新的回顾里。",
                         style = MaterialTheme.typography.bodyMedium.copy(color = colors.dim),
                         textAlign = TextAlign.Center
                     )
@@ -2241,7 +2241,7 @@ private fun HeroStreakEmblem(
             verticalArrangement = Arrangement.Center
         ) {
             Text(
-                text = "Streak Record",
+                text = "连续纪录",
                 style = MaterialTheme.typography.labelLarge.copy(
                     fontWeight = FontWeight.Black,
                     color = highContrastText.copy(alpha = 0.85f)
@@ -2261,7 +2261,7 @@ private fun HeroStreakEmblem(
             )
             Spacer(Modifier.height(4.dp))
             Text(
-                text = if (streakNumber == 1) "Day in a row" else "Days in a row",
+                text = if (streakNumber == 1) "天，没有断过" else "天连续不断",
                 style = MaterialTheme.typography.labelMedium.copy(
                     fontWeight = FontWeight.Bold,
                     color = highContrastText.copy(alpha = 0.85f)
@@ -2362,7 +2362,7 @@ private fun StreakPage(s: StoryState, data: RecapStoryData) {
                 }
         ) {
             Text(
-                text = "You kept showing up,",
+                text = "你一直都在，",
                 style = MaterialTheme.typography.titleMedium.copy(
                     fontWeight = FontWeight.Medium,
                     color = colors.dim
@@ -2372,7 +2372,7 @@ private fun StreakPage(s: StoryState, data: RecapStoryData) {
             )
             Spacer(Modifier.height(3.dp))
             Text(
-                text = "Day After Day",
+                text = "日复一日",
                 style = MaterialTheme.typography.headlineLarge.copy(
                     fontWeight = FontWeight.Black,
                     letterSpacing = (-0.5).sp,
@@ -2426,7 +2426,7 @@ private fun StreakPage(s: StoryState, data: RecapStoryData) {
                 }
         ) {
             Text(
-                text = "${daysLabel(stats.daysActive)} with screen on in ${stats.range.label}",
+                text = "${stats.range.label}里，${daysLabel(stats.daysActive)}屏幕亮着",
                 style = MaterialTheme.typography.bodyLarge.copy(
                     fontWeight = FontWeight.SemiBold,
                     color = colors.text
@@ -2436,7 +2436,7 @@ private fun StreakPage(s: StoryState, data: RecapStoryData) {
             )
             Spacer(Modifier.height(4.dp))
             Text(
-                text = "A usual day came to ${formatHoursMinutes(stats.averageActiveDayMs)}",
+                text = "平常一天约为${formatHoursMinutes(stats.averageActiveDayMs)}",
                 style = MaterialTheme.typography.bodyMedium.copy(
                     fontWeight = FontWeight.Normal,
                     color = colors.dim
@@ -2458,7 +2458,7 @@ private fun StreakPage(s: StoryState, data: RecapStoryData) {
                 .textMotion(enterVal, 4, 5, riseDp = 14f, length = 0.78f, exit = exitP, drag = { enterSlideX + drag() })
         )
         Text(
-            text = "Every tile is a day, brighter is longer",
+            text = "每格代表一天，越亮越长",
             style = MaterialTheme.typography.bodySmall.copy(fontWeight = FontWeight.Normal, color = colors.dim),
             textAlign = TextAlign.Center,
             modifier = Modifier
@@ -2534,7 +2534,7 @@ private fun BusiestPage(s: StoryState, data: RecapStoryData) {
 
     val highContrastText = if (colors.isDark) Color.Black else Color.White
 
-    val dayName = busiest?.format(DateTimeFormatter.ofPattern("EEEE")) ?: "Peak Day"
+    val dayName = busiest?.format(DateTimeFormatter.ofPattern("EEEE")) ?: "高峰日"
     val dayStyle = MaterialTheme.typography.titleLarge.copy(
         fontWeight = FontWeight.Black,
         color = highContrastText
@@ -2554,9 +2554,9 @@ private fun BusiestPage(s: StoryState, data: RecapStoryData) {
 
     val deltaMs = stats.busiestDayMs - stats.averageActiveDayMs
     val deltaLabel = if (deltaMs >= 60_000L) {
-        "${formatShort(deltaMs)} above your daily average"
+        "比日均多${formatShort(deltaMs)}"
     } else {
-        "Right at your daily average"
+        "正好是你的日均水平"
     }
 
     Box(
@@ -2572,7 +2572,7 @@ private fun BusiestPage(s: StoryState, data: RecapStoryData) {
                 .graphicsLayer { translationX = enterSlideX + drag() }
         ) {
             Text(
-                text = "The Peak Record",
+                text = "高峰纪录",
                 style = MaterialTheme.typography.headlineLarge.copy(
                     fontWeight = FontWeight.Black,
                     letterSpacing = (-0.5).sp,
@@ -2582,7 +2582,7 @@ private fun BusiestPage(s: StoryState, data: RecapStoryData) {
             )
             Spacer(Modifier.height(4.dp))
             Text(
-                text = "Your heaviest day in this period",
+                text = "本期用得最多的一天",
                 style = MaterialTheme.typography.bodyMedium.copy(
                     fontWeight = FontWeight.Medium,
                     color = colors.dim
@@ -2620,7 +2620,7 @@ private fun BusiestPage(s: StoryState, data: RecapStoryData) {
                 ) {
                     Column {
                         Text(
-                            text = "Busiest day",
+                            text = "最忙的一天",
                             style = MaterialTheme.typography.labelLarge.copy(
                                 fontWeight = FontWeight.SemiBold,
                                 color = highContrastText.copy(alpha = 0.72f)
@@ -2686,7 +2686,7 @@ private fun BusiestPage(s: StoryState, data: RecapStoryData) {
                         )
                     )
                     Text(
-                        text = "daily average ${formatHoursMinutes(stats.averageActiveDayMs)}",
+                        text = "日均${formatHoursMinutes(stats.averageActiveDayMs)}",
                         style = MaterialTheme.typography.bodySmall.copy(color = colors.dim)
                     )
                 }
@@ -2713,7 +2713,7 @@ private fun BusiestPage(s: StoryState, data: RecapStoryData) {
                     )
                     Spacer(Modifier.height(6.dp))
                     Text(
-                        text = "Every day in this period, one dot each",
+                        text = "本期每天一个点",
                         style = MaterialTheme.typography.labelSmall.copy(color = colors.dim)
                     )
                 }
@@ -2959,7 +2959,7 @@ private fun ShieldedPage(s: StoryState, data: RecapStoryData) {
                 }
         ) {
             Text(
-                text = "Time you put a frame around,",
+                text = "你亲手划出边界的时间，",
                 style = MaterialTheme.typography.titleMedium.copy(
                     fontWeight = FontWeight.Medium,
                     color = colors.dim
@@ -2969,7 +2969,7 @@ private fun ShieldedPage(s: StoryState, data: RecapStoryData) {
             )
             Spacer(Modifier.height(3.dp))
             Text(
-                text = "Guarded Hours",
+                text = "守住的时光",
                 style = MaterialTheme.typography.headlineLarge.copy(
                     fontWeight = FontWeight.Black,
                     letterSpacing = (-0.5).sp,
@@ -3023,7 +3023,7 @@ private fun ShieldedPage(s: StoryState, data: RecapStoryData) {
                     .padding(horizontal = 16.dp, vertical = 7.dp)
             ) {
                 Text(
-                    text = "Where you meant it to",
+                    text = "如你所愿",
                     style = MaterialTheme.typography.labelMedium.copy(
                         fontWeight = FontWeight.Bold,
                         color = MaterialTheme.colorScheme.onPrimaryContainer
@@ -3053,7 +3053,7 @@ private fun ShieldedPage(s: StoryState, data: RecapStoryData) {
                 )
                 Spacer(Modifier.height(3.dp))
                 Text(
-                    text = "in goal apps",
+                    text = "在目标应用里",
                     style = MaterialTheme.typography.bodyMedium.copy(
                         fontWeight = FontWeight.Medium,
                         color = colors.dim
@@ -3080,7 +3080,7 @@ private fun ShieldedPage(s: StoryState, data: RecapStoryData) {
                 )
                 Spacer(Modifier.height(3.dp))
                 Text(
-                    text = "behind a shield",
+                    text = "在屏蔽中",
                     style = MaterialTheme.typography.bodyMedium.copy(
                         fontWeight = FontWeight.Medium,
                         color = colors.dim
@@ -3109,7 +3109,7 @@ private fun ShieldedPage(s: StoryState, data: RecapStoryData) {
                 .padding(horizontal = 24.dp)
         ) {
             Text(
-                text = "$percent% of ${stats.range.label} happened where you meant it to",
+                text = "${stats.range.label}里，$percent% 的时间都花在了你想花的地方",
                 style = MaterialTheme.typography.bodyLarge.copy(
                     fontWeight = FontWeight.SemiBold,
                     color = colors.text
@@ -3122,7 +3122,7 @@ private fun ShieldedPage(s: StoryState, data: RecapStoryData) {
             )
             Spacer(Modifier.height(6.dp))
             Text(
-                text = "Intentional time is time well guarded.",
+                text = "有意识的时间，才是守得好的时间。",
                 style = MaterialTheme.typography.bodySmall.copy(
                     color = colors.dim
                 ),
@@ -3187,138 +3187,138 @@ internal fun resolveFocusPersona(stats: RecapStats): FocusPersona {
 
     return when {
         stats.supervisedShare >= 0.30f -> FocusPersona(
-            title = "The Mindful Guardian",
-            subtitle = "Intentional & Self-Regulated",
-            description = "You actively frame your screen time with shields and daily goals. Algorithms don't run your day—you do.",
+            title = "正念守护者",
+            subtitle = "有意为之，自我节制",
+            description = "你用屏蔽和每日目标给屏幕时间划出边界。决定你一天的，是你自己，不是算法。",
             icon = Icons.Outlined.Shield,
             shapeIndex = 4,
-            traits = listOf("Supervised Focus", "Intentional Rhythm")
+            traits = listOf("专注有度", "节奏自控")
         )
 
         heroAppShare >= 0.55f -> FocusPersona(
-            title = "The Deep Diver",
-            subtitle = "Hyper-Focused & Immersive",
-            description = "When you open your device, you dive straight into your primary craft. Singular focus without spreading yourself thin.",
+            title = "深潜者",
+            subtitle = "极致专注，深度沉浸",
+            description = "一打开设备，你就直奔最要紧的那件事。专注一处，从不摊薄。",
             icon = Icons.Outlined.CenterFocusStrong,
             shapeIndex = 8,
-            traits = listOf("Deep Immersion", "Singular Flow")
+            traits = listOf("深度沉浸", "单点心流")
         )
 
         top3Share >= 0.80f -> FocusPersona(
-            title = "The Trifecta Master",
-            subtitle = "Curated & Intentional",
-            description = "Your digital life revolves around three core essentials that do it all. Clean, deliberate, and free of clutter.",
+            title = "三样足矣",
+            subtitle = "精选而不将就",
+            description = "你的数字生活围着三样核心工具转，样样够用。干净、克制、不杂乱。",
             icon = Icons.Outlined.Widgets,
             shapeIndex = 0,
-            traits = listOf("Core Trio", "Curated Essentials")
+            traits = listOf("核心三样", "精选必备")
         )
 
         stats.appCount >= 14 && heroAppShare < 0.25f -> FocusPersona(
-            title = "The Digital Nomad",
-            subtitle = "Curious & Multi-Disciplinary",
-            description = "You move effortlessly across a wide constellation of tools and platforms, curious and versatile in every corner.",
+            title = "数字游民",
+            subtitle = "好奇，跨界",
+            description = "你在众多工具与平台之间自如切换，走到哪儿都好奇、都能上手。",
             icon = Icons.Outlined.Explore,
             shapeIndex = 5,
-            traits = listOf("Broad Horizons", "Versatile Agility")
+            traits = listOf("视野开阔", "灵活多面")
         )
 
         weekendShare >= 0.42f -> FocusPersona(
-            title = "The Weekend Warrior",
-            subtitle = "Work Hard, Unwind Deep",
-            description = "You keep your workdays lean and measured, saving your immersive screen adventures for the unhurried weekend.",
+            title = "周末战士",
+            subtitle = "工作日拼，周末放开",
+            description = "工作日你用得很克制，把沉浸的屏幕时光留给从容的周末。",
             icon = Icons.Outlined.Weekend,
             shapeIndex = 3,
-            traits = listOf("Weekend Surge", "Rest & Recharge")
+            traits = listOf("周末爆发", "休整充电")
         )
 
         weekdayShare >= 0.88f && totalMs >= 5 * 3600 * 1000L -> FocusPersona(
-            title = "The Weekday Anchor",
-            subtitle = "Steady Work, Offline Weekends",
-            description = "Your device powers your workweek momentum, then gladly takes a backseat when the weekend arrives.",
+            title = "工作日锚点",
+            subtitle = "工作日稳定，周末离线",
+            description = "设备推着你过完工作日，一到周末就自觉退到一边。",
             icon = Icons.Outlined.WorkHistory,
             shapeIndex = 7,
-            traits = listOf("Weekday Rhythm", "Offline Weekends")
+            traits = listOf("工作日节奏", "周末离线")
         )
 
         peak in listOf(22, 23, 0, 1, 2, 3, 4) -> FocusPersona(
-            title = "The Night Luminary",
-            subtitle = "Midnight Thinker",
-            description = "While the rest of the world rests, your peak focus and curiosity ignite beneath the quiet midnight glow.",
+            title = "深夜之光",
+            subtitle = "午夜思考者",
+            description = "世界都歇下了，你的专注和好奇在安静的午夜亮起。",
             icon = Icons.Outlined.Stars,
             shapeIndex = 9,
-            traits = listOf("Night Owl", "Quiet Momentum")
+            traits = listOf("夜猫子", "静默蓄力")
         )
 
         peak in 5..9 -> FocusPersona(
-            title = "The Dawn Sentinel",
-            subtitle = "Morning Momentum",
-            description = "You greet the day with purpose. Your sharpest focus sparks early in the calm morning light.",
+            title = "黎明哨兵",
+            subtitle = "清晨起势",
+            description = "你带着目的迎接新一天，最锋利的专注在清晨的静光里点亮。",
             icon = Icons.Outlined.WbSunny,
             shapeIndex = 6,
-            traits = listOf("Early Bird", "Morning Clarity")
+            traits = listOf("早起鸟", "清晨清醒")
         )
 
         peak in 17..21 -> FocusPersona(
-            title = "The Twilight Wanderer",
-            subtitle = "Golden Hour Unwind",
-            description = "As the day winds down, your screen becomes your sanctuary for relaxation, connection, and evening stories.",
+            title = "暮色漫游者",
+            subtitle = "黄金时段放松",
+            description = "一天收尾时，屏幕成了你的休憩地，用来放松、联系、追晚间故事。",
             icon = Icons.Outlined.NightsStay,
             shapeIndex = 3,
-            traits = listOf("Golden Hour", "Evening Unwind")
+            traits = listOf("黄金时段", "晚间放松")
         )
 
         stats.longestStreak >= 14 -> FocusPersona(
-            title = "The Unshakable",
-            subtitle = "Consistent & Steady",
-            description = "Day in and day out, your presence never wavered. You built an unstoppable consecutive habit streak.",
+            title = "不动如山",
+            subtitle = "稳定，恒常",
+            description = "日复一日，你从不缺席，攒下一段停不下来的连续纪录。",
             icon = Icons.Outlined.HourglassTop,
             shapeIndex = 2,
-            traits = listOf("${stats.longestStreak}d Streak", "Relentless Cadence")
+            traits = listOf("${stats.longestStreak} 天连续", "从不间断")
         )
 
         stats.busiestDayMs >= 4 * 3600 * 1000L && busiestRatio >= 2.5f -> FocusPersona(
-            title = "The Burst Sprinter",
-            subtitle = "Electric Surge & Marathoner",
-            description = "You operate in intense, high-energy sprints. When inspiration strikes, you pour hours into monumental sessions.",
+            title = "爆发短跑手",
+            subtitle = "能量爆发，也跑得长",
+            description = "你习惯高强度冲刺，灵感一来就一口气投入几个小时。",
             icon = Icons.Outlined.ElectricBolt,
             shapeIndex = 6,
-            traits = listOf("Spike Energy", "Marathon Momentum")
+            traits = listOf("爆发能量", "长跑后劲")
         )
 
         stats.daysActive >= 5 && avgActiveMs in 1L until (75 * 60 * 1000L) -> FocusPersona(
-            title = "The Digital Minimalist",
-            subtitle = "Light Footprint & Mindful",
-            description = "You keep a refreshingly light touch on technology, prioritizing real-world presence over endless scrolling.",
+            title = "数字极简者",
+            subtitle = "轻盈上阵，心里有数",
+            description = "你对技术用得很轻，比起无止境地刷，更看重真实生活。",
             icon = Icons.Outlined.Spa,
             shapeIndex = 7,
-            traits = listOf("Light Footprint", "Real-World Focus")
+            traits = listOf("足迹轻", "回到现实")
         )
 
         stats.daysActive >= 7 && avgActiveMs >= 6 * 3600 * 1000L -> FocusPersona(
-            title = "The Power Catalyst",
-            subtitle = "High Bandwidth Powerhouse",
-            description = "A true digital heavyweight. Your device is a high-bandwidth command center driving non-stop action.",
+            title = "能量催化者",
+            subtitle = "高带宽，高强度",
+            description = "你是不折不扣的数字重装选手，设备就是一刻不停的指挥中枢。",
             icon = Icons.Outlined.AllInclusive,
             shapeIndex = 4,
-            traits = listOf("High Bandwidth", "Digital Powerhouse")
+            traits = listOf("高带宽", "数字重装")
         )
 
         stats.daysActive >= 10 && busiestRatio <= 1.35f && avgActiveMs >= 45 * 60 * 1000L -> FocusPersona(
-            title = "The Steady Metronome",
-            subtitle = "Harmonic & Predictable",
-            description = "Your screen time ticks with clockwork consistency. Highly disciplined, balanced, and remarkably steady day to day.",
+            title = "稳定节拍器",
+            subtitle = "和谐有律",
+            description = "你的屏幕时间像钟摆一样准，自律、平衡，一天天稳稳当当。",
             icon = Icons.Outlined.Tune,
             shapeIndex = 2,
-            traits = listOf("Low Variance", "Harmonic Cadence")
+            traits = listOf("波动极小", "节律和谐")
         )
 
         else -> FocusPersona(
-            title = "The Digital Alchemist",
-            subtitle = "Balanced & Adaptive",
-            description = "You balance productivity, connection, and relaxation in harmonious synergy throughout your days.",
+            title = "数字炼金师",
+            subtitle = "平衡又会变通",
+            description = "你在效率、联系与放松之间找到平衡，日子过得和谐顺当。",
             icon = Icons.Filled.AutoAwesome,
             shapeIndex = 1,
-            traits = listOf("Balanced Flow", "Adaptive Explorer")
+            traits = listOf("平衡流动", "随机应变")
         )
     }
 }
@@ -3432,7 +3432,7 @@ private fun PersonaPage(s: StoryState, data: RecapStoryData) {
                 }
         ) {
             Text(
-                text = "by every rhythm of your days,",
+                text = "看遍你每天的节奏，",
                 style = MaterialTheme.typography.titleMedium.copy(
                     fontWeight = FontWeight.Normal,
                     fontSize = 17.sp,
@@ -3442,7 +3442,7 @@ private fun PersonaPage(s: StoryState, data: RecapStoryData) {
             )
             Spacer(Modifier.height(3.dp))
             Text(
-                text = "You Are",
+                text = "你是",
                 style = MaterialTheme.typography.headlineMedium.copy(
                     fontWeight = FontWeight.Black,
                     fontSize = 30.sp,
@@ -3602,7 +3602,7 @@ private fun ReceiptPage(s: StoryState, data: RecapStoryData) {
     val density = LocalDensity.current
     val colors = LocalRecapColors.current
     Text(
-        "Let's see your bill",
+        "看看你的账单",
         style = MaterialTheme.typography.displaySmall.copy(
             fontWeight = FontWeight.Bold,
             color = colors.text
@@ -3650,32 +3650,32 @@ private fun Receipt(data: RecapStoryData, colors: RecapColors, modifier: Modifie
     ) {
         ReceiptLine(dashes)
         ReceiptLine("ZENITH")
-        ReceiptLine("${data.periodName} recap")
-        ReceiptLine("printed at ${now.format(DateTimeFormatter.ofPattern("dd/MM/yyyy"))}/${now.format(DateTimeFormatter.ofPattern("HH:mm"))}")
+        ReceiptLine("${data.periodName} 回顾")
+        ReceiptLine("打印于 ${now.format(DateTimeFormatter.ofPattern("dd/MM/yyyy"))}/${now.format(DateTimeFormatter.ofPattern("HH:mm"))}")
         ReceiptLine(dashes)
         Spacer(Modifier.height(18.dp))
-        ReceiptHeading("Top Apps", ink)
+        ReceiptHeading("应用排行", ink)
         stats.topApps.take(10).forEachIndexed { i, app ->
             ReceiptItem(app, null, "${i + 1}x ${app.appName}", "${formatHoursDecimal(app.totalMs)}h", colors)
         }
         Spacer(Modifier.height(18.dp))
-        ReceiptHeading("Categories", ink)
+        ReceiptHeading("应用分类", ink)
         stats.categories.forEach { share ->
             ReceiptItem(null, share.category, share.category.label, "${(share.fraction * 100).roundToInt()}%", colors)
         }
         Spacer(Modifier.height(18.dp))
-        ReceiptHeading("Highlights", ink)
-        ReceiptLine("longest streak ... ${stats.longestStreak} days")
+        ReceiptHeading("亮点", ink)
+        ReceiptLine("最长连续 ... ${stats.longestStreak} 天")
         ReceiptLine(
-            "busiest day ...... ${stats.busiestDay?.format(DateTimeFormatter.ofPattern("d MMM")) ?: "-"}" +
+            "最忙的一天 ...... ${stats.busiestDay?.format(DateTimeFormatter.ofPattern("d MMM")) ?: "-"}" +
                 " (${formatHoursMinutes(stats.busiestDayMs)})"
         )
-        ReceiptLine("average day ...... ${formatHoursMinutes(stats.averageActiveDayMs)}")
-        ReceiptLine("goal apps ........ ${formatHoursMinutes(stats.goalTimeMs)}")
-        ReceiptLine("shielded apps .... ${formatHoursMinutes(stats.shieldTimeMs)}")
+        ReceiptLine("平均每天 ...... ${formatHoursMinutes(stats.averageActiveDayMs)}")
+        ReceiptLine("目标应用 ........ ${formatHoursMinutes(stats.goalTimeMs)}")
+        ReceiptLine("已屏蔽应用 .... ${formatHoursMinutes(stats.shieldTimeMs)}")
         Spacer(Modifier.height(36.dp))
         Text(
-            "Total : ${formatHoursMinutes(stats.totalMs)} screen time",
+            "合计：${formatHoursMinutes(stats.totalMs)} 屏幕时间",
             style = ReceiptMono.copy(textAlign = TextAlign.Start, fontWeight = FontWeight.Bold, color = ink)
         )
         Text(
@@ -3684,7 +3684,7 @@ private fun Receipt(data: RecapStoryData, colors: RecapColors, modifier: Modifie
         )
         Spacer(Modifier.height(10.dp))
         ReceiptLine(dashes)
-        ReceiptLine("END OF LINE")
+        ReceiptLine("本单结束")
         ReceiptLine(dashes)
     }
 }
@@ -3771,7 +3771,7 @@ private fun EndPage(s: StoryState, data: RecapStoryData) {
     val endTop = geo.height - (cardW / RecapCardAspect) - geo.dp(56f)
     val colors = LocalRecapColors.current
     Text(
-        "There you go",
+        "就这样",
         style = MaterialTheme.typography.headlineMedium.copy(
             fontWeight = FontWeight.Bold,
             color = colors.dim
@@ -3783,7 +3783,7 @@ private fun EndPage(s: StoryState, data: RecapStoryData) {
             .lineMotion(anim, 0, 2, enterFromDp = 50f, exitToDp = 0f, exitRiseDp = -35f, drag = { s.dragX })
     )
     Text(
-        "That's your\n${data.periodName} recap!",
+        "这就是你的\n${data.periodName}回顾！",
         style = MaterialTheme.typography.displaySmall.copy(
             fontWeight = FontWeight.ExtraBold,
             color = colors.text

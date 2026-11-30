@@ -121,7 +121,7 @@ fun AlarmItemSettingsBottomSheet(
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 private fun AlarmSettingsSheetContent(
-    initialAlarmName: String = "Alarm",
+    initialAlarmName: String = "闹钟",
     initialSoundUri: String?,
     initialSoundEnabled: Boolean,
     initialAutoRepeatEnabled: Boolean,
@@ -265,23 +265,23 @@ private fun AlarmSettingsSheetContent(
                 } else null
             }
 
-            val dayNames = listOf("Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat")
+            val dayNames = listOf("周日", "周一", "周二", "周三", "周四", "周五", "周六")
             val recurrence = when {
                 selectedDays.isEmpty() -> null
-                selectedDays.size == 7 -> "Every day"
-                selectedDays == setOf(1, 7) -> "Weekends"
-                selectedDays == setOf(2, 3, 4, 5, 6) -> "Weekdays"
-                else -> selectedDays.sorted().joinToString(", ") { dayNames[it - 1] }
+                selectedDays.size == 7 -> "每天"
+                selectedDays == setOf(1, 7) -> "周末"
+                selectedDays == setOf(2, 3, 4, 5, 6) -> "工作日"
+                else -> selectedDays.sorted().joinToString("、") { dayNames[it - 1] }
             }
 
             if (recurrence != null) recurrence
             else {
                 val suffix = when (isTomorrow) {
-                    true -> "Tomorrow"
-                    false -> "Today"
+                    true -> "明天"
+                    false -> "今天"
                     null -> ""
                 }
-                if (suffix.isEmpty()) "Once" else "Once $suffix"
+                if (suffix.isEmpty()) "仅一次" else "仅$suffix"
             }
         }
     }
@@ -418,7 +418,7 @@ private fun AlarmSettingsSheetContent(
                         val countdownHour = currentTimeText?.split(":")?.getOrNull(0)?.toIntOrNull() ?: 7
                         val countdownMinute = currentTimeText?.split(":")?.getOrNull(1)?.toIntOrNull() ?: 0
 
-                        var countdownSubText by remember { mutableStateOf("calculating...") }
+                        var countdownSubText by remember { mutableStateOf("计算中…") }
 
                         LaunchedEffect(countdownHour, countdownMinute, selectedDays) {
                             while (true) {
@@ -449,7 +449,7 @@ private fun AlarmSettingsSheetContent(
                                         nextAlarm = nextAlarm.plusDays(1)
                                     }
                                     if (!found) {
-                                        countdownSubText = "no upcoming schedule"
+                                        countdownSubText = "暂无即将到来的提醒"
                                         delay(60_000)
                                         continue
                                     }
@@ -462,12 +462,12 @@ private fun AlarmSettingsSheetContent(
                                 val minutes = totalMinutes % 60
 
                                 countdownSubText = when {
-                                    days > 0 && hours > 0 -> "in ${days}d ${hours}h"
-                                    days > 0 -> "in ${days}d"
-                                    hours > 0 && minutes > 0 -> "in ${hours}h ${minutes}m"
-                                    hours > 0 -> "in ${hours}h"
-                                    totalMinutes > 0 -> "in ${totalMinutes}m"
-                                    else -> "<1m"
+                                    days > 0 && hours > 0 -> "${days}天${hours}小时后"
+                                    days > 0 -> "${days}天后"
+                                    hours > 0 && minutes > 0 -> "${hours}小时${minutes}分钟后"
+                                    hours > 0 -> "${hours}小时后"
+                                    totalMinutes > 0 -> "${totalMinutes}分钟后"
+                                    else -> "不到 1 分钟"
                                 }
 
                                 val sleepMillis = when {
@@ -515,7 +515,7 @@ private fun AlarmSettingsSheetContent(
                                 horizontalAlignment = Alignment.CenterHorizontally
                             ) {
                                 Text(
-                                    text = "Alarm Time",
+                                    text = "闹钟时间",
                                     style = MaterialTheme.typography.labelLarge,
                                     color = MaterialTheme.colorScheme.primary,
                                     fontWeight = FontWeight.Bold
@@ -533,7 +533,7 @@ private fun AlarmSettingsSheetContent(
 
                         Spacer(modifier = Modifier.height(4.dp))
 
-                        val dayNames = listOf("S", "M", "T", "W", "T", "F", "S")
+                        val dayNames = listOf("日", "一", "二", "三", "四", "五", "六")
                         ZenithGroupedButton(size = ZenithButtonSize.Small) {
                             dayNames.forEachIndexed { index, dayLabel ->
                                 val dayNum = index + 1
@@ -562,7 +562,7 @@ private fun AlarmSettingsSheetContent(
 
                         Spacer(modifier = Modifier.height(24.dp))
 
-                        PreferenceCategory(title = "Alarm Behavior")
+                        PreferenceCategory(title = "闹钟行为")
 
                         CardGroup(shape = topShape, containerColor = containerColor) {
                             Row(
@@ -587,18 +587,18 @@ private fun AlarmSettingsSheetContent(
                                 Spacer(modifier = Modifier.width(16.dp))
                                 Column(modifier = Modifier.weight(1f)) {
                                     Text(
-                                        text = "Snooze Duration",
+                                        text = "稍后提醒间隔",
                                         style = MaterialTheme.typography.titleMedium,
                                         fontWeight = FontWeight.Bold
                                     )
                                     Text(
-                                        text = "Minutes before alarm rings again",
+                                        text = "闹钟再次响铃前要等几分钟",
                                         style = MaterialTheme.typography.bodySmall,
                                         color = MaterialTheme.colorScheme.onSurfaceVariant
                                     )
                                 }
                                 ZenithDropdown(
-                                    options = snoozeDurationOptions.map { "${it} min" to it },
+                                    options = snoozeDurationOptions.map { "${it} 分钟" to it },
                                     selectedOption = snoozeDurationMinutes,
                                     onOptionSelected = { snoozeDurationMinutes = it },
                                     width = 120.dp
@@ -631,18 +631,18 @@ private fun AlarmSettingsSheetContent(
                                 Spacer(modifier = Modifier.width(16.dp))
                                 Column(modifier = Modifier.weight(1f)) {
                                     Text(
-                                        text = "Max Snooze Count",
+                                        text = "稍后提醒次数",
                                         style = MaterialTheme.typography.titleMedium,
                                         fontWeight = FontWeight.Bold
                                     )
                                     Text(
-                                        text = "Maximum times you can snooze",
+                                        text = "最多可以稍后提醒几次",
                                         style = MaterialTheme.typography.bodySmall,
                                         color = MaterialTheme.colorScheme.onSurfaceVariant
                                     )
                                 }
                                 ZenithDropdown(
-                                    options = snoozeCountOptions.map { if (it == Int.MAX_VALUE) "Unlimited" to it else "${it}x" to it },
+                                    options = snoozeCountOptions.map { if (it == Int.MAX_VALUE) "不限" to it else "${it} 次" to it },
                                     selectedOption = snoozeMaxCount,
                                     onOptionSelected = { snoozeMaxCount = it },
                                     width = 120.dp
@@ -676,12 +676,12 @@ private fun AlarmSettingsSheetContent(
                                 Spacer(modifier = Modifier.width(16.dp))
                                 Column(modifier = Modifier.weight(1f)) {
                                     Text(
-                                        text = "Auto Repeat Alarm",
+                                        text = "自动重复闹钟",
                                         style = MaterialTheme.typography.titleMedium,
                                         fontWeight = FontWeight.Bold
                                     )
                                     Text(
-                                        text = "Re-trigger alarm every 5 min if you don't use your phone within 1 min after dismissing",
+                                        text = "关闭闹钟后 1 分钟内不碰手机，就每 5 分钟再响一次",
                                         style = MaterialTheme.typography.bodySmall,
                                         color = MaterialTheme.colorScheme.onSurfaceVariant
                                     )
@@ -696,7 +696,7 @@ private fun AlarmSettingsSheetContent(
 
                         Spacer(modifier = Modifier.height(24.dp))
 
-                        PreferenceCategory(title = "Wake Mission")
+                        PreferenceCategory(title = "起床任务")
 
                         CardGroup(shape = topShape, containerColor = containerColor) {
                             Column {
@@ -726,12 +726,12 @@ private fun AlarmSettingsSheetContent(
                                     Spacer(modifier = Modifier.width(16.dp))
                                     Column(modifier = Modifier.weight(1f)) {
                                         Text(
-                                            text = "Use certain app for completion",
+                                            text = "用指定应用完成任务",
                                             style = MaterialTheme.typography.titleMedium,
                                             fontWeight = FontWeight.Bold
                                         )
                                         Text(
-                                            text = "Wake up by using selected apps",
+                                            text = "打开所选应用即算起床",
                                             style = MaterialTheme.typography.bodySmall,
                                             color = MaterialTheme.colorScheme.onSurfaceVariant
                                         )
@@ -785,12 +785,12 @@ private fun AlarmSettingsSheetContent(
                                                 Spacer(modifier = Modifier.width(16.dp))
                                                 Column(modifier = Modifier.weight(1f)) {
                                                     Text(
-                                                        text = "Select Apps",
+                                                        text = "选择应用",
                                                         style = MaterialTheme.typography.titleMedium,
                                                         fontWeight = FontWeight.Bold
                                                     )
                                                     Text(
-                                                        text = "Apps to open before alarm stops",
+                                                        text = "闹钟停止前需要打开的应用",
                                                         style = MaterialTheme.typography.bodySmall,
                                                         color = MaterialTheme.colorScheme.onSurfaceVariant
                                                     )
@@ -827,7 +827,7 @@ private fun AlarmSettingsSheetContent(
                                                 if (isEmpty) {
                                                     ZenithButton(
                                                         onClick = { showWakeUpAppPicker = true },
-                                                        text = "Choose Apps",
+                                                        text = "选择应用",
                                                         type = ZenithButtonType.Outlined,
                                                         size = ZenithButtonSize.Medium,
                                                         fillMaxWidth = true
@@ -863,7 +863,7 @@ private fun AlarmSettingsSheetContent(
                                                             Spacer(modifier = Modifier.width(16.dp))
                                                             Column(modifier = Modifier.weight(1f)) {
                                                                 Text(
-                                                                    text = "$selectedCount selected",
+                                                                    text = "已选 $selectedCount 个",
                                                                     style = MaterialTheme.typography.titleMedium,
                                                                     fontWeight = FontWeight.Bold
                                                                 )
@@ -873,7 +873,7 @@ private fun AlarmSettingsSheetContent(
                                                                             if (index > 0) append(", ")
                                                                             append(name)
                                                                         }
-                                                                        if (selectedCount > 2) append(" +${selectedCount - 2} Other Apps")
+                                                                        if (selectedCount > 2) append(" 及其他 ${selectedCount - 2} 个应用")
                                                                     },
                                                                     style = MaterialTheme.typography.bodySmall,
                                                                     color = MaterialTheme.colorScheme.onSurfaceVariant
@@ -882,7 +882,7 @@ private fun AlarmSettingsSheetContent(
                                                             Spacer(modifier = Modifier.width(8.dp))
                                                             Icon(
                                                                 Icons.Outlined.Edit,
-                                                                contentDescription = "Edit",
+                                                                contentDescription = "编辑",
                                                                 tint = MaterialTheme.colorScheme.primary,
                                                                 modifier = Modifier.size(20.dp)
                                                             )
@@ -897,7 +897,7 @@ private fun AlarmSettingsSheetContent(
                                             color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.5f)
                                         )
 
-                                        val durationOptions = listOf(30 to "30 sec", 60 to "1 min", 120 to "2 min", 180 to "3 min", 300 to "5 min")
+                                        val durationOptions = listOf(30 to "30 秒", 60 to "1 分钟", 120 to "2 分钟", 180 to "3 分钟", 300 to "5 分钟")
                                         Row(
                                             modifier = Modifier
                                                 .fillMaxWidth()
@@ -920,12 +920,12 @@ private fun AlarmSettingsSheetContent(
                                             Spacer(modifier = Modifier.width(16.dp))
                                             Column(modifier = Modifier.weight(1f)) {
                                                 Text(
-                                                    text = "Usage Duration",
+                                                    text = "使用时长",
                                                     style = MaterialTheme.typography.titleMedium,
                                                     fontWeight = FontWeight.Bold
                                                 )
                                                 Text(
-                                                    text = "Time needed on selected apps",
+                                                    text = "需要在所选应用上停留的时间",
                                                     style = MaterialTheme.typography.bodySmall,
                                                     color = MaterialTheme.colorScheme.onSurfaceVariant
                                                 )
@@ -951,13 +951,13 @@ private fun AlarmSettingsSheetContent(
                                             ) {
                                                 Column(modifier = Modifier.padding(12.dp)) {
                                                     Text(
-                                                        text = "Usage Access required",
+                                                        text = "需要「使用情况访问」权限",
                                                         style = MaterialTheme.typography.titleSmall,
                                                         fontWeight = FontWeight.Bold,
                                                         color = MaterialTheme.colorScheme.onErrorContainer
                                                     )
                                                     Text(
-                                                        text = "Without this permission Zenith can't verify app usage.",
+                                                        text = "没有这项权限，Zenith 无法核对应用使用情况。",
                                                         style = MaterialTheme.typography.bodySmall,
                                                         color = MaterialTheme.colorScheme.onErrorContainer
                                                     )
@@ -972,7 +972,7 @@ private fun AlarmSettingsSheetContent(
                                                                 )
                                                             } catch (_: Exception) { }
                                                         },
-                                                        text = "Grant Access",
+                                                        text = "去授权",
                                                         type = ZenithButtonType.Outlined,
                                                         size = ZenithButtonSize.Small,
                                                         fillMaxWidth = true
@@ -999,7 +999,7 @@ private fun AlarmSettingsSheetContent(
                                                     )
                                                     Spacer(modifier = Modifier.width(8.dp))
                                                     Text(
-                                                        text = "Select at least 1 app, or this is skipped on save.",
+                                                        text = "至少选 1 个应用，否则保存时会跳过这项。",
                                                         style = MaterialTheme.typography.bodySmall,
                                                         color = MaterialTheme.colorScheme.onErrorContainer
                                                     )
@@ -1037,19 +1037,19 @@ private fun AlarmSettingsSheetContent(
                                     Spacer(modifier = Modifier.width(16.dp))
                                     Column(modifier = Modifier.weight(1f)) {
                                         Text(
-                                            text = "Dismiss Missions",
+                                            text = "关闭任务",
                                             style = MaterialTheme.typography.titleMedium,
                                             fontWeight = FontWeight.Bold
                                         )
                                         Text(
-                                            text = "Finish a Pause Point task to dismiss the alarm",
+                                            text = "完成一个停顿点任务才能关闭闹钟",
                                             style = MaterialTheme.typography.bodySmall,
                                             color = MaterialTheme.colorScheme.onSurfaceVariant
                                         )
                                     }
                                     if (dismissTaskTypeNames.isNotEmpty()) {
                                         TextButton(onClick = { dismissTaskTypeNames = emptySet() }) {
-                                            Text("Clear")
+                                            Text("清除")
                                         }
                                     }
                                 }
@@ -1092,22 +1092,22 @@ private fun AlarmSettingsSheetContent(
 
                                 Text(
                                     text = if (dismissTaskTypeNames.isEmpty())
-                                        "No mission: the alarm dismisses directly, like before."
-                                    else "One random mission is picked each time the alarm fires. Missions reuse your global Pause Point setups (durations, QR codes, NFC tags).",
+                                        "不设任务：闹钟会像以前一样直接关闭。"
+                                    else "每次响铃随机抽一个任务。任务沿用你在停顿点里的全局设置（时长、二维码、NFC 标签）。",
                                     style = MaterialTheme.typography.bodySmall,
                                     color = MaterialTheme.colorScheme.onSurfaceVariant
                                 )
 
                                 if (PausePointTaskType.QR_SCAN.name in dismissTaskTypeNames && pausePointQrCodeCount == 0) {
                                     Text(
-                                        text = "No saved QR codes yet. Register one under Settings > Features > Pause Point, otherwise QR missions fall back to waiting.",
+                                        text = "还没有保存的二维码。请到「设置 > 功能 > 停顿点」登记一个，否则二维码任务会变成等待。",
                                         style = MaterialTheme.typography.bodySmall,
                                         color = MaterialTheme.colorScheme.error
                                     )
                                 }
                                 if (PausePointTaskType.NFC_SCAN.name in dismissTaskTypeNames && pausePointNfcTagCount == 0) {
                                     Text(
-                                        text = "No saved NFC tags yet. Register one under Settings > Features > Pause Point, otherwise NFC missions fall back to waiting.",
+                                        text = "还没有保存的 NFC 标签。请到「设置 > 功能 > 停顿点」登记一个，否则 NFC 任务会变成等待。",
                                         style = MaterialTheme.typography.bodySmall,
                                         color = MaterialTheme.colorScheme.error
                                     )
@@ -1145,7 +1145,7 @@ private fun AlarmSettingsSheetContent(
                                             )
                                         )
                                     },
-                                    text = "Test Alarm",
+                                    text = "测试闹钟",
                                     icon = Icons.Outlined.PlayArrow,
                                     type = ZenithButtonType.Outlined,
                                     size = ZenithButtonSize.Medium,
@@ -1156,7 +1156,7 @@ private fun AlarmSettingsSheetContent(
 
                         Spacer(modifier = Modifier.height(24.dp))
 
-                        PreferenceCategory(title = "Settings")
+                        PreferenceCategory(title = "设置")
 
                         CardGroup(shape = topShape, containerColor = containerColor) {
                             Column {
@@ -1183,12 +1183,12 @@ private fun AlarmSettingsSheetContent(
                                     Spacer(modifier = Modifier.width(16.dp))
                                     Column(modifier = Modifier.weight(1f)) {
                                         Text(
-                                            text = "Alarm Sound",
+                                            text = "闹钟铃声",
                                             style = MaterialTheme.typography.titleMedium,
                                             fontWeight = FontWeight.Bold
                                         )
                                         Text(
-                                            text = "Play sound when alarm rings",
+                                            text = "响铃时播放声音",
                                             style = MaterialTheme.typography.bodySmall,
                                             color = MaterialTheme.colorScheme.onSurfaceVariant
                                         )
@@ -1221,7 +1221,7 @@ private fun AlarmSettingsSheetContent(
                                                 .padding(16.dp)
                                         ) {
                                             Text(
-                                                text = "Sound Source",
+                                                text = "声音来源",
                                                 style = MaterialTheme.typography.titleSmall,
                                                 fontWeight = FontWeight.Bold,
                                                 color = MaterialTheme.colorScheme.primary
@@ -1238,19 +1238,19 @@ private fun AlarmSettingsSheetContent(
                                                 val isFile = alarmSoundUri != null && alarmSoundUri?.startsWith("content://media") == false
 
                                                 GroupedOptionButton(
-                                                    label = "Default",
+                                                    label = "默认",
                                                     selected = isDefault,
                                                     onClick = { alarmSoundUri = null },
                                                     isFirst = true,
                                                     isLast = false
                                                 )
                                                 GroupedOptionButton(
-                                                    label = "System",
+                                                    label = "系统",
                                                     selected = isSystem,
                                                     onClick = {
                                                         val intent = android.content.Intent(android.media.RingtoneManager.ACTION_RINGTONE_PICKER).apply {
                                                             putExtra(android.media.RingtoneManager.EXTRA_RINGTONE_TYPE, android.media.RingtoneManager.TYPE_ALARM)
-                                                            putExtra(android.media.RingtoneManager.EXTRA_RINGTONE_TITLE, "Select Alarm Sound")
+                                                            putExtra(android.media.RingtoneManager.EXTRA_RINGTONE_TITLE, "选择闹钟铃声")
                                                             putExtra(android.media.RingtoneManager.EXTRA_RINGTONE_EXISTING_URI, alarmSoundUri?.toUri())
                                                             putExtra(android.media.RingtoneManager.EXTRA_RINGTONE_SHOW_DEFAULT, true)
                                                             putExtra(android.media.RingtoneManager.EXTRA_RINGTONE_SHOW_SILENT, false)
@@ -1261,7 +1261,7 @@ private fun AlarmSettingsSheetContent(
                                                     isLast = false
                                                 )
                                                 GroupedOptionButton(
-                                                    label = "File",
+                                                    label = "文件",
                                                     selected = isFile,
                                                     onClick = { filePickerLauncher.launch(arrayOf("audio/*")) },
                                                     isFirst = false,
@@ -1272,7 +1272,7 @@ private fun AlarmSettingsSheetContent(
                                             if (alarmSoundUri != null) {
                                                 Spacer(modifier = Modifier.height(8.dp))
                                                 Text(
-                                                    text = "Custom sound selected",
+                                                    text = "已选择自定义声音",
                                                     style = MaterialTheme.typography.labelSmall,
                                                     color = MaterialTheme.colorScheme.primary
                                                 )
@@ -1281,7 +1281,7 @@ private fun AlarmSettingsSheetContent(
                                             Spacer(modifier = Modifier.height(12.dp))
 
                                             val previewIcon = if (isPlayingPreview) Icons.Outlined.StopCircle else Icons.Outlined.PlayCircle
-                                            val previewText = if (isPlayingPreview) "Stop Preview" else "Preview Sound"
+                                            val previewText = if (isPlayingPreview) "停止试听" else "试听"
                                             val previewColor = if (isPlayingPreview) MaterialTheme.colorScheme.error
                                                                else MaterialTheme.colorScheme.primary
 
@@ -1354,14 +1354,14 @@ private fun AlarmSettingsSheetContent(
 
                         CardGroup(shape = middleShape, containerColor = containerColor) {
                             val gradualVolumeOptions = listOf(
-                                "Off" to 0,
-                                "15 sec" to 15,
-                                "30 sec" to 30,
-                                "45 sec" to 45,
-                                "1 min" to 60,
-                                "2 min" to 120,
-                                "3 min" to 180,
-                                "5 min" to 300
+                                "关闭" to 0,
+                                "15 秒" to 15,
+                                "30 秒" to 30,
+                                "45 秒" to 45,
+                                "1 分钟" to 60,
+                                "2 分钟" to 120,
+                                "3 分钟" to 180,
+                                "5 分钟" to 300
                             )
                             Row(
                                 modifier = Modifier
@@ -1385,12 +1385,12 @@ private fun AlarmSettingsSheetContent(
                                 Spacer(modifier = Modifier.width(16.dp))
                                 Column(modifier = Modifier.weight(1f)) {
                                     Text(
-                                        text = "Gradual Volume",
+                                        text = "音量渐强",
                                         style = MaterialTheme.typography.titleMedium,
                                         fontWeight = FontWeight.Bold
                                     )
                                     Text(
-                                        text = "Volume increases slowly from 0 to full",
+                                        text = "音量从 0 慢慢升到最大",
                                         style = MaterialTheme.typography.bodySmall,
                                         color = MaterialTheme.colorScheme.onSurfaceVariant
                                     )
@@ -1432,12 +1432,12 @@ private fun AlarmSettingsSheetContent(
                                 Spacer(modifier = Modifier.width(16.dp))
                                 Column(modifier = Modifier.weight(1f)) {
                                     Text(
-                                        text = "Alarm Volume",
+                                        text = "闹钟音量",
                                         style = MaterialTheme.typography.titleMedium,
                                         fontWeight = FontWeight.Bold
                                     )
                                     Text(
-                                        text = "Set the volume level for the alarm",
+                                        text = "设置闹钟的响铃音量",
                                         style = MaterialTheme.typography.bodySmall,
                                         color = MaterialTheme.colorScheme.onSurfaceVariant
                                     )
@@ -1513,12 +1513,12 @@ private fun AlarmSettingsSheetContent(
                                     Spacer(modifier = Modifier.width(16.dp))
                                     Column(modifier = Modifier.weight(1f)) {
                                         Text(
-                                            text = "Text-to-Speech",
+                                            text = "语音播报",
                                             style = MaterialTheme.typography.titleMedium,
                                             fontWeight = FontWeight.Bold
                                         )
                                         Text(
-                                            text = "Announce alarm time when ringing",
+                                            text = "响铃时播报闹钟时间",
                                             style = MaterialTheme.typography.bodySmall,
                                             color = MaterialTheme.colorScheme.onSurfaceVariant
                                         )
@@ -1569,7 +1569,7 @@ private fun AlarmSettingsSheetContent(
                                                 Spacer(modifier = Modifier.width(16.dp))
                                                 Column(modifier = Modifier.weight(1f)) {
                                                     Text(
-                                                        text = "TTS Engine",
+                                                        text = "语音引擎",
                                                         style = MaterialTheme.typography.titleMedium,
                                                         fontWeight = FontWeight.Bold
                                                     )
@@ -1584,7 +1584,7 @@ private fun AlarmSettingsSheetContent(
                                                 Spacer(modifier = Modifier.height(12.dp))
                                                 Text(
                                                     modifier = Modifier.padding(horizontal = 16.dp),
-                                                    text = "Zenith uses your device's built-in Text-to-Speech engine. If a language is missing, consider installing Google Speech Services from the Play Store.",
+                                                    text = "Zenith 使用的是设备内置的语音合成引擎。若缺少某种语言，可从应用商店安装 Google 语音服务。",
                                                     style = MaterialTheme.typography.bodySmall,
                                                     color = MaterialTheme.colorScheme.onSurfaceVariant
                                                 )
@@ -1611,7 +1611,7 @@ private fun AlarmSettingsSheetContent(
                                                         )
                                                         Spacer(modifier = Modifier.width(8.dp))
                                                         Text(
-                                                            text = "Open TTS Settings",
+                                                            text = "打开语音设置",
                                                             style = MaterialTheme.typography.labelLarge,
                                                             fontWeight = FontWeight.Bold,
                                                             color = MaterialTheme.colorScheme.primary
@@ -1654,12 +1654,12 @@ private fun AlarmSettingsSheetContent(
                                                 Spacer(modifier = Modifier.width(16.dp))
                                                 Column(modifier = Modifier.weight(1f)) {
                                                     Text(
-                                                        text = "Voice Language",
+                                                        text = "播报语言",
                                                         style = MaterialTheme.typography.titleMedium,
                                                         fontWeight = FontWeight.Bold
                                                     )
                                                     Text(
-                                                        text = "Language for spoken alarm alerts",
+                                                        text = "闹钟语音提醒所用语言",
                                                         style = MaterialTheme.typography.bodySmall,
                                                         color = MaterialTheme.colorScheme.onSurfaceVariant
                                                     )
@@ -1688,20 +1688,20 @@ private fun AlarmSettingsSheetContent(
                                             modifier = Modifier.fillMaxWidth()
                                         ) {
                                             val ttsTalkAfterOptions = listOf(
-                                                "Immediately" to 0,
-                                                "3 sec" to 3,
-                                                "5 sec" to 5,
-                                                "10 sec" to 10,
-                                                "15 sec" to 15,
-                                                "30 sec" to 30
+                                                "立即" to 0,
+                                                "3 秒" to 3,
+                                                "5 秒" to 5,
+                                                "10 秒" to 10,
+                                                "15 秒" to 15,
+                                                "30 秒" to 30
                                             )
                                             val ttsRepeatOptions = listOf(
-                                                "Once" to 1,
-                                                "2 times" to 2,
-                                                "3 times" to 3,
-                                                "5 times" to 5,
-                                                "10 times" to 10,
-                                                "Unlimited" to 0
+                                                "1 次" to 1,
+                                                "2 次" to 2,
+                                                "3 次" to 3,
+                                                "5 次" to 5,
+                                                "10 次" to 10,
+                                                "不限" to 0
                                             )
 
                                             Row(
@@ -1726,12 +1726,12 @@ private fun AlarmSettingsSheetContent(
                                                 Spacer(modifier = Modifier.width(16.dp))
                                                 Column(modifier = Modifier.weight(1f)) {
                                                     Text(
-                                                        text = "Talk After",
+                                                        text = "延迟播报",
                                                         style = MaterialTheme.typography.titleMedium,
                                                         fontWeight = FontWeight.Bold
                                                     )
                                                     Text(
-                                                        text = "Delay before TTS starts after alarm",
+                                                        text = "闹钟响后延迟多久开始播报",
                                                         style = MaterialTheme.typography.bodySmall,
                                                         color = MaterialTheme.colorScheme.onSurfaceVariant
                                                     )
@@ -1771,12 +1771,12 @@ private fun AlarmSettingsSheetContent(
                                                 Spacer(modifier = Modifier.width(16.dp))
                                                 Column(modifier = Modifier.weight(1f)) {
                                                     Text(
-                                                        text = "Repeat",
+                                                        text = "重复次数",
                                                         style = MaterialTheme.typography.titleMedium,
                                                         fontWeight = FontWeight.Bold
                                                     )
                                                     Text(
-                                                        text = "How many times TTS repeats",
+                                                        text = "语音播报重复的次数",
                                                         style = MaterialTheme.typography.bodySmall,
                                                         color = MaterialTheme.colorScheme.onSurfaceVariant
                                                     )
@@ -1795,11 +1795,11 @@ private fun AlarmSettingsSheetContent(
                                             )
 
                                             val ttsIntervalOptions = listOf(
-                                                "3 sec" to 3,
-                                                "5 sec" to 5,
-                                                "8 sec" to 8,
-                                                "10 sec" to 10,
-                                                "15 sec" to 15
+                                                "3 秒" to 3,
+                                                "5 秒" to 5,
+                                                "8 秒" to 8,
+                                                "10 秒" to 10,
+                                                "15 秒" to 15
                                             )
 
                                             Row(
@@ -1824,12 +1824,12 @@ private fun AlarmSettingsSheetContent(
                                                 Spacer(modifier = Modifier.width(16.dp))
                                                 Column(modifier = Modifier.weight(1f)) {
                                                     Text(
-                                                        text = "TTS Interval",
+                                                        text = "播报间隔",
                                                         style = MaterialTheme.typography.titleMedium,
                                                         fontWeight = FontWeight.Bold
                                                     )
                                                     Text(
-                                                        text = "Pause between TTS repeats",
+                                                        text = "两次播报之间的间隔",
                                                         style = MaterialTheme.typography.bodySmall,
                                                         color = MaterialTheme.colorScheme.onSurfaceVariant
                                                     )
@@ -1871,12 +1871,12 @@ private fun AlarmSettingsSheetContent(
                                                     Spacer(modifier = Modifier.width(16.dp))
                                                     Column(modifier = Modifier.weight(1f)) {
                                                         Text(
-                                                            text = "Custom Phrase",
+                                                            text = "自定义播报语",
                                                             style = MaterialTheme.typography.titleMedium,
                                                             fontWeight = FontWeight.Bold
                                                         )
                                                         Text(
-                                                            text = "Default: \"Wake up, it's {time}\". Use {time} to include current time.",
+                                                            text = "默认：「起床啦，现在 {time}」。用 {time} 插入当前时间。",
                                                             style = MaterialTheme.typography.bodySmall,
                                                             color = MaterialTheme.colorScheme.onSurfaceVariant
                                                         )
@@ -1890,7 +1890,7 @@ private fun AlarmSettingsSheetContent(
                                                         .padding(horizontal = 16.dp)
                                                         .padding(bottom = 16.dp),
                                                     singleLine = true,
-                                                    placeholder = { Text("Wake up, it's {time}") },
+                                                    placeholder = { Text("起床啦，现在 {time}") },
                                                     shape = RoundedCornerShape(16.dp)
                                                 )
                                             }
@@ -1904,8 +1904,8 @@ private fun AlarmSettingsSheetContent(
 
                         CardGroup(shape = middleShape, containerColor = containerColor) {
                             SettingsToggle(
-                                title = "Vibrate",
-                                description = "Vibrate device when alarm rings",
+                                title = "振动",
+                                description = "响铃时振动设备",
                                 checked = vibrateEnabled,
                                 onCheckedChange = { vibrateEnabled = it },
                                 icon = Icons.Outlined.NotificationsActive,
@@ -1917,8 +1917,8 @@ private fun AlarmSettingsSheetContent(
 
                         CardGroup(shape = bottomShape, containerColor = containerColor) {
                             SettingsToggle(
-                                title = "Prevent Volume Drop",
-                                description = "Keep alarm volume from being lowered by the system",
+                                title = "防止音量降低",
+                                description = "避免系统把闹钟音量调低",
                                 checked = preventVolumeDrop,
                                 onCheckedChange = { preventVolumeDrop = it },
                                 icon = Icons.AutoMirrored.Outlined.VolumeUp,
@@ -1976,7 +1976,7 @@ private fun AlarmSettingsSheetContent(
                         }
                     },
                     modifier = Modifier.fillMaxWidth(),
-                    text = "Save Settings",
+                    text = "保存设置",
                     isLoading = isSaving
                 )
             }

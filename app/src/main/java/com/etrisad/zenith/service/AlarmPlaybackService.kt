@@ -121,9 +121,9 @@ class AlarmPlaybackService : Service() {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
             if (manager.getNotificationChannel(channelId) == null) {
                 val channel = NotificationChannel(
-                    channelId, "Alarm Playback", NotificationManager.IMPORTANCE_LOW
+                    channelId, "闹钟播放", NotificationManager.IMPORTANCE_LOW
                 ).apply {
-                    description = "Keeps alarm sound running in the background"
+                    description = "在后台保持闹钟响铃"
                     setSound(null, null)
                 }
                 manager.createNotificationChannel(channel)
@@ -142,8 +142,8 @@ class AlarmPlaybackService : Service() {
         )
 
         return NotificationCompat.Builder(this, channelId)
-            .setContentTitle("Alarm playing")
-            .setContentText("It's $alarmTime")
+            .setContentTitle("闹钟响铃中")
+            .setContentText("到 $alarmTime 了")
             .setSmallIcon(R.drawable.ic_flag)
             .setOngoing(true)
             .setPriority(NotificationCompat.PRIORITY_LOW)

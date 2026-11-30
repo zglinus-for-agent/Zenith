@@ -83,9 +83,9 @@ class AlarmWatchdogWorker(
                 val existing = manager.getNotificationChannel(channelId)
                 if (existing == null) {
                     val channel = NotificationChannel(
-                        channelId, "Alarm", NotificationManager.IMPORTANCE_HIGH
+                        channelId, "闹钟", NotificationManager.IMPORTANCE_HIGH
                     ).apply {
-                        description = "Alarm alerts"
+                        description = "闹钟提醒"
                         setBypassDnd(true)
                         lockscreenVisibility = android.app.Notification.VISIBILITY_PUBLIC
                     }
@@ -112,8 +112,8 @@ class AlarmWatchdogWorker(
             )
 
             val builder = NotificationCompat.Builder(applicationContext, channelId)
-                .setContentTitle("Missed Alarm")
-                .setContentText("It's $alarmTime!")
+                .setContentTitle("闹钟漏响")
+                .setContentText("$alarmTime 了！")
                 .setSmallIcon(R.drawable.ic_flag)
                 .setPriority(NotificationCompat.PRIORITY_HIGH)
                 .setCategory(NotificationCompat.CATEGORY_ALARM)

@@ -16,17 +16,17 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import kotlin.random.Random
 
 enum class PausePointTaskType(val displayName: String, val description: String, val icon: ImageVector) {
-    WAITING("Waiting", "Wait for a set duration before continuing", Icons.Outlined.AccessTime),
-    BREATHING("Breathing", "Follow a breathing exercise", Icons.Outlined.Nature),
-    WALK("Walk", "Walk a certain number of steps", Icons.AutoMirrored.Outlined.DirectionsWalk),
-    QR_SCAN("QR Scan", "Scan a QR code", Icons.Outlined.QrCodeScanner),
-    NFC_SCAN("NFC Scan", "Scan a registered NFC tag", Icons.Outlined.Nfc),
-    NUMBER_SLIDE("Number Slide", "Slide the tiles to solve the puzzle", Icons.Outlined.GridView),
-    SWITCH("Switch Puzzle", "Match the switch sequence", Icons.Outlined.ToggleOn),
-    COUNTING("Counting", "Complete a counting exercise", Icons.Outlined.FitnessCenter),
-    TYPING("Typing", "Type a specific text correctly", Icons.Outlined.Keyboard),
-    MATH("Math", "Solve a quick math problem", Icons.Outlined.Calculate),
-    CHOOSE_APP("Choose App", "Open a suggested goal app", Icons.Outlined.TouchApp)
+    WAITING("等待", "按设定时长等待后才能继续", Icons.Outlined.AccessTime),
+    BREATHING("呼吸", "跟着做一次呼吸练习", Icons.Outlined.Nature),
+    WALK("走动", "走够一定步数", Icons.AutoMirrored.Outlined.DirectionsWalk),
+    QR_SCAN("扫码", "扫描二维码", Icons.Outlined.QrCodeScanner),
+    NFC_SCAN("NFC 扫描", "扫描已登记的 NFC 标签", Icons.Outlined.Nfc),
+    NUMBER_SLIDE("滑块拼图", "滑动方块还原拼图", Icons.Outlined.GridView),
+    SWITCH("开关谜题", "按顺序拨对开关", Icons.Outlined.ToggleOn),
+    COUNTING("计数", "完成一次计数练习", Icons.Outlined.FitnessCenter),
+    TYPING("打字", "准确打出指定文字", Icons.Outlined.Keyboard),
+    MATH("算术", "解一道简单的算术题", Icons.Outlined.Calculate),
+    CHOOSE_APP("选应用", "打开建议的目标应用", Icons.Outlined.TouchApp)
 }
 
 sealed class PausePointTask {
@@ -37,21 +37,21 @@ sealed class PausePointTask {
         val durationSeconds: Int = 15
     ) : PausePointTask() {
         override val type get() = PausePointTaskType.WAITING
-        override val instruction get() = "Wait for $durationSeconds seconds before proceeding"
+        override val instruction get() = "等待 $durationSeconds 秒后继续"
     }
 
     data class Breathing(
         val rounds: Int = 3
     ) : PausePointTask() {
         override val type get() = PausePointTaskType.BREATHING
-        override val instruction get() = "Take $rounds deep breaths"
+        override val instruction get() = "深呼吸 $rounds 次"
     }
 
     data class Walk(
         val steps: Int = 10
     ) : PausePointTask() {
         override val type get() = PausePointTaskType.WALK
-        override val instruction get() = "Take $steps steps away and back"
+        override val instruction get() = "走开 $steps 步再回来"
     }
 
     data class QrScan(
@@ -61,8 +61,8 @@ sealed class PausePointTask {
     ) : PausePointTask() {
         override val type get() = PausePointTaskType.QR_SCAN
         override val instruction get() =
-            if (validCodes.isNotEmpty()) "Scan a QR code that matches one of your saved codes"
-            else "Scan the QR code to proceed"
+            if (validCodes.isNotEmpty()) "扫描你保存的任一二维码"
+            else "扫描二维码以继续"
     }
 
     data class NfcScan(
@@ -71,15 +71,15 @@ sealed class PausePointTask {
     ) : PausePointTask() {
         override val type get() = PausePointTaskType.NFC_SCAN
         override val instruction get() =
-            if (validTagIds.isNotEmpty()) "Tap one of your registered NFC tags to proceed"
-            else "Tap an NFC tag to proceed"
+            if (validTagIds.isNotEmpty()) "贴近你登记的任一 NFC 标签以继续"
+            else "贴近 NFC 标签以继续"
     }
 
     data class NumberSlide(
         val size: Int = 3
     ) : PausePointTask() {
         override val type get() = PausePointTaskType.NUMBER_SLIDE
-        override val instruction get() = "Slide the tiles to solve the puzzle"
+        override val instruction get() = "滑动方块还原拼图"
     }
 
     data class Switch(
@@ -87,7 +87,7 @@ sealed class PausePointTask {
         val timeoutSeconds: Int? = null
     ) : PausePointTask() {
         override val type get() = PausePointTaskType.SWITCH
-        override val instruction get() = "Match the switch sequence to continue"
+        override val instruction get() = "按顺序拨对开关以继续"
     }
 
     data class Math(
@@ -95,7 +95,7 @@ sealed class PausePointTask {
         val operator: MathOperator = MathOperator.ADD
     ) : PausePointTask() {
         override val type get() = PausePointTaskType.MATH
-        override val instruction get() = "Solve the math problem to continue"
+        override val instruction get() = "解出这道算术题以继续"
     }
 
     data class Counting(
@@ -103,34 +103,34 @@ sealed class PausePointTask {
         val label: String = ""
     ) : PausePointTask() {
         override val type get() = PausePointTaskType.COUNTING
-        override val instruction get() = if (label.isNotEmpty()) "Do $targetNumber $label" else "Count to $targetNumber"
+        override val instruction get() = if (label.isNotEmpty()) "做 $targetNumber 次$label" else "数到 $targetNumber"
     }
 
     data class Typing(
         val sentence: String = sentencePool.random()
     ) : PausePointTask() {
         override val type get() = PausePointTaskType.TYPING
-        override val instruction get() = "Type the following sentence correctly"
+        override val instruction get() = "准确打出下面这句话"
     }
 
     data class ChooseApp(
         val suggestedPackage: String = "",
-        val suggestedAppName: String = "a productive app"
+        val suggestedAppName: String = "一个高效应用"
     ) : PausePointTask() {
         override val type get() = PausePointTaskType.CHOOSE_APP
-        override val instruction get() = "Open $suggestedAppName instead"
+        override val instruction get() = "改为打开 $suggestedAppName"
     }
 
     companion object {
         val sentencePool = listOf(
-            "Stay focused and mindful.",
-            "Small steps lead to big changes.",
-            "Every moment is a fresh beginning.",
-            "Progress not perfection.",
-            "Be present in this moment.",
-            "You are capable of amazing things.",
-            "Focus on what matters most.",
-            "One task at a time."
+            "保持专注与正念。",
+            "小步也能带来大改变。",
+            "每一刻都是新的开始。",
+            "进步比完美重要。",
+            "专注于当下这一刻。",
+            "你能做成了不起的事。",
+            "专注于最重要的事。",
+            "一次只做一件事。"
         )
     }
 }
@@ -362,7 +362,7 @@ object PausePointEngine {
                     val randomGoal = goalPackageNames.random()
                     PausePointTask.ChooseApp(
                         suggestedPackage = randomGoal,
-                        suggestedAppName = goalAppNames[randomGoal] ?: "a productive app"
+                        suggestedAppName = goalAppNames[randomGoal] ?: "一个高效应用"
                     )
                 } else {
                     PausePointTask.Waiting()

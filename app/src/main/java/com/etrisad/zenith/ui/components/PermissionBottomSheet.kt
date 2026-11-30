@@ -270,12 +270,12 @@ fun PermissionBottomSheet(
             )
             Spacer(modifier = Modifier.height(16.dp))
             Text(
-                text = "Permissions Required",
+                text = "需要这些权限",
                 style = MaterialTheme.typography.headlineSmall,
                 fontWeight = FontWeight.Bold
             )
             Text(
-                text = "Zenith needs these permissions to function properly and help you stay focused.",
+                text = "Zenith 需要这些权限才能正常工作，帮你保持专注。",
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 textAlign = TextAlign.Center,
@@ -291,15 +291,15 @@ fun PermissionBottomSheet(
                 )
                 Spacer(modifier = Modifier.width(6.dp))
                 Text(
-                    text = "Privacy & Data Guarantees",
+                    text = "隐私与数据保障",
                     style = MaterialTheme.typography.labelLarge
                 )
             }
             Spacer(modifier = Modifier.height(16.dp))
 
             PermissionItemRow(
-                title = "Notifications",
-                description = "For Goal Reminders and status",
+                title = "通知",
+                description = "用于目标提醒和状态显示",
                 isGranted = hasNotifications,
                 onClick = {
                     if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
@@ -319,8 +319,8 @@ fun PermissionBottomSheet(
             Spacer(modifier = Modifier.height(4.dp))
 
             PermissionItemRow(
-                title = "Usage Stats",
-                description = "To track app usage time",
+                title = "使用情况访问",
+                description = "用于统计应用使用时间",
                 isGranted = hasUsageStats,
                 onClick = {
                     val intent = Intent(Settings.ACTION_USAGE_ACCESS_SETTINGS).apply {
@@ -335,8 +335,8 @@ fun PermissionBottomSheet(
             Spacer(modifier = Modifier.height(4.dp))
 
             PermissionItemRow(
-                title = "Notification Policy",
-                description = "Required for Bedtime DND",
+                title = "通知策略",
+                description = "睡眠模式免打扰所需",
                 isGranted = hasNotificationPolicy,
                 onClick = {
                     val intent = Intent(Settings.ACTION_NOTIFICATION_POLICY_ACCESS_SETTINGS).apply {
@@ -351,8 +351,8 @@ fun PermissionBottomSheet(
             Spacer(modifier = Modifier.height(4.dp))
 
             PermissionItemRow(
-                title = "System Overlay",
-                description = if (isAndroidGo(context)) "Required to show shields. May require ADB on some Go devices." else "To show the shield over apps",
+                title = "系统悬浮窗",
+                description = if (isAndroidGo(context)) "用于显示屏蔽。部分 Go 设备可能需要 ADB。" else "用于在应用上层显示屏蔽",
                 isGranted = hasOverlay,
                 onClick = {
                     val intent = Intent(Settings.ACTION_MANAGE_OVERLAY_PERMISSION).apply {
@@ -368,8 +368,8 @@ fun PermissionBottomSheet(
             if (preferences.accessibilityRequired) {
                 Spacer(modifier = Modifier.height(4.dp))
                 PermissionItemRow(
-                    title = "Accessibility Service",
-                    description = "To detect app launches instantly",
+                    title = "无障碍服务",
+                    description = "用于即时检测应用启动",
                     isGranted = hasAccessibility,
                     onClick = {
                         if (!preferences.bankingWarningDismissed) {
@@ -387,7 +387,7 @@ fun PermissionBottomSheet(
             Spacer(modifier = Modifier.height(16.dp))
 
             CollapsibleSection(
-                title = "Optional Service",
+                title = "可选服务",
                 icon = Icons.Outlined.AccessibilityNew,
                 expanded = optionalExpanded,
                 onToggle = { optionalExpanded = !optionalExpanded },
@@ -396,8 +396,8 @@ fun PermissionBottomSheet(
                 Column {
                     if (!preferences.accessibilityRequired) {
                         PermissionItemRow(
-                            title = "Accessibility Service",
-                            description = "To detect app launches instantly",
+                            title = "无障碍服务",
+                            description = "用于即时检测应用启动",
                             isGranted = hasAccessibility,
                             onClick = {
                                 if (!preferences.bankingWarningDismissed) {
@@ -414,8 +414,8 @@ fun PermissionBottomSheet(
                         Spacer(modifier = Modifier.height(4.dp))
                     }
                     PermissionItemRow(
-                        title = "Intercept Service",
-                        description = "Optional: pause notifications during focus or schedules",
+                        title = "拦截服务",
+                        description = "可选：在专注或计划期间暂停通知",
                         isGranted = hasNotificationListener,
                         onClick = {
                             if (!preferences.interceptWarningDismissed) {
@@ -434,8 +434,8 @@ fun PermissionBottomSheet(
                     )
                     Spacer(modifier = Modifier.height(4.dp))
                     PermissionItemRow(
-                        title = "Calendar Access",
-                        description = "Show current calendar event during app delay",
+                        title = "日历访问",
+                        description = "应用延迟开启时显示当前日程",
                         isGranted = hasCalendar,
                         onClick = { openCalendarPermission() },
                         icon = Icons.Outlined.CalendarMonth,
@@ -444,11 +444,11 @@ fun PermissionBottomSheet(
                     )
                     Spacer(modifier = Modifier.height(4.dp))
                     PermissionItemRow(
-                        title = "Camera",
+                        title = "相机",
                         description = if (cameraPermanentlyDenied)
-                            "Denied. Open Settings to enable for QR scan tasks"
+                            "已拒绝。请到设置中开启，用于扫码任务"
                         else
-                            "Only needed for QR scan tasks",
+                            "仅扫码任务需要",
                         isGranted = hasCamera,
                         onClick = { openCameraPermission() },
                         icon = Icons.Outlined.QrCodeScanner,
@@ -459,9 +459,9 @@ fun PermissionBottomSheet(
                     PermissionItemRow(
                         title = "NFC",
                         description = when {
-                            !hasNfcSupport -> "Not supported on this device"
-                            hasNfcEnabled -> "Ready for NFC tag scan tasks"
-                            else -> "Turn on NFC for tag scan tasks"
+                            !hasNfcSupport -> "此设备不支持"
+                            hasNfcEnabled -> "已可用于 NFC 标签扫描任务"
+                            else -> "开启 NFC 以扫描标签任务"
                         },
                         isGranted = !hasNfcSupport || hasNfcEnabled,
                         onClick = { if (hasNfcSupport) openNfcSettings(context) },
@@ -474,7 +474,7 @@ fun PermissionBottomSheet(
             Spacer(modifier = Modifier.height(16.dp))
 
             CollapsibleSection(
-                title = "App Stability",
+                title = "应用稳定性",
                 icon = Icons.Outlined.AutoGraph,
                 expanded = stabilityExpanded,
                 onToggle = { stabilityExpanded = !stabilityExpanded },
@@ -482,8 +482,8 @@ fun PermissionBottomSheet(
             ) {
                 Column {
                     PermissionItemRow(
-                        title = "Battery Optimization",
-                        description = "Prevent system from killing Zenith",
+                        title = "电池优化",
+                        description = "防止系统杀掉 Zenith",
                         isGranted = !isBatteryOptimized,
                         icon = Icons.Outlined.BatteryStd,
                         onClick = {
@@ -505,8 +505,8 @@ fun PermissionBottomSheet(
                     )
                     Spacer(modifier = Modifier.height(4.dp))
                     PermissionItemRow(
-                        title = "Exact Alarms",
-                        description = "Required for precise reset tasks",
+                        title = "精确闹钟",
+                        description = "精确重置任务所需",
                         isGranted = canExactAlarm,
                         icon = Icons.Outlined.Alarm,
                         onClick = {
@@ -555,7 +555,7 @@ fun PermissionBottomSheet(
             ) {
                 if (!allGranted) {
                     Text(
-                        text = "$missingRequiredCount required permission${if (missingRequiredCount == 1) "" else "s"} still missing.",
+                        text = "还缺 $missingRequiredCount 项必需权限${if (missingRequiredCount == 1) "" else ""}。",
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                         textAlign = TextAlign.Center,
@@ -576,7 +576,7 @@ fun PermissionBottomSheet(
                         }
                     },
                     modifier = Modifier.fillMaxWidth(),
-                    text = if (allGranted) "Everything is Ready!" else "Close for now",
+                    text = if (allGranted) "全部就绪！" else "暂不开启",
                     type = if (allGranted) ZenithButtonType.Filled else ZenithButtonType.Outlined,
                     fillMaxWidth = true
                 )
@@ -807,7 +807,7 @@ private fun PermissionItemRow(
                 if (isGranted) {
                     Icon(
                         Icons.Outlined.CheckCircle,
-                        "Granted",
+                        "已授予",
                         tint = MaterialTheme.colorScheme.primary,
                         modifier = Modifier.size(24.dp)
                     )
@@ -819,7 +819,7 @@ private fun PermissionItemRow(
                         ) {
                             Icon(
                                 Icons.Outlined.Info,
-                                contentDescription = "Info",
+                                contentDescription = "说明",
                                 tint = MaterialTheme.colorScheme.onSurfaceVariant,
                                 modifier = Modifier.size(18.dp)
                             )
@@ -831,7 +831,7 @@ private fun PermissionItemRow(
                         shape = CircleShape
                     ) {
                         Text(
-                            text = "Grant",
+                            text = "授予",
                             modifier = Modifier.padding(horizontal = 12.dp, vertical = 6.dp),
                             color = MaterialTheme.colorScheme.onPrimary,
                             fontWeight = FontWeight.Bold,

@@ -85,13 +85,13 @@ class GitHubUpdateManager(private val context: Context) {
                         UpdateResult.NoUpdate
                     }
                 } else {
-                    UpdateResult.Error("Empty response body")
+                    UpdateResult.Error("响应内容为空")
                 }
             } else {
-                UpdateResult.Error("API Error: ${response.code()}")
+                UpdateResult.Error("接口错误：${response.code()}")
             }
         } catch (e: Exception) {
-            UpdateResult.Error(e.message ?: "Network error")
+            UpdateResult.Error(e.message ?: "网络错误")
         }
     }
 

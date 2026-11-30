@@ -102,10 +102,10 @@ fun SettingsScreen(
                         showUpdateSheet = true
                     }
                     is GitHubUpdateManager.UpdateResult.NoUpdate -> {
-                        Toast.makeText(context, "Zenith is up to date!", Toast.LENGTH_SHORT).show()
+                        Toast.makeText(context, "Zenith 已是最新版本！", Toast.LENGTH_SHORT).show()
                     }
                     is GitHubUpdateManager.UpdateResult.Error -> {
-                        Toast.makeText(context, "Update check failed: ${result.message}", Toast.LENGTH_SHORT).show()
+                        Toast.makeText(context, "检查更新失败：${result.message}", Toast.LENGTH_SHORT).show()
                     }
                 }
                 checkingForUpdate = false
@@ -120,7 +120,7 @@ fun SettingsScreen(
                 allReleases = releases
                 showChangelogSheet = true
             } else {
-                Toast.makeText(context, "Failed to fetch changelog", Toast.LENGTH_SHORT).show()
+                Toast.makeText(context, "获取更新日志失败", Toast.LENGTH_SHORT).show()
             }
         }
     }
@@ -217,11 +217,11 @@ fun SettingsScreen(
 
             item {
                 Spacer(modifier = Modifier.height(16.dp))
-                PreferenceCategory(title = "Categories")
+                PreferenceCategory(title = "分类")
 
                 SettingsActionItem(
-                    title = "Features",
-                    summary = "Mindful Gateway, Session Overlay, Early Kick, and more",
+                    title = "功能",
+                    summary = "正念入口、会话悬浮窗、提前提醒等",
                     onClick = { navController.navigate(Screen.SettingsCategory.createRoute("Features")) },
                     icon = Icons.Outlined.AutoFixHigh,
                     shape = RoundedCornerShape(topStart = 24.dp, topEnd = 24.dp, bottomStart = 8.dp, bottomEnd = 8.dp)
@@ -229,8 +229,8 @@ fun SettingsScreen(
                 
                 Spacer(modifier = Modifier.height(4.dp))
                 SettingsActionItem(
-                    title = "Appearance",
-                    summary = "Theme, Fonts, Dynamic Colors, and Layout",
+                    title = "外观",
+                    summary = "主题、字体、动态配色与布局",
                     onClick = { navController.navigate(Screen.SettingsCategory.createRoute("Appearance")) },
                     icon = Icons.Outlined.Palette,
                     shape = RoundedCornerShape(8.dp)
@@ -239,8 +239,8 @@ fun SettingsScreen(
                 Spacer(modifier = Modifier.height(4.dp))
                 val perfPreset = preferences.buildPerformanceConfig().detectPreset()
                 SettingsActionItem(
-                    title = "Performance",
-                    summary = "Responsiveness & battery balance",
+                    title = "性能",
+                    summary = "流畅度与续航平衡",
                     onClick = { navController.navigate(Screen.SettingsCategory.createRoute("Performance")) },
                     icon = Icons.Outlined.Timer,
                     shape = RoundedCornerShape(8.dp),
@@ -262,8 +262,8 @@ fun SettingsScreen(
 
                 Spacer(modifier = Modifier.height(4.dp))
                 SettingsActionItem(
-                    title = "Privacy & Data",
-                    summary = "Private & hidden apps, accessibility mode, notification privacy",
+                    title = "隐私与数据",
+                    summary = "私密与隐藏应用、无障碍模式、通知隐私",
                     onClick = { navController.navigate(Screen.SettingsCategory.createRoute("Privacy")) },
                     icon = Icons.Outlined.Security,
                     shape = RoundedCornerShape(8.dp)
@@ -271,8 +271,8 @@ fun SettingsScreen(
 
                 Spacer(modifier = Modifier.height(4.dp))
                 SettingsActionItem(
-                    title = "Data Management",
-                    summary = "Backup, Restore, and Usage Sync",
+                    title = "数据管理",
+                    summary = "备份、恢复与使用情况同步",
                     onClick = { navController.navigate(Screen.SettingsCategory.createRoute("Data Management")) },
                     icon = Icons.Outlined.Storage,
                     shape = RoundedCornerShape(
@@ -285,8 +285,8 @@ fun SettingsScreen(
                 if (preferences.developerModeEnabled) {
                     Spacer(modifier = Modifier.height(4.dp))
                     SettingsActionItem(
-                        title = "Developer",
-                        summary = "Database Editor, Logs, Testing, and more",
+                        title = "开发者",
+                        summary = "数据库编辑、日志、测试等",
                         onClick = { navController.navigate(Screen.SettingsCategory.createRoute("developer")) },
                         icon = Icons.Outlined.Build,
                         shape = RoundedCornerShape(topStart = 8.dp, topEnd = 8.dp, bottomStart = 24.dp, bottomEnd = 24.dp)
@@ -326,8 +326,8 @@ fun SettingsScreen(
             releases = majorReleases,
             useExpressiveColors = preferences.expressiveColors,
             isDark = isDark,
-            title = "Gleam Changelog",
-            subtitle = "Updates & Improvements in v1.6",
+            title = "Gleam 更新日志",
+            subtitle = "v1.6 的更新与改进",
             onDismiss = { showMajorChangelogSheet = false }
         )
     }
@@ -361,8 +361,8 @@ fun SettingsScreen(
             releases = allReleases,
             useExpressiveColors = preferences.expressiveColors,
             isDark = isDark,
-            title = "Changelog History",
-            subtitle = "All release versions and updates",
+            title = "更新日志历史",
+            subtitle = "全部版本与更新",
             onDismiss = { showChangelogSheet = false }
         )
     }
@@ -371,9 +371,9 @@ fun SettingsScreen(
         val isBlacklist = preferences.blockingMode == BlockingMode.BLACKLIST
         WhitelistBottomSheet(
             initialWhitelisted = if (isBlacklist) preferences.blacklistedPackages else preferences.whitelistedPackages,
-            title = if (isBlacklist) "Blocked Apps" else "Bypass Restrictions",
-            subtitle = if (isBlacklist) "Only these apps can be interrupted by shields, goals, schedules, Pomodoro and the Mindful Gateway. Everything else stays allowed."
-                       else "Still tracked in stats, but skips schedules, shields, and goals.",
+            title = if (isBlacklist) "已屏蔽应用" else "绕过限制",
+            subtitle = if (isBlacklist) "只有这些应用会被屏蔽、目标、计划、番茄钟和正念入口打断，其余应用一律放行。"
+                       else "仍计入统计，但跳过计划、屏蔽和目标。",
             autoSelectSystemApps = !isBlacklist,
             onDismiss = { showWhitelistSheet = false },
             onSave = { packages ->
@@ -428,12 +428,12 @@ fun SettingsScreen(
                             }
                             .onFailure { e ->
                                 diagnosticExporting = false
-                                diagnosticError = e.message ?: "Export failed"
-                                Toast.makeText(context, "Export failed. Please try again.", Toast.LENGTH_LONG).show()
+                                diagnosticError = e.message ?: "导出失败"
+                                Toast.makeText(context, "导出失败，请重试。", Toast.LENGTH_LONG).show()
                             }
                     } catch (e: Exception) {
                         diagnosticExporting = false
-                        diagnosticError = e.message ?: "Export failed"
+                        diagnosticError = e.message ?: "导出失败"
                     }
                 }
             },

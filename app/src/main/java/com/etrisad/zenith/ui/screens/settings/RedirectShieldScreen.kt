@@ -165,8 +165,8 @@ fun RedirectShieldScreen(
                 if (!accessibilityEnabled) {
                     item(key = "redirect_accessibility") {
                         SettingsActionItem(
-                            title = "Accessibility Service Off",
-                            summary = "Turn on Zenith's accessibility service so app switches can be detected",
+                            title = "无障碍服务未开启",
+                            summary = "开启 Zenith 的无障碍服务，以便检测应用切换",
                             onClick = {
                                 context.startActivity(Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS))
                             },
@@ -177,18 +177,18 @@ fun RedirectShieldScreen(
                 }
 
                 item(key = "redirect_lists_header") {
-                    SectionHeader(title = "App lists")
+                    SectionHeader(title = "应用列表")
                 }
 
                 item(key = "redirect_shielded") {
                     SettingsActionItem(
-                        title = "Shielded Apps",
+                        title = "已屏蔽应用",
                         summary = if (shieldedCount == 0) {
-                            "No apps shielded yet. Tap to choose the apps to block."
+                            "还没有屏蔽应用。点按选择要屏蔽的应用。"
                         } else if (shieldedCount == 1) {
-                            "1 app sends you back to your previous app"
+                            "1 个应用会把你送回上一个应用"
                         } else {
-                            "$shieldedCount apps send you back to your previous app"
+                            "$shieldedCount 个应用会把你送回上一个应用"
                         },
                         onClick = { pickerRole = RedirectShieldAppRole.SHIELDED },
                         icon = Icons.Outlined.Security,
@@ -203,13 +203,13 @@ fun RedirectShieldScreen(
 
                 item(key = "redirect_whitelist") {
                     SettingsActionItem(
-                        title = "Whitelisted Apps",
+                        title = "白名单应用",
                         summary = if (whitelistCount == 0) {
-                            "No exceptions. Every app is redirected while armed."
+                            "没有例外。启用期间所有应用都会被重定向。"
                         } else if (whitelistCount == 1) {
-                            "1 app may open shielded apps"
+                            "1 个应用可打开已屏蔽应用"
                         } else {
-                            "$whitelistCount apps may open shielded apps"
+                            "$whitelistCount 个应用可打开已屏蔽应用"
                         },
                         onClick = { pickerRole = RedirectShieldAppRole.WHITELISTED },
                         icon = Icons.Outlined.Apps,
@@ -219,13 +219,13 @@ fun RedirectShieldScreen(
 
                 item(key = "redirect_trigger") {
                     SettingsActionItem(
-                        title = "Trigger Apps",
+                        title = "触发应用",
                         summary = if (triggerCount == 0) {
-                            "No trigger apps yet. Tap to choose what activates the shield."
+                            "还没有触发应用。点按选择激活屏蔽的应用。"
                         } else if (triggerCount == 1) {
-                            "1 app arms the shield"
+                            "1 个应用可激活屏蔽"
                         } else {
-                            "$triggerCount apps arm the shield"
+                            "$triggerCount 个应用可激活屏蔽"
                         },
                         onClick = { pickerRole = RedirectShieldAppRole.TRIGGER },
                         icon = Icons.Outlined.Shield,
@@ -243,13 +243,13 @@ fun RedirectShieldScreen(
                         Spacer(modifier = Modifier.height(8.dp))
                         RedirectInfoCard(
                             icon = Icons.Outlined.Shield,
-                            title = "Setup incomplete",
+                            title = "设置未完成",
                             body = if (triggerCount == 0 && shieldedCount == 0) {
-                                "Pick at least one trigger app and one shielded app before the shield can protect you."
+                                "至少选择一个触发应用和一个屏蔽应用，屏蔽才能生效。"
                             } else if (triggerCount == 0) {
-                                "Pick at least one trigger app so the shield knows when to arm."
+                                "至少选择一个触发应用，屏蔽才知道何时激活。"
                             } else {
-                                "Pick at least one shielded app so the shield has something to block."
+                                "至少选择一个屏蔽应用，才有可拦截的对象。"
                             },
                             containerColor = MaterialTheme.colorScheme.tertiaryContainer.copy(alpha = 0.5f),
                             contentColor = MaterialTheme.colorScheme.onTertiaryContainer
@@ -258,7 +258,7 @@ fun RedirectShieldScreen(
                 }
 
                 item(key = "redirect_how_header") {
-                    SectionHeader(title = "How it works")
+                    SectionHeader(title = "运作方式")
                 }
 
                 item(key = "redirect_how") {
@@ -275,18 +275,18 @@ fun RedirectShieldScreen(
                         ) {
                             RedirectStep(
                                 number = 1,
-                                title = "Trigger apps arm the shield",
-                                body = "While a trigger app is in the foreground the shield stays armed."
+                                title = "触发应用激活屏蔽",
+                                body = "触发应用在前台时，屏蔽保持激活。"
                             )
                             RedirectStep(
                                 number = 2,
-                                title = "Shielded apps bounce you back",
-                                body = "Opening a shielded app in that window returns you to the app you came from."
+                                title = "屏蔽应用把你送回",
+                                body = "在该时段打开屏蔽应用，会把你送回原来的应用。"
                             )
                             RedirectStep(
                                 number = 3,
-                                title = "Whitelisted apps are the exception",
-                                body = "Whitelisted apps can open shielded apps, and being in one disarms the shield."
+                                title = "白名单应用例外",
+                                body = "白名单应用可以打开屏蔽应用，停留在白名单应用里会解除屏蔽。"
                             )
                         }
                     }
@@ -336,15 +336,15 @@ private fun RedirectShieldToggleCard(enabled: Boolean, onToggle: (Boolean) -> Un
             Spacer(modifier = Modifier.width(16.dp))
             Column(modifier = Modifier.weight(1f)) {
                 Text(
-                    text = "Redirect Shield",
+                    text = "重定向屏蔽",
                     style = MaterialTheme.typography.titleMedium,
                     fontWeight = FontWeight.Bold
                 )
                 Text(
                     text = if (enabled) {
-                        "Sends shielded apps back to your previous app"
+                        "把屏蔽应用送回到上一个应用"
                     } else {
-                        "Currently disabled"
+                        "当前已关闭"
                     },
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant

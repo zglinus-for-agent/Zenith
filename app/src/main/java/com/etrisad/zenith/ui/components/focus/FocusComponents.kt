@@ -533,7 +533,7 @@ fun <T> ZenithDropdown(
     width: Dp = 150.dp
 ) {
     var expanded by remember { mutableStateOf(false) }
-    val selectedText = options.find { it.second == selectedOption }?.first ?: "Select"
+    val selectedText = options.find { it.second == selectedOption }?.first ?: "选择"
 
     val menuScale by animateFloatAsState(
         targetValue = if (expanded) 1f else 0.8f,
@@ -780,8 +780,8 @@ fun TimePickerDialog(
 ) {
     AlertDialog(
         onDismissRequest = onDismiss,
-        confirmButton = { TextButton(onClick = onConfirm) { Text("OK") } },
-        dismissButton = { TextButton(onClick = onDismiss) { Text("Cancel") } },
+        confirmButton = { TextButton(onClick = onConfirm) { Text("确定") } },
+        dismissButton = { TextButton(onClick = onDismiss) { Text("取消") } },
         text = { content() }
     )
 }
@@ -844,13 +844,13 @@ fun AccessibilityWarningCard(modifier: Modifier = Modifier) {
                 verticalArrangement = Arrangement.Center
             ) {
                 Text(
-                    text = "Accessibility Required",
+                    text = "需要无障碍权限",
                     style = MaterialTheme.typography.titleMedium,
                     fontWeight = FontWeight.Bold,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
                 Text(
-                    text = "Website blocking requires the Accessibility Service to be enabled.",
+                    text = "屏蔽网站需先开启无障碍服务。",
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.6f)
                 )
@@ -863,7 +863,7 @@ fun AccessibilityWarningCard(modifier: Modifier = Modifier) {
                 shape = CircleShape
             ) {
                 Text(
-                    text = "Enable",
+                    text = "开启",
                     modifier = Modifier.padding(horizontal = 12.dp, vertical = 6.dp),
                     color = MaterialTheme.colorScheme.onPrimary,
                     fontWeight = FontWeight.Bold,

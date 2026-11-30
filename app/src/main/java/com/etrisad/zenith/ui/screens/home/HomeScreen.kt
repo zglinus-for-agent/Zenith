@@ -485,27 +485,27 @@ fun HomeScreenContent(
                     
                     val message = if (showFreshInstallWarning) {
                         buildAnnotatedString {
-                            append("Today's data may be ")
+                            append("今天的数据可能")
                             withStyle(SpanStyle(fontWeight = FontWeight.Bold)) {
-                                append("inaccurate")
+                                append("不准确")
                             }
-                            append(" because Zenith is still collecting your usage patterns. We recommend using Zenith for at least ")
+                            append("，因为 Zenith 仍在收集你的使用习惯。建议至少使用 ")
                             withStyle(SpanStyle(fontWeight = FontWeight.Bold)) {
-                                append("3 days")
+                                append("3 天")
                             }
-                            append(" for more accurate tracking and insights.")
+                            append("，以获得更准确的记录和洞察。")
                         }
                     } else {
                         buildAnnotatedString {
-                            append("The data for the selected day is taken directly from the usage system and may ")
+                            append("所选日期的数据直接取自系统使用记录，可能")
                             withStyle(SpanStyle(fontWeight = FontWeight.Bold)) {
-                                append("not be entirely accurate")
+                                append("不完全准确")
                             }
-                            append(". So take it with a ")
+                            append("，请")
                             withStyle(SpanStyle(fontWeight = FontWeight.Bold)) {
-                                append("grain of salt")
+                                append("酌情参考")
                             }
-                            append(".")
+                            append("。")
                         }
                     }
 
@@ -634,7 +634,7 @@ fun HomeScreenContent(
 
             activeShieldSection(
                 key = "goals",
-                title = "Active Goals",
+                title = "进行中的目标",
                 shields = uiState.activeGoals,
                 sortType = uiState.goalSortType,
                 onSortTypeChange = onGoalSortTypeChange,
@@ -653,7 +653,7 @@ fun HomeScreenContent(
 
             item(key = "shields_header") {
                 ShieldSortHeader(
-                    title = "Active Shields",
+                    title = "进行中的屏蔽",
                     currentSortType = uiState.shieldSortType,
                     onSortTypeChange = onShieldSortTypeChange
                 )
@@ -672,10 +672,10 @@ fun HomeScreenContent(
                         )
                     ) {
                         val tierLabel = when {
-                            uiState.incentiveProgress < 0.25f -> "Locked"
-                            uiState.incentiveProgress < 0.5f -> "Limited Access"
-                            uiState.incentiveProgress < 0.75f -> "Moderate Access"
-                            else -> "Almost Unlocked"
+                            uiState.incentiveProgress < 0.25f -> "已锁定"
+                            uiState.incentiveProgress < 0.5f -> "少量访问"
+                            uiState.incentiveProgress < 0.75f -> "中等访问"
+                            else -> "即将解锁"
                         }
                         val animatedProgress by animateFloatAsState(
                             targetValue = uiState.incentiveProgress,
@@ -719,7 +719,7 @@ fun HomeScreenContent(
                                         ) {
                                             Icon(
                                                 imageVector = Icons.Outlined.Timer,
-                                                contentDescription = "Bonus",
+                                                contentDescription = "额外次数",
                                                 modifier = Modifier.size(10.dp),
                                                 tint = if (uiState.bonusUsesLeft > 0) MaterialTheme.colorScheme.onTertiary else MaterialTheme.colorScheme.onSurfaceVariant
                                             )
@@ -738,13 +738,13 @@ fun HomeScreenContent(
                                 Spacer(modifier = Modifier.width(16.dp))
                                 Column(modifier = Modifier.weight(1f)) {
                                     Text(
-                                        text = "Shields: $tierLabel",
+                                        text = "屏蔽：$tierLabel",
                                         style = MaterialTheme.typography.titleSmall,
                                         fontWeight = FontWeight.Bold,
                                         color = MaterialTheme.colorScheme.onSurface
                                     )
                                     Text(
-                                        text = "Complete your app goals to earn shield access.",
+                                        text = "完成应用目标即可获得屏蔽使用权限。",
                                         style = MaterialTheme.typography.bodySmall,
                                         color = MaterialTheme.colorScheme.onSurfaceVariant
                                     )
@@ -780,7 +780,7 @@ fun HomeScreenContent(
 
             activeShieldSection(
                 key = "shields",
-                title = "Shields",
+                title = "屏蔽",
                 shields = uiState.activeShields,
                 sortType = uiState.shieldSortType,
                 onSortTypeChange = onShieldSortTypeChange,
@@ -905,13 +905,13 @@ private fun RecapBanner(onClick: () -> Unit) {
             Spacer(modifier = Modifier.width(14.dp))
             Column(modifier = Modifier.weight(1f)) {
                 Text(
-                    text = "Your recap is here",
+                    text = "你的回顾已就绪",
                     style = MaterialTheme.typography.titleSmall,
                     fontWeight = FontWeight.Bold,
                     color = MaterialTheme.colorScheme.onPrimaryContainer
                 )
                 Text(
-                    text = "Your month, told as a story",
+                    text = "把一个月讲成故事",
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onPrimaryContainer.copy(alpha = 0.75f)
                 )
@@ -1022,7 +1022,7 @@ fun UsageDashboard(
                     ) {
                         Icon(
                             imageVector = Icons.Outlined.LocalFireDepartment,
-                            contentDescription = "Streak",
+                            contentDescription = "连续天数",
                             tint = if (globalCurrentStreak > 0) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.primary.copy(alpha = 0.5f),
                             modifier = Modifier.size(18.dp)
                         )
@@ -1046,7 +1046,7 @@ fun UsageDashboard(
                 }
 
                 Text(
-                    text = "Daily Screen Time",
+                    text = "今日屏幕时间",
                     style = MaterialTheme.typography.titleMedium,
                     color = MaterialTheme.colorScheme.onSurface
                 )
@@ -1115,9 +1115,9 @@ fun UsageDashboard(
                 ) { (exceeded, remaining) ->
                     Text(
                         text = if (exceeded)
-                            "Limit exceeded! Time to rest and reset for tomorrow."
+                            "已超出上限，休息一下，明天重新开始。"
                         else
-                            "Target: ${formatDuration(targetMillis)} (${formatDuration(remaining)} left)",
+                            "目标：${formatDuration(targetMillis)}（还剩 ${formatDuration(remaining)}）",
                         style = MaterialTheme.typography.bodyMedium,
                         color = if (exceeded) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.onSurfaceVariant,
                         textAlign = TextAlign.Center,
@@ -1387,13 +1387,13 @@ fun ScreenTimeTargetBottomSheet(
                     horizontalAlignment = Alignment.CenterHorizontally
                 ) {
                     Text(
-                        text = "Daily Screen Time Target",
+                        text = "每日屏幕时间目标",
                         style = MaterialTheme.typography.headlineSmall,
                         fontWeight = FontWeight.Bold
                     )
                     Spacer(modifier = Modifier.height(4.dp))
                     Text(
-                        text = "Set a goal to help you stay mindful of your device usage",
+                        text = "设定目标，帮你留意设备使用",
                         style = MaterialTheme.typography.bodyMedium,
                         color = MaterialTheme.colorScheme.primary,
                         textAlign = TextAlign.Center
@@ -1416,7 +1416,7 @@ fun ScreenTimeTargetBottomSheet(
                             horizontalAlignment = Alignment.CenterHorizontally
                         ) {
                             Text(
-                                text = "Hours",
+                                text = "小时",
                                 style = MaterialTheme.typography.labelMedium,
                                 color = MaterialTheme.colorScheme.primary,
                                 fontWeight = FontWeight.Bold
@@ -1452,7 +1452,7 @@ fun ScreenTimeTargetBottomSheet(
                             horizontalAlignment = Alignment.CenterHorizontally
                         ) {
                             Text(
-                                text = "Minutes",
+                                text = "分钟",
                                 style = MaterialTheme.typography.labelMedium,
                                 color = MaterialTheme.colorScheme.primary,
                                 fontWeight = FontWeight.Bold
@@ -1528,7 +1528,7 @@ fun ScreenTimeTargetBottomSheet(
                                     onSave(0)
                                 }
                             },
-                            text = "Remove",
+                            text = "移除",
                             type = ZenithButtonType.Tonal,
                             containerColor = MaterialTheme.colorScheme.errorContainer,
                             contentColor = MaterialTheme.colorScheme.onErrorContainer,
@@ -1544,7 +1544,7 @@ fun ScreenTimeTargetBottomSheet(
                                 onSave((hourText.toIntOrNull() ?: 0) * 60 + (minuteText.toIntOrNull() ?: 0))
                             }
                         },
-                        text = "Save Target",
+                        text = "保存目标",
                         weight = 1.5f,
                         isFirst = initialMinutes <= 0,
                         isLast = true
@@ -1574,7 +1574,7 @@ fun UsageTrendsRow(
         ) {
             Column(modifier = Modifier.padding(16.dp)) {
                 Text(
-                    "Yesterday",
+                    "昨天",
                     style = MaterialTheme.typography.labelMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
@@ -1596,7 +1596,7 @@ fun UsageTrendsRow(
         ) {
             Column(modifier = Modifier.padding(16.dp)) {
                 Text(
-                    "Trend",
+                    "趋势",
                     style = MaterialTheme.typography.labelMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
@@ -1671,7 +1671,7 @@ fun TopAppsSection(
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 Text(
-                    text = "Top Used Apps",
+                    text = "使用最多的应用",
                     style = MaterialTheme.typography.titleMedium,
                     fontWeight = FontWeight.Bold,
                     modifier = Modifier.weight(1f)
@@ -1710,7 +1710,7 @@ fun TopAppsSection(
 
                 Icon(
                     imageVector = if (expanded) Icons.Outlined.ExpandLess else Icons.Outlined.ExpandMore,
-                    contentDescription = if (expanded) "Collapse" else "Expand"
+                    contentDescription = if (expanded) "收起" else "展开"
                 )
             }
 
@@ -1849,7 +1849,7 @@ fun TopAppsSection(
                             verticalAlignment = Alignment.CenterVertically
                         ) {
                             Text(
-                                text = "See Full List",
+                                text = "查看完整列表",
                                 style = MaterialTheme.typography.labelLarge,
                                 fontWeight = FontWeight.Bold,
                                 color = MaterialTheme.colorScheme.onSurface
@@ -2111,7 +2111,7 @@ fun ShieldItem(
                     )
                 },
                 supportingContent = {
-                    val timeLabel = if (shield.type == FocusType.GOAL) "To Go" else "Left"
+                    val timeLabel = if (shield.type == FocusType.GOAL) "还差" else "剩余"
                     
                     AnimatedContent(
                         targetState = Triple(usesExhausted, remainingMillis, remainingResetMillis),
@@ -2121,9 +2121,9 @@ fun ShieldItem(
                         label = "ShieldRemainingTimeAnimation"
                     ) { (isExhausted, remaining, resetMillis) ->
                         val mainText = if (isExhausted && resetMillis > 0) {
-                            "Uses Exhausted • Reset in ${formatDuration(resetMillis)}"
+                            "次数已用完 • ${formatDuration(resetMillis)} 后重置"
                         } else {
-                            "${formatDuration(remaining)} $timeLabel"
+                            "$timeLabel ${formatDuration(remaining)}"
                         }
                         Text(
                             text = mainText,
@@ -2194,7 +2194,7 @@ fun ShieldItem(
                                 ) {
                                     Icon(
                                         imageVector = Icons.Outlined.LocalFireDepartment,
-                                        contentDescription = "Streak",
+                                        contentDescription = "连续天数",
                                         modifier = Modifier.size(10.dp),
                                         tint = MaterialTheme.colorScheme.onTertiary
                                     )

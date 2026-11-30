@@ -110,7 +110,7 @@ object FeatureInfoSections {
     val WhatYoullSee = Icons.Outlined.Visibility
     val Tips = Icons.Outlined.TipsAndUpdates
 
-    fun whatItDoes(vararg bullets: String) = FeatureInfoSection("What it does", bullets.toList(), WhatItDoes)
-    fun whatYoullSee(vararg bullets: String) = FeatureInfoSection("What you'll see", bullets.toList(), WhatYoullSee)
-    fun tips(vararg bullets: String) = FeatureInfoSection("Tips", bullets.toList(), Tips)
+    fun whatItDoes(vararg bullets: String) = FeatureInfoSection("功能", bullets.toList(), WhatItDoes)
+    fun whatYoullSee(vararg bullets: String) = FeatureInfoSection("你会看到", bullets.toList(), WhatYoullSee)
+    fun tips(vararg bullets: String) = FeatureInfoSection("小技巧", bullets.toList(), Tips)
 }

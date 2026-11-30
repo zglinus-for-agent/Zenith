@@ -74,7 +74,7 @@ fun XpHistorySection(
 ) {
     Column(modifier = modifier.fillMaxWidth()) {
         Text(
-            text = "Saved ${formatCompactDuration(totalSavedMillis)} in total",
+            text = "累计省下 ${formatCompactDuration(totalSavedMillis)}",
             style = MaterialTheme.typography.bodyMedium,
             color = MaterialTheme.colorScheme.onSurfaceVariant
         )
@@ -89,7 +89,7 @@ fun XpHistorySection(
                 modifier = Modifier.fillMaxWidth()
             ) {
                 Text(
-                    text = "No XP recorded yet - check back tomorrow",
+                    text = "还没有记录经验值，明天再来看看",
                     modifier = Modifier.padding(20.dp),
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
@@ -177,7 +177,7 @@ fun XpHistorySection(
             )
             Spacer(modifier = Modifier.width(6.dp))
             Text(
-                text = "For more info, tap the info button in the header above.",
+                text = "想看更多说明，点按上方的信息按钮。",
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.8f)
             )
@@ -304,7 +304,7 @@ private fun XpDayPage(
                             shape = CircleShape
                         ) {
                             Text(
-                                text = "Saved ${formatCompactDuration(day.savedMillis)}",
+                                text = "省下 ${formatCompactDuration(day.savedMillis)}",
                                 modifier = Modifier.padding(horizontal = 14.dp, vertical = 4.dp),
                                 style = MaterialTheme.typography.labelMedium,
                                 fontWeight = FontWeight.Bold,
@@ -321,7 +321,7 @@ private fun XpDayPage(
                     verticalAlignment = Alignment.CenterVertically
                 ) {
                     Text(
-                        text = "Daily total",
+                        text = "当日总计",
                         style = MaterialTheme.typography.labelLarge,
                         fontWeight = FontWeight.Medium,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
@@ -332,7 +332,7 @@ private fun XpDayPage(
                         Spacer(modifier = Modifier.width(8.dp))
                     }
                     Text(
-                        text = "+${formatXp(day.xp.toLong())} XP",
+                        text = "+${formatXp(day.xp.toLong())} 经验值",
                         style = MaterialTheme.typography.titleMedium,
                         fontWeight = FontWeight.Black,
                         color = MaterialTheme.colorScheme.tertiary,
@@ -378,7 +378,7 @@ private fun XpDayPage(
                     }
                     Spacer(modifier = Modifier.width(12.dp))
                     Text(
-                        text = "XP Breakdown",
+                        text = "经验值明细",
                         modifier = Modifier.weight(1f),
                         style = MaterialTheme.typography.titleMedium,
                         fontWeight = FontWeight.Bold,
@@ -387,7 +387,7 @@ private fun XpDayPage(
                     )
                     Icon(
                         imageVector = Icons.Outlined.ChevronRight,
-                        contentDescription = if (expanded) "Collapse" else "Expand",
+                        contentDescription = if (expanded) "收起" else "展开",
                         tint = MaterialTheme.colorScheme.onSurfaceVariant,
                         modifier = Modifier
                             .size(20.dp)
@@ -420,7 +420,7 @@ private fun XpDayPage(
                             )
                         ) {
                             Text(
-                                text = "No detailed breakdown was saved for this day.",
+                                text = "这一天没有保存详细明细。",
                                 style = MaterialTheme.typography.bodySmall,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant
                             )
@@ -503,7 +503,7 @@ private fun XpChangePill(percentChange: Int) {
             Icon(
                 imageVector = if (isUp) Icons.AutoMirrored.Outlined.TrendingUp
                 else Icons.AutoMirrored.Outlined.TrendingDown,
-                contentDescription = if (isUp) "More than yesterday" else "Less than yesterday",
+                contentDescription = if (isUp) "比昨天多" else "比昨天少",
                 tint = contentColor,
                 modifier = Modifier.size(12.dp)
             )
@@ -541,8 +541,8 @@ private fun xpDayHeadline(raw: String): String {
     val today = startOfDayMillis(System.currentTimeMillis())
     val day = startOfDayMillis(millis)
     return when {
-        day == today -> "Today"
-        day == today - 86_400_000L -> "Yesterday"
+        day == today -> "今天"
+        day == today - 86_400_000L -> "昨天"
         else -> prettyProfileDate(raw)
     }
 }

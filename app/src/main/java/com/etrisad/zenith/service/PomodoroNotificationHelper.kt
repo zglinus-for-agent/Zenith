@@ -31,10 +31,10 @@ object PomodoroNotificationHelper {
         if (manager.getNotificationChannel(CHANNEL_ID) != null) return
         val channel = NotificationChannel(
             CHANNEL_ID,
-            "Pomodoro Session",
+            "番茄钟",
             NotificationManager.IMPORTANCE_LOW
         ).apply {
-            description = "Shows the remaining time of a running Pomodoro session"
+            description = "显示番茄钟剩余时间"
             setShowBadge(false)
             enableVibration(false)
             enableLights(false)
@@ -62,18 +62,18 @@ object PomodoroNotificationHelper {
 
         val remaining = remainingMillis.coerceAtLeast(0L)
         val endsAtMillis = System.currentTimeMillis() + remaining
-        val sessionLabel = "Session $currentSession of $totalSessions"
+        val sessionLabel = "第 $currentSession/$totalSessions 轮"
 
         val title = when {
-            isPaused -> "Pomodoro paused"
-            isBreakActive -> "Pomodoro break"
-            else -> "Pomodoro focus"
+            isPaused -> "番茄钟已暂停"
+            isBreakActive -> "番茄钟休息"
+            else -> "番茄钟专注"
         }
 
         val text = when {
-            isPaused -> "${formatClock(remaining)} left • $sessionLabel"
-            isBreakActive -> "$sessionLabel • break ends at ${formatEnd(endsAtMillis)}"
-            else -> "$sessionLabel • ends at ${formatEnd(endsAtMillis)}"
+            isPaused -> "剩余 ${formatClock(remaining)} • $sessionLabel"
+            isBreakActive -> "$sessionLabel • 休息结束于 ${formatEnd(endsAtMillis)}"
+            else -> "$sessionLabel • 结束于 ${formatEnd(endsAtMillis)}"
         }
 
         val openIntent = Intent(context, MainActivity::class.java).apply {
@@ -124,11 +124,11 @@ object PomodoroNotificationHelper {
             .setChronometerCountDown(!isPaused)
             .setTimeoutAfter(if (isPaused) 0L else remaining + END_GRACE_MILLIS)
 
-        builder.addAction(0, "Open app", openPendingIntent)
+        builder.addAction(0, "打开应用", openPendingIntent)
         if (pauseable) {
-            builder.addAction(0, if (isPaused) "Resume" else "Pause", pauseResumePendingIntent)
+            builder.addAction(0, if (isPaused) "继续" else "暂停", pauseResumePendingIntent)
         }
-        builder.addAction(0, "Stop", stopPendingIntent)
+        builder.addAction(0, "停止", stopPendingIntent)
 
         manager.notify(NOTIFICATION_ID, builder.build())
     }

@@ -226,12 +226,12 @@ fun AlarmScreen(
                             )
                             Spacer(modifier = Modifier.height(16.dp))
                             Text(
-                                text = "No alarms set",
+                                text = "还没设闹钟",
                                 style = MaterialTheme.typography.titleMedium,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant
                             )
                             Text(
-                                text = "Tap + to add an alarm",
+                                text = "点按 + 添加闹钟",
                                 style = MaterialTheme.typography.bodySmall,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.6f)
                             )
@@ -253,7 +253,7 @@ fun AlarmScreen(
                             verticalAlignment = Alignment.CenterVertically
                         ) {
                             Text(
-                                text = "Sort by",
+                                text = "排序",
                                 style = MaterialTheme.typography.titleMedium,
                                 fontWeight = FontWeight.Bold
                             )
@@ -438,7 +438,7 @@ fun AlarmScreen(
                 ) {
                     Icon(
                         Icons.Filled.Add,
-                        contentDescription = "Add Alarm",
+                        contentDescription = "添加闹钟",
                         modifier = Modifier.size(36.dp)
                     )
                 }
@@ -691,7 +691,7 @@ private fun SelectionTopBar(
         ) {
             Icon(
                 imageVector = Icons.Outlined.Close,
-                contentDescription = "Close selection",
+                contentDescription = "退出选择",
                 tint = MaterialTheme.colorScheme.onSurface
             )
         }
@@ -699,7 +699,7 @@ private fun SelectionTopBar(
         Spacer(modifier = Modifier.width(8.dp))
 
         Text(
-            text = "$selectedCount selected",
+            text = "已选 $selectedCount 项",
             style = MaterialTheme.typography.titleMedium,
             fontWeight = FontWeight.Bold,
             modifier = Modifier.weight(1f)
@@ -713,7 +713,7 @@ private fun SelectionTopBar(
         ) {
             Icon(
                 imageVector = if (selectedCount == totalCount) Icons.Outlined.Deselect else Icons.Outlined.SelectAll,
-                contentDescription = if (selectedCount == totalCount) "Deselect all" else "Select all",
+                contentDescription = if (selectedCount == totalCount) "取消全选" else "全选",
                 tint = MaterialTheme.colorScheme.primary
             )
         }
@@ -727,7 +727,7 @@ private fun SelectionTopBar(
         ) {
             Icon(
                 imageVector = Icons.Outlined.ContentCopy,
-                contentDescription = "Duplicate selected",
+                contentDescription = "复制所选",
                 tint = if (selectedCount > 0) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.outline
             )
         }
@@ -741,7 +741,7 @@ private fun SelectionTopBar(
         ) {
             Icon(
                 imageVector = Icons.Outlined.Delete,
-                contentDescription = "Delete selected",
+                contentDescription = "删除所选",
                 tint = if (selectedCount > 0) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.outline
             )
         }
@@ -884,7 +884,7 @@ private fun AlarmListItem(
                             val countdownText = if (hours > 0) "${hours}h ${minutes}m" else "${minutes}m"
                             
                             Text(
-                                text = "In $countdownText",
+                                text = "还有 $countdownText",
                                 style = MaterialTheme.typography.labelSmall,
                                 fontWeight = FontWeight.Bold,
                                 color = if (isHighlighted) MaterialTheme.colorScheme.onPrimaryContainer
@@ -946,7 +946,7 @@ private fun AlarmListItem(
                     if (alarm.dismissTaskTypeNames.isNotEmpty() || alarm.mathChallengeEnabled) {
                         Icon(
                             imageVector = Icons.Outlined.Extension,
-                            contentDescription = "Dismiss mission",
+                            contentDescription = "关闭任务",
                             modifier = Modifier.size(20.dp),
                             tint = if (isHighlighted) MaterialTheme.colorScheme.onPrimaryContainer.copy(alpha = 0.6f)
                                     else MaterialTheme.colorScheme.onSurfaceVariant

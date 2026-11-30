@@ -161,14 +161,14 @@ fun QrScanner(
             )
             if (bindError != null) {
                 Text(
-                    text = "Camera unavailable right now, please try again",
+                    text = "相机暂时不可用，请重试",
                     color = MaterialTheme.colorScheme.error,
                     style = androidx.compose.ui.text.TextStyle(color = MaterialTheme.colorScheme.error)
                 )
             }
         } else {
             Text(
-                text = permissionMessage ?: "Camera permission is required to scan QR codes",
+                text = permissionMessage ?: "扫描二维码需要相机权限",
                 color = MaterialTheme.colorScheme.onSurfaceVariant
             )
         }

@@ -171,10 +171,10 @@ class NfcScanActivity : ComponentActivity(), NfcAdapter.ReaderCallback {
                         Spacer(modifier = Modifier.height(24.dp))
                         Text(
                             text = when {
-                                success != null -> "NFC tag accepted!"
-                                !supported -> "NFC not supported"
-                                !enabled -> "NFC is turned off"
-                                else -> "Hold NFC tag near your phone"
+                                success != null -> "NFC 标签已识别！"
+                                !supported -> "不支持 NFC"
+                                !enabled -> "NFC 已关闭"
+                                else -> "把 NFC 标签贴近手机"
                             },
                             style = MaterialTheme.typography.headlineSmall,
                             fontWeight = FontWeight.Bold,
@@ -183,14 +183,14 @@ class NfcScanActivity : ComponentActivity(), NfcAdapter.ReaderCallback {
                         Spacer(modifier = Modifier.height(8.dp))
                         Text(
                             text = when {
-                                success != null -> "Tag ID: $success"
-                                !supported -> "This device has no NFC hardware."
-                                !enabled -> "Turn on NFC in system settings, then come back here."
+                                success != null -> "标签 ID：$success"
+                                !supported -> "此设备没有 NFC 硬件。"
+                                !enabled -> "在系统设置中打开 NFC，再回到这里。"
                                 error != null -> error ?: ""
                                 else -> if (acceptAny || expectedIds.isEmpty()) {
-                                    "Any NFC tag will do."
+                                    "任意 NFC 标签都可以。"
                                 } else {
-                                    "Tap one of your ${expectedIds.size} registered tag(s)."
+                                    "轻触你注册的 ${expectedIds.size} 个标签之一。"
                                 }
                             },
                             style = MaterialTheme.typography.bodyMedium,
@@ -204,7 +204,7 @@ class NfcScanActivity : ComponentActivity(), NfcAdapter.ReaderCallback {
                         if (scanned != null && success == null && error == null) {
                             Spacer(modifier = Modifier.height(8.dp))
                             Text(
-                                text = "Last read: $scanned",
+                                text = "上次读取：$scanned",
                                 style = MaterialTheme.typography.labelMedium,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant
                             )
@@ -213,7 +213,7 @@ class NfcScanActivity : ComponentActivity(), NfcAdapter.ReaderCallback {
                         if (!supported || !enabled) {
                             ZenithButton(
                                 onClick = { openNfcSettings(this@NfcScanActivity) },
-                                text = "Open NFC Settings",
+                                text = "打开 NFC 设置",
                                 icon = Icons.Outlined.Nfc,
                                 type = ZenithButtonType.Filled,
                                 size = ZenithButtonSize.Large,
@@ -223,7 +223,7 @@ class NfcScanActivity : ComponentActivity(), NfcAdapter.ReaderCallback {
                         }
                         ZenithButton(
                             onClick = { finishAndRemoveTask() },
-                            text = "Cancel",
+                            text = "取消",
                             type = ZenithButtonType.Tonal,
                             size = ZenithButtonSize.Large,
                             modifier = Modifier.fillMaxWidth()
@@ -231,7 +231,7 @@ class NfcScanActivity : ComponentActivity(), NfcAdapter.ReaderCallback {
                         Spacer(modifier = Modifier.height(24.dp))
                         ZenithButton(
                             onClick = { kickToLauncher() },
-                            text = "Close App",
+                            text = "关闭应用",
                             type = ZenithButtonType.Text,
                             contentColor = MaterialTheme.colorScheme.error,
                             backgroundProgressProvider = { kickP },
@@ -318,7 +318,7 @@ class NfcScanActivity : ComponentActivity(), NfcAdapter.ReaderCallback {
                     setResult(RESULT_OK, data)
                 }
             } else {
-                lastError.value = "Wrong tag ($normalized), use one of your registered tags"
+                lastError.value = "标签不对（$normalized），请用你注册的标签"
             }
         }
     }

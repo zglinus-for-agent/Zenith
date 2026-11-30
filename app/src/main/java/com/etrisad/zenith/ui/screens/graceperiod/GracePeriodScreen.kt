@@ -174,13 +174,13 @@ fun GracePeriodScreen(
                             Spacer(modifier = Modifier.width(8.dp))
                             Column {
                                 Text(
-                                    text = "Grace Period settings are locked (one change per week)",
+                                    text = "宽限期设置已锁定（每周只能改一次）",
                                     style = MaterialTheme.typography.titleSmall,
                                     fontWeight = FontWeight.Bold,
                                     color = MaterialTheme.colorScheme.onSecondaryContainer
                                 )
                                 Text(
-                                    text = "Next change available in ${cooldownText.removeSuffix(" remaining")}. Only editing these settings is paused; all app blocking keeps running exactly as configured.",
+                                    text = "距离下次可修改还有 ${cooldownText.removeSuffix(" remaining")}。只暂停编辑这些设置，应用屏蔽照常按原配置运行。",
                                     style = MaterialTheme.typography.bodySmall,
                                     color = MaterialTheme.colorScheme.onSecondaryContainer
                                 )
@@ -209,9 +209,9 @@ fun GracePeriodScreen(
                         Spacer(modifier = Modifier.width(12.dp))
                         Text(
                             text = if (preferences.gracePeriodEditLockEnabled) {
-                                "While the window is active, shields, schedules, and bedtime will not block any apps (up to 2 hours). With Weekly Edit Lock on, changing the window or days is limited to one change per week. Applying a change starts a 7-day edit lock. The lock only pauses editing of these settings; your app blocking outside the window is never affected."
+                                "该时段生效时，屏蔽、计划和睡眠模式都不会拦截任何应用（最长 2 小时）。开启每周编辑锁后，时段和星期几每周只能改一次。应用一次修改即进入 7 天编辑锁。锁定只暂停编辑这些设置，时段之外的应用屏蔽不受影响。"
                             } else {
-                                "While the window is active, shields, schedules, and bedtime will not block any apps (up to 2 hours). Weekly Edit Lock is off, so these settings can be edited at any time. Turning it on restricts changes to one per week, with a confirmation before each one."
+                                "该时段生效时，屏蔽、计划和睡眠模式都不会拦截任何应用（最长 2 小时）。每周编辑锁已关闭，这些设置随时可改。开启后每周只能改一次，每次修改前都会要求确认。"
                             },
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant
@@ -289,10 +289,10 @@ fun GracePeriodScreen(
                 pendingStartTime = null
                 pendingEndTime = null
             },
-            title = { Text("One change per week") },
+            title = { Text("每周只能改一次") },
             text = {
                 Text(
-                    "Grace Period settings can only be edited once per week. Applying this change now locks all Grace Period settings (window and days) for 7 days, so make sure it is exactly what you want."
+                    "宽限期设置每周只能改一次。现在应用此修改会锁定全部宽限期设置（时段和星期几）7 天，请确认这就是你要的结果。"
                 )
             },
             confirmButton = {
@@ -305,7 +305,7 @@ fun GracePeriodScreen(
                         pendingStartTime = null
                         pendingEndTime = null
                     }
-                ) { Text("Apply now") }
+                ) { Text("立即应用") }
             },
             dismissButton = {
                 TextButton(
@@ -314,7 +314,7 @@ fun GracePeriodScreen(
                         pendingStartTime = null
                         pendingEndTime = null
                     }
-                ) { Text("Cancel") }
+                ) { Text("取消") }
             }
         )
     }
@@ -359,12 +359,12 @@ fun GracePeriodToggleCard(enabled: Boolean, onToggle: (Boolean) -> Unit) {
             Spacer(modifier = Modifier.width(16.dp))
             Column(modifier = Modifier.weight(1f)) {
                 Text(
-                    text = "Grace Period",
+                    text = "宽限期",
                     style = MaterialTheme.typography.titleMedium,
                     fontWeight = FontWeight.Bold
                 )
                 Text(
-                    text = if (enabled) "All apps are temporarily unblocked" else "Currently disabled",
+                    text = if (enabled) "所有应用暂时不屏蔽" else "当前已关闭",
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
@@ -453,15 +453,15 @@ fun EditLockCard(
             Spacer(modifier = Modifier.width(16.dp))
             Column(modifier = Modifier.weight(1f)) {
                 Text(
-                    text = "Weekly Edit Lock",
+                    text = "每周编辑锁",
                     style = MaterialTheme.typography.titleMedium,
                     fontWeight = FontWeight.Bold
                 )
                 Text(
                     text = if (lockEnabled) {
-                        "On: every change freezes these settings for 7 days"
+                        "开启：每次修改后锁定这些设置 7 天"
                     } else {
-                        "Off: settings can be edited at any time"
+                        "关闭：设置随时可改"
                     },
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
@@ -504,7 +504,7 @@ fun GracePeriodStatusProgress(
             val hours = remaining.toHours()
             val minutes = remaining.toMinutes() % 60
             Triple(
-                "Grace period ends in",
+                "宽限期剩余",
                 if (hours > 0) "${hours}h ${minutes}m" else "${minutes}m",
                 (elapsed.toMinutes().toFloat() / totalDuration.toMinutes().toFloat()).coerceIn(0f, 1f)
             )
@@ -517,7 +517,7 @@ fun GracePeriodStatusProgress(
             val hours = timeToStart.toHours()
             val minutes = timeToStart.toMinutes() % 60
             Triple(
-                "Starts in",
+                "距离开始",
                 if (hours > 0) "${hours}h ${minutes}m" else "${minutes}m",
                 1f - (timeToStart.toMinutes().toFloat() / (24 * 60).toFloat()).coerceIn(0f, 1f)
             )

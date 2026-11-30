@@ -84,12 +84,12 @@ fun DbLogBottomSheet(
             ) {
                 Column(modifier = Modifier.weight(1f)) {
                     Text(
-                        text = "DB Log Viewer",
+                        text = "数据库日志",
                         style = MaterialTheme.typography.headlineSmall,
                         fontWeight = FontWeight.ExtraBold
                     )
                     Text(
-                        text = "${entries.size} entries${if (selectedFilter != null) " (filtered: $selectedFilter)" else ""}",
+                        text = "${entries.size} 条记录${if (selectedFilter != null) "（已筛选：$selectedFilter）" else ""}",
                         style = MaterialTheme.typography.bodyMedium,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
@@ -98,7 +98,7 @@ fun DbLogBottomSheet(
                 FilterChip(
                     selected = autoRefresh,
                     onClick = { autoRefresh = !autoRefresh },
-                    label = { Text("Live", fontSize = 11.sp) },
+                    label = { Text("实时", fontSize = 11.sp) },
                     leadingIcon = {
                         Box(
                             modifier = Modifier
@@ -119,13 +119,13 @@ fun DbLogBottomSheet(
             ) {
                 ActionButton(
                     icon = Icons.Outlined.ContentCopy,
-                    label = "All",
+                    label = "全部",
                     onClick = { copyToClipboard(context, DbLogBuffer.copyAll()) },
                     modifier = Modifier.weight(1f)
                 )
                 ActionButton(
                     icon = Icons.Outlined.Refresh,
-                    label = "Refresh",
+                    label = "刷新",
                     onClick = {
                         entries = if (selectedFilter != null) {
                             DbLogBuffer.getFiltered(tag = selectedFilter)
@@ -137,7 +137,7 @@ fun DbLogBottomSheet(
                 )
                 ActionButton(
                     icon = Icons.Outlined.Delete,
-                    label = "Clear",
+                    label = "清空",
                     onClick = {
                         DbLogBuffer.clear()
                         entries = emptyList()
@@ -161,7 +161,7 @@ fun DbLogBottomSheet(
                             selectedFilter = null
                             entries = DbLogBuffer.getAll()
                         },
-                        label = { Text("All tags", fontSize = 11.sp) },
+                        label = { Text("全部标签", fontSize = 11.sp) },
                         shape = RoundedCornerShape(12.dp)
                     )
                     tags.forEach { tag ->
@@ -200,7 +200,7 @@ fun DbLogBottomSheet(
                         )
                         Spacer(modifier = Modifier.height(8.dp))
                         Text(
-                            "No log entries yet",
+                            "暂无日志记录",
                             style = MaterialTheme.typography.bodyMedium,
                             color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
@@ -283,7 +283,7 @@ private fun LogEntryRow(
         onClick = {
             val clipboard = context.getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
             clipboard.setPrimaryClip(ClipData.newPlainText("log", entry.format()))
-            Toast.makeText(context, "Copied", Toast.LENGTH_SHORT).show()
+            Toast.makeText(context, "已复制", Toast.LENGTH_SHORT).show()
         },
         shape = shape,
         color = bgColor
@@ -345,5 +345,5 @@ private fun ActionButton(
 private fun copyToClipboard(context: Context, text: String) {
     val clipboard = context.getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
     clipboard.setPrimaryClip(ClipData.newPlainText("zenith_db_logs", text))
-    Toast.makeText(context, "Logs copied to clipboard", Toast.LENGTH_SHORT).show()
+    Toast.makeText(context, "日志已复制到剪贴板", Toast.LENGTH_SHORT).show()
 }

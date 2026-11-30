@@ -134,7 +134,7 @@ fun InterceptOverlayContent(
                 )
                 PausePointTaskType.CHOOSE_APP ->
                     if (goals.isEmpty()) {
-                        PausePointTask.ChooseApp(suggestedPackage = "", suggestedAppName = "a goal app")
+                        PausePointTask.ChooseApp(suggestedPackage = "", suggestedAppName = "目标应用")
                     } else {
                         val goal = goals.random()
                         PausePointTask.ChooseApp(
@@ -643,9 +643,9 @@ private fun SwitchPauseTaskButton(
     ZenithButton(
         onClick = {},
         text = when {
-            switching -> "Switching…"
-            isPressed -> "Hold ${holdSeconds}s to switch"
-            else -> "I cannot do this now"
+            switching -> "正在切换…"
+            isPressed -> "按住 ${holdSeconds} 秒切换"
+            else -> "我现在做不了"
         },
         icon = Icons.Outlined.SwapHoriz,
         type = ZenithButtonType.Tonal,
@@ -766,7 +766,7 @@ private fun PausePointContent(
                         verticalArrangement = Arrangement.spacedBy(4.dp)
                     ) {
                         Text(
-                            text = "Pause Point",
+                            text = "停顿点",
                             style = MaterialTheme.typography.labelLarge,
                             color = MaterialTheme.colorScheme.primary,
                             fontWeight = FontWeight.Bold
@@ -931,7 +931,7 @@ private fun PausePointLandscapeContent(
                     Spacer(modifier = Modifier.height(4.dp))
 
                     Text(
-                        text = "Pause Point",
+                        text = "停顿点",
                         style = MaterialTheme.typography.labelMedium,
                         color = MaterialTheme.colorScheme.primary,
                         fontWeight = FontWeight.Bold
@@ -1034,14 +1034,14 @@ private fun PausePointTestResultContent(
                 verticalArrangement = Arrangement.spacedBy(4.dp)
             ) {
                 Text(
-                    text = "Pause Point",
+                    text = "停顿点",
                     style = MaterialTheme.typography.labelLarge,
                     color = MaterialTheme.colorScheme.primary,
                     fontWeight = FontWeight.Bold
                 )
 
                 Text(
-                    text = "${taskType.displayName} Passed!",
+                    text = "${taskType.displayName} 已通过！",
                     style = MaterialTheme.typography.headlineSmall,
                     fontWeight = FontWeight.Bold,
                     color = MaterialTheme.colorScheme.onSurface,
@@ -1049,7 +1049,7 @@ private fun PausePointTestResultContent(
                 )
 
                 Text(
-                    text = "You successfully completed this pause point.",
+                    text = "你已顺利完成这个停顿点。",
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     textAlign = TextAlign.Center
@@ -1062,7 +1062,7 @@ private fun PausePointTestResultContent(
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
             Text(
-                text = "Enable this pause point?",
+                text = "启用这个停顿点？",
                 style = MaterialTheme.typography.titleMedium,
                 fontWeight = FontWeight.SemiBold,
                 textAlign = TextAlign.Center
@@ -1071,7 +1071,7 @@ private fun PausePointTestResultContent(
             Spacer(modifier = Modifier.height(8.dp))
 
             Text(
-                text = "It will appear before you open blocked apps during focus, giving you a moment to pause before continuing.",
+                text = "专注期间打开被屏蔽的应用前会先出现，让你停顿一下再继续。",
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 textAlign = TextAlign.Center
@@ -1082,7 +1082,7 @@ private fun PausePointTestResultContent(
             ZenithButton(
                 onClick = onEnable,
                 modifier = Modifier.fillMaxWidth(),
-                text = if (isEnabled) "${taskType.displayName} Enabled" else "Enable ${taskType.displayName}",
+                text = if (isEnabled) "已启用 ${taskType.displayName}" else "启用 ${taskType.displayName}",
                 icon = Icons.Filled.Check,
                 size = ZenithButtonSize.ExtraLarge,
                 enabled = !isEnabled

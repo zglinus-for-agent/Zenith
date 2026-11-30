@@ -104,7 +104,7 @@ fun AppDetailScreen(
     val detailHaptic = LocalHapticFeedback.current
     fun blockedByLockdown() {
         detailHaptic.performHapticFeedback(HapticFeedbackType.LongPress)
-        Toast.makeText(detailContext, "Locked during lockdown hours", Toast.LENGTH_SHORT).show()
+        Toast.makeText(detailContext, "锁定模式时段内无法操作", Toast.LENGTH_SHORT).show()
     }
     val nowMillis by produceState(initialValue = System.currentTimeMillis()) {
         while (true) {
@@ -172,7 +172,7 @@ fun AppDetailScreen(
             onCreate = { name, iconKey, colorArgb ->
                 showCreateCategoryDialog = false
                 scope.launch {
-                    val category = userPreferencesRepository.addCustomCategory(name, "Your custom category", iconKey, colorArgb)
+                    val category = userPreferencesRepository.addCustomCategory(name, "你的自定义分类", iconKey, colorArgb)
                     userPreferencesRepository.setAppCategory(packageName, category)
                 }
             }
@@ -311,7 +311,7 @@ fun AppDetailScreen(
                     item {
                         StaggeredItem(index = 0, staggerStage = staggerStage) {
                             UsageCard(
-                                title = "Today's Usage",
+                                title = "今日使用",
                                 time = formatDuration(uiState.todayUsage),
                                 targetMillis = targetMillis,
                                 currentUsage = uiState.todayUsage,
@@ -381,7 +381,7 @@ fun AppDetailScreen(
                                 onDaySelected = { },
                                 olderWeekLoader = { chunkOffset -> viewModel.getPerAppWeekHistory(packageName, chunkOffset) },
                                 loaderKey = packageName,
-                                title = "History",
+                                title = "历史记录",
                                 shape = RoundedCornerShape(8.dp)
                             )
                             Spacer(modifier = Modifier.height(4.dp))
@@ -713,7 +713,7 @@ fun AppHeader(
                     ) {
                         Icon(
                             imageVector = Icons.Outlined.LocalFireDepartment,
-                            contentDescription = "Streak",
+                            contentDescription = "连续天数",
                             modifier = Modifier.size(14.dp),
                             tint = MaterialTheme.colorScheme.onTertiary
                         )
@@ -807,7 +807,7 @@ fun AppHeader(
 
         if (usesExhausted && remainingResetMillis > 0) {
             Text(
-                text = "Uses Exhausted • Reset in ${remainingResetMillis / 60000}m",
+                text = "次数已用完 • ${remainingResetMillis / 60000} 分钟后重置",
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.error,
                 fontWeight = FontWeight.Bold,
@@ -895,11 +895,11 @@ fun UsageCard(
                     Column(horizontalAlignment = Alignment.CenterHorizontally) {
                         Text(
                             text = if (isGoal) {
-                                if (currentUsage >= targetMillis) "Goal achieved! Keep it up."
-                                else "Goal: ${formatDuration(targetMillis)} (${formatDuration(targetMillis - currentUsage)} more to go)"
+                                if (currentUsage >= targetMillis) "目标已完成！继续保持。"
+                                else "目标：${formatDuration(targetMillis)}（还差 ${formatDuration(targetMillis - currentUsage)}）"
                             } else {
-                                if (isExceeded) "Limit exceeded!"
-                                else "Limit: ${formatDuration(targetMillis)} (${formatDuration(targetMillis - currentUsage)} left)"
+                                if (isExceeded) "已超出限额！"
+                                else "限额：${formatDuration(targetMillis)}（还剩 ${formatDuration(targetMillis - currentUsage)}）"
                             },
                             style = MaterialTheme.typography.bodyMedium,
                             color = if (isExceeded) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.onSurfaceVariant,
@@ -963,7 +963,7 @@ fun UsageTrendsRow(
         ) {
             Column(modifier = Modifier.padding(16.dp)) {
                 Text(
-                    "Yesterday",
+                    "昨天",
                     style = MaterialTheme.typography.labelMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
@@ -985,7 +985,7 @@ fun UsageTrendsRow(
         ) {
             Column(modifier = Modifier.padding(16.dp)) {
                 Text(
-                    "Trend",
+                    "趋势",
                     style = MaterialTheme.typography.labelMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
@@ -1057,7 +1057,7 @@ fun StreakCard(
             ) {
                 Column {
                     Text(
-                        text = "$appName Streak",
+                        text = "$appName 连续天数",
                         style = MaterialTheme.typography.labelMedium,
                         color = MaterialTheme.colorScheme.primary,
                         fontWeight = FontWeight.Bold
@@ -1070,7 +1070,7 @@ fun StreakCard(
                         color = MaterialTheme.colorScheme.onSurface
                     )
                     Text(
-                        text = "Best Streak",
+                        text = "最佳连续天数",
                         style = MaterialTheme.typography.labelSmall,
                         color = MaterialTheme.colorScheme.outline
                     )
@@ -1093,7 +1093,7 @@ fun StreakCard(
                     }
                     Spacer(modifier = Modifier.height(4.dp))
                     Text(
-                        text = "days today",
+                        text = "连续天数",
                         style = MaterialTheme.typography.labelMedium,
                         fontWeight = FontWeight.Bold,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
@@ -1109,13 +1109,13 @@ fun StreakCard(
                 horizontalArrangement = Arrangement.SpaceBetween
             ) {
                 Text(
-                    text = "Streak Progress",
+                    text = "连续天数进度",
                     style = MaterialTheme.typography.labelLarge,
                     color = MaterialTheme.colorScheme.primary,
                     fontWeight = FontWeight.ExtraBold
                 )
                 Text(
-                    text = "$streak / ${StreakBonus.CAP_DAYS} days",
+                    text = "$streak / ${StreakBonus.CAP_DAYS} 天",
                     style = MaterialTheme.typography.labelMedium,
                     color = MaterialTheme.colorScheme.outline
                 )
@@ -1147,7 +1147,7 @@ fun StreakCard(
                 Spacer(modifier = Modifier.width(14.dp))
                 Column(modifier = Modifier.weight(1f)) {
                     Text(
-                        text = "XP Multiplier",
+                        text = "经验值倍率",
                         style = MaterialTheme.typography.labelLarge,
                         color = MaterialTheme.colorScheme.primary,
                         fontWeight = FontWeight.ExtraBold
@@ -1155,9 +1155,9 @@ fun StreakCard(
                     Spacer(modifier = Modifier.height(2.dp))
                     Text(
                         text = if (atCap) {
-                            "Maximum bonus reached"
+                            "已达最高加成"
                         } else {
-                            "+$bonusPercent% bonus XP • $daysToCap ${if (daysToCap == 1) "day" else "days"} to max"
+                            "+$bonusPercent% 经验值加成 • 还差 $daysToCap ${if (daysToCap == 1) "天" else "天"} 到上限"
                         },
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
@@ -1209,13 +1209,13 @@ fun PauseShieldCard(
                 Spacer(modifier = Modifier.width(12.dp))
                 Column {
                     Text(
-                        "Pause Shield/Goal",
+                        "暂停屏蔽/目标",
                         style = MaterialTheme.typography.titleSmall,
                         fontWeight = FontWeight.Bold,
                         color = MaterialTheme.colorScheme.secondary
                     )
                     Text(
-                        "Temporarily disable limits",
+                        "暂时关闭限额",
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
@@ -1224,7 +1224,7 @@ fun PauseShieldCard(
             IconButton(onClick = onPauseClick) {
                 Icon(
                     Icons.Outlined.ChevronRight,
-                    contentDescription = "Pause",
+                    contentDescription = "暂停",
                     tint = MaterialTheme.colorScheme.onSurfaceVariant
                 )
             }
@@ -1246,7 +1246,7 @@ fun ResumeCard(
     }
 
     val resumeTimeStr = remember(pauseEndTimestamp) {
-        if (pauseEndTimestamp == 0L) "Manually"
+        if (pauseEndTimestamp == 0L) "手动"
         else {
             val instant = java.time.Instant.ofEpochMilli(pauseEndTimestamp)
             val formatter = java.time.format.DateTimeFormatter.ofPattern("HH:mm")
@@ -1277,13 +1277,13 @@ fun ResumeCard(
                     Spacer(modifier = Modifier.width(12.dp))
                     Column {
                         Text(
-                            "Shield Paused",
+                            "屏蔽已暂停",
                             style = MaterialTheme.typography.titleSmall,
                             fontWeight = FontWeight.Bold
                         )
                         Text(
-                            if (remainingMillis == -1L) "Paused indefinitely"
-                            else "Resumes in ${formatDuration(remainingMillis)}",
+                            if (remainingMillis == -1L) "已无限期暂停"
+                            else "${formatDuration(remainingMillis)} 后恢复",
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
@@ -1295,7 +1295,7 @@ fun ResumeCard(
                     contentPadding = PaddingValues(horizontal = 16.dp, vertical = 8.dp),
                     shape = RoundedCornerShape(12.dp)
                 ) {
-                    Text("Resume Now", style = MaterialTheme.typography.labelLarge)
+                    Text("立即恢复", style = MaterialTheme.typography.labelLarge)
                 }
             }
             
@@ -1318,7 +1318,7 @@ fun ResumeCard(
                     )
                     Spacer(modifier = Modifier.width(8.dp))
                     Text(
-                        "Estimated time: $resumeTimeStr",
+                        "预计时间：$resumeTimeStr",
                         style = MaterialTheme.typography.labelSmall,
                         color = MaterialTheme.colorScheme.outline
                     )
@@ -1347,7 +1347,7 @@ fun SecondaryStatsRow(
         ) {
             Column(modifier = Modifier.padding(16.dp)) {
                 Text(
-                    "Daily Average",
+                    "日均使用",
                     style = MaterialTheme.typography.labelMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
@@ -1369,7 +1369,7 @@ fun SecondaryStatsRow(
         ) {
             Column(modifier = Modifier.padding(16.dp)) {
                 Text(
-                    "Today's Opens",
+                    "今日打开次数",
                     style = MaterialTheme.typography.labelMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
@@ -1421,18 +1421,18 @@ fun PeakHourCard(
                 Spacer(modifier = Modifier.width(12.dp))
                 Column {
                     Text(
-                        "Peak Usage Hour",
+                        "使用高峰时段",
                         style = MaterialTheme.typography.labelMedium,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
-                    val amPm = if (peakHour < 12) "AM" else "PM"
+                    val amPm = if (peakHour < 12) "上午" else "下午"
                     val displayHour = when {
                         peakHour == 0 -> 12
                         peakHour > 12 -> peakHour - 12
                         else -> peakHour
                     }
                     Text(
-                        "Most active around $displayHour $amPm",
+                        "最活跃在 $amPm $displayHour 点前后",
                         style = MaterialTheme.typography.titleSmall,
                         fontWeight = FontWeight.Bold
                     )
@@ -1501,7 +1501,7 @@ fun HourlyUsageChart(
                     )
                     Spacer(modifier = Modifier.width(8.dp))
                     Text(
-                        text = "Hourly Usage",
+                        text = "每小时使用",
                         style = MaterialTheme.typography.titleSmall,
                         fontWeight = FontWeight.Bold
                     )
@@ -1535,7 +1535,7 @@ fun HourlyUsageChart(
                         }
                     } else {
                         Text(
-                            text = "Tap a bar for details",
+                            text = "点按柱子查看详情",
                             style = MaterialTheme.typography.labelSmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.7f)
                         )
@@ -1614,7 +1614,7 @@ fun BatteryUsageCard(
     shape: Shape = RoundedCornerShape(8.dp)
 ) {
     val lastResetText = remember(lastResetTimestamp) {
-        if (lastResetTimestamp <= 0L) "Never"
+        if (lastResetTimestamp <= 0L) "从未"
         else {
             val sdf = java.text.SimpleDateFormat("MMM d, HH:mm", java.util.Locale.getDefault())
             sdf.format(java.util.Date(lastResetTimestamp))
@@ -1648,7 +1648,7 @@ fun BatteryUsageCard(
                 Spacer(modifier = Modifier.width(12.dp))
                 Column {
                     Text(
-                        "Since Last Charge/Reset",
+                        "自上次充电/重置起",
                         style = MaterialTheme.typography.labelMedium,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
@@ -1659,7 +1659,7 @@ fun BatteryUsageCard(
                         fontWeight = FontWeight.Bold
                     )
                     Text(
-                        text = "Last: $lastResetText",
+                        text = "上次：$lastResetText",
                         style = MaterialTheme.typography.labelSmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.7f)
                     )
@@ -1675,7 +1675,7 @@ fun BatteryUsageCard(
             ) {
                 Icon(
                     imageVector = Icons.Outlined.Refresh,
-                    contentDescription = "Reset",
+                    contentDescription = "重置",
                     modifier = Modifier.size(18.dp)
                 )
             }
@@ -1711,13 +1711,13 @@ fun DeleteShieldCard(
                 Spacer(modifier = Modifier.width(12.dp))
                 Column {
                     Text(
-                        "Remove from Zenith",
+                        "从 Zenith 移除",
                         style = MaterialTheme.typography.titleSmall,
                         fontWeight = FontWeight.Bold,
                         color = MaterialTheme.colorScheme.error
                     )
                     Text(
-                        "Stop tracking limits for this app",
+                        "停止跟踪此应用的限额",
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
@@ -1726,7 +1726,7 @@ fun DeleteShieldCard(
             IconButton(onClick = onDelete) {
                 Icon(
                     Icons.Outlined.ChevronRight,
-                    contentDescription = "Delete",
+                    contentDescription = "删除",
                     tint = MaterialTheme.colorScheme.onSurfaceVariant
                 )
             }
@@ -1765,7 +1765,7 @@ fun PerAppLongTermSection(
             modifier = Modifier.fillMaxWidth()
         ) {
             LongTermSection(
-                title = "Heatmap for this app",
+                title = "此应用热力图",
                 accentColor = MaterialTheme.colorScheme.tertiary,
                 highlightColor = MaterialTheme.colorScheme.primary,
                 selectedRange = selectedRange,
@@ -1777,7 +1777,7 @@ fun PerAppLongTermSection(
                 totalMillis = totalForPeriod,
                 prevTotal = prevPerApp,
                 dailyHistory = dailyHistory,
-                heatmapEmptyText = "No daily data for this app in this period",
+                heatmapEmptyText = "此应用在该时段没有每日数据",
                 formatDuration = viewModel::formatLongDuration,
                 periodDays = periodDays,
                 dataNote = dataNote

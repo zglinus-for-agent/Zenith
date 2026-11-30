@@ -46,13 +46,13 @@ fun RecordedWebsitesBottomSheet(
                 .padding(horizontal = 16.dp)
         ) {
             Text(
-                text = "Recorded Websites",
+                text = "已记录网站",
                 style = MaterialTheme.typography.titleLarge,
                 fontWeight = FontWeight.Bold
             )
             Spacer(modifier = Modifier.height(4.dp))
             Text(
-                text = "Websites Zenith has tracked while you browse. Remove any website you no longer want to keep.",
+                text = "Zenith 在你浏览时追踪到的网站。可删除不再保留的条目。",
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant
             )
@@ -79,7 +79,7 @@ fun RecordedWebsitesBottomSheet(
                             )
                             Spacer(modifier = Modifier.height(12.dp))
                             Text(
-                                text = "No websites recorded yet",
+                                text = "暂无已记录网站",
                                 style = MaterialTheme.typography.bodyMedium,
                                 color = MaterialTheme.colorScheme.outline
                             )
@@ -157,7 +157,7 @@ fun RecordedWebsitesBottomSheet(
                                     IconButton(onClick = { onDelete(domain) }) {
                                         Icon(
                                             imageVector = Icons.Outlined.Delete,
-                                            contentDescription = "Remove $domain",
+                                            contentDescription = "删除 $domain",
                                             tint = MaterialTheme.colorScheme.error
                                         )
                                     }

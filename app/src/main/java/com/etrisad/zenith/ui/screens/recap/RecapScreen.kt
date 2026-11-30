@@ -158,7 +158,7 @@ fun RecapScreen(
         if (isInProgress) {
             stage = CardStage.Locked
             haptics.performHapticFeedback(HapticFeedbackType.LongPress)
-            Toast.makeText(context, "This month is still in progress, keep going", Toast.LENGTH_SHORT).show()
+            Toast.makeText(context, "本月仍在进行中，继续加油", Toast.LENGTH_SHORT).show()
             return
         }
         if (stats == null || stats.isEmpty) {
@@ -198,13 +198,13 @@ fun RecapScreen(
             item(key = "intro") {
                 Column {
                     Text(
-                        text = if (range?.kind == RecapRange.Kind.Year) "Your year,\nin focus." else "Your month,\nin focus.",
+                        text = if (range?.kind == RecapRange.Kind.Year) "你的年度，\n聚焦在此。" else "你的本月，\n聚焦在此。",
                         style = MaterialTheme.typography.displayMedium.copy(fontWeight = FontWeight.Bold),
                         color = MaterialTheme.colorScheme.onBackground
                     )
                     Spacer(Modifier.height(8.dp))
                     Text(
-                        text = "Explore your screen time, app habits, and focus highlights.",
+                        text = "查看你的屏幕使用时间、应用习惯和专注亮点。",
                         style = MaterialTheme.typography.bodyMedium,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
@@ -220,9 +220,9 @@ fun RecapScreen(
                         .onGloballyPositioned { cardRect = it.boundsInWindow() }
                         .semantics {
                             contentDescription = if (canPlay) {
-                                "Focus recap capsule for ${range?.label ?: "this period"}. Tap to unveil your story."
+                                "这是 ${range?.label ?: "本时段"} 的专注回顾胶囊。点按展开你的故事。"
                             } else {
-                                "Focus recap capsule for ${range?.label ?: "this period"}. Not enough data yet."
+                                "这是 ${range?.label ?: "本时段"} 的专注回顾胶囊。数据还不够。"
                             }
                         }
                         .clickable(enabled = !covering) { openStory() }
@@ -232,7 +232,7 @@ fun RecapScreen(
                         avatarUri = preferences.userAvatarUri,
                         bannerUri = preferences.userBannerUri,
                         profileShapeId = preferences.userProfileShape,
-                        periodLabel = range?.label ?: "no recap yet",
+                        periodLabel = range?.label ?: "还没有回顾",
                         stats = stats,
                         time = time,
                         isInProgress = isInProgress
@@ -249,8 +249,8 @@ fun RecapScreen(
             if (stage == CardStage.Locked) {
                 item(key = "locked") {
                     InfoCard(
-                        title = if (isInProgress) "Month in progress" else "Not unlocked yet",
-                        body = if (isInProgress) "This month is still in progress, keep going." else ((state.availability as? RecapAvailability.NotYet)?.reason ?: "There isn't enough tracked usage for this period yet.")
+                        title = if (isInProgress) "本月进行中" else "尚未解锁",
+                        body = if (isInProgress) "本月仍在进行中，继续加油。" else ((state.availability as? RecapAvailability.NotYet)?.reason ?: "这个时段记录的使用数据还不够。")
                     )
                 }
             }
@@ -260,7 +260,7 @@ fun RecapScreen(
                 Column {
                     if (notYet != null) {
                         InfoCard(
-                            title = "The next recap opens",
+                            title = "下一期回顾开放",
                             body = notYet.reason
                         )
                         Spacer(Modifier.height(14.dp))
@@ -284,21 +284,21 @@ fun RecapScreen(
                             )
                             Spacer(Modifier.width(8.dp))
                             Text(
-                                "Play the recap",
+                                "播放回顾",
                                 style = MaterialTheme.typography.labelLarge.copy(fontWeight = FontWeight.Bold),
                                 color = MaterialTheme.colorScheme.onPrimary
                             )
                         }
                         Spacer(Modifier.height(12.dp))
                         Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
-                            RecapAction("Share", Icons.Outlined.Share) { shareRecap(context, stats) }
-                            RecapAction("Copy summary", Icons.Outlined.ContentCopy) {
+                            RecapAction("分享", Icons.Outlined.Share) { shareRecap(context, stats) }
+                            RecapAction("复制摘要", Icons.Outlined.ContentCopy) {
                                 copyRecap(context, stats)
                             }
                         }
                     } else if (!state.isLoading) {
                         Text(
-                            "Once a period has usage in it, its card, its pages and its numbers all appear here.",
+                            "某个时段有了使用记录后，它的卡片、页面和数字都会出现在这里。",
                             style = MaterialTheme.typography.bodyMedium,
                             color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
@@ -310,7 +310,7 @@ fun RecapScreen(
                 item(key = "archive") {
                     Column {
                         Text(
-                            "Earlier periods",
+                            "更早的时段",
                             style = MaterialTheme.typography.labelLarge,
                             color = MaterialTheme.colorScheme.onSurface,
                             modifier = Modifier.padding(top = 16.dp, bottom = 8.dp)
@@ -371,44 +371,44 @@ private fun summaryPages(stats: RecapStats, progress: Int): List<SummaryPage> {
 
     return listOf(
         SummaryPage(
-            title = "Time",
+            title = "时间",
             cards = listOf(
-                SummaryCard("Total screen time", formatHoursMinutes(stats.totalMs), icon = Icons.Outlined.Schedule),
-                SummaryCard("Daily average", formatHoursMinutes(stats.averageActiveDayMs), icon = Icons.AutoMirrored.Outlined.TrendingUp),
-                SummaryCard("Days tracked", daysLabel(stats.daysActive), "${stats.range.label} is $progress% over", icon = Icons.Outlined.CalendarMonth),
-                SummaryCard("Busiest day", busiest ?: "—", formatHoursMinutes(stats.busiestDayMs), icon = Icons.Outlined.Today)
+                SummaryCard("屏幕使用总时长", formatHoursMinutes(stats.totalMs), icon = Icons.Outlined.Schedule),
+                SummaryCard("日均使用", formatHoursMinutes(stats.averageActiveDayMs), icon = Icons.AutoMirrored.Outlined.TrendingUp),
+                SummaryCard("记录天数", daysLabel(stats.daysActive), "${stats.range.label} 已过 $progress%", icon = Icons.Outlined.CalendarMonth),
+                SummaryCard("最忙的一天", busiest ?: "—", formatHoursMinutes(stats.busiestDayMs), icon = Icons.Outlined.Today)
             )
         ),
         SummaryPage(
-            title = "Apps",
+            title = "应用",
             cards = listOf(
-                SummaryCard("Top app", hero?.appName ?: "—", hero?.let { formatHoursMinutes(it.totalMs) }, appPackageName = hero?.packageName, icon = Icons.Outlined.Star),
-                SummaryCard("Runner-up", runnerUp?.appName ?: "—", runnerUp?.let { formatHoursMinutes(it.totalMs) }, appPackageName = runnerUp?.packageName, icon = Icons.Outlined.WorkspacePremium),
-                SummaryCard("Apps used", appsLabel(stats.appCount), icon = Icons.Outlined.Apps),
-                SummaryCard("Top app share", hero?.let { share(it.share) } ?: "—", hero?.let { "of your ${formatHoursMinutes(stats.totalMs)}" }, icon = Icons.Outlined.PieChart)
+                SummaryCard("最常用应用", hero?.appName ?: "—", hero?.let { formatHoursMinutes(it.totalMs) }, appPackageName = hero?.packageName, icon = Icons.Outlined.Star),
+                SummaryCard("第二名", runnerUp?.appName ?: "—", runnerUp?.let { formatHoursMinutes(it.totalMs) }, appPackageName = runnerUp?.packageName, icon = Icons.Outlined.WorkspacePremium),
+                SummaryCard("使用过的应用", appsLabel(stats.appCount), icon = Icons.Outlined.Apps),
+                SummaryCard("最常用应用占比", hero?.let { share(it.share) } ?: "—", hero?.let { "占 ${formatHoursMinutes(stats.totalMs)}" }, icon = Icons.Outlined.PieChart)
             )
         ),
         SummaryPage(
-            title = "Categories",
+            title = "分类",
             cards = listOf(
-                SummaryCard("Top category", heroCategory?.category?.label ?: "—", heroCategory?.let { formatHoursMinutes(it.totalMs) }, category = heroCategory?.category, icon = Icons.Outlined.Category),
-                SummaryCard("Runner-up", runnerUpCategory?.category?.label ?: "—", runnerUpCategory?.let { formatHoursMinutes(it.totalMs) }, category = runnerUpCategory?.category, icon = Icons.Outlined.Category),
-                SummaryCard("Categories used", "${stats.categories.size}", icon = Icons.Outlined.GridView),
-                SummaryCard("Top category share", heroCategory?.let { share(it.fraction) } ?: "—", "of your screen time", icon = Icons.Outlined.DonutLarge)
+                SummaryCard("最常用分类", heroCategory?.category?.label ?: "—", heroCategory?.let { formatHoursMinutes(it.totalMs) }, category = heroCategory?.category, icon = Icons.Outlined.Category),
+                SummaryCard("第二名", runnerUpCategory?.category?.label ?: "—", runnerUpCategory?.let { formatHoursMinutes(it.totalMs) }, category = runnerUpCategory?.category, icon = Icons.Outlined.Category),
+                SummaryCard("使用过的分类", "${stats.categories.size}", icon = Icons.Outlined.GridView),
+                SummaryCard("最常用分类占比", heroCategory?.let { share(it.fraction) } ?: "—", "占屏幕使用时间", icon = Icons.Outlined.DonutLarge)
             )
         ),
         SummaryPage(
-            title = "Habits",
+            title = "习惯",
             cards = listOf(
-                SummaryCard("Favourite day", weekdayName(stats.favouriteWeekday), formatHoursMinutes(stats.favouriteWeekdayMs), icon = Icons.Outlined.EventRepeat),
+                SummaryCard("最活跃的一天", weekdayName(stats.favouriteWeekday), formatHoursMinutes(stats.favouriteWeekdayMs), icon = Icons.Outlined.EventRepeat),
                 SummaryCard(
-                    "Peak hour",
+                    "高峰时段",
                     if (stats.peakHour >= 0) hourLabel(stats.peakHour) else "—",
-                    if (stats.peakHour >= 0) formatHoursMinutes(stats.peakHourMs) else "no hourly history",
+                    if (stats.peakHour >= 0) formatHoursMinutes(stats.peakHourMs) else "没有每小时记录",
                     icon = Icons.Outlined.AccessTime
                 ),
-                SummaryCard("Longest streak", "${stats.longestStreak} days", icon = Icons.Outlined.LocalFireDepartment),
-                SummaryCard("Shielded time", formatHoursMinutes(stats.shieldTimeMs), "${formatHoursMinutes(stats.goalTimeMs)} in goal apps", icon = Icons.Outlined.Shield)
+                SummaryCard("最长连续天数", "${stats.longestStreak} 天", icon = Icons.Outlined.LocalFireDepartment),
+                SummaryCard("屏蔽时长", formatHoursMinutes(stats.shieldTimeMs), "目标应用中 ${formatHoursMinutes(stats.goalTimeMs)}", icon = Icons.Outlined.Shield)
             )
         )
     )
@@ -553,7 +553,7 @@ private fun PeriodFacts(stats: RecapStats, progress: Int) {
     val days = stats.bucketMs
     Column {
         Text(
-            "${stats.range.label} is $progress% over.",
+            "${stats.range.label} 已过 $progress%。",
             style = MaterialTheme.typography.labelMedium,
             color = MaterialTheme.colorScheme.onSurfaceVariant
         )
@@ -646,7 +646,7 @@ private fun ArchiveRow(
                 if (entry.playable) {
                     "${formatHoursMinutes(entry.totalMs)} · ${daysLabel(entry.daysActive)}"
                 } else {
-                    "Not enough tracked days for a recap"
+                    "记录天数不足，无法生成回顾"
                 },
                 style = MaterialTheme.typography.labelSmall,
                 color = if (selected) MaterialTheme.colorScheme.onPrimaryContainer.copy(alpha = 0.75f) else MaterialTheme.colorScheme.onSurfaceVariant
@@ -661,7 +661,7 @@ private fun ArchiveRow(
             )
         } else {
             Text(
-                if (entry.playable) "${(entry.totalMs / 3_600_000L)}h" else "—",
+                if (entry.playable) "${(entry.totalMs / 3_600_000L)} 小时" else "—",
                 style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
                 color = MaterialTheme.colorScheme.onSurfaceVariant
             )

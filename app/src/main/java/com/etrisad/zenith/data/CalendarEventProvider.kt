@@ -52,7 +52,7 @@ object CalendarEventProvider {
                     val end = cursor.getLong(cursor.getColumnIndexOrThrow(CalendarContract.Instances.END))
 
                     bestEvent = CurrentCalendarEvent(
-                        title = title ?: "(No Title)",
+                        title = title ?: "（无标题）",
                         description = description,
                         eventStartMillis = begin,
                         eventEndMillis = end

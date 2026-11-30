@@ -71,7 +71,7 @@ fun TamperProtectionSettings(
             putExtra(DevicePolicyManager.EXTRA_DEVICE_ADMIN, adminComponent)
             putExtra(
                 DevicePolicyManager.EXTRA_ADD_EXPLANATION,
-                "Zenith needs device administrator status so it cannot be uninstalled or silenced without your PIN."
+                "Zenith 需要设备管理器权限，这样没有你的 PIN 就无法卸载或强行停止它。"
             )
         }
         adminLauncher.launch(intent)
@@ -86,7 +86,7 @@ fun TamperProtectionSettings(
         }
         runCatching { context.startActivity(intent) }
             .onFailure {
-                Toast.makeText(context, "Could not open Android settings", Toast.LENGTH_SHORT).show()
+                Toast.makeText(context, "无法打开 Android 设置", Toast.LENGTH_SHORT).show()
             }
     }
 
@@ -119,7 +119,7 @@ fun TamperProtectionSettings(
         if (preferences.tamperLockToLockdown && preferences.isInLockdown()) {
             Toast.makeText(
                 context,
-                "Protection can only be turned off outside Lockdown hours",
+                "只能在锁定模式时段之外关闭保护",
                 Toast.LENGTH_SHORT
             ).show()
         } else {
@@ -173,24 +173,24 @@ fun TamperProtectionSettings(
                         )
                         Spacer(modifier = Modifier.width(12.dp))
                         Text(
-                            text = "How it works",
+                            text = "工作原理",
                             style = MaterialTheme.typography.titleSmall,
                             fontWeight = FontWeight.Bold
                         )
                     }
                     Spacer(modifier = Modifier.height(8.dp))
                     Text(
-                        text = "Unlike Lockdown, this works at the Android level: Android asks you " +
-                            "to deactivate Zenith before it can be uninstalled, and Zenith warns " +
-                            "you here if those rights are removed. Your PIN is required to turn " +
-                            "protection off.",
+                        text = "和锁定模式不同，这项保护在 Android 层面生效：卸载 Zenith 前，" +
+                            "Android 会要求你先停用它的设备管理器权限，权限一旦被移除，" +
+                            "Zenith 会在这里提醒你。关闭保护需要" +
+                            "输入 PIN。",
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
                     Spacer(modifier = Modifier.height(8.dp))
                     Text(
-                        text = "Zenith cannot block a factory reset or a change made in Android " +
-                            "settings, it can only warn you afterwards.",
+                        text = "Zenith 无法阻止恢复出厂设置，也无法阻止在 Android " +
+                            "设置里做的改动，只能在事后提醒你。",
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.7f)
                     )
@@ -215,16 +215,16 @@ fun TamperProtectionSettings(
                         )
                         Spacer(modifier = Modifier.width(12.dp))
                         Text(
-                            text = "If something goes wrong",
+                            text = "出了问题怎么办",
                             style = MaterialTheme.typography.titleSmall,
                             fontWeight = FontWeight.Bold
                         )
                     }
                     Spacer(modifier = Modifier.height(8.dp))
                     Text(
-                        text = "Forgotten PIN or a stuck screen? Open Zenith in Android settings " +
-                            "and switch off the device administrator there. Zenith will notice, " +
-                            "and you can turn protection off and pick a new PIN.",
+                        text = "忘了 PIN 或界面卡住？在 Android 设置里打开 Zenith，" +
+                            "关掉那里的设备管理器权限。Zenith 会察觉，" +
+                            "然后你就能关闭保护并重设 PIN。",
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
@@ -239,8 +239,8 @@ fun TamperProtectionSettings(
                 Column {
                     Spacer(modifier = Modifier.height(16.dp))
                     SettingsToggle(
-                        title = "Only outside Lockdown hours",
-                        description = "Optional. When on, protection can only be turned off outside your Lockdown window",
+                        title = "仅限锁定模式之外",
+                        description = "可选。开启后，只能在锁定模式时段之外关闭保护",
                         checked = preferences.tamperLockToLockdown,
                         onCheckedChange = { enabled ->
                             coroutineScope.launch {
@@ -258,7 +258,7 @@ fun TamperProtectionSettings(
                 adminRevoked -> Column(modifier = Modifier.fillMaxWidth()) {
                     ZenithButton(
                         onClick = { requestAdminActivation() },
-                        text = "Re-activate Device Administrator",
+                        text = "重新启用设备管理器",
                         icon = Icons.Outlined.AdminPanelSettings,
                         type = ZenithButtonType.Filled,
                         size = ZenithButtonSize.Large,
@@ -270,9 +270,9 @@ fun TamperProtectionSettings(
                             coroutineScope.launch {
                                 preferencesRepository.setTamperProtectionEnabled(false)
                             }
-                            Toast.makeText(context, "Protection turned off", Toast.LENGTH_SHORT).show()
+                            Toast.makeText(context, "保护已关闭", Toast.LENGTH_SHORT).show()
                         },
-                        text = "Turn Off Protection",
+                        text = "关闭保护",
                         type = ZenithButtonType.Text,
                         size = ZenithButtonSize.Large,
                         contentColor = MaterialTheme.colorScheme.error,
@@ -282,7 +282,7 @@ fun TamperProtectionSettings(
 
                 !protectionActive -> ZenithButton(
                     onClick = { onEnableClick() },
-                    text = "Enable Tamper Protection",
+                    text = "开启防篡改",
                     icon = Icons.Outlined.AdminPanelSettings,
                     type = ZenithButtonType.Filled,
                     size = ZenithButtonSize.Large,
@@ -291,7 +291,7 @@ fun TamperProtectionSettings(
 
                 else -> ZenithButton(
                     onClick = { onTurnOffClick() },
-                    text = "Turn Off Protection",
+                    text = "关闭保护",
                     icon = Icons.Outlined.Lock,
                     type = ZenithButtonType.Filled,
                     size = ZenithButtonSize.Large,
@@ -305,7 +305,7 @@ fun TamperProtectionSettings(
                 Spacer(modifier = Modifier.height(12.dp))
                 ZenithButton(
                     onClick = { onChangePinClick() },
-                    text = "Change PIN",
+                    text = "修改 PIN",
                     type = ZenithButtonType.Text,
                     size = ZenithButtonSize.Large,
                     fillMaxWidth = true
@@ -315,7 +315,7 @@ fun TamperProtectionSettings(
             Spacer(modifier = Modifier.height(12.dp))
             ZenithButton(
                 onClick = { openSystemAppSettings() },
-                text = "Open Zenith in Android Settings",
+                text = "在 Android 设置中打开 Zenith",
                 type = ZenithButtonType.Text,
                 size = ZenithButtonSize.Large,
                 fillMaxWidth = true
@@ -344,7 +344,7 @@ fun TamperProtectionSettings(
 
                     TamperPinMode.VERIFY -> {
                         if (!preferencesRepository.verifyTamperPin(pin)) {
-                            "Incorrect PIN"
+                            "PIN 错误"
                         } else when (pendingAction) {
                             TamperAction.DISABLE -> {
                                 if (adminActive) dpm.removeActiveAdmin(adminComponent)
@@ -388,16 +388,16 @@ private fun TamperStatusCard(active: Boolean, revoked: Boolean) {
         else -> MaterialTheme.colorScheme.surfaceContainerHigh
     }
     val title = when {
-        active -> "Protection active"
-        revoked -> "Administrator rights were revoked"
-        else -> "Protection is off"
+        active -> "保护已开启"
+        revoked -> "设备管理器权限已被移除"
+        else -> "保护已关闭"
     }
     val description = when {
-        active -> "Android asks you to deactivate Zenith before it can be uninstalled."
+        active -> "卸载 Zenith 前，Android 会要求你先停用它。"
 
-        revoked -> "Zenith was deactivated outside the app. Re-activate to restore protection."
+        revoked -> "Zenith 在应用外被停用。重新启用即可恢复保护。"
 
-        else -> "Zenith can be uninstalled like any other app."
+        else -> "和其他应用一样，Zenith 随时可以卸载。"
     }
 
     Card(
@@ -477,16 +477,16 @@ private fun TamperPinSheet(
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
             Text(
-                text = if (mode == TamperPinMode.SETUP) "Set your protection PIN" else "Enter your PIN",
+                text = if (mode == TamperPinMode.SETUP) "设置保护 PIN" else "输入 PIN",
                 style = MaterialTheme.typography.titleLarge,
                 fontWeight = FontWeight.Bold
             )
             Spacer(modifier = Modifier.height(4.dp))
             Text(
                 text = if (mode == TamperPinMode.SETUP) {
-                    "You will need this PIN to turn protection off."
+                    "关闭保护时需要这个 PIN。"
                 } else {
-                    "Enter your PIN to continue."
+                    "输入 PIN 以继续。"
                 },
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant
@@ -501,7 +501,7 @@ private fun TamperPinSheet(
                     error = null
                 },
                 label = { Text("PIN") },
-                placeholder = { Text("4-8 digits") },
+                placeholder = { Text("4-8 位数字") },
                 singleLine = true,
                 isError = error != null,
                 visualTransformation = PasswordVisualTransformation(),
@@ -524,7 +524,7 @@ private fun TamperPinSheet(
                         confirm = value.filter { it.isDigit() }.take(8)
                         error = null
                     },
-                    label = { Text("Confirm PIN") },
+                    label = { Text("确认 PIN") },
                     singleLine = true,
                     isError = error != null,
                     visualTransformation = PasswordVisualTransformation(),
@@ -556,8 +556,8 @@ private fun TamperPinSheet(
                     scope.launch {
                         busy = true
                         val localError = when {
-                            !TamperPin.isValid(pin) -> "PIN must be 4-8 digits"
-                            mode == TamperPinMode.SETUP && pin != confirm -> "PINs do not match"
+                            !TamperPin.isValid(pin) -> "PIN 须为 4-8 位数字"
+                            mode == TamperPinMode.SETUP && pin != confirm -> "两次 PIN 不一致"
                             else -> null
                         }
                         val submitError = localError ?: onSubmit(pin)
@@ -565,7 +565,7 @@ private fun TamperPinSheet(
                         busy = false
                     }
                 },
-                text = if (mode == TamperPinMode.SETUP) "Save PIN" else "Confirm",
+                text = if (mode == TamperPinMode.SETUP) "保存 PIN" else "确认",
                 type = ZenithButtonType.Filled,
                 size = ZenithButtonSize.Large,
                 fillMaxWidth = true,

@@ -141,8 +141,8 @@ class AlarmBroadcastReceiver : BroadcastReceiver() {
                 PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
             )
             val builder = NotificationCompat.Builder(context, channelId)
-                .setContentTitle(if (snoozeCount > 0) "Snoozed Alarm" else "Alarm")
-                .setContentText("It's $alarmTime!")
+                .setContentTitle(if (snoozeCount > 0) "闹钟已延后" else "闹钟")
+                .setContentText("到 $alarmTime 了！")
                 .setSmallIcon(R.drawable.ic_flag)
                 .setPriority(NotificationCompat.PRIORITY_HIGH)
                 .setCategory(NotificationCompat.CATEGORY_ALARM)
@@ -169,12 +169,12 @@ class AlarmBroadcastReceiver : BroadcastReceiver() {
                     app.userPreferencesRepository.getAlarmsSnapshot(), alarmId, alarmTime
                 )?.name
             } catch (_: Exception) { null }
-            val display = alarmName?.let { "$it at $alarmTime" } ?: alarmTime
+            val display = alarmName?.let { "$it（$alarmTime）" } ?: alarmTime
             ensureInfoChannel(context)
             val manager = context.getSystemService(NotificationManager::class.java)
             val builder = NotificationCompat.Builder(context, CHANNEL_ID_INFO)
-                .setContentTitle("Alarm auto-repeat stopped")
-                .setContentText("$display will not fire again today.")
+                .setContentTitle("闹钟自动重复已停止")
+                .setContentText("$display 今天不会再响。")
                 .setSmallIcon(R.drawable.ic_alarm_off)
                 .setPriority(NotificationCompat.PRIORITY_LOW)
                 .setCategory(NotificationCompat.CATEGORY_REMINDER)
@@ -682,8 +682,8 @@ class AlarmBroadcastReceiver : BroadcastReceiver() {
                 val existing = manager.getNotificationChannel(CHANNEL_ID_FIRING)
                 if (existing == null) {
                     manager.createNotificationChannel(
-                        NotificationChannel(CHANNEL_ID_FIRING, "Alarm", NotificationManager.IMPORTANCE_HIGH).apply {
-                            description = "Alarm alerts"
+                        NotificationChannel(CHANNEL_ID_FIRING, "闹钟", NotificationManager.IMPORTANCE_HIGH).apply {
+                            description = "闹钟提醒"
                             setBypassDnd(true)
                             lockscreenVisibility = android.app.Notification.VISIBILITY_PUBLIC
                         }
@@ -704,8 +704,8 @@ class AlarmBroadcastReceiver : BroadcastReceiver() {
                 val manager = context.getSystemService(NotificationManager::class.java) ?: return
                 if (manager.getNotificationChannel(CHANNEL_ID_INFO) == null) {
                     manager.createNotificationChannel(
-                        NotificationChannel(CHANNEL_ID_INFO, "Alarm Info", NotificationManager.IMPORTANCE_LOW).apply {
-                            description = "Silent alarm reminders"
+                        NotificationChannel(CHANNEL_ID_INFO, "闹钟信息", NotificationManager.IMPORTANCE_LOW).apply {
+                            description = "静音闹钟提醒"
                             setSound(null, null)
                             enableVibration(false)
                         }
@@ -767,11 +767,11 @@ class AlarmBroadcastReceiver : BroadcastReceiver() {
                 )
 
                 val builder = NotificationCompat.Builder(context, CHANNEL_ID_INFO)
-                    .setContentTitle("Smart Wake Reminder")
-                    .setContentText("${namePart}Next alarm ~$nextTime. Wake up and use your phone!")
+                    .setContentTitle("智能唤醒提醒")
+                    .setContentText("${namePart}下次闹钟约 $nextTime。起床用一下手机！")
                     .setStyle(NotificationCompat.BigTextStyle()
-                        .bigText("${namePart}Alarm will ring again in ~5 minutes (~$nextTime).\n\n" +
-                                "Wake up now and use your phone so the alarm doesn't need to ring again!"))
+                        .bigText("${namePart}闹钟将在约 5 分钟后再次响起（约 $nextTime）。\n\n" +
+                                "现在起床用一下手机，闹钟就不会再响了！"))
                     .setSmallIcon(R.drawable.ic_alarm_smart_wake)
                     .setPriority(NotificationCompat.PRIORITY_LOW)
                     .setCategory(NotificationCompat.CATEGORY_REMINDER)

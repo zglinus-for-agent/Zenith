@@ -148,9 +148,9 @@ fun UsageStatsScreen(
         if (!uiState.isLoading && isManualRefreshing) {
             isManualRefreshing = false
             val message = if (preferences.smartRepairOnRefresh) {
-                "Smart Repair complete: Hourly stats recalculated from system logs."
+                "智能修复完成：已按系统日志重算每小时数据。"
             } else {
-                "Stats synchronized with system usage."
+                "使用情况已与系统同步。"
             }
             Toast.makeText(context, message, Toast.LENGTH_SHORT).show()
         } else if (!uiState.isLoading) {
@@ -449,7 +449,7 @@ fun UsageStatsScreen(
                             )
                             Spacer(modifier = Modifier.width(8.dp))
                             Text(
-                                text = "Apps used at ${String.format("%02d:00", currentTargetHour)}",
+                                text = "${String.format("%02d:00", currentTargetHour)} 时段的应用",
                                 style = MaterialTheme.typography.labelMedium,
                                 fontWeight = FontWeight.Bold,
                                 color = hourlyAccentColor,
@@ -457,8 +457,8 @@ fun UsageStatsScreen(
                             )
                             ZenithToggleButtonGroup(
                                 options = listOf(
-                                    ZenithToggleOption(text = "Usage", icon = Icons.Outlined.Sort),
-                                    ZenithToggleOption(text = "Recent", icon = Icons.Outlined.Schedule)
+                                    ZenithToggleOption(text = "用量", icon = Icons.Outlined.Sort),
+                                    ZenithToggleOption(text = "最近", icon = Icons.Outlined.Schedule)
                                 ),
                                 selectedIndices = setOf(if (uiState.hourlySortType == HourlySortType.USAGE_TIME) 0 else 1),
                                 onToggle = { index ->
@@ -519,14 +519,14 @@ fun UsageStatsScreen(
                             ListItem(
                                 headlineContent = {
                                     Text(
-                                        text = "Other Websites",
+                                        text = "其他网站",
                                         style = MaterialTheme.typography.titleMedium,
                                         fontWeight = FontWeight.Bold
                                     )
                                 },
                                 supportingContent = {
                                     Text(
-                                        text = "${hourlyWebsiteUsage.size} domains visited",
+                                        text = "已访问 ${hourlyWebsiteUsage.size} 个域名",
                                         style = MaterialTheme.typography.bodyMedium,
                                         color = hourlyAccentColor
                                     )
@@ -613,14 +613,14 @@ fun UsageStatsScreen(
                             ListItem(
                                 headlineContent = {
                                     Text(
-                                        text = "Other Apps",
+                                        text = "其他应用",
                                         style = MaterialTheme.typography.titleMedium,
                                         fontWeight = FontWeight.Bold
                                     )
                                 },
                                 supportingContent = {
                                     Text(
-                                        text = "${lowUsageHourApps.size} apps with minimal usage",
+                                        text = "${lowUsageHourApps.size} 个应用用量极少",
                                         style = MaterialTheme.typography.bodyMedium,
                                         color = hourlyAccentColor
                                     )
@@ -714,7 +714,7 @@ fun UsageStatsScreen(
                     onChunkSelected = viewModel::onVisibleWeekChanged,
                     olderWeekLoader = viewModel::getGlobalWeekHistory,
                     loaderKey = "global",
-                    title = "Usage Trends",
+                    title = "使用趋势",
                     showDatabaseIndicator = showDatabaseIndicator,
                     shape = getGroupShape(hourlyGroupTotal - 1, hourlyGroupTotal),
                     containerColor = MaterialTheme.colorScheme.surfaceContainerLow
@@ -726,7 +726,7 @@ fun UsageStatsScreen(
             Column(modifier = Modifier.animateItem()) {
                 Spacer(modifier = Modifier.height(24.dp))
                 Text(
-                    text = "Highlight",
+                    text = "亮点",
                     style = MaterialTheme.typography.titleMedium,
                     fontWeight = FontWeight.Bold,
                     modifier = Modifier.padding(horizontal = 8.dp, vertical = 8.dp)
@@ -837,7 +837,7 @@ fun UsageStatsScreen(
             Column(modifier = Modifier.animateItem()) {
                 Spacer(modifier = Modifier.height(24.dp))
                 Text(
-                    text = "About You",
+                    text = "关于你",
                     style = MaterialTheme.typography.titleMedium,
                     fontWeight = FontWeight.Bold,
                     modifier = Modifier.padding(horizontal = 8.dp, vertical = 8.dp)
@@ -856,11 +856,11 @@ fun UsageStatsScreen(
 
                 val max = listOf(morningUsage, afternoonUsage, eveningUsage, nightUsage).maxOrNull() ?: 0L
                 when {
-                    max == 0L -> "No usage yet"
-                    max == morningUsage -> "Early Bird"
-                    max == afternoonUsage -> "Day Runner"
-                    max == eveningUsage -> "Evening Active"
-                    else -> "Night Owl"
+                    max == 0L -> "暂无使用记录"
+                    max == morningUsage -> "早起型"
+                    max == afternoonUsage -> "白天型"
+                    max == eveningUsage -> "傍晚型"
+                    else -> "夜猫子"
                 }
             }
             Column(modifier = Modifier.animateItem()) {
@@ -870,10 +870,10 @@ fun UsageStatsScreen(
                     total = aboutYouTotal,
                     onClick = {
                         val peakHour = when(profile) {
-                            "Early Bird" -> 8
-                            "Day Runner" -> 14
-                            "Evening Active" -> 20
-                            "Night Owl" -> 0
+                            "早起型" -> 8
+                            "白天型" -> 14
+                            "傍晚型" -> 20
+                            "夜猫子" -> 0
                             else -> null
                         }
                         if (peakHour != null) selectedHour = peakHour
@@ -966,15 +966,15 @@ fun UsageStatsScreen(
             val screenTime = uiState.totalScreenTime
             val trendStr = if (weeklyAvg > 0L) {
                 val diffPct = (((screenTime - weeklyAvg).toFloat() / weeklyAvg) * 100f).roundToInt()
-                if (diffPct < 0) "${-diffPct}% vs 7d avg"
-                else if (diffPct > 0) "+${diffPct}% vs 7d avg"
-                else "Equal to 7d avg"
+                if (diffPct < 0) "低于 7 日均值 ${-diffPct}%"
+                else if (diffPct > 0) "高于 7 日均值 ${diffPct}%"
+                else "与 7 日均值持平"
             } else {
-                "No 7d avg"
+                "暂无 7 日均值"
             }
 
             val avgAppFocus = if (regularApps.isNotEmpty()) screenTime / regularApps.size else 0L
-            val focusSpanStr = "${viewModel.formatDuration(avgAppFocus)} / app"
+            val focusSpanStr = "${viewModel.formatDuration(avgAppFocus)} / 应用"
 
             item(key = "insight_grid_row1") {
                 Column(modifier = Modifier.animateItem()) {
@@ -983,13 +983,13 @@ fun UsageStatsScreen(
                         horizontalArrangement = Arrangement.spacedBy(4.dp)
                     ) {
                         AnalyticsMiniCard(
-                            title = "Weekly Trend Progress",
+                            title = "周趋势进度",
                             value = trendStr,
                             icon = Icons.AutoMirrored.Outlined.TrendingUp,
                             modifier = Modifier.weight(1f)
                         )
                         AnalyticsMiniCard(
-                            title = "Average App Focus Span",
+                            title = "应用平均时长",
                             value = focusSpanStr,
                             icon = Icons.Outlined.Schedule,
                             modifier = Modifier.weight(1f)
@@ -1033,14 +1033,14 @@ fun UsageStatsScreen(
                         horizontalArrangement = Arrangement.spacedBy(4.dp)
                     ) {
                         AnalyticsMiniCard(
-                            title = "App vs Web Ratio",
-                            value = "Apps: ${appShare.roundToInt()}% · Web: ${webShare.roundToInt()}%",
+                            title = "应用与网页占比",
+                            value = "应用：${appShare.roundToInt()}% · 网页：${webShare.roundToInt()}%",
                             icon = Icons.Outlined.Language,
                             shape = leftBottomCardShape,
                             modifier = Modifier.weight(1f)
                         )
                         AnalyticsMiniCard(
-                            title = "Prime Activity Window",
+                            title = "主要活跃时段",
                             value = primeWindowStr,
                             icon = Icons.Outlined.Lightbulb,
                             shape = rightBottomCardShape,
@@ -1056,7 +1056,7 @@ fun UsageStatsScreen(
             Column(modifier = Modifier.animateItem()) {
                 Spacer(modifier = Modifier.height(24.dp))
                 Text(
-                    text = "App Usage",
+                    text = "应用使用",
                     style = MaterialTheme.typography.titleMedium,
                     fontWeight = FontWeight.Bold,
                     modifier = Modifier.padding(horizontal = 8.dp, vertical = 8.dp)
@@ -1105,14 +1105,14 @@ fun UsageStatsScreen(
                         ListItem(
                             headlineContent = {
                                 Text(
-                                    text = "Other Websites",
+                                    text = "其他网站",
                                     style = MaterialTheme.typography.titleMedium,
                                     fontWeight = FontWeight.Bold
                                 )
                             },
                             supportingContent = {
                                 Text(
-                                    text = "${lowWebsiteUsage.size} domains visited",
+                                    text = "已访问 ${lowWebsiteUsage.size} 个域名",
                                     style = MaterialTheme.typography.bodyMedium,
                                     color = MaterialTheme.colorScheme.onSurfaceVariant
                                 )
@@ -1198,14 +1198,14 @@ fun UsageStatsScreen(
                         ListItem(
                             headlineContent = {
                                 Text(
-                                    text = "Other Apps",
+                                    text = "其他应用",
                                     style = MaterialTheme.typography.titleMedium,
                                     fontWeight = FontWeight.Bold
                                 )
                             },
                             supportingContent = {
                                 Text(
-                                    text = "${lowUsageApps.size} apps with minimal usage",
+                                    text = "${lowUsageApps.size} 个应用用量极少",
                                     style = MaterialTheme.typography.bodyMedium,
                                     color = MaterialTheme.colorScheme.onSurfaceVariant
                                 )
@@ -1430,7 +1430,7 @@ private fun UsageBreakdownDashboard(
             modifier = Modifier.fillMaxWidth(),
             contentAlignment = Alignment.Center
         ) {
-            val options = listOf("Type", "Categories")
+            val options = listOf("类型", "分类")
             WeekStepperIndicator(
                 rangeLabel = options[selectedIndex],
                 showPrevious = true,
@@ -1459,7 +1459,7 @@ private fun UsageBreakdownDashboard(
                         modifier = Modifier.height(36.dp)
                     ) {
                         Text(
-                            text = if (showAllCategories) "Show less" else "Show more",
+                            text = if (showAllCategories) "收起" else "展开",
                             style = MaterialTheme.typography.labelMedium,
                             fontWeight = FontWeight.Bold
                         )
@@ -1634,7 +1634,7 @@ private fun CategoryZenithDashboard(
                             contentAlignment = Alignment.Center
                         ) {
                             Text(
-                                text = "No category usage",
+                                text = "暂无分类数据",
                                 style = MaterialTheme.typography.bodySmall,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant
                             )
@@ -1938,7 +1938,7 @@ fun ZenithDashboard(
             val anyHighlighted = highlightedCategory != null
             DashboardSmallCard(
                 icon = Icons.Outlined.Android,
-                label = "Other Apps",
+                label = "其他应用",
                 value = formatDuration(otherUsage),
                 containerColor = MaterialTheme.colorScheme.secondaryContainer,
                 iconSectionColor = MaterialTheme.colorScheme.secondary,
@@ -1953,7 +1953,7 @@ fun ZenithDashboard(
             )
             DashboardSmallCard(
                 icon = Icons.Outlined.TrackChanges,
-                label = "Goal Apps",
+                label = "目标应用",
                 value = formatDuration(goalUsage),
                 containerColor = MaterialTheme.colorScheme.tertiaryContainer,
                 iconSectionColor = MaterialTheme.colorScheme.tertiary,
@@ -1968,7 +1968,7 @@ fun ZenithDashboard(
             )
             DashboardSmallCard(
                 icon = Icons.Outlined.Shield,
-                label = "Shield Apps",
+                label = "屏蔽应用",
                 value = formatDuration(shieldUsage),
                 containerColor = MaterialTheme.colorScheme.primaryContainer,
                 iconSectionColor = MaterialTheme.colorScheme.primary,
@@ -2186,7 +2186,7 @@ fun HourlyStatsContent(
                 )
                 Spacer(modifier = Modifier.width(8.dp))
                 Text(
-                    text = "Hourly Usage",
+                    text = "每小时使用",
                     style = MaterialTheme.typography.titleSmall,
                     fontWeight = FontWeight.Bold
                 )
@@ -2220,7 +2220,7 @@ fun HourlyStatsContent(
                     }
                 } else {
                     Text(
-                        text = "Tap a bar for details",
+                        text = "点按柱形查看详情",
                         style = MaterialTheme.typography.labelSmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.7f)
                     )
@@ -2344,12 +2344,12 @@ fun EfficiencyScoreItem(
                 Spacer(modifier = Modifier.width(12.dp))
                 Column {
                     Text(
-                        text = "Focus Efficiency",
+                        text = "专注效率",
                         style = MaterialTheme.typography.titleMedium,
                         fontWeight = FontWeight.Bold
                     )
                     Text(
-                        text = if (efficiency >= 50) "Productive Day!" else "Distraction Heavy",
+                        text = if (efficiency >= 50) "高效的一天！" else "分心偏多",
                         style = MaterialTheme.typography.labelSmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
@@ -2375,13 +2375,13 @@ fun EfficiencyScoreItem(
             Spacer(modifier = Modifier.height(12.dp))
             Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
                 Text(
-                    text = "Goal: ${formatDuration(goalUsage)}",
+                    text = "目标：${formatDuration(goalUsage)}",
                     style = MaterialTheme.typography.labelSmall,
                     color = MaterialTheme.colorScheme.tertiary,
                     fontWeight = FontWeight.Bold
                 )
                 Text(
-                    text = "Shield: ${formatDuration(shieldUsage)}",
+                    text = "屏蔽：${formatDuration(shieldUsage)}",
                     style = MaterialTheme.typography.labelSmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     fontWeight = FontWeight.Bold
@@ -2400,11 +2400,11 @@ fun TimeProfileItem(
 ) {
     var isExpanded by remember { mutableStateOf(false) }
     val profileDetails = when (profile) {
-        "Early Bird" -> "Your productivity peaks in the morning. Use this time for tasks that require high concentration."
-        "Day Runner" -> "You are most active during core working hours. Maintain your momentum throughout the day."
-        "Evening Active" -> "Your energy increases as the day gets darker. Perfect for reflection or creative projects."
-        "Night Owl" -> "You prefer to be active late at night. Be careful with blue light exposure before bed."
-        else -> "Continue using the device to determine your chronotype profile."
+        "早起型" -> "你的效率在上午最高。把需要高度集中的事情放在这段时间。"
+        "白天型" -> "你在核心工作时段最活跃。把节奏保持住，全天都能稳住。"
+        "傍晚型" -> "天色暗下来后你的精力反而上升。适合复盘或做些有创意的事。"
+        "夜猫子" -> "你偏好深夜活动。睡前的蓝光要当心。"
+        else -> "继续使用设备，即可判断你的作息类型。"
     }
 
     GroupedCard(index = index, total = total, onClick = { 
@@ -2415,14 +2415,14 @@ fun TimeProfileItem(
             ListItem(
                 headlineContent = {
                     Text(
-                        text = "Daily Chronotype",
+                        text = "日常作息类型",
                         style = MaterialTheme.typography.titleMedium,
                         fontWeight = FontWeight.Bold
                     )
                 },
                 supportingContent = {
                     Text(
-                        text = "Your peak activity period",
+                        text = "你的活跃高峰时段",
                         style = MaterialTheme.typography.bodyMedium,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
@@ -2506,12 +2506,12 @@ fun UsagePatternItem(
             Spacer(modifier = Modifier.width(12.dp))
             Column(modifier = Modifier.weight(1f)) {
                 Text(
-                    text = "Usage Pattern",
+                    text = "使用模式",
                     style = MaterialTheme.typography.titleMedium,
                     fontWeight = FontWeight.Bold
                 )
                 Text(
-                    text = "Total $totalSessions unlocks",
+                    text = "共 $totalSessions 次解锁",
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
@@ -2524,7 +2524,7 @@ fun UsagePatternItem(
                     color = MaterialTheme.colorScheme.tertiary
                 )
                 Text(
-                    text = "avg / session",
+                    text = "平均 / 次",
                     style = MaterialTheme.typography.labelSmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     fontWeight = FontWeight.Bold
@@ -2547,7 +2547,7 @@ fun GoalHeatmapItem(
     GroupedCard(index = index, total = total) {
         Column(modifier = Modifier.padding(16.dp)) {
             Text(
-                text = "Goal Consistency",
+                text = "目标坚持度",
                 style = MaterialTheme.typography.titleMedium,
                 fontWeight = FontWeight.Bold
             )
@@ -2599,11 +2599,11 @@ fun GoalHeatmapItem(
             }
             Spacer(modifier = Modifier.height(12.dp))
             Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
-                Text("Last 14 Days", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                Text("近 14 天", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Box(modifier = Modifier.size(8.dp).clip(CircleShape).background(MaterialTheme.colorScheme.tertiary))
                     Spacer(modifier = Modifier.width(4.dp))
-                    Text("Target Met", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    Text("达成目标", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 }
             }
         }
@@ -2640,7 +2640,7 @@ fun WeeklyStatsDoubleCard(
         ) {
             Column(modifier = Modifier.padding(16.dp)) {
                 Text(
-                    text = "Weekly Avg",
+                    text = "周均",
                     style = MaterialTheme.typography.labelMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     fontWeight = FontWeight.Bold
@@ -2673,7 +2673,7 @@ fun WeeklyStatsDoubleCard(
         ) {
             Column(modifier = Modifier.padding(16.dp)) {
                 Text(
-                    text = "Top Activities",
+                    text = "最常用应用",
                     style = MaterialTheme.typography.labelMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     fontWeight = FontWeight.Bold
@@ -2756,7 +2756,7 @@ fun LongTermStatsSection(
     Column {
         GroupedCard(index = 2, total = 5, containerColor = MaterialTheme.colorScheme.surfaceContainerLow) {
             LongTermSection(
-                title = "Heatmap",
+                title = "热力图",
                 accentColor = MaterialTheme.colorScheme.primary,
                 highlightColor = MaterialTheme.colorScheme.tertiary,
                 selectedRange = selectedRange,
@@ -2768,7 +2768,7 @@ fun LongTermStatsSection(
                 totalMillis = totalPeriod,
                 prevTotal = prevTotal,
                 dailyHistory = dailyHistory,
-                heatmapEmptyText = "No daily data",
+                heatmapEmptyText = "暂无每日数据",
                 formatDuration = viewModel::formatLongDuration,
                 periodDays = periodDays,
                 dayAppLoader = viewModel::getDayAppBreakdown,
@@ -2835,10 +2835,10 @@ fun UsageItem(
                         else -> MaterialTheme.colorScheme.secondary
                     }
                     val badgeText = when (type) {
-                        "GOAL" -> "Goal"
-                        "SHIELD" -> "Shield"
-                        "WEBSITE" -> "Website"
-                        else -> "Other"
+                        "GOAL" -> "目标"
+                        "SHIELD" -> "屏蔽"
+                        "WEBSITE" -> "网站"
+                        else -> "其他"
                     }
                     val isWebsitePackage = app.packageName.startsWith("zenith-web:")
                     if (isWebsitePackage && (type == "SHIELD" || type == "GOAL")) {
@@ -2851,7 +2851,7 @@ fun UsageItem(
                         ) {
                             Icon(
                                 imageVector = Icons.Outlined.Language,
-                                contentDescription = "Website",
+                                contentDescription = "网站",
                                 tint = badgeColor,
                                 modifier = Modifier.size(10.dp)
                             )
@@ -2983,14 +2983,14 @@ fun CategoryInsightItem(
             ListItem(
                 headlineContent = {
                     Text(
-                        text = "Top Category",
+                        text = "热门分类",
                         style = MaterialTheme.typography.titleMedium,
                         fontWeight = FontWeight.Bold
                     )
                 },
                 supportingContent = {
                     Text(
-                        text = if (topCategory != null) "${topCategory.label} · ${formatDuration(topTime)}" else "No category data",
+                        text = if (topCategory != null) "${topCategory.label} · ${formatDuration(topTime)}" else "暂无分类数据",
                         style = MaterialTheme.typography.bodyMedium,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
@@ -3034,9 +3034,9 @@ fun CategoryInsightItem(
                 exit = shrinkVertically(animationSpec = spring(stiffness = Spring.StiffnessLow)) + fadeOut()
             ) {
                 val details = if (topCategory != null) {
-                    "Your most used category is ${topCategory.label}, accounting for ${share.roundToInt()}% of your tracked screen time (${formatDuration(topTime)}). ${topCategory.description}"
+                    "你最常用的分类是 ${topCategory.label}，占已记录屏幕时长的 ${share.roundToInt()}%（${formatDuration(topTime)}）。${topCategory.description}"
                 } else {
-                    "Start using apps and assigning them to categories to see insights here."
+                    "开始使用应用并为它们设置分类，就能在这里看到分析。"
                 }
                 Text(
                     text = details,
@@ -3088,14 +3088,14 @@ fun PeakHourInsightItem(
             ListItem(
                 headlineContent = {
                     Text(
-                        text = "Peak Activity Hour",
+                        text = "活跃高峰时段",
                         style = MaterialTheme.typography.titleMedium,
                         fontWeight = FontWeight.Bold
                     )
                 },
                 supportingContent = {
                     Text(
-                        text = peakHour?.let { String.format(locale, "%02d:00 · %s", it, formatDuration(peakTime)) } ?: "No hourly data",
+                        text = peakHour?.let { String.format(locale, "%02d:00 · %s", it, formatDuration(peakTime)) } ?: "暂无每小时数据",
                         style = MaterialTheme.typography.bodyMedium,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
@@ -3138,9 +3138,9 @@ fun PeakHourInsightItem(
                 exit = shrinkVertically(animationSpec = spring(stiffness = Spring.StiffnessLow)) + fadeOut()
             ) {
                 val details = if (peakHour != null) {
-                    "Your screen time peaks between ${String.format(locale, "%02d:00", peakHour)} and ${String.format(locale, "%02d:59", peakHour)}, with ${formatDuration(peakTime)} spent during this hour."
+                    "你的屏幕使用高峰在 ${String.format(locale, "%02d:00", peakHour)} 到 ${String.format(locale, "%02d:59", peakHour)} 之间，这一小时用了 ${formatDuration(peakTime)}。"
                 } else {
-                    "Continue using apps to discover your peak usage hour."
+                    "继续使用应用，即可找到你的使用高峰时段。"
                 }
                 Text(
                     text = details,
@@ -3177,14 +3177,14 @@ fun AppDiversityInsightItem(
             ListItem(
                 headlineContent = {
                     Text(
-                        text = "App Activity Diversity",
+                        text = "应用使用多样性",
                         style = MaterialTheme.typography.titleMedium,
                         fontWeight = FontWeight.Bold
                     )
                 },
                 supportingContent = {
                     Text(
-                        text = "$totalAppsCount apps · $totalWebsitesCount websites today",
+                        text = "今日 $totalAppsCount 个应用 · $totalWebsitesCount 个网站",
                         style = MaterialTheme.typography.bodyMedium,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
@@ -3208,7 +3208,7 @@ fun AppDiversityInsightItem(
                 trailingContent = {
                     SuggestionChip(
                         onClick = { },
-                        label = { Text("${totalAppsCount + totalWebsitesCount} total") },
+                        label = { Text("共 ${totalAppsCount + totalWebsitesCount} 个") },
                         colors = SuggestionChipDefaults.suggestionChipColors(
                             containerColor = MaterialTheme.colorScheme.tertiaryContainer,
                             labelColor = MaterialTheme.colorScheme.onTertiaryContainer
@@ -3225,7 +3225,7 @@ fun AppDiversityInsightItem(
                 exit = shrinkVertically(animationSpec = spring(stiffness = Spring.StiffnessLow)) + fadeOut()
             ) {
                 Text(
-                    text = "You interacted with $totalAppsCount distinct applications and $totalWebsitesCount web domains today. Exploring a balanced variety of apps helps maintain mindful screen time.",
+                    text = "今日你用了 $totalAppsCount 个应用和 $totalWebsitesCount 个网站。多接触不同类型的应用，有助于把屏幕时间控制得有分寸。",
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     modifier = Modifier
@@ -3248,14 +3248,14 @@ fun MoreInsightsHeaderCard(
         ListItem(
             headlineContent = {
                 Text(
-                    text = "Other Analytics",
+                    text = "其他分析",
                     style = MaterialTheme.typography.titleMedium,
                     fontWeight = FontWeight.Bold
                 )
             },
             supportingContent = {
                 Text(
-                    text = if (isExpanded) "Tap to collapse extra insights" else "Tap to expand extra insights",
+                    text = if (isExpanded) "点按收起更多分析" else "点按展开更多分析",
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
@@ -3279,7 +3279,7 @@ fun MoreInsightsHeaderCard(
             trailingContent = {
                 Icon(
                     imageVector = if (isExpanded) Icons.Outlined.ExpandLess else Icons.Outlined.ExpandMore,
-                    contentDescription = if (isExpanded) "Collapse" else "Expand",
+                    contentDescription = if (isExpanded) "收起" else "展开",
                     tint = MaterialTheme.colorScheme.onSurfaceVariant
                 )
             },

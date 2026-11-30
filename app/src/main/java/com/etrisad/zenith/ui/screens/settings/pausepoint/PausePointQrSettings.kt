@@ -150,7 +150,7 @@ fun PausePointQrManagerContent(
                         modifier = Modifier.padding(24.dp)
                     ) {
                         Text(
-                            text = "Camera permission required",
+                            text = "需要相机权限",
                             style = MaterialTheme.typography.titleMedium,
                             fontWeight = FontWeight.Bold,
                             color = MaterialTheme.colorScheme.onSurface,
@@ -158,15 +158,15 @@ fun PausePointQrManagerContent(
                         )
                         Text(
                             text = if (cameraPermanentlyDenied)
-                                "Camera access was denied. Enable it in system Settings to scan QR codes."
+                                "相机访问已被拒绝。请在系统设置中开启后再扫二维码。"
                             else
-                                "Grant camera access to scan QR codes.",
+                                "授予相机权限即可扫描二维码。",
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                             textAlign = TextAlign.Center
                         )
                         Button(onClick = onCameraButtonClick) {
-                            Text(if (cameraPermanentlyDenied) "Open Settings" else "Grant Permission")
+                            Text(if (cameraPermanentlyDenied) "打开设置" else "授予权限")
                         }
                     }
                 }
@@ -196,7 +196,7 @@ fun PausePointQrManagerContent(
                     )
                     Spacer(modifier = Modifier.width(8.dp))
                     Text(
-                        text = "Code saved!",
+                        text = "已保存！",
                         style = MaterialTheme.typography.labelLarge,
                         fontWeight = FontWeight.Bold,
                         color = MaterialTheme.colorScheme.onPrimaryContainer,
@@ -208,7 +208,7 @@ fun PausePointQrManagerContent(
             Spacer(modifier = Modifier.height(16.dp))
         }
 
-        PreferenceCategory(title = "Saved Codes (${codes.size})")
+        PreferenceCategory(title = "已存代码（${codes.size}）")
 
         if (codes.isEmpty()) {
             EmptyCodesCard()
@@ -285,14 +285,14 @@ private fun QrCodeRow(
             }) {
                 Icon(
                     imageVector = Icons.Outlined.ContentCopy,
-                    contentDescription = "Copy",
+                    contentDescription = "复制",
                     tint = MaterialTheme.colorScheme.onSurfaceVariant
                 )
             }
             IconButton(onClick = onRemove) {
                 Icon(
                     imageVector = Icons.Outlined.Delete,
-                    contentDescription = "Delete",
+                    contentDescription = "删除",
                     tint = MaterialTheme.colorScheme.error
                 )
             }
@@ -323,7 +323,7 @@ private fun EmptyCodesCard() {
             )
             Spacer(modifier = Modifier.height(8.dp))
             Text(
-                text = "No codes saved yet",
+                text = "还没有保存代码",
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 textAlign = TextAlign.Center

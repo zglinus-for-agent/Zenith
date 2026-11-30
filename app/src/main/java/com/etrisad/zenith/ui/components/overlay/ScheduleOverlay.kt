@@ -417,7 +417,7 @@ fun PortraitScheduleLayout(
                 verticalArrangement = Arrangement.spacedBy(4.dp)
             ) {
                 Text(
-                    text = if (isGoalLockExtended) "Goal Lock Active: ${schedule.name}" else "Schedule Active: ${schedule.name}",
+                    text = if (isGoalLockExtended) "目标锁定中：${schedule.name}" else "计划生效中：${schedule.name}",
                     style = MaterialTheme.typography.labelLarge,
                     color = MaterialTheme.colorScheme.primary,
                     fontWeight = FontWeight.Bold
@@ -442,7 +442,7 @@ fun PortraitScheduleLayout(
                         )
                         Spacer(modifier = Modifier.width(6.dp))
                         Text(
-                            text = "Goal-Locked by: ${linkedGoal?.appName ?: "Unknown Goal"}",
+                            text = "目标锁定来源：${linkedGoal?.appName ?: "未知目标"}",
                             style = MaterialTheme.typography.labelLarge,
                             color = MaterialTheme.colorScheme.tertiary,
                             fontWeight = FontWeight.Bold
@@ -456,7 +456,7 @@ fun PortraitScheduleLayout(
                     )
                     Column(horizontalAlignment = Alignment.CenterHorizontally) {
                         Text(
-                            text = "Goal Progress: ${(goalProgress * 100).toInt()}%",
+                            text = "目标进度：${(goalProgress * 100).toInt()}%",
                             style = MaterialTheme.typography.titleSmall,
                             fontWeight = FontWeight.Bold,
                             color = MaterialTheme.colorScheme.onSurface
@@ -472,7 +472,7 @@ fun PortraitScheduleLayout(
                         )
                         Spacer(modifier = Modifier.height(8.dp))
                         Text(
-                            text = "Complete the linked goal to unlock this app.",
+                            text = "完成关联目标后即可解锁该应用。",
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                             textAlign = TextAlign.Center
@@ -480,8 +480,8 @@ fun PortraitScheduleLayout(
                     }
                 } else {
                     val modeText = if (schedule.mode == ScheduleMode.BLOCK)
-                        "This app is blocked by your schedule."
-                    else "Only selected apps are allowed during this schedule."
+                        "该应用已被计划屏蔽。"
+                    else "该计划时段内只允许选定的应用。"
 
                     Text(
                         text = modeText,
@@ -540,7 +540,7 @@ fun PortraitScheduleLayout(
                 }
             } else {
                 Text(
-                    text = "Emergency Use: Select Duration",
+                    text = "应急使用：选择时长",
                     style = MaterialTheme.typography.titleMedium,
                     fontWeight = FontWeight.SemiBold
                 )
@@ -612,7 +612,7 @@ fun LandscapeScheduleLayout(
                     )
                     Spacer(modifier = Modifier.width(4.dp))
                     Text(
-                        text = "Emergency: ${schedule.emergencyUseCount}",
+                        text = "应急：${schedule.emergencyUseCount}",
                         style = MaterialTheme.typography.labelMedium,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
@@ -660,7 +660,7 @@ fun LandscapeScheduleLayout(
                 )
 
                 Text(
-                    text = if (isGoalLockExtended) "Goal Locked: ${schedule.name}" else "Active: ${schedule.name}",
+                    text = if (isGoalLockExtended) "目标锁定：${schedule.name}" else "生效中：${schedule.name}",
                     style = MaterialTheme.typography.labelMedium,
                     color = MaterialTheme.colorScheme.primary,
                     fontWeight = FontWeight.Bold
@@ -673,7 +673,7 @@ fun LandscapeScheduleLayout(
                         Icon(Icons.Outlined.Flag, null, modifier = Modifier.size(14.dp), tint = MaterialTheme.colorScheme.tertiary)
                         Spacer(modifier = Modifier.width(4.dp))
                         Text(
-                            text = "Goal-Locked: ${linkedGoal?.appName ?: "Unknown"}",
+                            text = "目标锁定：${linkedGoal?.appName ?: "未知"}",
                             style = MaterialTheme.typography.labelSmall,
                             color = MaterialTheme.colorScheme.tertiary,
                             fontWeight = FontWeight.Bold
@@ -681,15 +681,15 @@ fun LandscapeScheduleLayout(
                     }
                     Spacer(modifier = Modifier.height(4.dp))
                     Text(
-                        text = "Progress: ${(goalProgress * 100).toInt()}%",
+                        text = "进度：${(goalProgress * 100).toInt()}%",
                         style = MaterialTheme.typography.bodySmall,
                         fontWeight = FontWeight.Bold,
                         color = MaterialTheme.colorScheme.onSurface
                     )
                 } else {
                     val modeText = if (schedule.mode == ScheduleMode.BLOCK)
-                        "This app is blocked by your schedule."
-                    else "Only selected apps are allowed during this schedule."
+                        "该应用已被计划屏蔽。"
+                    else "该计划时段内只允许选定的应用。"
 
                     Text(
                         text = modeText,
@@ -745,7 +745,7 @@ fun LandscapeScheduleLayout(
                 Spacer(modifier = Modifier.weight(1f))
                 if (isGoalLocked) {
                     Text(
-                        text = "Goal Not Completed",
+                        text = "目标未完成",
                         style = MaterialTheme.typography.titleMedium,
                         fontWeight = FontWeight.Bold,
                         textAlign = TextAlign.Center,
@@ -767,7 +767,7 @@ fun LandscapeScheduleLayout(
                     )
                     Spacer(modifier = Modifier.height(8.dp))
                     Text(
-                        text = "Complete the linked goal to unlock",
+                        text = "完成关联目标即可解锁",
                         style = MaterialTheme.typography.bodySmall,
                         textAlign = TextAlign.Center,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
@@ -778,7 +778,7 @@ fun LandscapeScheduleLayout(
                     }
                 } else if (!isEmergencyUnlocked) {
                     Text(
-                        text = if (schedule.mode == ScheduleMode.BLOCK) "Blocked by Schedule" else "Not on Allow-list",
+                        text = if (schedule.mode == ScheduleMode.BLOCK) "被计划屏蔽" else "不在允许列表",
                         style = MaterialTheme.typography.titleMedium,
                         fontWeight = FontWeight.Bold,
                         textAlign = TextAlign.Center
@@ -789,7 +789,7 @@ fun LandscapeScheduleLayout(
                     }
                 } else {
                     Text(
-                        text = "Emergency Use: Select Duration",
+                        text = "应急使用：选择时长",
                         style = MaterialTheme.typography.titleMedium,
                         fontWeight = FontWeight.SemiBold,
                         textAlign = TextAlign.Center
@@ -834,7 +834,7 @@ private fun ScheduleFullScreenProgress(
             )
             Column(horizontalAlignment = Alignment.CenterHorizontally) {
                 Text(
-                    text = "used today",
+                    text = "今日已用",
                     style = MaterialTheme.typography.titleSmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     fontWeight = FontWeight.Medium
@@ -886,7 +886,7 @@ private fun ScheduleFullScreenProgressMini(
             )
             Column(horizontalAlignment = Alignment.CenterHorizontally) {
                 Text(
-                    text = "used today",
+                    text = "今日已用",
                     style = MaterialTheme.typography.labelSmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     fontWeight = FontWeight.Medium

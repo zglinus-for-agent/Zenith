@@ -50,7 +50,7 @@ fun AboutSettings(
     val versionName = BuildConfig.VERSION_NAME
 
     Column {
-        PreferenceCategory(title = "About")
+        PreferenceCategory(title = "关于")
 
         AppInfoCard(
             versionName = versionName,
@@ -63,7 +63,7 @@ fun AboutSettings(
         if (BuildConfig.SHOW_UPDATES) {
             Spacer(modifier = Modifier.height(4.dp))
             AboutActionCard(
-                title = if (isCheckingForUpdate) "Checking for update..." else "Check for Update",
+                title = if (isCheckingForUpdate) "正在检查更新…" else "检查更新",
                 icon = Icons.Outlined.Update,
                 shape = RoundedCornerShape(8.dp),
                 onClick = onCheckForUpdate
@@ -71,8 +71,8 @@ fun AboutSettings(
 
             Spacer(modifier = Modifier.height(4.dp))
             SettingsToggle(
-                title = "Check update on start",
-                description = "Automatically check for updates when the app starts",
+                title = "启动时检查更新",
+                description = "应用启动时自动检查更新",
                 checked = checkUpdateOnStart,
                 onCheckedChange = onCheckUpdateOnStartChange,
                 icon = Icons.Outlined.SystemUpdate,
@@ -81,7 +81,7 @@ fun AboutSettings(
 
             Spacer(modifier = Modifier.height(4.dp))
             AboutActionCard(
-                title = "View Changelog",
+                title = "查看更新日志",
                 icon = Icons.Outlined.History,
                 shape = RoundedCornerShape(8.dp),
                 onClick = onViewChangelog
@@ -108,7 +108,7 @@ fun AboutSettings(
 
         Spacer(modifier = Modifier.height(4.dp))
         AboutActionCard(
-            title = "Report a Bug",
+            title = "报告问题",
             icon = Icons.Outlined.BugReport,
             shape = RoundedCornerShape(8.dp),
             onClick = onExportDiagnostics
@@ -116,7 +116,7 @@ fun AboutSettings(
 
         Spacer(modifier = Modifier.height(4.dp))
         AboutActionCard(
-            title = "View Repository",
+            title = "查看代码仓库",
             icon = Icons.Outlined.Code,
             shape = RoundedCornerShape(8.dp),
             onClick = {
@@ -127,7 +127,7 @@ fun AboutSettings(
 
         Spacer(modifier = Modifier.height(4.dp))
         AboutActionCard(
-            title = "GNU General Public Licence v3.0",
+            title = "GNU 通用公共许可证 v3.0",
             icon = Icons.Outlined.Description,
             shape = RoundedCornerShape(topStart = 8.dp, topEnd = 8.dp, bottomStart = 24.dp, bottomEnd = 24.dp),
             onClick = {
@@ -172,11 +172,11 @@ fun AppInfoCard(
                     if (clickCount >= 3) {
                         onDeveloperModeChange(true)
                         haptic.performHapticFeedback(androidx.compose.ui.hapticfeedback.HapticFeedbackType.LongPress)
-                        Toast.makeText(context, "Developer mode enabled!", Toast.LENGTH_SHORT).show()
+                        Toast.makeText(context, "已开启开发者模式！", Toast.LENGTH_SHORT).show()
                         clickCount = 0
                     } else {
                         val remaining = 3 - clickCount
-                        Toast.makeText(context, "Tap $remaining more times for Developer Mode", Toast.LENGTH_SHORT).show()
+                        Toast.makeText(context, "再点按 $remaining 次开启开发者模式", Toast.LENGTH_SHORT).show()
                     }
                 }
             },
@@ -297,7 +297,7 @@ fun DeveloperCard(
             Spacer(modifier = Modifier.width(16.dp))
             
             Text(
-                text = "Created by $name",
+                text = "由 $name 开发",
                 style = MaterialTheme.typography.titleMedium,
                 fontWeight = FontWeight.Bold,
                 modifier = Modifier.weight(1f)

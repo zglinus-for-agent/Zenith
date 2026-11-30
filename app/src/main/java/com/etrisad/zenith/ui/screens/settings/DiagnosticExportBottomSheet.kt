@@ -129,7 +129,7 @@ fun DiagnosticExportBottomSheet(
                     Spacer(modifier = Modifier.height(16.dp))
 
                     Text(
-                        text = "Diagnostic ZIP Saved",
+                        text = "诊断 ZIP 已保存",
                         style = MaterialTheme.typography.headlineSmall,
                         fontWeight = FontWeight.Bold
                     )
@@ -137,7 +137,7 @@ fun DiagnosticExportBottomSheet(
                     Spacer(modifier = Modifier.height(8.dp))
 
                     Text(
-                        text = "Your file is ready. Please attach it to a GitHub issue so it can be investigated.",
+                        text = "文件已就绪，请附到 GitHub issue 里以便排查。",
                         style = MaterialTheme.typography.bodyMedium,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                         textAlign = androidx.compose.ui.text.style.TextAlign.Center
@@ -164,7 +164,7 @@ fun DiagnosticExportBottomSheet(
                             Spacer(modifier = Modifier.width(12.dp))
                             Column(modifier = Modifier.weight(1f)) {
                                 Text(
-                                    text = "Saved file",
+                                    text = "已保存文件",
                                     style = MaterialTheme.typography.labelMedium,
                                     color = MaterialTheme.colorScheme.onSecondaryContainer,
                                     fontWeight = FontWeight.Bold
@@ -193,7 +193,7 @@ fun DiagnosticExportBottomSheet(
                     Spacer(modifier = Modifier.height(16.dp))
 
                     Text(
-                        text = "Report a Bug",
+                        text = "反馈问题",
                         style = MaterialTheme.typography.headlineSmall,
                         fontWeight = FontWeight.Bold
                     )
@@ -202,12 +202,12 @@ fun DiagnosticExportBottomSheet(
 
                     Text(
                         text = buildAnnotatedString {
-                            withStyle(SpanStyle(fontWeight = FontWeight.Bold)) { append("Zenith keeps everything on your device. ") }
-                            append("This creates a ")
-                            withStyle(SpanStyle(fontWeight = FontWeight.Bold)) { append("diagnostic ZIP on your device") }
-                            append(" so you can attach it to a GitHub issue. ")
-                            withStyle(SpanStyle(fontWeight = FontWeight.Bold)) { append("Nothing is uploaded automatically") }
-                            append(".")
+                            withStyle(SpanStyle(fontWeight = FontWeight.Bold)) { append("Zenith 把所有数据都留在你的设备上。") }
+                            append("这里会生成")
+                            withStyle(SpanStyle(fontWeight = FontWeight.Bold)) { append("本机诊断 ZIP") }
+                            append("，供你附到 GitHub issue。")
+                            withStyle(SpanStyle(fontWeight = FontWeight.Bold)) { append("不会自动上传任何内容") }
+                            append("。")
                         },
                         style = MaterialTheme.typography.bodyMedium,
                         color = MaterialTheme.colorScheme.onSurface
@@ -230,7 +230,7 @@ fun DiagnosticExportBottomSheet(
                                 )
                                 Spacer(modifier = Modifier.width(10.dp))
                                 Text(
-                                    text = "What will be included",
+                                    text = "包含哪些内容",
                                     style = MaterialTheme.typography.titleSmall,
                                     fontWeight = FontWeight.Bold,
                                     color = MaterialTheme.colorScheme.onSecondaryContainer
@@ -239,21 +239,21 @@ fun DiagnosticExportBottomSheet(
 
                             Spacer(modifier = Modifier.height(16.dp))
 
-                            DiagnosticIncludedRow("1.", "Export time, app version and flavor.")
+                            DiagnosticIncludedRow("1.", "导出时间、应用版本与构建变体。")
                             Spacer(modifier = Modifier.height(12.dp))
-                            DiagnosticIncludedRow("2.", "Device model and Android version (no name or personal data).")
+                            DiagnosticIncludedRow("2.", "设备型号与 Android 版本（不含姓名或个人信息）。")
                             Spacer(modifier = Modifier.height(12.dp))
-                            DiagnosticIncludedRow("3.", "Sanitized settings (values and counts only).")
+                            DiagnosticIncludedRow("3.", "脱敏设置（仅数值与计数）。")
                             Spacer(modifier = Modifier.height(12.dp))
-                            DiagnosticIncludedRow("4.", "Database snapshot (row counts, latest date and schema version).")
+                            DiagnosticIncludedRow("4.", "数据库快照（行数、最新日期与架构版本）。")
                             Spacer(modifier = Modifier.height(12.dp))
-                            DiagnosticIncludedRow("5.", "System permission states (granted or not, no details).")
+                            DiagnosticIncludedRow("5.", "系统权限状态（是否授予，不含细节）。")
                             Spacer(modifier = Modifier.height(12.dp))
-                            DiagnosticIncludedRow("6.", "Log summary (counts per category and time range).")
+                            DiagnosticIncludedRow("6.", "日志摘要（各类别与时间范围的计数）。")
                             Spacer(modifier = Modifier.height(12.dp))
-                            DiagnosticIncludedRow("7.", "In-memory app logs (DB, overlay and usage-bar-graph buffers, app names redacted).")
+                            DiagnosticIncludedRow("7.", "内存中的应用日志（数据库、悬浮窗与使用条形图缓冲区，应用名已脱敏）。")
                             Spacer(modifier = Modifier.height(12.dp))
-                            DiagnosticIncludedRow("8.", "Best-effort app logcat (may be empty on some devices, app names redacted).")
+                            DiagnosticIncludedRow("8.", "尽力获取的应用 logcat（部分设备可能为空，应用名已脱敏）。")
 
                             Spacer(modifier = Modifier.height(16.dp))
 
@@ -266,8 +266,8 @@ fun DiagnosticExportBottomSheet(
 
                             Text(
                                 text = buildAnnotatedString {
-                                    withStyle(SpanStyle(fontWeight = FontWeight.Bold)) { append("Why does this help? ") }
-                                    append("Version, device and sanitized settings plus recent logs are usually enough to reproduce and fix a bug. App package names in logs are redacted before export.")
+                                    withStyle(SpanStyle(fontWeight = FontWeight.Bold)) { append("这有什么帮助？") }
+                                    append("版本、设备与脱敏设置加上近期日志，通常足以复现并修复问题。导出前会先抹除日志里的应用包名。")
                                 },
                                 style = MaterialTheme.typography.bodySmall,
                                 color = MaterialTheme.colorScheme.onSecondaryContainer.copy(alpha = 0.8f)
@@ -291,14 +291,14 @@ fun DiagnosticExportBottomSheet(
                                 )
                                 Spacer(modifier = Modifier.width(8.dp))
                                 Text(
-                                    text = "Never included",
+                                    text = "绝不包含",
                                     style = MaterialTheme.typography.labelLarge,
                                     fontWeight = FontWeight.Bold
                                 )
                             }
                             Spacer(modifier = Modifier.height(8.dp))
                             Text(
-                                text = "Your name, bio, avatar or banner \u2022 Raw QR / NFC values \u2022 App package names (redacted as <redacted>) \u2022 Raw backup folder URI",
+                                text = "你的姓名、简介、头像或横幅 \u2022 原始 QR / NFC 数据 \u2022 应用包名（替换为 <redacted>）\u2022 原始备份文件夹 URI",
                                 style = MaterialTheme.typography.bodySmall,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant
                             )
@@ -334,12 +334,12 @@ fun DiagnosticExportBottomSheet(
                             Spacer(modifier = Modifier.width(16.dp))
                             Column(modifier = Modifier.weight(1f)) {
                                 Text(
-                                    "Save location",
+                                    "保存位置",
                                     style = MaterialTheme.typography.bodyMedium,
                                     fontWeight = FontWeight.Bold
                                 )
                                 Text(
-                                    text = targetDisplayName ?: "Not selected \u2014 tap to choose",
+                                    text = targetDisplayName ?: "未选择 \u2014 点按选择",
                                     style = MaterialTheme.typography.bodySmall,
                                     color = if (hasTarget) MaterialTheme.colorScheme.onSurfaceVariant else MaterialTheme.colorScheme.error,
                                     maxLines = 2,
@@ -367,7 +367,7 @@ fun DiagnosticExportBottomSheet(
                     if (hasTarget) {
                         Spacer(modifier = Modifier.height(8.dp))
                         Text(
-                            text = "You can tap the box above to pick a different file any time.",
+                            text = "随时点按上方方框可换一个文件。",
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
@@ -411,7 +411,7 @@ fun DiagnosticExportBottomSheet(
                             onClick = {
                                 clipboard.setText(AnnotatedString(targetDisplayName.orEmpty()))
                             },
-                            text = "Copy Name",
+                            text = "复制名称",
                             icon = Icons.Outlined.ContentCopy,
                             type = ZenithButtonType.Outlined,
                             isLast = false,
@@ -437,7 +437,7 @@ fun DiagnosticExportBottomSheet(
                                     onDismiss()
                                 }
                             },
-                            text = "Done",
+                            text = "完成",
                             type = ZenithButtonType.Text,
                             size = ZenithButtonSize.ExtraLarge
                         )
@@ -497,7 +497,7 @@ fun DiagnosticExportBottomSheet(
                             Spacer(modifier = Modifier.width(8.dp))
                             Text(
                                 text = buildAnnotatedString {
-                                    append("I understand this ZIP is saved on my device and I will attach it to a GitHub issue myself.")
+                                    append("我明白此 ZIP 保存在本机，我会自行把它附到 GitHub issue。")
                                     append(" ")
                                     withStyle(SpanStyle(color = MaterialTheme.colorScheme.error, fontWeight = FontWeight.Bold)) { append("*") }
                                 },
@@ -512,7 +512,7 @@ fun DiagnosticExportBottomSheet(
                         exit = fadeOut(animationSpec = spring(dampingRatio = 0.8f, stiffness = 600f)) + slideOutVertically { it / 2 }
                     ) {
                         Text(
-                            text = "Please choose a save location and check this box before exporting",
+                            text = "导出前请选择保存位置并勾选此项",
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.error,
                             modifier = Modifier.padding(start = 16.dp, top = 4.dp)
@@ -530,7 +530,7 @@ fun DiagnosticExportBottomSheet(
                                     onDismiss()
                                 }
                             },
-                            text = "Back",
+                            text = "返回",
                             type = ZenithButtonType.Outlined,
                             isLast = false,
                             size = ZenithButtonSize.ExtraLarge,
@@ -538,7 +538,7 @@ fun DiagnosticExportBottomSheet(
                         )
                         ZenithButtonWeighted(
                             onClick = onExport,
-                            text = if (isExporting) "Exporting..." else "Export ZIP",
+                            text = if (isExporting) "导出中…" else "导出 ZIP",
                             type = ZenithButtonType.Filled,
                             isFirst = false,
                             size = ZenithButtonSize.ExtraLarge,

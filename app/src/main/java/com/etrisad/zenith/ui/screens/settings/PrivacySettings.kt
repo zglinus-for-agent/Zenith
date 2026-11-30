@@ -33,10 +33,10 @@ fun PrivacySettings(
     )
 
     Column {
-        PreferenceCategory(title = "Privacy & Data")
+        PreferenceCategory(title = "隐私与数据")
 
         SettingsActionItem(
-            title = "Private & Hidden Apps",
+            title = "隐私与隐藏应用",
             summary = exclusionSummary,
             onClick = { showAppExclusionsSheet = true },
             icon = Icons.Outlined.Security,
@@ -46,8 +46,8 @@ fun PrivacySettings(
         Spacer(modifier = Modifier.height(4.dp))
 
         SettingsActionItem(
-            title = "Recorded Websites",
-            summary = "Review and remove websites Zenith has tracked",
+            title = "已记录网站",
+            summary = "查看并删除 Zenith 追踪到的网站",
             onClick = onManageRecordedWebsites,
             icon = Icons.Outlined.Language,
             shape = RoundedCornerShape(8.dp)
@@ -56,19 +56,19 @@ fun PrivacySettings(
         Spacer(modifier = Modifier.height(4.dp))
 
         SettingsActionItem(
-            title = "Privacy & Data Guarantees",
-            summary = "How Zenith handles access, storage, and backups",
+            title = "隐私与数据保证",
+            summary = "Zenith 如何处理权限、存储和备份",
             onClick = { showPrivacyInfoSheet = true },
             icon = Icons.Outlined.Info,
             shape = RoundedCornerShape(topStart = 8.dp, topEnd = 8.dp, bottomStart = 24.dp, bottomEnd = 24.dp)
         )
 
         Spacer(modifier = Modifier.height(16.dp))
-        PreferenceCategory(title = "Accessibility Mode")
+        PreferenceCategory(title = "无障碍模式")
 
         SettingsToggle(
-            title = "Limited Accessibility Mode",
-            description = "Uses Accessibility ONLY for detecting app switches/launches (for mindful messages and shields). Disables reading screen content, node trees, text changes, and web URL tracking.",
+            title = "受限无障碍模式",
+            description = "无障碍仅用于检测应用切换和启动（供正念提示和屏蔽使用）。不读取屏幕内容、节点树、文本变化和网页网址。",
             checked = preferences.accessibilityLimitedMode,
             onCheckedChange = onAccessibilityLimitedModeChange,
             icon = Icons.Outlined.AccessibilityNew,
@@ -76,11 +76,11 @@ fun PrivacySettings(
         )
 
         Spacer(modifier = Modifier.height(16.dp))
-        PreferenceCategory(title = "Notification Privacy")
+        PreferenceCategory(title = "通知隐私")
 
         SettingsToggle(
-            title = "Notification Interception",
-            description = "Allow Zenith to pause distracting notifications during active schedules or focus sessions.",
+            title = "通知拦截",
+            description = "允许 Zenith 在生效的计划或专注时段暂停干扰性通知。",
             checked = preferences.notificationInterceptionEnabled,
             onCheckedChange = onNotificationInterceptionEnabledChange,
             icon = Icons.Outlined.NotificationsActive,
@@ -93,9 +93,9 @@ fun PrivacySettings(
             Spacer(modifier = Modifier.height(4.dp))
 
             SettingsActionItem(
-                title = "Excluded Notification Apps",
-                summary = if (preferences.notificationExcludedPackages.isEmpty()) "No apps excluded"
-                          else "${preferences.notificationExcludedPackages.size} apps never intercepted",
+                title = "排除的通知应用",
+                summary = if (preferences.notificationExcludedPackages.isEmpty()) "未排除任何应用"
+                          else "${preferences.notificationExcludedPackages.size} 个应用不会被拦截",
                 onClick = { showNotifExcludedSheet = true },
                 icon = Icons.Outlined.NotificationsOff,
                 shape = RoundedCornerShape(8.dp)
@@ -104,8 +104,8 @@ fun PrivacySettings(
             Spacer(modifier = Modifier.height(4.dp))
 
             SettingsToggle(
-                title = "Store Notification Contents",
-                description = "Saves message title and body for restoring after focus sessions. When disabled, only app package names are logged.",
+                title = "保存通知内容",
+                description = "保存消息标题和正文，便于专注结束后恢复。关闭后只记录应用包名。",
                 checked = preferences.storeInterceptedNotificationContent,
                 onCheckedChange = onStoreInterceptedNotificationContentChange,
                 icon = Icons.AutoMirrored.Outlined.Notes,
@@ -114,14 +114,14 @@ fun PrivacySettings(
         }
 
         Spacer(modifier = Modifier.height(16.dp))
-        PreferenceCategory(title = "Local Storage & Cloud Backup")
+        PreferenceCategory(title = "本地存储与云备份")
 
         CardGroup(
             shape = RoundedCornerShape(topStart = 24.dp, topEnd = 24.dp, bottomStart = 8.dp, bottomEnd = 8.dp)
         ) {
             BackupInfoRow(
-                title = "Android Cloud Backup",
-                description = "If Android backup is enabled, it can only restore preferences and light state such as streaks and timers. Usage history and notification logs are never included."
+                title = "Android 云备份",
+                description = "若开启 Android 备份，它只能恢复偏好和轻量状态（如连续天数、计时器）。使用记录和通知日志一律不含。"
             )
         }
 
@@ -131,8 +131,8 @@ fun PrivacySettings(
             shape = RoundedCornerShape(topStart = 8.dp, topEnd = 8.dp, bottomStart = 24.dp, bottomEnd = 24.dp)
         ) {
             BackupInfoRow(
-                title = "Local Backups",
-                description = "Auto Backup and Manual Backup in Data Management copy the full database, including usage history. Keep those files private."
+                title = "本地备份",
+                description = "数据管理中的自动备份和手动备份会复制完整数据库，含使用记录。请妥善保管这些文件。"
             )
         }
     }

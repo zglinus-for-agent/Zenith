@@ -105,12 +105,12 @@ enum class GSFlexPreset {
 }
 
 enum class PerformanceLevel(val labelRes: String, val descriptionRes: String) {
-    MAX_RESPONSIVENESS("Max Responsiveness", "Maximum speed for gaming and time-sensitive moments."),
-    RESPONSIVE("Responsive", "A snappier experience than the default profile."),
-    BALANCED("Balanced", "Tuned for everyday use."),
-    BATTERY_SAVER("Battery Saver", "Gentler on battery with reduced background checks."),
-    MAX_BATTERY("Max Battery", "Maximum battery savings with minimal background activity."),
-    CUSTOM("Custom", "Your personalized configuration.")
+    MAX_RESPONSIVENESS("极速响应", "游戏和即时场景下的最高速度。"),
+    RESPONSIVE("灵敏", "比默认配置更跟手。"),
+    BALANCED("均衡", "为日常使用调校。"),
+    BATTERY_SAVER("省电", "减少后台检查，更省电。"),
+    MAX_BATTERY("最大省电", "后台活动最少，最大程度省电。"),
+    CUSTOM("自定义", "你的个性化配置。")
 }
 
 fun PerformanceLevel.isPreset() = this != PerformanceLevel.CUSTOM
@@ -1164,7 +1164,7 @@ achievementBannersSeen = settings[PreferencesKeys.ACHIEVEMENT_BANNERS_SEEN] ?: "
                     (preferences[RuntimeKeys.USER_XP_TOTAL] ?: 0L) + xp
             }
         }
-        writeXpHistory(todayDate, xp, 0L, mapOf("Pomodoro focus" to xp))
+        writeXpHistory(todayDate, xp, 0L, mapOf("番茄钟专注" to xp))
     }
     suspend fun markOnboardingGuideShown(version: Int) {
         context.dataStore.edit { preferences ->
@@ -1262,7 +1262,7 @@ achievementBannersSeen = settings[PreferencesKeys.ACHIEVEMENT_BANNERS_SEEN] ?: "
                     (preferences[RuntimeKeys.USER_XP_TOTAL] ?: 0L) + xp
             }
         }
-        writeXpHistory(todayDate, xp, 0L, mapOf("Onboarding guide" to xp))
+        writeXpHistory(todayDate, xp, 0L, mapOf("新手引导" to xp))
     }
 
     suspend fun setUserXpTotal(xp: Long) {
@@ -1378,11 +1378,11 @@ achievementBannersSeen = settings[PreferencesKeys.ACHIEVEMENT_BANNERS_SEEN] ?: "
         setAppCategories(updated)
     }
 
-    suspend fun addCustomCategory(label: String, description: String = "Your custom category", iconKey: String, colorArgb: Int): AppCategory {
+    suspend fun addCustomCategory(label: String, description: String = "你的自定义分类", iconKey: String, colorArgb: Int): AppCategory {
         val category = AppCategory(
             id = "custom_${System.currentTimeMillis()}",
             label = label.trim(),
-            description = description.trim().ifEmpty { "Your custom category" },
+            description = description.trim().ifEmpty { "你的自定义分类" },
             iconKey = iconKey,
             colorArgb = colorArgb,
             isCustom = true
@@ -2763,13 +2763,13 @@ private fun parseCustomCategories(raw: String?): List<AppCategory> {
                 java.net.URLDecoder.decode(parts[4], "UTF-8")
             }.getOrDefault(parts[4])
         } else {
-            "Your custom category"
+            "你的自定义分类"
         }
         if (id.isBlank() || label.isBlank() || colorArgb == null) null
         else AppCategory(
             id = id,
             label = label,
-            description = description.ifEmpty { "Your custom category" },
+            description = description.ifEmpty { "你的自定义分类" },
             iconKey = iconKey,
             colorArgb = colorArgb,
             isCustom = true

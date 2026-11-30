@@ -137,7 +137,7 @@ fun CategoryDetailScreen(
     }
     val dayLabel = remember(uiState.selectedDateMillis) {
         if (uiState.selectedDateMillis == 0L) {
-            "Today"
+            "今天"
         } else {
             java.text.SimpleDateFormat("d MMM yyyy", Locale.getDefault())
                 .format(java.util.Date(uiState.selectedDateMillis))
@@ -150,18 +150,18 @@ fun CategoryDetailScreen(
             title = { Text(category.label) },
             text = {
                 Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                    Text(category.description.ifEmpty { "Categories help you organize and track your screen time by app purpose." })
+                    Text(category.description.ifEmpty { "应用分类按用途整理和统计你的屏幕时间。" })
                     HorizontalDivider()
-                    Text("• Total Usage: ${viewModel.formatDuration(categoryTotal)} (${(share * 100).roundToInt()}% of screen time)")
-                    Text("• Apps Used: ${categoryApps.size}")
-                    Text("• Average per App: ${viewModel.formatDuration(if (categoryApps.isNotEmpty()) categoryTotal / categoryApps.size else 0L)}")
-                    Text("• Peak Hour: ${peakHour?.let { String.format(Locale.getDefault(), "%02d:00", it) } ?: "—"}")
-                    Text("• Top App: ${categoryApps.firstOrNull()?.let { "${it.appName} (${viewModel.formatDuration(it.totalTimeVisible)})" } ?: "None"}")
+                    Text("• 总用时：${viewModel.formatDuration(categoryTotal)}（占屏幕时间 ${(share * 100).roundToInt()}%）")
+                    Text("• 使用应用：${categoryApps.size}")
+                    Text("• 单应用平均：${viewModel.formatDuration(if (categoryApps.isNotEmpty()) categoryTotal / categoryApps.size else 0L)}")
+                    Text("• 高峰时段：${peakHour?.let { String.format(Locale.getDefault(), "%02d:00", it) } ?: "—"}")
+                    Text("• 最常用：${categoryApps.firstOrNull()?.let { "${it.appName} (${viewModel.formatDuration(it.totalTimeVisible)})" } ?: "无"}")
                 }
             },
             confirmButton = {
                 TextButton(onClick = { viewModel.closeCategoryInfoDialog() }) {
-                    Text("Got it")
+                    Text("知道了")
                 }
             }
         )
@@ -200,7 +200,7 @@ fun CategoryDetailScreen(
                     horizontalAlignment = Alignment.CenterHorizontally
                 ) {
                     Text(
-                        text = "Today's Usage",
+                        text = "今日用量",
                         style = MaterialTheme.typography.titleMedium,
                         color = color,
                         textAlign = TextAlign.Center,
@@ -216,7 +216,7 @@ fun CategoryDetailScreen(
                     )
                     Spacer(modifier = Modifier.height(4.dp))
                     Text(
-                        text = "$dayLabel · ${(share * 100).roundToInt()}% of your screen time",
+                        text = "$dayLabel · 占屏幕时间 ${(share * 100).roundToInt()}%",
                         style = MaterialTheme.typography.bodyMedium,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                         textAlign = TextAlign.Center
@@ -241,14 +241,14 @@ fun CategoryDetailScreen(
                 horizontalArrangement = Arrangement.spacedBy(4.dp)
             ) {
                 CategoryMiniStat(
-                    title = "Apps used",
+                    title = "使用应用",
                     value = "${categoryApps.size}",
                     icon = Icons.Outlined.Apps,
                     color = color,
                     modifier = Modifier.weight(1f)
                 )
                 CategoryMiniStat(
-                    title = "Average / app",
+                    title = "单应用平均",
                     value = viewModel.formatDuration(if (categoryApps.isNotEmpty()) categoryTotal / categoryApps.size else 0L),
                     icon = Icons.Outlined.BarChart,
                     color = color,
@@ -264,14 +264,14 @@ fun CategoryDetailScreen(
                 horizontalArrangement = Arrangement.spacedBy(4.dp)
             ) {
                 CategoryMiniStat(
-                    title = "Peak hour",
+                    title = "高峰时段",
                     value = peakHour?.let { String.format(Locale.getDefault(), "%02d:00", it) } ?: "—",
                     icon = Icons.Outlined.Schedule,
                     color = color,
                     modifier = Modifier.weight(1f)
                 )
                 CategoryMiniStat(
-                    title = "Top app",
+                    title = "最常用",
                     value = categoryApps.firstOrNull()?.appName ?: "—",
                     icon = Icons.Outlined.Star,
                     color = color,
@@ -298,7 +298,7 @@ fun CategoryDetailScreen(
 
         item(key = "category_detail_apps_header") {
             Text(
-                text = "Apps in this category",
+                text = "此分类下的应用",
                 style = MaterialTheme.typography.titleMedium,
                 fontWeight = FontWeight.Bold,
                 modifier = Modifier.padding(start = 8.dp, top = 16.dp, end = 8.dp, bottom = 4.dp)
@@ -316,7 +316,7 @@ fun CategoryDetailScreen(
                     modifier = Modifier.fillMaxWidth()
                 ) {
                     Text(
-                        text = "No apps in this category have usage on $dayLabel. Use Usage Stats to tag apps or pick another day.",
+                        text = "此分类在 $dayLabel 没有应用用量。去使用情况访问给应用打标签，或换一天查看。",
                         style = MaterialTheme.typography.bodyMedium,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                         modifier = Modifier.padding(16.dp)
@@ -351,7 +351,7 @@ fun CategoryDetailScreen(
 
         item(key = "category_detail_note") {
             Text(
-                text = "Categories include built-in suggestions for common apps. Open an app to change its category at any time.",
+                text = "应用分类内置了常见应用的推荐分类。打开应用即可随时更改它的分类。",
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp)
@@ -437,7 +437,7 @@ private fun CategoryHourlyChart(
                 )
                 Spacer(modifier = Modifier.width(8.dp))
                 Text(
-                    text = "Hourly Usage",
+                    text = "分时用量",
                     style = MaterialTheme.typography.titleSmall,
                     fontWeight = FontWeight.Bold
                 )
@@ -473,7 +473,7 @@ private fun CategoryHourlyChart(
                     }
                 } else {
                     Text(
-                        text = "Tap a bar for details",
+                        text = "点按柱形查看详情",
                         style = MaterialTheme.typography.labelSmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.7f)
                     )

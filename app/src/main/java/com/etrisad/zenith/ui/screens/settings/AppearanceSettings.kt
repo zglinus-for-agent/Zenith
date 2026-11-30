@@ -43,7 +43,7 @@ fun AppearanceSettings(
     onNavigateToOverlayAppearance: () -> Unit
 ) {
     Column(modifier = Modifier.onboardingAnchor("settings.appearance")) {
-        PreferenceCategory(title = "Theming")
+        PreferenceCategory(title = "主题")
 
         ThemeSelector(
             selectedTheme = preferences.themeConfig,
@@ -61,8 +61,8 @@ fun AppearanceSettings(
 
         Spacer(modifier = Modifier.height(4.dp))
         SettingsToggle(
-            title = "Dynamic Color",
-            description = "Apply system wallpaper colors (Android 12+)",
+            title = "动态取色",
+            description = "使用系统壁纸配色（Android 12+）",
             checked = preferences.dynamicColor,
             onCheckedChange = onDynamicColorChange,
             icon = Icons.Outlined.Palette,
@@ -71,8 +71,8 @@ fun AppearanceSettings(
 
         Spacer(modifier = Modifier.height(4.dp))
         SettingsToggle(
-            title = "Expressive Color Set",
-            description = "Tone down backgrounds and make containers standout",
+            title = "表现力配色",
+            description = "弱化背景，突出容器",
             checked = preferences.expressiveColors,
             onCheckedChange = onExpressiveColorsChange,
             icon = Icons.Outlined.Layers,
@@ -81,8 +81,8 @@ fun AppearanceSettings(
 
         Spacer(modifier = Modifier.height(4.dp))
         SettingsToggle(
-            title = "Hero Ambient Glow",
-            description = "Category-colored ambient glow behind the home hero card; larger and brighter with today's usage",
+            title = "首页氛围光",
+            description = "首页主卡背后的分类色氛围光；今日用量越大，光晕越大越亮",
             checked = preferences.heroGradientBallsEnabled,
             onCheckedChange = onHeroGradientBallsChange,
             icon = Icons.Outlined.Radar,
@@ -91,8 +91,8 @@ fun AppearanceSettings(
 
         Spacer(modifier = Modifier.height(4.dp))
         GlowScaleSliderItem(
-            title = "Base Glow Scale",
-            description = "Adjust the default base size scale for the hero ambient glow",
+            title = "光晕基准大小",
+            description = "调整首页氛围光的默认基础大小",
             scale = preferences.heroAmbientGlowScale,
             onScaleChange = onHeroAmbientGlowScaleChange,
             enabled = preferences.heroGradientBallsEnabled,
@@ -101,8 +101,8 @@ fun AppearanceSettings(
 
         Spacer(modifier = Modifier.height(4.dp))
         SettingsToggle(
-            title = "Glow Motion Effect",
-            description = "Let hero ambient glow float gently while the home hero card is visible",
+            title = "光晕动效",
+            description = "首页主卡显示时，氛围光缓缓浮动",
             checked = preferences.heroBallsIdleAnimationEnabled,
             onCheckedChange = onHeroBallsIdleAnimationChange,
             icon = Icons.Outlined.Animation,
@@ -111,11 +111,11 @@ fun AppearanceSettings(
         )
 
         Spacer(modifier = Modifier.height(16.dp))
-        PreferenceCategory(title = "Layout & Navigation")
+        PreferenceCategory(title = "布局与导航")
 
         SettingsToggle(
-            title = "Floating Tab Bar",
-            description = "Use the new Material 3 Expressive floating navigation",
+            title = "浮动标签栏",
+            description = "使用新的 Material 3 Expressive 浮动导航",
             checked = preferences.floatingTabBarEnabled,
             onCheckedChange = onFloatingTabBarEnabledChange,
             icon = Icons.Outlined.Flaky,
@@ -124,8 +124,8 @@ fun AppearanceSettings(
 
         Spacer(modifier = Modifier.height(4.dp))
         SettingsToggle(
-            title = "Header Info Button",
-            description = "Show the info button in the top bar for help about each screen",
+            title = "顶栏信息按钮",
+            description = "在顶栏显示信息按钮，查看各页面帮助",
             checked = preferences.headerInfoButtonEnabled,
             onCheckedChange = onHeaderInfoButtonEnabledChange,
             icon = Icons.Outlined.Info,
@@ -134,8 +134,8 @@ fun AppearanceSettings(
 
         Spacer(modifier = Modifier.height(4.dp))
         SettingsToggle(
-            title = "Shared Transitions",
-            description = "Smooth card expanding and flying animations when opening screens",
+            title = "共享转场",
+            description = "打开页面时播放卡片展开飞入动画",
             checked = preferences.sharedTransitionsEnabled,
             onCheckedChange = onSharedTransitionsEnabledChange,
             icon = Icons.Outlined.Animation,
@@ -144,8 +144,8 @@ fun AppearanceSettings(
 
         Spacer(modifier = Modifier.height(4.dp))
         SettingsActionItem(
-            title = "Overlay Appearance",
-            summary = "Customize bottom sheet colors, opacity, and sizing",
+            title = "浮层外观",
+            summary = "自定义底部面板的颜色、透明度和尺寸",
             onClick = onNavigateToOverlayAppearance,
             icon = Icons.Outlined.Style,
             shape = RoundedCornerShape(topStart = 8.dp, topEnd = 8.dp, bottomStart = 24.dp, bottomEnd = 24.dp)

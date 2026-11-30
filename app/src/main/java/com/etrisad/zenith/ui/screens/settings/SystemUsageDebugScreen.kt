@@ -45,7 +45,7 @@ fun SystemUsageDebugScreen(
                     )
                     Spacer(modifier = Modifier.height(24.dp))
                     Text(
-                        "Fetching system usage events...",
+                        "正在获取系统使用事件…",
                         style = MaterialTheme.typography.titleMedium,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
@@ -63,13 +63,13 @@ fun SystemUsageDebugScreen(
             ) {
                 item {
                     Text(
-                        text = "System Usage Fetch (Debug)",
+                        text = "系统使用情况获取（调试）",
                         style = MaterialTheme.typography.headlineSmall,
                         fontWeight = FontWeight.ExtraBold,
                         modifier = Modifier.padding(bottom = 8.dp)
                     )
                     Text(
-                        text = "This screen shows usage history data fetched directly from Android's UsageStatsManager events, specifically processed to match Digital Wellbeing's screen-time calculation logic.",
+                        text = "此页面显示直接从 Android UsageStatsManager 事件获取的使用历史，已专门按数字健康的屏幕时间计算逻辑处理。",
                         style = MaterialTheme.typography.bodyMedium,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
@@ -81,7 +81,7 @@ fun SystemUsageDebugScreen(
                         history = historyData,
                         targetMillis = 0L,
                         formatDuration = { viewModel.formatDuration(it) },
-                        title = "System Usage (21 Days)",
+                        title = "系统使用情况（21 天）",
                         containerColor = MaterialTheme.colorScheme.secondaryContainer.copy(alpha = 0.3f)
                     )
                     Spacer(modifier = Modifier.height(16.dp))
@@ -105,7 +105,7 @@ fun SystemUsageDebugScreen(
                             )
                             Spacer(modifier = Modifier.width(16.dp))
                             Text(
-                                text = "Zenith's regular history uses a combination of database records and system snapshots. This debug view is 'stateless' and re-processes system events every time.",
+                                text = "Zenith 的常规历史记录由数据库记录和系统快照组合而成。此调试视图是「无状态」的，每次都会重新处理系统事件。",
                                 style = MaterialTheme.typography.bodySmall,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant
                             )

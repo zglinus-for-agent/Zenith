@@ -69,11 +69,11 @@ fun GeneralSettings(
     )
 
     Column {
-        PreferenceCategory(title = "General")
+        PreferenceCategory(title = "通用")
 
         SettingsActionItem(
-            title = "Permissions",
-            summary = if (permissionsMissing) "Some required permissions are not granted" else "Manage required and optional system permissions",
+            title = "权限",
+            summary = if (permissionsMissing) "有必需权限尚未授予" else "管理必需与可选的系统权限",
             onClick = onOpenPermissions,
             icon = Icons.Outlined.Security,
             shape = RoundedCornerShape(topStart = 24.dp, topEnd = 24.dp, bottomStart = 8.dp, bottomEnd = 8.dp),
@@ -100,14 +100,14 @@ fun GeneralSettings(
 
         Spacer(modifier = Modifier.height(4.dp))
         SettingsActionItem(
-            title = "Emergency Recharge Time",
+            title = "应急额度恢复",
             summary = preferences.emergencyRechargeDurationMinutes.let { mins ->
                 val label = when {
-                    mins >= 1440 -> "${mins / 1440} day${if (mins / 1440 > 1) "s" else ""}"
-                    mins >= 60 -> "${mins / 60} hour${if (mins / 60 > 1) "s" else ""}"
-                    else -> "$mins minutes"
+                    mins >= 1440 -> "${mins / 1440} 天"
+                    mins >= 60 -> "${mins / 60} 小时"
+                    else -> "$mins 分钟"
                 }
-                "1 charge every $label"
+                "每 $label恢复 1 次"
             },
             onClick = { showEmergencyRechargeSheet = true },
             icon = Icons.Outlined.Shield,
@@ -116,12 +116,12 @@ fun GeneralSettings(
 
         Spacer(modifier = Modifier.height(4.dp))
         SettingsActionItem(
-            title = "Daily Screen Time Target",
+            title = "每日屏幕时间目标",
             summary = if (preferences.screenTimeTargetMinutes > 0) {
                 val h = preferences.screenTimeTargetMinutes / 60
                 val m = preferences.screenTimeTargetMinutes % 60
-                "Target set to ${if (h > 0) "${h}h " else ""}${m}m"
-            } else "No target set",
+                "目标设为 ${if (h > 0) "${h} 小时 " else ""}${m} 分钟"
+            } else "未设目标",
             onClick = { showTargetSheet = true },
             icon = Icons.Outlined.Edit,
             shape = RoundedCornerShape(8.dp)
@@ -129,14 +129,14 @@ fun GeneralSettings(
 
         Spacer(modifier = Modifier.height(4.dp))
         SettingsActionItem(
-            title = "App Opening Delay",
+            title = "应用延迟开启",
             summary = preferences.delayAppDurationSeconds.let { secs ->
                 val label = when {
-                    secs >= 3600 -> "${secs / 3600}h"
-                    secs >= 60 -> "${secs / 60}m"
-                    else -> "${secs}s"
+                    secs >= 3600 -> "${secs / 3600} 小时"
+                    secs >= 60 -> "${secs / 60} 分"
+                    else -> "${secs} 秒"
                 }
-                "Wait $label before reopening"
+                "重新打开前等待 $label"
             },
             onClick = { showDelayAppSheet = true },
             icon = Icons.Outlined.History,
@@ -145,13 +145,13 @@ fun GeneralSettings(
 
         Spacer(modifier = Modifier.height(4.dp))
         SettingsActionItem(
-            title = "Day Start Time",
+            title = "一天起始时间",
             summary = if (preferences.dayStartHour == 0 && preferences.dayStartMinute == 0) {
-                "Day resets at midnight (default)"
+                "每天 0 点重置（默认）"
             } else {
                 val h = preferences.dayStartHour
                 val m = preferences.dayStartMinute
-                "Day resets at ${String.format("%02d:%02d", h, m)}"
+                "每天 ${String.format("%02d:%02d", h, m)} 重置"
             },
             onClick = { showDayStartSheet = true },
             icon = Icons.Outlined.Schedule,
@@ -160,9 +160,9 @@ fun GeneralSettings(
 
         Spacer(modifier = Modifier.height(4.dp))
         SettingsActionItem(
-            title = "Blocking Mode",
-            summary = if (isBlacklist) "Blacklist: only the apps you pick can be blocked"
-                      else "Whitelist: apps you pick skip schedules, shields, goals & Pomodoro",
+            title = "拦截模式",
+            summary = if (isBlacklist) "黑名单：只拦截你挑中的应用"
+                      else "白名单：挑中的应用跳过计划、屏蔽、目标与番茄钟",
             onClick = { showBlockingModeSheet = true },
             icon = Icons.Outlined.SwapVert,
             shape = RoundedCornerShape(8.dp)
@@ -178,12 +178,12 @@ fun GeneralSettings(
             label = "blocking_mode_card_anim"
         ) { blacklisted ->
             SettingsActionItem(
-                title = if (blacklisted) "Blocked Apps" else "Bypass Restrictions",
+                title = if (blacklisted) "被拦截的应用" else "豁免限制",
                 summary = if (blacklisted) {
-                    if (preferences.blacklistedPackages.isEmpty()) "Nothing is blocked: pick the apps to block"
-                    else "${preferences.blacklistedPackages.size} apps are the only ones that can be blocked (everything else is allowed)"
-                } else if (preferences.whitelistedPackages.isEmpty()) "No apps can skip schedules, shields, or goals"
-                else "${preferences.whitelistedPackages.size} apps skip schedules, shields & goals (still tracked)",
+                    if (preferences.blacklistedPackages.isEmpty()) "尚未拦截任何应用：挑出要拦截的应用"
+                    else "只拦截这 ${preferences.blacklistedPackages.size} 个应用，其余都允许"
+                } else if (preferences.whitelistedPackages.isEmpty()) "没有应用可跳过计划、屏蔽或目标"
+                else "这 ${preferences.whitelistedPackages.size} 个应用跳过计划、屏蔽与目标（仍会计时）",
                 onClick = { onShowWhitelistSheetChange(true) },
                 icon = if (blacklisted) Icons.Outlined.Block else Icons.Outlined.VerifiedUser,
                 shape = RoundedCornerShape(8.dp)
@@ -192,7 +192,7 @@ fun GeneralSettings(
 
         Spacer(modifier = Modifier.height(4.dp))
         SettingsActionItem(
-            title = "Private & Hidden Apps",
+            title = "隐私与隐藏应用",
             summary = exclusionSummary,
             onClick = { onShowAppExclusionsSheetChange(true) },
             icon = Icons.Outlined.Security,
@@ -296,13 +296,13 @@ fun BlockingModeBottomSheet(
                     horizontalAlignment = Alignment.CenterHorizontally
                 ) {
                     Text(
-                        text = "Blocking Mode",
+                        text = "拦截模式",
                         style = MaterialTheme.typography.headlineSmall,
                         fontWeight = FontWeight.Bold
                     )
                     Spacer(modifier = Modifier.height(4.dp))
                     Text(
-                        text = "Choose which apps Zenith is allowed to interrupt",
+                        text = "选择 Zenith 可以打断哪些应用",
                         style = MaterialTheme.typography.bodyMedium,
                         color = MaterialTheme.colorScheme.primary
                     )
@@ -314,7 +314,7 @@ fun BlockingModeBottomSheet(
                     val isWhitelist = mode == BlockingMode.WHITELIST
                     ZenithButtonWeighted(
                         onClick = { mode = BlockingMode.WHITELIST },
-                        text = "Whitelist",
+                        text = "白名单",
                         type = if (isWhitelist) ZenithButtonType.Filled else ZenithButtonType.Tonal,
                         selected = isWhitelist,
                         size = ZenithButtonSize.Medium,
@@ -323,7 +323,7 @@ fun BlockingModeBottomSheet(
                     )
                     ZenithButtonWeighted(
                         onClick = { mode = BlockingMode.BLACKLIST },
-                        text = "Blacklist",
+                        text = "黑名单",
                         type = if (mode == BlockingMode.BLACKLIST) ZenithButtonType.Filled else ZenithButtonType.Tonal,
                         selected = mode == BlockingMode.BLACKLIST,
                         size = ZenithButtonSize.Medium,
@@ -350,25 +350,25 @@ fun BlockingModeBottomSheet(
                     ) {
                         Column(modifier = Modifier.padding(20.dp)) {
                             Text(
-                                text = if (currentMode == BlockingMode.BLACKLIST) "Blacklist" else "Whitelist",
+                                text = if (currentMode == BlockingMode.BLACKLIST) "黑名单" else "白名单",
                                 style = MaterialTheme.typography.titleMedium,
                                 fontWeight = FontWeight.Bold
                             )
                             Spacer(modifier = Modifier.height(8.dp))
                             Text(
                                 text = if (currentMode == BlockingMode.BLACKLIST)
-                                    "Nothing is blocked by default. Only the apps you add as blocked can be interrupted by shields, goals, schedules, Pomodoro, the Mindful Gateway, and Bedtime. A blocked app without a shield gets a mindful pause before it opens. Everything else stays allowed."
+                                    "默认不拦截任何应用。只有你加进拦截名单的应用，才会被屏蔽、目标、计划、番茄钟、正念入口和睡眠模式打断。被拦截但没有设屏蔽的应用，打开前会出现一次正念停顿。其余应用照常可用。"
                                 else
-                                    "Everything is blocked by default. The apps you allow skip schedules, shields, goals, Pomodoro, and Bedtime, so you only list the apps you need during the day.",
+                                    "默认拦截所有应用。你允许的应用会跳过计划、屏蔽、目标和番茄钟，以及睡眠模式，所以只需列出白天真正需要的应用。",
                                 style = MaterialTheme.typography.bodyMedium,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant
                             )
                             Spacer(modifier = Modifier.height(8.dp))
                             Text(
                                 text = if (currentMode == BlockingMode.BLACKLIST)
-                                    "Apps that already have a shield, a goal, or a BLOCK schedule keep working after you switch."
+                                    "已设有屏蔽、目标或屏蔽计划的应用，切换后仍照常生效。"
                                 else
-                                    "Allowed apps are still tracked in your stats.",
+                                    "允许的应用仍会计入统计。",
                                 style = MaterialTheme.typography.bodySmall,
                                 color = MaterialTheme.colorScheme.outline
                             )
@@ -399,7 +399,7 @@ fun BlockingModeBottomSheet(
                         }
                     },
                     modifier = Modifier.fillMaxWidth(),
-                    text = "Save Mode"
+                    text = "保存模式"
                 )
             }
         }
@@ -452,13 +452,13 @@ fun DelayAppBottomSheet(
                     horizontalAlignment = Alignment.CenterHorizontally
                 ) {
                     Text(
-                        text = "App Opening Delay",
+                        text = "应用延迟开启",
                         style = MaterialTheme.typography.headlineSmall,
                         fontWeight = FontWeight.Bold
                     )
                     Spacer(modifier = Modifier.height(4.dp))
                     Text(
-                        text = "Set how many seconds to wait before reopening an app",
+                        text = "设置重新打开应用前要等多少秒",
                         style = MaterialTheme.typography.bodyMedium,
                         color = MaterialTheme.colorScheme.primary
                     )
@@ -476,7 +476,7 @@ fun DelayAppBottomSheet(
                         horizontalAlignment = Alignment.CenterHorizontally
                     ) {
                         Text(
-                            text = "Delay Duration",
+                            text = "延迟时长",
                             style = MaterialTheme.typography.labelLarge,
                             color = MaterialTheme.colorScheme.primary,
                             fontWeight = FontWeight.Bold
@@ -493,7 +493,7 @@ fun DelayAppBottomSheet(
                                 Text("-", style = MaterialTheme.typography.headlineMedium)
                             }
                             Text(
-                                text = if (seconds >= 60) "${seconds / 60}m ${seconds % 60}s" else "${seconds}s",
+                                text = if (seconds >= 60) "${seconds / 60} 分 ${seconds % 60} 秒" else "${seconds} 秒",
                                 style = MaterialTheme.typography.displayLarge.copy(
                                     fontSize = 36.sp,
                                     fontWeight = FontWeight.Bold
@@ -516,7 +516,7 @@ fun DelayAppBottomSheet(
                     val presets = listOf(15, 30, 60)
                     presets.forEachIndexed { index, preset ->
                         val isSelected = seconds == preset
-                        val label = "${preset}s"
+                        val label = "${preset} 秒"
                         val pShape = when (index) {
                             0 -> RoundedCornerShape(bottomStart = 28.dp, topStart = 8.dp, topEnd = 8.dp, bottomEnd = 8.dp)
                             presets.lastIndex -> RoundedCornerShape(bottomEnd = 28.dp, topEnd = 8.dp, topStart = 8.dp, bottomStart = 8.dp)
@@ -559,7 +559,7 @@ fun DelayAppBottomSheet(
                         }
                     },
                     modifier = Modifier.fillMaxWidth(),
-                    text = "Save Delay"
+                    text = "保存延迟"
                 )
             }
         }
@@ -612,13 +612,13 @@ fun EmergencyRechargeBottomSheet(
                     horizontalAlignment = Alignment.CenterHorizontally
                 ) {
                     Text(
-                        text = "Emergency Recharge",
+                        text = "应急额度恢复",
                         style = MaterialTheme.typography.headlineSmall,
                         fontWeight = FontWeight.Bold
                     )
                     Spacer(modifier = Modifier.height(4.dp))
                     Text(
-                        text = "Set how long it takes to recover one emergency use count",
+                        text = "设置恢复一次应急使用额度需要多久",
                         style = MaterialTheme.typography.bodyMedium,
                         color = MaterialTheme.colorScheme.primary
                     )
@@ -636,7 +636,7 @@ fun EmergencyRechargeBottomSheet(
                         horizontalAlignment = Alignment.CenterHorizontally
                     ) {
                         Text(
-                            text = "Recharge Duration",
+                            text = "恢复时长",
                             style = MaterialTheme.typography.labelLarge,
                             color = MaterialTheme.colorScheme.primary,
                             fontWeight = FontWeight.Bold
@@ -654,9 +654,9 @@ fun EmergencyRechargeBottomSheet(
                             }
                             Text(
                                 text = when {
-                                    minutes >= 1440 -> "${minutes / 1440}d" + if (minutes % 1440 > 0) " ${(minutes % 1440) / 60}h" else ""
-                                    minutes >= 60 -> "${minutes / 60}h" + if (minutes % 60 > 0) " ${minutes % 60}m" else ""
-                                    else -> "${minutes}m"
+                                    minutes >= 1440 -> "${minutes / 1440} 天" + if (minutes % 1440 > 0) " ${(minutes % 1440) / 60} 小时" else ""
+                                    minutes >= 60 -> "${minutes / 60} 小时" + if (minutes % 60 > 0) " ${minutes % 60} 分" else ""
+                                    else -> "${minutes} 分"
                                 },
                                 style = MaterialTheme.typography.displayLarge.copy(
                                     fontSize = 36.sp,
@@ -681,9 +681,9 @@ fun EmergencyRechargeBottomSheet(
                     presets.forEachIndexed { index, preset ->
                         val isSelected = minutes == preset
                         val label = when {
-                            preset >= 1440 -> "${preset / 1440}d"
-                            preset >= 60 -> "${preset / 60}h"
-                            else -> "${preset}m"
+                            preset >= 1440 -> "${preset / 1440} 天"
+                            preset >= 60 -> "${preset / 60} 小时"
+                            else -> "${preset} 分"
                         }
                         val pShape = when (index) {
                             0 -> RoundedCornerShape(bottomStart = 28.dp, topStart = 8.dp, topEnd = 8.dp, bottomEnd = 8.dp)
@@ -727,7 +727,7 @@ fun EmergencyRechargeBottomSheet(
                         }
                     },
                     modifier = Modifier.fillMaxWidth(),
-                    text = "Save Duration"
+                    text = "保存时长"
                 )
             }
         }
@@ -809,13 +809,13 @@ fun DayStartTimeBottomSheet(
                     horizontalAlignment = Alignment.CenterHorizontally
                 ) {
                     Text(
-                        text = "Day Start Time",
+                        text = "一天起始时间",
                         style = MaterialTheme.typography.headlineSmall,
                         fontWeight = FontWeight.Bold
                     )
                     Spacer(modifier = Modifier.height(4.dp))
                     Text(
-                        text = "Set when a new day begins",
+                        text = "设置新的一天从几点开始",
                         style = MaterialTheme.typography.bodyMedium,
                         color = MaterialTheme.colorScheme.primary
                     )
@@ -834,7 +834,7 @@ fun DayStartTimeBottomSheet(
                         horizontalAlignment = Alignment.CenterHorizontally
                     ) {
                         Text(
-                            text = "Day Resets At",
+                            text = "重置时间",
                             style = MaterialTheme.typography.labelLarge,
                             color = MaterialTheme.colorScheme.primary,
                             fontWeight = FontWeight.Bold
@@ -856,7 +856,7 @@ fun DayStartTimeBottomSheet(
                     val presets = listOf(0 to 0, 6 to 0, 9 to 0, 12 to 0)
                     presets.forEachIndexed { index, (ph, pm) ->
                         val isSelected = selectedHour == ph && selectedMinute == pm
-                        val label = if (ph == 0 && pm == 0) "Midnight" else String.format("%02d:%02d", ph, pm)
+                        val label = if (ph == 0 && pm == 0) "0 点" else String.format("%02d:%02d", ph, pm)
                         val pShape = when (index) {
                             0 -> RoundedCornerShape(bottomStart = 28.dp, topStart = 8.dp, topEnd = 8.dp, bottomEnd = 8.dp)
                             presets.lastIndex -> RoundedCornerShape(bottomEnd = 28.dp, topEnd = 8.dp, topStart = 8.dp, bottomStart = 8.dp)
@@ -902,7 +902,7 @@ fun DayStartTimeBottomSheet(
                         }
                     },
                     modifier = Modifier.fillMaxWidth(),
-                    text = "Save Day Start Time"
+                    text = "保存起始时间"
                 )
             }
         }

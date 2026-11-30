@@ -274,7 +274,7 @@ fun ThemeSelector(
                 }
                 Spacer(modifier = Modifier.width(16.dp))
                 Text(
-                    text = "Theme Mode",
+                    text = "主题模式",
                     style = MaterialTheme.typography.titleMedium,
                     fontWeight = androidx.compose.ui.text.font.FontWeight.Bold,
                     modifier = Modifier.weight(1f)
@@ -284,9 +284,9 @@ fun ThemeSelector(
             Spacer(modifier = Modifier.height(16.dp))
             
             val themeOptions = listOf(
-                ThemeConfig.FOLLOW_SYSTEM to "System",
-                ThemeConfig.LIGHT to "Light",
-                ThemeConfig.DARK to "Dark"
+                ThemeConfig.FOLLOW_SYSTEM to "跟随系统",
+                ThemeConfig.LIGHT to "浅色",
+                ThemeConfig.DARK to "深色"
             )
 
             ZenithToggleButtonGroup(
@@ -337,7 +337,7 @@ fun FontSelector(
                 }
                 Spacer(modifier = Modifier.width(16.dp))
                 Text(
-                    text = "Font Style",
+                    text = "字体风格",
                     style = MaterialTheme.typography.titleMedium,
                     fontWeight = androidx.compose.ui.text.font.FontWeight.Bold,
                     modifier = Modifier.weight(1f)
@@ -347,7 +347,7 @@ fun FontSelector(
             Spacer(modifier = Modifier.height(16.dp))
             
             val fontOptions = listOf(
-                FontOption.SYSTEM to "System",
+                FontOption.SYSTEM to "系统",
                 FontOption.GOOGLE_SANS_FLEX to "GS Flex",
                 FontOption.NUNITO to "Nunito"
             )
@@ -365,7 +365,7 @@ fun FontSelector(
                 ZenithButton(
                     onClick = onCustomizeGSFlex,
                     modifier = Modifier.fillMaxWidth(),
-                    text = "Customize GS Flex Variations",
+                    text = "自定义 GS Flex 变体",
                     icon = Icons.Outlined.SettingsSuggest,
                     type = ZenithButtonType.Outlined,
                     size = ZenithButtonSize.Large

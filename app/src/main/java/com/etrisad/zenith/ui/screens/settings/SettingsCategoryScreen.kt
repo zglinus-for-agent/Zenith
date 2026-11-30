@@ -111,9 +111,9 @@ fun SettingsCategoryScreen(
 
                     BackupUtils.backupDatabase(context, it).onSuccess {
                         preferencesRepository.setLastBackupTimestamp(System.currentTimeMillis())
-                        Toast.makeText(context, "Backup successful!", Toast.LENGTH_SHORT).show()
+                        Toast.makeText(context, "备份成功！", Toast.LENGTH_SHORT).show()
                     }.onFailure { e ->
-                        Toast.makeText(context, "Backup failed: ${e.message}", Toast.LENGTH_LONG).show()
+                        Toast.makeText(context, "备份失败：${e.message}", Toast.LENGTH_LONG).show()
                     }
                 }
             }
@@ -150,7 +150,7 @@ fun SettingsCategoryScreen(
                         pendingRestoreUri = it
                         showRestoreSheet = true
                     } else {
-                        Toast.makeText(context, "Invalid backup file", Toast.LENGTH_SHORT).show()
+                        Toast.makeText(context, "备份文件无效", Toast.LENGTH_SHORT).show()
                     }
                 }
             }
@@ -176,7 +176,7 @@ fun SettingsCategoryScreen(
                         false
                     } else {
                         perfBackPressedOnce = true
-                        Toast.makeText(context, "Apply settings first before leaving", Toast.LENGTH_SHORT).show()
+                        Toast.makeText(context, "请先应用设置再离开", Toast.LENGTH_SHORT).show()
                         true
                     }
                 } else {
@@ -191,7 +191,7 @@ fun SettingsCategoryScreen(
                 navController.popBackStack()
             } else {
                 perfBackPressedOnce = true
-                Toast.makeText(context, "Apply settings first before leaving", Toast.LENGTH_SHORT).show()
+                Toast.makeText(context, "请先应用设置再离开", Toast.LENGTH_SHORT).show()
             }
         }
     }
@@ -336,7 +336,7 @@ fun SettingsCategoryScreen(
                         onBackupNow = {
                             if (preferences.backupDirectoryUri.isNotEmpty()) {
                                 backupManager.runBackupNow(preferences.backupDirectoryUri)
-                                Toast.makeText(context, "Backup started...", Toast.LENGTH_SHORT).show()
+                                Toast.makeText(context, "备份已开始…", Toast.LENGTH_SHORT).show()
                             }
                         },
                         onBackup = { backupLauncher.launch("zenith_backup_${System.currentTimeMillis()}.db") },
@@ -442,7 +442,7 @@ fun SettingsCategoryScreen(
                                     latestRelease = release
                                     showUpdateSheet = true
                                 } else {
-                                    Toast.makeText(context, "Failed to fetch latest release", Toast.LENGTH_SHORT).show()
+                                    Toast.makeText(context, "获取最新版本失败", Toast.LENGTH_SHORT).show()
                                 }
                             }
                         },
@@ -454,7 +454,7 @@ fun SettingsCategoryScreen(
                             coroutineScope.launch {
                                 preferencesRepository.setOnboardingStatsCompleted(false)
                                 onTriggerOnboardingStats()
-                                Toast.makeText(context, "Stats onboarding triggered", Toast.LENGTH_SHORT).show()
+                                Toast.makeText(context, "已触发统计引导", Toast.LENGTH_SHORT).show()
                                 navController.popBackStack(Screen.Settings.route, false)
                             }
                         },
@@ -462,7 +462,7 @@ fun SettingsCategoryScreen(
                             coroutineScope.launch {
                                 preferencesRepository.setOnboardingUpdateCompleted(false)
                                 onTriggerOnboardingUpdate()
-                                Toast.makeText(context, "Update onboarding triggered", Toast.LENGTH_SHORT).show()
+                                Toast.makeText(context, "已触发更新引导", Toast.LENGTH_SHORT).show()
                                 navController.popBackStack(Screen.Settings.route, false)
                             }
                         },
@@ -471,9 +471,9 @@ fun SettingsCategoryScreen(
                             coroutineScope.launch {
                                 try {
                                     preferencesRepository.runManualStreakRecovery(app.shieldRepository)
-                                    Toast.makeText(context, "Streak recovery completed successfully!", Toast.LENGTH_SHORT).show()
+                                    Toast.makeText(context, "连续天数恢复完成！", Toast.LENGTH_SHORT).show()
                                 } catch (e: Exception) {
-                                    Toast.makeText(context, "Recovery failed: ${e.message}", Toast.LENGTH_SHORT).show()
+                                    Toast.makeText(context, "恢复失败：${e.message}", Toast.LENGTH_SHORT).show()
                                 }
                             }
                         },
@@ -500,7 +500,7 @@ fun SettingsCategoryScreen(
                         onUpdateProfileLevel = { level ->
                             coroutineScope.launch {
                                 preferencesRepository.setUserXpTotal(xpForLevel(level))
-                                Toast.makeText(context, "Profile XP set to level $level (achievements frozen)", Toast.LENGTH_SHORT).show()
+                                Toast.makeText(context, "个人资料经验值已设为等级 $level（成就已冻结）", Toast.LENGTH_SHORT).show()
                             }
                         },
                         onResetXpDebug = {
@@ -508,7 +508,7 @@ fun SettingsCategoryScreen(
                                 val restored = preferencesRepository.clearXpDebugOverride()
                                 Toast.makeText(
                                     context,
-                                    if (restored) "Pre-debug XP restored" else "No XP override active",
+                                    if (restored) "已恢复调试前的经验值" else "当前无经验值覆盖",
                                     Toast.LENGTH_SHORT
                                 ).show()
                             }
@@ -528,9 +528,9 @@ fun SettingsCategoryScreen(
                                     java.lang.System.currentTimeMillis() + 10 * 60 * 1000L,
                                     pendingIntent
                                 )
-                                Toast.makeText(context, "Test goal caller in 10 min", Toast.LENGTH_SHORT).show()
+                                Toast.makeText(context, "将在 10 分钟后触发目标唤起测试", Toast.LENGTH_SHORT).show()
                             } catch (e: Exception) {
-                                Toast.makeText(context, "Failed: ${e.message}", Toast.LENGTH_LONG).show()
+                                Toast.makeText(context, "失败：${e.message}", Toast.LENGTH_LONG).show()
                             }
                         },
                             onTestUsageGlimpse = {
@@ -576,7 +576,7 @@ fun SettingsCategoryScreen(
                         end = 24.dp
                     ),
                 icon = { Icon(Icons.Outlined.Check, contentDescription = null) },
-                text = { Text("Apply Settings") },
+                text = { Text("应用设置") },
                 containerColor = MaterialTheme.colorScheme.primary,
                 contentColor = MaterialTheme.colorScheme.onPrimary,
             )
@@ -632,10 +632,10 @@ fun SettingsCategoryScreen(
                                 backupManager.scheduleBackup(currentBackupInterval, currentBackupUri)
                             }
 
-                            Toast.makeText(context, "Restore successful! Restarting app...", Toast.LENGTH_LONG).show()
+                            Toast.makeText(context, "恢复成功！正在重启应用…", Toast.LENGTH_LONG).show()
                             BackupUtils.restartApp(context)
                         }.onFailure { e ->
-                            Toast.makeText(context, "Restore failed: ${e.message}", Toast.LENGTH_LONG).show()
+                            Toast.makeText(context, "恢复失败：${e.message}", Toast.LENGTH_LONG).show()
                         }
                     }
                     showRestoreSheet = false

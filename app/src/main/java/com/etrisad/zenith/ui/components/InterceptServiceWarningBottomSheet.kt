@@ -78,7 +78,7 @@ fun InterceptServiceWarningBottomSheet(
                 Spacer(modifier = Modifier.height(16.dp))
 
                 Text(
-                    text = "Intercept Service",
+                    text = "拦截服务",
                     style = MaterialTheme.typography.headlineSmall,
                     fontWeight = FontWeight.Bold
                 )
@@ -86,7 +86,7 @@ fun InterceptServiceWarningBottomSheet(
                 Spacer(modifier = Modifier.height(8.dp))
 
                 Text(
-                    text = "Zenith uses Android notification access to pause distracting alerts during focus sessions and schedules, then restore them afterwards.",
+                    text = "Zenith 通过 Android 的通知使用权，在专注时段和计划期间暂缓打扰性提醒，结束后再恢复。",
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
@@ -107,7 +107,7 @@ fun InterceptServiceWarningBottomSheet(
                             )
                             Spacer(modifier = Modifier.width(10.dp))
                             Text(
-                                text = "What Zenith can read",
+                                text = "Zenith 能读取什么",
                                 style = MaterialTheme.typography.titleSmall,
                                 fontWeight = FontWeight.Bold,
                                 color = MaterialTheme.colorScheme.onSecondaryContainer
@@ -118,17 +118,17 @@ fun InterceptServiceWarningBottomSheet(
 
                         InterceptWarningRow(
                             number = "1.",
-                            text = "Notification title, body, and app name, but only for apps you have not excluded."
+                            text = "通知标题、正文和应用名，且仅限你未排除的应用。"
                         )
                         Spacer(modifier = Modifier.height(12.dp))
                         InterceptWarningRow(
                             number = "2.",
-                            text = "When the notification was posted, so Zenith can restore it after a focus session or schedule."
+                            text = "通知发出的时间，以便在专注时段或计划结束后恢复。"
                         )
                         Spacer(modifier = Modifier.height(12.dp))
                         InterceptWarningRow(
                             number = "3.",
-                            text = "Notification actions needed to silence and restore the alert."
+                            text = "静音与恢复提醒所需的通知操作。"
                         )
 
                         Spacer(modifier = Modifier.height(16.dp))
@@ -143,9 +143,9 @@ fun InterceptServiceWarningBottomSheet(
                         Text(
                             text = buildAnnotatedString {
                                 withStyle(SpanStyle(fontWeight = FontWeight.Bold)) {
-                                    append("What it never does: ")
+                                    append("它绝不会：")
                                 }
-                                append("it does not read screen content, keystrokes, or browsing history through this permission.")
+                                append("通过该权限读取屏幕内容、按键输入或浏览记录。")
                             },
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSecondaryContainer.copy(alpha = 0.85f)
@@ -169,20 +169,20 @@ fun InterceptServiceWarningBottomSheet(
                             )
                             Spacer(modifier = Modifier.width(8.dp))
                             Text(
-                                text = "Your controls",
+                                text = "你的控制",
                                 style = MaterialTheme.typography.labelLarge,
                                 fontWeight = FontWeight.Bold
                             )
                         }
                         Spacer(modifier = Modifier.height(8.dp))
                         Text(
-                            text = "Private apps and Excluded Notification Apps are skipped before inspection. With Store Notification Contents off, titles and bodies are not saved. Everything stays in Zenith's local database and is never uploaded.",
+                            text = "私有应用和排除的通知应用会在检查前跳过。关闭「保存通知内容」后，标题和正文都不会保存。数据只留在 Zenith 本地数据库，绝不上传。",
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
                         Spacer(modifier = Modifier.height(8.dp))
                         Text(
-                            text = "Android labels this permission as notification access. Only grant it to apps you trust, and revoke it anytime in Android Settings.",
+                            text = "Android 把这权限叫作通知使用权。只授予你信任的应用，随时可在 Android 设置中撤销。",
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
@@ -230,7 +230,7 @@ fun InterceptServiceWarningBottomSheet(
                     )
                     Spacer(modifier = Modifier.width(8.dp))
                     Text(
-                        text = "Don't show this again",
+                        text = "不再显示",
                         style = MaterialTheme.typography.bodySmall,
                         modifier = Modifier.weight(1f)
                     )
@@ -252,7 +252,7 @@ fun InterceptServiceWarningBottomSheet(
                     Spacer(modifier = Modifier.width(8.dp))
                     Text(
                         text = buildAnnotatedString {
-                            append("I understand what Zenith can read and store.")
+                            append("我了解 Zenith 能读取和保存什么。")
                             append(" ")
                             withStyle(
                                 SpanStyle(
@@ -268,7 +268,7 @@ fun InterceptServiceWarningBottomSheet(
 
                 AnimatedVisibility(visible = showError) {
                     Text(
-                        text = "Please check this box before opening settings.",
+                        text = "请先勾选此项，再打开设置。",
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.error,
                         modifier = Modifier.padding(start = 16.dp, bottom = 4.dp)
@@ -285,7 +285,7 @@ fun InterceptServiceWarningBottomSheet(
                                 onDismiss()
                             }
                         },
-                        text = "Not now",
+                        text = "暂不",
                         type = ZenithButtonType.Outlined,
                         isLast = false,
                         size = ZenithButtonSize.ExtraLarge
@@ -298,7 +298,7 @@ fun InterceptServiceWarningBottomSheet(
                             }
                             onOpenSettings()
                         },
-                        text = "Open Settings",
+                        text = "打开设置",
                         type = ZenithButtonType.Filled,
                         isFirst = false,
                         size = ZenithButtonSize.ExtraLarge,

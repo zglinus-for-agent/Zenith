@@ -115,7 +115,7 @@ fun LockdownSettings(
                         if (inLockdownNow) {
                             android.widget.Toast.makeText(
                                 toastContext,
-                                "Cannot change time during lockdown",
+                                "锁定模式期间无法修改时间",
                                 android.widget.Toast.LENGTH_SHORT
                             ).show()
                         } else {
@@ -126,7 +126,7 @@ fun LockdownSettings(
                         if (inLockdownNow) {
                             android.widget.Toast.makeText(
                                 toastContext,
-                                "Cannot change time during lockdown",
+                                "锁定模式期间无法修改时间",
                                 android.widget.Toast.LENGTH_SHORT
                             ).show()
                         } else {
@@ -143,7 +143,7 @@ fun LockdownSettings(
                         if (inLockdownNow) {
                             android.widget.Toast.makeText(
                                 toastContext,
-                                "Cannot change days during lockdown",
+                                "锁定模式期间无法修改日期",
                                 android.widget.Toast.LENGTH_SHORT
                             ).show()
                         } else {
@@ -176,7 +176,7 @@ fun LockdownSettings(
                         )
                         Spacer(modifier = Modifier.width(12.dp))
                         Text(
-                            text = "During lockdown hours, adding, editing, or deleting shields, goals, and schedules is blocked to help you stay focused.",
+                            text = "锁定模式时段内，无法添加、编辑或删除屏蔽、目标与计划，帮你保持专注。",
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
@@ -186,7 +186,7 @@ fun LockdownSettings(
                 Spacer(modifier = Modifier.height(16.dp))
                 ZenithButton(
                     onClick = { showDisableSheet = true },
-                    text = "Disable Lockdown",
+                    text = "关闭锁定模式",
                     icon = Icons.Outlined.Lock,
                     type = ZenithButtonType.Text,
                     size = ZenithButtonSize.Large,
@@ -278,12 +278,12 @@ fun LockdownToggleCard(enabled: Boolean, onToggle: (Boolean) -> Unit) {
             Spacer(modifier = Modifier.width(16.dp))
             Column(modifier = Modifier.weight(1f)) {
                 Text(
-                    text = "Lockdown",
+                    text = "锁定模式",
                     style = MaterialTheme.typography.titleMedium,
                     fontWeight = FontWeight.Bold
                 )
                 Text(
-                    text = if (enabled) "Editing is restricted during lockdown hours" else "Currently disabled",
+                    text = if (enabled) "锁定模式时段内无法修改设置" else "当前已关闭",
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
@@ -382,8 +382,8 @@ fun LockdownStatus(
             val hours = remaining.toHours()
             val minutes = remaining.toMinutes() % 60
             Triple(
-                "Lockdown ends in",
-                if (hours > 0) "${hours}h ${minutes}m" else "${minutes}m",
+                "锁定模式剩余",
+                if (hours > 0) "${hours}小时${minutes}分" else "${minutes}分钟",
                 (elapsed.toMinutes().toFloat() / totalDuration.toMinutes().toFloat()).coerceIn(0f, 1f)
             )
         } else {
@@ -395,8 +395,8 @@ fun LockdownStatus(
             val hours = timeToStart.toHours()
             val minutes = timeToStart.toMinutes() % 60
             Triple(
-                "Lockdown starts in",
-                if (hours > 0) "${hours}h ${minutes}m" else "${minutes}m",
+                "距锁定模式开始",
+                if (hours > 0) "${hours}小时${minutes}分" else "${minutes}分钟",
                 1f - (timeToStart.toMinutes().toFloat() / (24 * 60).toFloat()).coerceIn(0f, 1f)
             )
         }

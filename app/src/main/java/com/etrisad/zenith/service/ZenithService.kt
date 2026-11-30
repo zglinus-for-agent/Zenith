@@ -764,9 +764,9 @@ class ZenithService : AccessibilityService() {
         }
 
         val message = if (reason == WebsiteBlocker.REASON_ADULT) {
-            "Adult website blocked by Zenith"
+            "Zenith 已屏蔽成人网站"
         } else {
-            "Website blocked by Zenith"
+            "Zenith 已屏蔽该网站"
         }
         mainHandler.post {
             android.widget.Toast.makeText(this, message, android.widget.Toast.LENGTH_SHORT).show()
@@ -794,9 +794,9 @@ class ZenithService : AccessibilityService() {
         val channelId = "zenith_banking_channel"
         if (notificationManager.getNotificationChannel(channelId) == null) {
             val channel = NotificationChannel(
-                channelId, "Banking App Safety", NotificationManager.IMPORTANCE_HIGH
+                channelId, "银行应用安全", NotificationManager.IMPORTANCE_HIGH
             ).apply {
-                description = "Reminders to turn off Zenith accessibility before using banking apps"
+                description = "提醒你在使用银行应用前关闭 Zenith 无障碍服务"
             }
             notificationManager.createNotificationChannel(channel)
         }
@@ -806,8 +806,8 @@ class ZenithService : AccessibilityService() {
         }
 
         val notification = NotificationCompat.Builder(this, channelId)
-            .setContentTitle("Banking Apps Detected")
-            .setContentText("Turn off Zenith accessibility before opening banking apps for safety.")
+            .setContentTitle("检测到银行应用")
+            .setContentText("为安全起见，打开银行应用前请关闭 Zenith 无障碍服务。")
             .setSmallIcon(R.drawable.ic_warning)
             .setPriority(NotificationCompat.PRIORITY_DEFAULT)
             .setAutoCancel(true)
@@ -826,14 +826,14 @@ class ZenithService : AccessibilityService() {
     private fun showFinancialAppInUseNotification(packageName: String) {
         val appName = try {
             packageManager.getApplicationLabel(packageManager.getApplicationInfo(packageName, 0)).toString()
-        } catch (_: Exception) { "banking app" }
+        } catch (_: Exception) { "银行应用" }
 
         val channelId = "zenith_banking_channel"
         if (notificationManager.getNotificationChannel(channelId) == null) {
             val channel = NotificationChannel(
-                channelId, "Banking App Safety", NotificationManager.IMPORTANCE_HIGH
+                channelId, "银行应用安全", NotificationManager.IMPORTANCE_HIGH
             ).apply {
-                description = "Reminders to turn off Zenith accessibility before using banking apps"
+                description = "提醒你在使用银行应用前关闭 Zenith 无障碍服务"
             }
             notificationManager.createNotificationChannel(channel)
         }
@@ -843,8 +843,8 @@ class ZenithService : AccessibilityService() {
         }
 
         val notification = NotificationCompat.Builder(this, channelId)
-            .setContentTitle("Banking App in Use")
-            .setContentText("$appName is open. Turn off Zenith accessibility for safety.")
+            .setContentTitle("银行应用正在使用")
+            .setContentText("$appName 已在运行。为安全起见，请关闭 Zenith 无障碍服务。")
             .setSmallIcon(R.drawable.ic_warning)
             .setPriority(NotificationCompat.PRIORITY_DEFAULT)
             .setAutoCancel(true)
@@ -866,9 +866,9 @@ class ZenithService : AccessibilityService() {
         val channelId = "zenith_accessibility_active_channel"
         if (notificationManager.getNotificationChannel(channelId) == null) {
             val channel = NotificationChannel(
-                channelId, "Accessibility Active Warning", NotificationManager.IMPORTANCE_LOW
+                channelId, "无障碍服务运行提醒", NotificationManager.IMPORTANCE_LOW
             ).apply {
-                description = "Persistent reminder when Zenith accessibility service is active"
+                description = "Zenith 无障碍服务运行期间的常驻提醒"
                 setSound(null, null)
                 enableVibration(false)
             }
@@ -880,8 +880,8 @@ class ZenithService : AccessibilityService() {
         }
 
         val notification = NotificationCompat.Builder(this, channelId)
-            .setContentTitle("Zenith Accessibility Active")
-            .setContentText("Please disable Zenith accessibility before opening sensitive apps to avoid unexpected restrictions.")
+            .setContentTitle("Zenith 无障碍服务已开启")
+            .setContentText("打开敏感应用前请关闭 Zenith 无障碍服务，以免被意外限制。")
             .setSmallIcon(R.drawable.ic_warning)
             .setPriority(NotificationCompat.PRIORITY_LOW)
             .setSound(null)
@@ -1249,14 +1249,14 @@ class ZenithService : AccessibilityService() {
 
         if (manager.getNotificationChannel(channelId) == null) {
             val channel = NotificationChannel(
-                channelId, "Goal Reminders", NotificationManager.IMPORTANCE_DEFAULT
+                channelId, "目标提醒", NotificationManager.IMPORTANCE_DEFAULT
             )
             manager.createNotificationChannel(channel)
         }
 
         val notification = NotificationCompat.Builder(this, channelId)
-            .setContentTitle("Goal Achieved!")
-            .setContentText("You've reached your target usage for $appName. Keep it up!")
+            .setContentTitle("目标达成！")
+            .setContentText("你已达到 $appName 的目标使用量，继续保持！")
             .setSmallIcon(R.drawable.ic_flag)
             .setPriority(NotificationCompat.PRIORITY_DEFAULT)
             .setAutoCancel(true)
@@ -1793,9 +1793,9 @@ class ZenithService : AccessibilityService() {
         if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.O) {
             if (notificationManager.getNotificationChannel(BEDTIME_CHANNEL_ID) == null) {
                 val channel = NotificationChannel(
-                    BEDTIME_CHANNEL_ID, "Bedtime & Wind Down", NotificationManager.IMPORTANCE_DEFAULT
+                    BEDTIME_CHANNEL_ID, "睡眠与睡前放松", NotificationManager.IMPORTANCE_DEFAULT
                 ).apply {
-                    description = "Notifications for bedtime and wind down mode"
+                    description = "睡眠模式与睡前放松的通知"
                 }
                 notificationManager.createNotificationChannel(channel)
             }
@@ -1809,8 +1809,8 @@ class ZenithService : AccessibilityService() {
         )
 
         val notification = NotificationCompat.Builder(this, BEDTIME_CHANNEL_ID)
-            .setContentTitle("Time for Wind Down")
-            .setContentText("Bedtime is in 30 minutes. Prepare and get ready for bed.")
+            .setContentTitle("该睡前放松了")
+            .setContentText("距离睡眠时间还有 30 分钟，收拾一下准备入睡吧。")
             .setSmallIcon(R.drawable.ic_fire_department_outlined)
             .setPriority(NotificationCompat.PRIORITY_DEFAULT)
             .setContentIntent(pendingIntent)

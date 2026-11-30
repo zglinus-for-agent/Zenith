@@ -65,98 +65,98 @@ fun FeaturedCarousel(
     val suggestions = remember {
         listOf(
             FeaturedItem(
-                title = "Total Usage Pill",
-                description = "Monitor your day with a tiny floating pill",
+                title = "总时长悬浮条",
+                description = "用小悬浮条盯住今日用量",
                 icon = Icons.Outlined.TrackChanges,
                 onClick = { onNavigate(Screen.SettingsCategory.createRoute("Features")) }
             ),
             FeaturedItem(
-                title = "Audio Focus Intercept",
-                description = "Auto-pause music when apps are blocked",
+                title = "音频焦点拦截",
+                description = "应用被拦截时自动暂停音乐",
                 icon = Icons.Outlined.VolumeUp,
                 onClick = { onNavigate(Screen.SettingsCategory.createRoute("Features")) }
             ),
             FeaturedItem(
-                title = "Goal Caller Overlay",
-                description = "Full-screen nudge when goals are met",
+                title = "目标达成提示",
+                description = "达成目标时全屏提醒",
                 icon = Icons.Outlined.NotificationsActive,
                 onClick = { onNavigate(Screen.Focus.route) }
             ),
             FeaturedItem(
-                title = "GS Flex Customizer",
-                description = "Fine-tune font weight and variations",
+                title = "GS Flex 定制",
+                description = "微调字重与字形变体",
                 icon = Icons.Outlined.SettingsSuggest,
                 onClick = { onNavigate(Screen.GSFlexCustomizer.route) }
             ),
             FeaturedItem(
-                title = "Early Kick Feature",
-                description = "Build mindfulness by exiting apps early",
+                title = "提前提醒",
+                description = "提前退出应用，培养觉察力",
                 icon = Icons.Outlined.ExitToApp,
                 onClick = { onNavigate(Screen.SettingsCategory.createRoute("Features")) }
             ),
             FeaturedItem(
-                title = "Session Overlay",
-                description = "Track app usage with a floating pill",
+                title = "会话悬浮窗",
+                description = "用悬浮条跟踪应用用量",
                 icon = Icons.Outlined.VideoLabel,
                 onClick = { onNavigate(Screen.SettingsCategory.createRoute("Features")) }
             ),
             FeaturedItem(
-                title = "Floating Tab Bar",
-                description = "Enable a modern navigation experience",
+                title = "悬浮标签栏",
+                description = "开启更现代的导航体验",
                 icon = Icons.Outlined.MoreHoriz,
                 onClick = { onNavigate(Screen.SettingsCategory.createRoute("Appearance")) }
             ),
             FeaturedItem(
-                title = "Smart Data Repair",
-                description = "Fix usage sync issues with system logs",
+                title = "智能数据修复",
+                description = "用系统日志修复用量同步问题",
                 icon = Icons.Outlined.Build,
                 onClick = { onNavigate(Screen.SettingsCategory.createRoute("Data Management")) }
             ),
             FeaturedItem(
-                title = "Customize Appearance",
-                description = "Change themes, fonts, and colors",
+                title = "自定义外观",
+                description = "更换主题、字体与配色",
                 icon = Icons.Outlined.Palette,
                 onClick = { onNavigate(Screen.SettingsCategory.createRoute("Appearance")) }
             ),
             FeaturedItem(
-                title = "Mindful Gateway",
-                description = "Breathe before you scroll impulsively",
+                title = "正念入口",
+                description = "冲动滑动前先呼吸一下",
                 icon = Icons.Outlined.AutoFixHigh,
                 onClick = { onNavigate(Screen.SettingsCategory.createRoute("Features")) }
             ),
             FeaturedItem(
-                title = "Bedtime Guard",
-                description = "Configure your wind-down schedule",
+                title = "睡眠守护",
+                description = "设置睡前放松计划",
                 icon = Icons.Outlined.Bedtime,
                 onClick = { onNavigate(Screen.Bedtime.route) }
             ),
             FeaturedItem(
-                title = "Pomodoro Timer",
-                description = "Focus in timed sessions with breaks",
+                title = "番茄钟",
+                description = "按时段专注，中间休息",
                 icon = Icons.Outlined.Timer,
                 onClick = { onNavigate(Screen.Pomodoro.route) }
             ),
             FeaturedItem(
-                title = "Lockdown Hours",
-                description = "Freeze shield edits on a schedule",
+                title = "锁定时段",
+                description = "按计划冻结屏蔽设置",
                 icon = Icons.Outlined.Lock,
                 onClick = { onNavigate(Screen.Lockdown.route) }
             ),
             FeaturedItem(
-                title = "Pause Point Tasks",
-                description = "Earn your unlock with quick tasks",
+                title = "停顿点任务",
+                description = "做个小任务再解锁",
                 icon = Icons.Outlined.TouchApp,
                 onClick = { onNavigate(Screen.PausePoint.route) }
             ),
             FeaturedItem(
-                title = "Long-Term Heatmap",
-                description = "See months of usage patterns",
+                title = "长期热力图",
+                description = "查看数月使用规律",
                 icon = Icons.Outlined.Insights,
                 onClick = { onNavigate(Screen.UsageStats.route) }
             ),
             FeaturedItem(
-                title = "Join Community",
-                description = "View development and sneak peaks",
+                title = "加入社区",
+                description = "了解开发进展与抢先看",
                 icon = Icons.Outlined.Chat,
                 onClick = {
                     val intent = Intent(Intent.ACTION_VIEW, Uri.parse("https://whatsapp.com/channel/0029VbAKkhlAojYyegxvV83V"))
@@ -172,8 +172,8 @@ fun FeaturedCarousel(
         if (BuildConfig.SHOW_UPDATES && updateAvailable != null) {
             list.add(
                 FeaturedItem(
-                    title = "Update Available",
-                    description = "Version ${updateAvailable.tagName} is now available",
+                    title = "有新版本",
+                    description = "版本 ${updateAvailable.tagName} 已发布",
                     icon = Icons.Outlined.Update,
                     isTertiary = true,
                     onClick = onUpdateClick
@@ -183,8 +183,8 @@ fun FeaturedCarousel(
         
         list.add(
             FeaturedItem(
-                title = "Support Development",
-                description = "Fuel our mission with a tip on Ko-fi",
+                title = "支持开发",
+                description = "在 Ko-fi 打赏，为我们加油",
                 icon = Icons.Outlined.Favorite,
                 isTertiary = true,
                 onClick = {
@@ -195,8 +195,8 @@ fun FeaturedCarousel(
         )
         list.add(
             FeaturedItem(
-                title = "Star on GitHub",
-                description = "Love Zenith? Give us a star on GitHub!",
+                title = "在 GitHub 点星",
+                description = "喜欢 Zenith？在 GitHub 点个星！",
                 icon = Icons.Outlined.Star,
                 isTertiary = true,
                 onClick = {

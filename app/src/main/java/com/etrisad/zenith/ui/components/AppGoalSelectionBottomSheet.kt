@@ -72,12 +72,12 @@ fun AppGoalSelectionBottomSheet(
                 .navigationBarsPadding()
         ) {
             Text(
-                text = "Select App to Open",
+                text = "选择要打开的应用",
                 style = MaterialTheme.typography.headlineSmall,
                 fontWeight = FontWeight.ExtraBold
             )
             Text(
-                text = "Choose which goal you want to work on right now.",
+                text = "选择你现在要推进的目标。",
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant
             )

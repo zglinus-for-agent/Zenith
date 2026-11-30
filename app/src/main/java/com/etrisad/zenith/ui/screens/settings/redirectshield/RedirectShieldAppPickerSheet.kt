@@ -24,9 +24,9 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
 enum class RedirectShieldAppRole(val title: String) {
-    SHIELDED("Shielded Apps"),
-    WHITELISTED("Whitelisted Apps"),
-    TRIGGER("Trigger Apps");
+    SHIELDED("已屏蔽应用"),
+    WHITELISTED("白名单应用"),
+    TRIGGER("触发应用");
 
     fun selectedIn(preferences: UserPreferences): Set<String> = when (this) {
         SHIELDED -> preferences.redirectShieldApps

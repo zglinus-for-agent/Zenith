@@ -83,7 +83,7 @@ fun PomodoroScreen(
     fun startWithPreflight() {
         when {
             !Settings.canDrawOverlays(pomoContext) -> {
-                Toast.makeText(pomoContext, "Display over other apps is required for blocking", Toast.LENGTH_LONG).show()
+                Toast.makeText(pomoContext, "屏蔽需要「在其他应用上层显示」权限", Toast.LENGTH_LONG).show()
                 pomoContext.startActivity(
                     Intent(
                         Settings.ACTION_MANAGE_OVERLAY_PERMISSION,
@@ -92,13 +92,13 @@ fun PomodoroScreen(
                 )
             }
             !uiState.relaxedMode && !isAccessibilityServiceEnabled(pomoContext) -> {
-                Toast.makeText(pomoContext, "Accessibility service is required to detect apps", Toast.LENGTH_LONG).show()
+                Toast.makeText(pomoContext, "检测应用需要无障碍服务", Toast.LENGTH_LONG).show()
                 pomoContext.startActivity(
                     Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
                 )
             }
             !uiState.relaxedMode && !isNotificationListenerEnabled(pomoContext) -> {
-                Toast.makeText(pomoContext, "Notification access is required to block notifications", Toast.LENGTH_LONG).show()
+                Toast.makeText(pomoContext, "屏蔽通知需要通知使用权", Toast.LENGTH_LONG).show()
                 pomoContext.startActivity(
                     Intent(Settings.ACTION_NOTIFICATION_LISTENER_SETTINGS).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
                 )
@@ -210,7 +210,7 @@ fun PomodoroScreen(
 
                 item(key = "stats_and_streak") {
                     Column {
-                        PreferenceCategory(title = "Statistics")
+                        PreferenceCategory(title = "统计")
                         PomodoroStatsSection(
                             viewModel = viewModel,
                             shape = RoundedCornerShape(topStart = 24.dp, topEnd = 24.dp, bottomStart = 8.dp, bottomEnd = 8.dp)
@@ -284,7 +284,7 @@ fun PomodoroScreen(
                         )
                         ZenithButton(
                             onClick = { startWithPreflight() },
-                            text = "Start Focus",
+                            text = "开始专注",
                             icon = Icons.Outlined.PlayArrow,
                             size = ZenithButtonSize.ExtraLarge,
                             fillMaxWidth = true
@@ -306,7 +306,7 @@ fun PomodoroScreen(
                                         if (paused) viewModel.resumeSession()
                                         else viewModel.pauseSession()
                                     },
-                                    text = if (paused) "Resume Session" else "Pause Session",
+                                    text = if (paused) "继续专注" else "暂停专注",
                                     icon = if (paused) Icons.Outlined.PlayArrow else Icons.Outlined.Pause,
                                     type = if (paused) ZenithButtonType.Filled else ZenithButtonType.Outlined,
                                     containerColor = if (paused) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.tertiaryContainer,
@@ -320,7 +320,7 @@ fun PomodoroScreen(
                     if (uiState.isBreakActive) {
                         ZenithButton(
                             onClick = { viewModel.skipToNextSession() },
-                            text = if (uiState.currentSessionNumber >= uiState.sessionCount) "Skip to End" else "Skip Break",
+                            text = if (uiState.currentSessionNumber >= uiState.sessionCount) "跳到结束" else "跳过休息",
                             icon = Icons.Outlined.SkipNext,
                             type = ZenithButtonType.Text,
                             size = ZenithButtonSize.Large,
@@ -330,7 +330,7 @@ fun PomodoroScreen(
 
                     ZenithButton(
                         onClick = { showDisableSheet = true },
-                        text = if (uiState.currentSessionNumber >= uiState.sessionCount) "End Pomodoro Session" else "End Session",
+                        text = if (uiState.currentSessionNumber >= uiState.sessionCount) "结束番茄钟" else "结束专注",
                         icon = Icons.Outlined.Stop,
                         type = ZenithButtonType.Text,
                         size = ZenithButtonSize.Large,
@@ -393,7 +393,7 @@ fun PomodoroScreen(
             },
             onSearchQueryChange = { searchQuery = it },
             showTabs = false,
-            title = "Select Allowed Apps",
+            title = "选择允许的应用",
             maxSelection = uiState.maxSelection
         )
     }
@@ -437,12 +437,12 @@ fun PomodoroScreen(
                     .navigationBarsPadding()
             ) {
                 Text(
-                    text = "Save App Selection",
+                    text = "保存应用选择",
                     style = MaterialTheme.typography.headlineSmall,
                     fontWeight = FontWeight.Bold
                 )
                 Text(
-                    text = "Name this app selection preset to easily apply it later.",
+                    text = "为这组应用选择起个名字，之后可快速套用。",
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
@@ -450,7 +450,7 @@ fun PomodoroScreen(
                 OutlinedTextField(
                     value = presetNameInput,
                     onValueChange = { presetNameInput = it },
-                    placeholder = { Text("e.g., Work, Study, Focus") },
+                    placeholder = { Text("例如：工作、学习、专注") },
                     singleLine = true,
                     modifier = Modifier.fillMaxWidth(),
                     shape = RoundedCornerShape(16.dp),
@@ -470,7 +470,7 @@ fun PomodoroScreen(
                             }
                         }
                     },
-                    text = "Save Preset",
+                    text = "保存预设",
                     icon = Icons.Outlined.Save,
                     fillMaxWidth = true,
                     enabled = presetNameInput.isNotBlank()
@@ -483,7 +483,7 @@ fun PomodoroScreen(
                             showPresetSaveSheet = false
                         }
                     },
-                    text = "Cancel",
+                    text = "取消",
                     type = ZenithButtonType.Text,
                     fillMaxWidth = true
                 )
@@ -507,14 +507,14 @@ fun PomodoroScreen(
                     .navigationBarsPadding()
             ) {
                 Text(
-                    text = "Apply Preset",
+                    text = "套用预设",
                     style = MaterialTheme.typography.headlineSmall,
                     fontWeight = FontWeight.Bold
                 )
                 Spacer(modifier = Modifier.height(16.dp))
                 
                 if (presetList.isEmpty()) {
-                    Text("No presets saved yet.", modifier = Modifier.padding(vertical = 32.dp))
+                    Text("还没有保存的预设。", modifier = Modifier.padding(vertical = 32.dp))
                 } else {
                     presetList.forEachIndexed { index, pair ->
                         val name = pair.first
@@ -549,7 +549,7 @@ fun PomodoroScreen(
                             ) {
                                 Column(modifier = Modifier.weight(1f)) {
                                     Text(name, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
-                                    Text("${packages.size} apps", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                                    Text("${packages.size} 个应用", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                                 }
                                 Icon(Icons.Outlined.ChevronRight, contentDescription = null, tint = MaterialTheme.colorScheme.onSurfaceVariant)
                             }
@@ -595,7 +595,7 @@ fun TimeSettingsCard(
         ) {
             TimeAdjustmentCard(
                 modifier = Modifier.weight(1f),
-                title = "Focus",
+                title = "专注",
                 value = focusText,
                 onValueChange = { focusText = it; it.toIntOrNull()?.let(onSessionDurationChange) },
                 shape = RoundedCornerShape(topStart = 24.dp, topEnd = 8.dp, bottomStart = 8.dp, bottomEnd = 8.dp),
@@ -603,7 +603,7 @@ fun TimeSettingsCard(
             )
             TimeAdjustmentCard(
                 modifier = Modifier.weight(1f),
-                title = "Break",
+                title = "休息",
                 value = breakText,
                 onValueChange = { breakText = it; it.toIntOrNull()?.let(onBreakDurationChange) },
                 shape = middleShape,
@@ -611,7 +611,7 @@ fun TimeSettingsCard(
             )
             TimeAdjustmentCard(
                 modifier = Modifier.weight(1f),
-                title = "Long",
+                title = "长休",
                 value = longBreakText,
                 onValueChange = { longBreakText = it; it.toIntOrNull()?.let(onLongBreakDurationChange) },
                 shape = RoundedCornerShape(topEnd = 24.dp, topStart = 8.dp, bottomStart = 8.dp, bottomEnd = 8.dp),
@@ -623,8 +623,8 @@ fun TimeSettingsCard(
         CardGroup(shape = middleShape, containerColor = containerColor) {
             ToggleOptionRow(
                 icon = Icons.Outlined.Repeat,
-                title = "Sessions",
-                subtitle = "Total sessions to complete",
+                title = "时段",
+                subtitle = "要完成的时段总数",
                 options = listOf(2, 3, 4, 6, 8, 10),
                 selected = sessionCount,
                 onSelect = onSessionCountChange
@@ -634,8 +634,8 @@ fun TimeSettingsCard(
         CardGroup(shape = bottomShape, containerColor = containerColor) {
             ToggleOptionRow(
                 icon = Icons.Outlined.HourglassEmpty,
-                title = "Long Break Every",
-                subtitle = "Sessions before a long break",
+                title = "长休间隔",
+                subtitle = "每几个时段后长休",
                 options = listOf(2, 3, 4, 6, 8),
                 selected = sessionsBeforeLongBreak,
                 onSelect = onSessionsBeforeLongBreakChange
@@ -765,11 +765,11 @@ fun AppSelectionCard(
     val bottomShape = RoundedCornerShape(topStart = 8.dp, topEnd = 8.dp, bottomStart = 24.dp, bottomEnd = 24.dp)
 
     Column {
-        PreferenceCategory(title = "App Protection")
+        PreferenceCategory(title = "应用保护")
         CardGroup(shape = topShape, containerColor = containerColor) {
             SettingsToggle(
-                title = "Relaxed Mode",
-                description = "Skip Pomodoro app locking so only normal shields apply",
+                title = "放松模式",
+                description = "跳过番茄钟应用锁定，只保留常规屏蔽",
                 checked = relaxedMode,
                 onCheckedChange = onRelaxedModeChange,
                 icon = Icons.Outlined.Spa,
@@ -779,8 +779,8 @@ fun AppSelectionCard(
         Spacer(modifier = Modifier.height(4.dp))
         CardGroup(shape = middleShape, containerColor = containerColor, enabled = !relaxedMode) {
             SettingsToggle(
-                title = "Block apps behind puzzle",
-                description = "Selected apps require a puzzle to access",
+                title = "解谜后才能用应用",
+                description = "选中的应用需先解谜才能打开",
                 checked = blockAllowedApps,
                 onCheckedChange = onBlockAllowedAppsChange,
                 icon = Icons.Outlined.Lock,
@@ -791,8 +791,8 @@ fun AppSelectionCard(
         Spacer(modifier = Modifier.height(4.dp))
         CardGroup(shape = bottomShape, containerColor = containerColor) {
             SettingsToggle(
-                title = "Pauseable Session",
-                description = "Allow pausing to access apps freely",
+                title = "可暂停时段",
+                description = "允许暂停以自由使用应用",
                 checked = pauseable,
                 onCheckedChange = onPauseableChange,
                 icon = Icons.Outlined.PauseCircle,
@@ -802,7 +802,7 @@ fun AppSelectionCard(
 
         Spacer(modifier = Modifier.height(16.dp))
 
-        PreferenceCategory(title = "App Selection")
+        PreferenceCategory(title = "应用选择")
         CardGroup(shape = topShape, containerColor = containerColor) {
             val context = LocalContext.current
             val selectedCount = allowedPackages.size
@@ -831,18 +831,18 @@ fun AppSelectionCard(
                     Spacer(modifier = Modifier.width(16.dp))
                     Column(modifier = Modifier.weight(1f)) {
                         Text(
-                            "Allowed Apps",
+                            "允许的应用",
                             style = MaterialTheme.typography.titleMedium,
                             fontWeight = FontWeight.Bold
                         )
                         Text(
-                            "All apps will be blocked",
+                            "所有应用都会被屏蔽",
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
                     }
                     val maxOptions = remember { listOf(3, 5, 7, 10, 15) }
-                    val maxDropdownOptions = remember { maxOptions.map { "$it apps" to it } }
+                    val maxDropdownOptions = remember { maxOptions.map { "$it 个应用" to it } }
                     ZenithDropdown(
                         options = maxDropdownOptions,
                         selectedOption = maxSelection,
@@ -875,7 +875,7 @@ fun AppSelectionCard(
                     Spacer(modifier = Modifier.width(16.dp))
                     Column(modifier = Modifier.weight(1f)) {
                         Text(
-                            text = "$selectedCount Apps Selected",
+                            text = "$selectedCount 个应用已选",
                             style = MaterialTheme.typography.titleMedium,
                             fontWeight = FontWeight.Bold
                         )
@@ -885,14 +885,14 @@ fun AppSelectionCard(
                                     if (index > 0) append(", ")
                                     append(name)
                                 }
-                                if (selectedCount > 2) append(" +${selectedCount - 2} more")
+                                if (selectedCount > 2) append(" 等 ${selectedCount - 2} 个")
                             },
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
                     }
                     val maxOptions = remember { listOf(3, 5, 7, 10, 15) }
-                    val maxDropdownOptions = remember { maxOptions.map { "$it apps" to it } }
+                    val maxDropdownOptions = remember { maxOptions.map { "$it 个应用" to it } }
                     ZenithDropdown(
                         options = maxDropdownOptions,
                         selectedOption = maxSelection,
@@ -907,7 +907,7 @@ fun AppSelectionCard(
             Box(modifier = Modifier.padding(16.dp)) {
                 ZenithButton(
                     onClick = onAppPickerClick,
-                    text = if (allowedPackages.isEmpty()) "Select apps" else "Change selection",
+                    text = if (allowedPackages.isEmpty()) "选择应用" else "更改选择",
                     icon = Icons.Outlined.Edit,
                     type = ZenithButtonType.Outlined,
                     size = ZenithButtonSize.Large,
@@ -919,7 +919,7 @@ fun AppSelectionCard(
         val presets = remember(presetsJson) { viewModel.getPresets() }
         if (presets.isNotEmpty() || allowedPackages.isNotEmpty()) {
             Spacer(modifier = Modifier.height(16.dp))
-            PreferenceCategory(title = "Presets")
+            PreferenceCategory(title = "预设")
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
@@ -928,7 +928,7 @@ fun AppSelectionCard(
             ) {
                 ZenithButton(
                     onClick = onSavePreset,
-                    text = "Save current",
+                    text = "保存当前",
                     icon = Icons.Outlined.Save,
                     type = ZenithButtonType.Tonal,
                     size = ZenithButtonSize.Medium,
@@ -937,7 +937,7 @@ fun AppSelectionCard(
                 if (presets.isNotEmpty()) {
                     ZenithButton(
                         onClick = onApplyPreset,
-                        text = "Load preset",
+                        text = "载入预设",
                         icon = Icons.Outlined.Download,
                         type = ZenithButtonType.Tonal,
                         size = ZenithButtonSize.Medium,
@@ -975,11 +975,11 @@ fun AppSelectionCard(
                         ) {
                             Column(modifier = Modifier.weight(1f)) {
                                 Text(name, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
-                                Text("${packages.size} apps", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                                Text("${packages.size} 个应用", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                             }
                             Icon(Icons.Outlined.ChevronRight, contentDescription = null, tint = MaterialTheme.colorScheme.onSurfaceVariant)
                             IconButton(onClick = { onDeletePreset(name) }) {
-                                Icon(Icons.Outlined.Delete, contentDescription = "Delete", modifier = Modifier.size(20.dp), tint = MaterialTheme.colorScheme.error)
+                                Icon(Icons.Outlined.Delete, contentDescription = "删除", modifier = Modifier.size(20.dp), tint = MaterialTheme.colorScheme.error)
                             }
                         }
                     }
@@ -1099,16 +1099,16 @@ fun PomodoroStatusProgress(
                 val minutes = (remaining / 60000).toInt()
                 val seconds = ((remaining % 60000) / 1000).toInt()
                 Text(
-                    text = if (isPreview) "${minutes}m" else "${minutes}m ${seconds}s",
+                    text = if (isPreview) "${minutes} 分" else "${minutes} 分 ${seconds} 秒",
                     style = MaterialTheme.typography.headlineLarge,
                     fontWeight = FontWeight.Black
                 )
                 Text(
                     text = when {
-                        isPreview -> "Ready to Focus"
-                        isBreakActive -> if (isLongBreak) "Long Break $currentSession/$totalSessions" else "Break $currentSession/$totalSessions"
-                        isPaused -> "Paused - Session $currentSession/$totalSessions"
-                        else -> "Session $currentSession/$totalSessions"
+                        isPreview -> "准备开始专注"
+                        isBreakActive -> if (isLongBreak) "长休 $currentSession/$totalSessions" else "休息 $currentSession/$totalSessions"
+                        isPaused -> "已暂停 · 时段 $currentSession/$totalSessions"
+                        else -> "时段 $currentSession/$totalSessions"
                     },
                     style = MaterialTheme.typography.labelMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
@@ -1180,9 +1180,9 @@ fun PomodoroStreakCard(
         bestStreak = bestStreak,
         expressiveColors = expressiveColors,
         shape = shape,
-        title = "Pomodoro Streak",
-        bestLabel = "Best Pomodoro Streak",
-        currentLabel = "days streak",
+        title = "番茄钟连续天数",
+        bestLabel = "最长番茄钟连续天数",
+        currentLabel = "天连续",
         showDivider = false,
         footer = {
             StreakGauge(
@@ -1216,12 +1216,12 @@ fun PomodoroStreakCard(
                     Spacer(modifier = Modifier.width(14.dp))
                     Column {
                         Text(
-                            text = "Next Session Boost",
+                            text = "下次时段加成",
                             style = MaterialTheme.typography.titleMedium,
                             fontWeight = FontWeight.Bold
                         )
                         Text(
-                            text = "+$bonus% XP bonus for next session",
+                            text = "下次时段经验加成 +$bonus%",
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
@@ -1283,7 +1283,7 @@ fun PomodoroXpInfoCard(
                 )
                 Spacer(modifier = Modifier.width(12.dp))
                 AnimatedContent(
-                    targetState = "Earn up to $totalXp XP ($multiplier)",
+                    targetState = "最多可得 $totalXp 经验值（$multiplier）",
                     transitionSpec = {
                         (fadeIn(animationSpec = tween(220)) + slideInVertically { it / 2 })
                             .togetherWith(fadeOut(animationSpec = tween(140)) + slideOutVertically { -it / 2 })
@@ -1308,7 +1308,7 @@ fun PomodoroXpInfoCard(
                 Column {
                     Spacer(modifier = Modifier.height(8.dp))
                     Text(
-                        text = "Complete all ${uiState.sessionCount} focus sessions (${uiState.sessionDurationMinutes}m each) successfully with streak bonus ($multiplier) to earn this XP. Mode: ${if (uiState.relaxedMode) "Relaxed" else "Full Focus"}.",
+                        text = "完成全部 ${uiState.sessionCount} 个专注时段（每个 ${uiState.sessionDurationMinutes} 分钟），并带上连续加成（$multiplier），即可拿到这些经验值。模式：${if (uiState.relaxedMode) "放松" else "全专注"}。",
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )

@@ -71,7 +71,7 @@ fun PerformanceSettings(
     val allLevels = PerformanceLevel.values()
     var pendingBatteryLevel by remember { mutableStateOf<PerformanceLevel?>(null) }
 
-    PreferenceCategory(title = "Performance Profile")
+    PreferenceCategory(title = "性能模式")
 
     allLevels.forEachIndexed { index, level ->
         val isSelected = preferences.performanceLevel == level
@@ -176,16 +176,16 @@ fun PerformanceSettings(
     }
 
     Spacer(modifier = Modifier.height(8.dp))
-    Text(text = "Custom profile lets you tune every parameter manually",
+    Text(text = "自定义模式可手动调整每一项参数",
         style = MaterialTheme.typography.bodySmall,
         color = MaterialTheme.colorScheme.onSurfaceVariant,
         modifier = Modifier.padding(horizontal = 4.dp))
 
     Spacer(modifier = Modifier.height(16.dp))
-    PreferenceCategory(title = "Unused Hours")
+    PreferenceCategory(title = "闲置时段")
     SettingsToggle(
-        title = "Disable Tracking at Unused Hours",
-        description = "Pause monitoring during hours you never use your phone. Works with screen-off to save battery overnight.",
+        title = "闲置时段暂停记录",
+        description = "在你几乎不用手机的时段暂停监测。配合熄屏，夜间更省电。",
         checked = preferences.disableTrackingAtUnusedHours,
         onCheckedChange = onDisableTrackingAtUnusedHoursChange,
         icon = Icons.Outlined.Nightlight,
@@ -222,7 +222,7 @@ fun PerformanceSettings(
                         modifier = Modifier.padding(16.dp),
                         horizontalAlignment = Alignment.CenterHorizontally
                     ) {
-                        Text("Start Time", style = MaterialTheme.typography.labelLarge,
+                        Text("开始时间", style = MaterialTheme.typography.labelLarge,
                             color = MaterialTheme.colorScheme.primary, fontWeight = FontWeight.Bold)
                         Spacer(modifier = Modifier.height(8.dp))
                         Text(
@@ -241,7 +241,7 @@ fun PerformanceSettings(
                         modifier = Modifier.padding(16.dp),
                         horizontalAlignment = Alignment.CenterHorizontally
                     ) {
-                        Text("End Time", style = MaterialTheme.typography.labelLarge,
+                        Text("结束时间", style = MaterialTheme.typography.labelLarge,
                             color = MaterialTheme.colorScheme.primary, fontWeight = FontWeight.Bold)
                         Spacer(modifier = Modifier.height(8.dp))
                         Text(
@@ -506,11 +506,11 @@ fun PerformanceTuningPanel(
         }
     }
 
-    PreferenceCategory(title = "Instant Detection")
+    PreferenceCategory(title = "即时检测")
     TuningPermissionItemRow(
-        title = "Accessibility Service",
-        description = if (hasAccessibility) "Service is active and detecting launches instantly" 
-                      else "Detect app launches instantly for peak performance",
+        title = "无障碍服务",
+        description = if (hasAccessibility) "服务已启用，可即时检测应用启动" 
+                      else "即时检测应用启动，性能最佳",
         isGranted = hasAccessibility,
         onClick = {
             showBankingWarning = true
@@ -521,8 +521,8 @@ fun PerformanceTuningPanel(
     )
     Spacer(modifier = Modifier.height(4.dp))
     SettingsToggle(
-        title = "Make as Requirement",
-        description = "Require Accessibility Service to be granted for permission checks",
+        title = "设为必要条件",
+        description = "权限检查时要求已授予无障碍服务",
         checked = preferences.accessibilityRequired,
         onCheckedChange = onAccessibilityRequiredChange,
         icon = Icons.Outlined.Lock,
@@ -530,8 +530,8 @@ fun PerformanceTuningPanel(
     )
     Spacer(modifier = Modifier.height(4.dp))
     SettingsToggle(
-        title = "Accessibility Active Notification",
-        description = "Show a persistent warning notification when accessibility service is active",
+        title = "无障碍服务运行通知",
+        description = "无障碍服务运行时显示常驻提示通知",
         checked = preferences.accessibilityActiveNotificationEnabled,
         onCheckedChange = { checked ->
             scope.launch {
@@ -561,7 +561,7 @@ fun PerformanceTuningPanel(
         )
     }
 
-    PreferenceCategory(title = "Custom Tuning")
+    PreferenceCategory(title = "自定义调校")
 
     val tuningChevronRotation by animateFloatAsState(
         targetValue = if (tuningExpanded) 180f else 0f,
@@ -595,20 +595,20 @@ fun PerformanceTuningPanel(
             Spacer(modifier = Modifier.width(16.dp))
             Column(modifier = Modifier.weight(1f)) {
                 Text(
-                    text = "Parameter Details",
+                    text = "参数详情",
                     style = MaterialTheme.typography.titleMedium,
                     fontWeight = FontWeight.Bold
                 )
                 Text(
-                    text = if (tuningExpanded) "Drag any slider then tap Apply to save"
-                    else "Tap to expand custom tuning",
+                    text = if (tuningExpanded) "拖动滑块后点按「应用」保存"
+                    else "点按展开自定义调校",
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
             }
             Icon(
                 Icons.Outlined.ExpandMore,
-                contentDescription = if (tuningExpanded) "Collapse" else "Expand",
+                contentDescription = if (tuningExpanded) "收起" else "展开",
                 modifier = Modifier.rotate(tuningChevronRotation),
                 tint = MaterialTheme.colorScheme.onSurfaceVariant
             )
@@ -628,12 +628,12 @@ fun PerformanceTuningPanel(
                 colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerLow)
             ) {
                 Column(modifier = Modifier.padding(16.dp)) {
-                    GroupHeader("Check Interval", Icons.Outlined.Timer)
+                    GroupHeader("检测间隔", Icons.Outlined.Timer)
                     Spacer(modifier = Modifier.height(8.dp))
-                    SliderItem("Overlay Active", "How often to check when overlay is visible",
+                    SliderItem("悬浮窗显示中", "悬浮窗可见时的检测频率",
                         a11yActive / 1000f, 30f..600f, "s", Icons.Outlined.Visibility,
                         onChange = { a11yActive = (it * 1000).toLong(); autoSwitch() })
-                    SliderItem("Overlay Hidden", "How often to check when overlay is hidden",
+                    SliderItem("悬浮窗已隐藏", "悬浮窗隐藏时的检测频率",
                         a11yInactive / 1000f, 1f..10f, "s", Icons.Outlined.VisibilityOff, 9,
                         onChange = { a11yInactive = (it * 1000).toLong(); autoSwitch() })
                 }
@@ -646,12 +646,12 @@ fun PerformanceTuningPanel(
                 colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerLow)
             ) {
                 Column(modifier = Modifier.padding(16.dp)) {
-                    GroupHeader("Power Saving", Icons.Outlined.BatteryChargingFull)
+                    GroupHeader("省电", Icons.Outlined.BatteryChargingFull)
                     Spacer(modifier = Modifier.height(8.dp))
-                    SliderItem("Screen Off", "How often to check when screen is off",
+                    SliderItem("熄屏", "熄屏时的检测频率",
                         screenOff / 60000f, 1f..30f, "min", Icons.Outlined.ScreenLockPortrait, 29,
                         onChange = { screenOff = (it * 60000).toLong(); autoSwitch() })
-                    SliderItem("Battery Saver", "How often to check during power saving",
+                    SliderItem("省电模式", "省电模式下的检测频率",
                         powerSave / 60000f, 1f..30f, "min", Icons.Outlined.BatteryStd, 29,
                         onChange = { powerSave = (it * 60000).toLong(); autoSwitch() })
                 }
@@ -664,12 +664,12 @@ fun PerformanceTuningPanel(
                 colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerLow)
             ) {
                 Column(modifier = Modifier.padding(16.dp)) {
-                    GroupHeader("Data Refresh", Icons.Outlined.Storage)
+                    GroupHeader("数据刷新", Icons.Outlined.Storage)
                     Spacer(modifier = Modifier.height(8.dp))
-                    SliderItem("Usage Stats", "Refresh app usage from system",
+                    SliderItem("使用情况", "从系统刷新应用使用情况",
                         usageCache / 60000f, 0.17f..60f, "min", Icons.Outlined.Refresh,
                         onChange = { usageCache = (it * 60000).toLong(); autoSwitch() })
-                    SliderItem("App List", "Refresh list of installed apps",
+                    SliderItem("应用列表", "刷新已安装应用列表",
                         launcherCache / 60000f, 5f..240f, "min", Icons.Outlined.Apps,
                         onChange = { launcherCache = (it * 60000).toLong(); autoSwitch() })
                 }
@@ -682,12 +682,12 @@ fun PerformanceTuningPanel(
                 colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerLow)
             ) {
                 Column(modifier = Modifier.padding(16.dp)) {
-                    GroupHeader("Storage", Icons.Outlined.Save)
+                    GroupHeader("存储", Icons.Outlined.Save)
                     Spacer(modifier = Modifier.height(8.dp))
-                    SliderItem("Save Data", "Write usage data to storage",
+                    SliderItem("保存数据", "把使用数据写入存储",
                         dbWrite / 60000f, 1f..30f, "min", Icons.Outlined.Storage, 29,
                         onChange = { dbWrite = (it * 60000).toLong(); autoSwitch() })
-                    SliderItem("Save Data (Near)", "More frequent saves near daily limit",
+                    SliderItem("保存数据（临近限额）", "接近每日限额时更频繁地保存",
                         dbWriteNear / 60000f, 0.5f..10f, "min", Icons.Outlined.TimerOff,
                         onChange = { dbWriteNear = (it * 60000).toLong(); autoSwitch() })
                 }
@@ -724,16 +724,16 @@ fun PerformanceTuningPanel(
             }
             Spacer(modifier = Modifier.width(16.dp))
             Column(modifier = Modifier.weight(1f)) {
-                Text("Scan Timing", style = MaterialTheme.typography.titleMedium,
+                Text("扫描时机", style = MaterialTheme.typography.titleMedium,
                     fontWeight = FontWeight.Bold)
-                Text("Fine-tune monitoring frequency for each scenario",
+                Text("逐个场景微调监测频率",
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     maxLines = 2)
             }
             Icon(
                 Icons.Outlined.ExpandMore,
-                contentDescription = if (delayExpanded) "Collapse" else "Expand",
+                contentDescription = if (delayExpanded) "收起" else "展开",
                 modifier = Modifier.rotate(delayChevronRotation),
                 tint = MaterialTheme.colorScheme.onSurfaceVariant
             )
@@ -752,10 +752,10 @@ fun PerformanceTuningPanel(
                 colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerLow)
             ) {
                 Column(modifier = Modifier.padding(16.dp)) {
-                    GroupHeader("Power & Overlay", Icons.Outlined.BatteryChargingFull)
+                    GroupHeader("省电与悬浮窗", Icons.Outlined.BatteryChargingFull)
                     Spacer(modifier = Modifier.height(8.dp))
-                    DelaySliderItem(label = "Power Save Mode", description = "Checks less often when your battery is low", icon = Icons.Outlined.BatteryChargingFull, value = delayPowerSave, onValueChange = { v -> delayPowerSave = v; autoSwitch() }, onReset = { delayPowerSave = 5000L; autoSwitch() }, range = 500f..15000f)
-                    DelaySliderItem(label = "Overlay Showing", description = "How often it checks while the overlay is visible", icon = Icons.Outlined.Visibility, value = delayOverlayShowing, onValueChange = { v -> delayOverlayShowing = v; autoSwitch() }, onReset = { delayOverlayShowing = 8000L; autoSwitch() }, range = 500f..15000f)
+                    DelaySliderItem(label = "省电模式", description = "电量偏低时降低检测频率", icon = Icons.Outlined.BatteryChargingFull, value = delayPowerSave, onValueChange = { v -> delayPowerSave = v; autoSwitch() }, onReset = { delayPowerSave = 5000L; autoSwitch() }, range = 500f..15000f)
+                    DelaySliderItem(label = "悬浮窗显示中", description = "悬浮窗显示时的检测频率", icon = Icons.Outlined.Visibility, value = delayOverlayShowing, onValueChange = { v -> delayOverlayShowing = v; autoSwitch() }, onReset = { delayOverlayShowing = 8000L; autoSwitch() }, range = 500f..15000f)
                 }
             }
 
@@ -766,11 +766,11 @@ fun PerformanceTuningPanel(
                 colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerLow)
             ) {
                 Column(modifier = Modifier.padding(16.dp)) {
-                    GroupHeader("Goal Shield", Icons.Outlined.Flag)
+                    GroupHeader("目标屏蔽", Icons.Outlined.Flag)
                     Spacer(modifier = Modifier.height(8.dp))
-                    DelaySliderItem(label = "Near (<1m)", description = "Time is almost up, check more often", icon = Icons.Outlined.Flag, value = delayGoalNear, onValueChange = { v -> delayGoalNear = v; autoSwitch() }, onReset = { delayGoalNear = 600L; autoSwitch() }, range = 100f..10000f)
-                    DelaySliderItem(label = "Mid (<5m)", description = "A few minutes left, moderate checking", icon = Icons.Outlined.Flag, value = delayGoalMid, onValueChange = { v -> delayGoalMid = v; autoSwitch() }, onReset = { delayGoalMid = 1200L; autoSwitch() }, range = 100f..10000f)
-                    DelaySliderItem(label = "Far (>5m)", description = "Plenty of time left, can take it easy", icon = Icons.Outlined.Flag, value = delayGoalFar, onValueChange = { v -> delayGoalFar = v; autoSwitch() }, onReset = { delayGoalFar = 1800L; autoSwitch() }, range = 100f..10000f)
+                    DelaySliderItem(label = "临近（<1 分）", description = "时间快到了，检测更频繁", icon = Icons.Outlined.Flag, value = delayGoalNear, onValueChange = { v -> delayGoalNear = v; autoSwitch() }, onReset = { delayGoalNear = 600L; autoSwitch() }, range = 100f..10000f)
+                    DelaySliderItem(label = "中段（<5 分）", description = "还剩几分钟，适度检测", icon = Icons.Outlined.Flag, value = delayGoalMid, onValueChange = { v -> delayGoalMid = v; autoSwitch() }, onReset = { delayGoalMid = 1200L; autoSwitch() }, range = 100f..10000f)
+                    DelaySliderItem(label = "充裕（>5 分）", description = "时间还多，检测可以放缓", icon = Icons.Outlined.Flag, value = delayGoalFar, onValueChange = { v -> delayGoalFar = v; autoSwitch() }, onReset = { delayGoalFar = 1800L; autoSwitch() }, range = 100f..10000f)
                 }
             }
 
@@ -781,12 +781,12 @@ fun PerformanceTuningPanel(
                 colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerLow)
             ) {
                 Column(modifier = Modifier.padding(16.dp)) {
-                    GroupHeader("Regular Shield", Icons.Outlined.Security)
+                    GroupHeader("普通屏蔽", Icons.Outlined.Security)
                     Spacer(modifier = Modifier.height(8.dp))
-                    DelaySliderItem(label = "Near (<1m)", description = "Almost done, keep a close eye", icon = Icons.Outlined.Security, value = delayShieldNear, onValueChange = { v -> delayShieldNear = v; autoSwitch() }, onReset = { delayShieldNear = 600L; autoSwitch() }, range = 100f..10000f)
-                    DelaySliderItem(label = "Mid (>1m)", description = "Still going, check at a normal pace", icon = Icons.Outlined.Security, value = delayShieldMid, onValueChange = { v -> delayShieldMid = v; autoSwitch() }, onReset = { delayShieldMid = 1500L; autoSwitch() }, range = 100f..10000f)
-                    DelaySliderItem(label = "Far (>10m)", description = "Long session ahead, no rush to check", icon = Icons.Outlined.Security, value = delayShieldFar, onValueChange = { v -> delayShieldFar = v; autoSwitch() }, onReset = { delayShieldFar = 3000L; autoSwitch() }, range = 100f..15000f)
-                    DelaySliderItem(label = "Very Far (>1h)", description = "Hours left, barely needs checking", icon = Icons.Outlined.Security, value = delayShieldVeryFar, onValueChange = { v -> delayShieldVeryFar = v; autoSwitch() }, onReset = { delayShieldVeryFar = 5000L; autoSwitch() }, range = 100f..15000f)
+                    DelaySliderItem(label = "临近（<1 分）", description = "快用完了，检测要盯紧", icon = Icons.Outlined.Security, value = delayShieldNear, onValueChange = { v -> delayShieldNear = v; autoSwitch() }, onReset = { delayShieldNear = 600L; autoSwitch() }, range = 100f..10000f)
+                    DelaySliderItem(label = "中段（>1 分）", description = "还在使用，按常规频率检测", icon = Icons.Outlined.Security, value = delayShieldMid, onValueChange = { v -> delayShieldMid = v; autoSwitch() }, onReset = { delayShieldMid = 1500L; autoSwitch() }, range = 100f..10000f)
+                    DelaySliderItem(label = "充裕（>10 分）", description = "时长还长，不必急着检测", icon = Icons.Outlined.Security, value = delayShieldFar, onValueChange = { v -> delayShieldFar = v; autoSwitch() }, onReset = { delayShieldFar = 3000L; autoSwitch() }, range = 100f..15000f)
+                    DelaySliderItem(label = "很远（>1 小时）", description = "还剩好几小时，几乎不用检测", icon = Icons.Outlined.Security, value = delayShieldVeryFar, onValueChange = { v -> delayShieldVeryFar = v; autoSwitch() }, onReset = { delayShieldVeryFar = 5000L; autoSwitch() }, range = 100f..15000f)
                 }
             }
 
@@ -797,9 +797,9 @@ fun PerformanceTuningPanel(
                 colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerLow)
             ) {
                 Column(modifier = Modifier.padding(16.dp)) {
-                    GroupHeader("Default", Icons.Outlined.TouchApp)
+                    GroupHeader("默认", Icons.Outlined.TouchApp)
                     Spacer(modifier = Modifier.height(8.dp))
-                    DelaySliderItem(label = "Default Interval", description = "Used when nothing else is active", icon = Icons.Outlined.TouchApp, value = delayDefault, onValueChange = { v -> delayDefault = v; autoSwitch() }, onReset = { delayDefault = 1200L; autoSwitch() }, range = 100f..10000f)
+                    DelaySliderItem(label = "默认间隔", description = "其他条件都不适用时使用", icon = Icons.Outlined.TouchApp, value = delayDefault, onValueChange = { v -> delayDefault = v; autoSwitch() }, onReset = { delayDefault = 1200L; autoSwitch() }, range = 100f..10000f)
                     Row(
                         modifier = Modifier.fillMaxWidth(),
                         horizontalArrangement = Arrangement.End
@@ -817,7 +817,7 @@ fun PerformanceTuningPanel(
                         ) {
                             Icon(Icons.Outlined.RestartAlt, contentDescription = null, modifier = Modifier.size(16.dp))
                             Spacer(Modifier.width(4.dp))
-                            Text("Reset All", style = MaterialTheme.typography.labelMedium)
+                            Text("全部重置", style = MaterialTheme.typography.labelMedium)
                         }
                     }
                 }
@@ -868,7 +868,7 @@ fun DelaySliderItem(
                     ) {
                         Icon(
                             imageVector = Icons.Outlined.RestartAlt,
-                            contentDescription = "Reset",
+                            contentDescription = "重置",
                             tint = MaterialTheme.colorScheme.primary.copy(alpha = 0.6f),
                             modifier = Modifier.size(12.dp)
                         )
@@ -987,9 +987,9 @@ private fun BatteryWarningBottomSheet(
             Spacer(modifier = Modifier.height(8.dp))
 
             Text(
-                text = "This preset reduces background checking frequency to save battery. " +
-                        "Consider enabling Accessibility Service for instant app detection " +
-                        "without polling.",
+                text = "该预设会降低后台检测频率以省电。" +
+                        "建议开启无障碍服务，" +
+                        "无需轮询即可即时检测应用启动。",
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 textAlign = TextAlign.Center,
@@ -1006,7 +1006,7 @@ private fun BatteryWarningBottomSheet(
                             onDismiss()
                         }
                     },
-                    text = "Cancel",
+                    text = "取消",
                     type = ZenithButtonType.Outlined,
                     isLast = false,
                     size = ZenithButtonSize.ExtraLarge
@@ -1018,7 +1018,7 @@ private fun BatteryWarningBottomSheet(
                             onConfirm()
                         }
                     },
-                    text = "Use Anyway",
+                    text = "仍然使用",
                     type = ZenithButtonType.Filled,
                     containerColor = MaterialTheme.colorScheme.primary,
                     contentColor = MaterialTheme.colorScheme.onPrimary,
@@ -1036,15 +1036,15 @@ private fun fmtDur(ms: Long): String = when {
     ms >= 3600000 -> {
         val h = ms / 3600000
         val m = (ms % 3600000) / 60000
-        if (m > 0) "${h}h ${m}m" else "${h}h"
+        if (m > 0) "${h} 小时 ${m} 分" else "${h} 小时"
     }
     ms >= 60000 -> {
         val m = ms / 60000
         val s = (ms % 60000) / 1000
-        if (s > 0) "${m}m ${s}s" else "${m}m"
+        if (s > 0) "${m} 分 ${s} 秒" else "${m} 分"
     }
-    ms >= 1000 -> "${ms / 1000}s"
-    else -> "${ms}ms"
+    ms >= 1000 -> "${ms / 1000} 秒"
+    else -> "${ms} 毫秒"
 }
 
 @Composable
@@ -1112,22 +1112,22 @@ private fun SliderItem(
 }
 
 private fun fmtVal(value: Float, unit: String): String = when {
-    unit == "min" && value >= 60 -> "${(value / 60).toInt()}h"
-    unit == "min" && value >= 1 -> "${value.toInt()}m"
-    unit == "min" && value < 1 -> "${(value * 60).toInt()}s"
+    unit == "min" && value >= 60 -> "${(value / 60).toInt()} 小时"
+    unit == "min" && value >= 1 -> "${value.toInt()} 分"
+    unit == "min" && value < 1 -> "${(value * 60).toInt()} 秒"
     unit == "s" && value >= 60 -> {
         val m = (value / 60).toInt()
         val s = (value % 60).toInt()
-        if (s > 0) "${m}m ${s}s" else "${m}m"
+        if (s > 0) "${m} 分 ${s} 秒" else "${m} 分"
     }
-    else -> "${value.toInt()}s"
+    else -> "${value.toInt()} 秒"
 }
 
 private fun activeConfigSummary(cfg: PerformanceConfig): String {
     val parts = mutableListOf<String>()
-    parts.add("Active: ${fmtDur(cfg.a11yActiveDelay)}")
-    parts.add("Hidden: ${fmtDur(cfg.a11yInactiveDelay)}")
-    parts.add("Save: ${fmtDur(cfg.shieldDbWriteMs)}")
+    parts.add("显示中：${fmtDur(cfg.a11yActiveDelay)}")
+    parts.add("已隐藏：${fmtDur(cfg.a11yInactiveDelay)}")
+    parts.add("保存：${fmtDur(cfg.shieldDbWriteMs)}")
     return parts.joinToString(" · ")
 }
 
@@ -1216,7 +1216,7 @@ private fun TuningPermissionItemRow(
             if (isGranted) {
                 Icon(
                     Icons.Outlined.CheckCircle,
-                    "Granted",
+                    "已授权",
                     tint = MaterialTheme.colorScheme.primary,
                     modifier = Modifier.size(24.dp)
                 )
@@ -1229,7 +1229,7 @@ private fun TuningPermissionItemRow(
                         ) {
                             Icon(
                                 Icons.Outlined.Info,
-                                contentDescription = "Info",
+                                contentDescription = "说明",
                                 tint = MaterialTheme.colorScheme.onSurfaceVariant,
                                 modifier = Modifier.size(18.dp)
                             )
@@ -1241,7 +1241,7 @@ private fun TuningPermissionItemRow(
                         shape = CircleShape
                     ) {
                         Text(
-                            text = "Grant",
+                            text = "授权",
                             modifier = Modifier.padding(horizontal = 12.dp, vertical = 6.dp),
                             color = MaterialTheme.colorScheme.onPrimary,
                             fontWeight = FontWeight.Bold,

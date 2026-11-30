@@ -159,13 +159,13 @@ fun AppExclusionsBottomSheet(
                         .padding(top = 24.dp)
                 ) {
                     Text(
-                        text = "Private & Hidden Apps",
+                        text = "私有与隐藏应用",
                         style = MaterialTheme.typography.titleLarge,
                         fontWeight = FontWeight.Bold,
                         modifier = Modifier.padding(bottom = 8.dp)
                     )
                     Text(
-                        text = "Private ignores the app completely. Hidden only removes it from stats.",
+                        text = "私有会完全忽略该应用；隐藏只把它从统计里去掉。",
                         style = MaterialTheme.typography.bodyMedium,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                         modifier = Modifier.padding(bottom = 12.dp)
@@ -183,12 +183,12 @@ fun AppExclusionsBottomSheet(
                         Tab(
                             selected = mode == AppExclusionMode.PRIVATE,
                             onClick = { mode = AppExclusionMode.PRIVATE },
-                            text = { Text("Private (${privateApps.size})", fontWeight = FontWeight.Bold) }
+                            text = { Text("私有（${privateApps.size}）", fontWeight = FontWeight.Bold) }
                         )
                         Tab(
                             selected = mode == AppExclusionMode.USAGE_ONLY,
                             onClick = { mode = AppExclusionMode.USAGE_ONLY },
-                            text = { Text("Hidden (${usageOnlyApps.size})", fontWeight = FontWeight.Bold) }
+                            text = { Text("隐藏（${usageOnlyApps.size}）", fontWeight = FontWeight.Bold) }
                         )
                     }
 
@@ -216,9 +216,9 @@ fun AppExclusionsBottomSheet(
                             Spacer(modifier = Modifier.width(10.dp))
                             Text(
                                 text = if (mode == AppExclusionMode.PRIVATE) {
-                                    "No tracking, shields, or notification access. Stored data is deleted when added."
+                                    "不追踪、不屏蔽，也不使用通知使用权。加入时即删除已存数据。"
                                 } else {
-                                    "Excluded from usage totals, history, and streaks. Still monitored; no data is deleted."
+                                    "不计入使用总量、历史记录和连续天数。仍在监测，但不删除数据。"
                                 },
                                 style = MaterialTheme.typography.bodySmall,
                                 color = MaterialTheme.colorScheme.onPrimaryContainer
@@ -236,15 +236,15 @@ fun AppExclusionsBottomSheet(
                                 onExpandedChange = {},
                                 placeholder = {
                                     Text(
-                                        if (mode == AppExclusionMode.PRIVATE) "Search private apps..."
-                                        else "Search hidden apps..."
+                                        if (mode == AppExclusionMode.PRIVATE) "搜索私有应用…"
+                                        else "搜索隐藏应用…"
                                     )
                                 },
                                 leadingIcon = { Icon(Icons.Outlined.Search, contentDescription = null) },
                                 trailingIcon = {
                                     if (searchQuery.isNotEmpty()) {
                                         IconButton(onClick = { searchQuery = "" }) {
-                                            Icon(Icons.Outlined.Close, contentDescription = "Clear search")
+                                            Icon(Icons.Outlined.Close, contentDescription = "清空搜索")
                                         }
                                     }
                                 }
@@ -295,7 +295,7 @@ fun AppExclusionsBottomSheet(
                             if (userApps.isNotEmpty()) {
                                 item(key = "user_apps_header") {
                                     Text(
-                                        "User Apps",
+                                        "用户应用",
                                         style = MaterialTheme.typography.labelLarge,
                                         fontWeight = FontWeight.Bold,
                                         color = MaterialTheme.colorScheme.primary,
@@ -319,7 +319,7 @@ fun AppExclusionsBottomSheet(
                             if (preinstalledApps.isNotEmpty()) {
                                 item(key = "preinstalled_apps_header") {
                                     Text(
-                                        "Preinstalled Apps",
+                                        "预装应用",
                                         style = MaterialTheme.typography.labelLarge,
                                         fontWeight = FontWeight.Bold,
                                         color = MaterialTheme.colorScheme.secondary,
@@ -353,13 +353,13 @@ fun AppExclusionsBottomSheet(
                                         ListItem(
                                             headlineContent = {
                                                 Text(
-                                                    "System Apps",
+                                                    "系统应用",
                                                     style = MaterialTheme.typography.titleMedium,
                                                     fontWeight = FontWeight.SemiBold
                                                 )
                                             },
                                             supportingContent = {
-                                                Text("${systemApps.size} apps hidden by default")
+                                                Text("默认隐藏 ${systemApps.size} 个应用")
                                             },
                                             trailingContent = {
                                                 Icon(
@@ -405,7 +405,7 @@ fun AppExclusionsBottomSheet(
                     .padding(24.dp),
                 containerColor = MaterialTheme.colorScheme.primary
             ) {
-                Icon(Icons.AutoMirrored.Outlined.ArrowForward, contentDescription = "Save app exclusions")
+                Icon(Icons.AutoMirrored.Outlined.ArrowForward, contentDescription = "保存应用排除设置")
             }
         }
     }

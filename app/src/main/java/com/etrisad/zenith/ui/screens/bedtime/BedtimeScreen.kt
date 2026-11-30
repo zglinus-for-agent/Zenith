@@ -235,7 +235,7 @@ fun BedtimeScreen(
                     verticalAlignment = Alignment.CenterVertically
                 ) {
                     Text(
-                        text = "Usage",
+                        text = "使用情况",
                         style = MaterialTheme.typography.titleMedium,
                         fontWeight = FontWeight.Bold,
                         color = MaterialTheme.colorScheme.onSurface
@@ -285,7 +285,7 @@ fun BedtimeScreen(
                                 )
                                 Spacer(modifier = Modifier.width(8.dp))
                                 Text(
-                                    text = "Apps used at ${String.format(locale, "%02d:00", currentTargetHour)}",
+                                    text = "在 ${String.format(locale, "%02d:00", currentTargetHour)} 使用的应用",
                                     style = MaterialTheme.typography.labelMedium,
                                     fontWeight = FontWeight.Bold,
                                     color = MaterialTheme.colorScheme.tertiary,
@@ -293,8 +293,8 @@ fun BedtimeScreen(
                                 )
                                 ZenithToggleButtonGroup(
                                     options = listOf(
-                                        ZenithToggleOption(text = "Usage", icon = Icons.Outlined.Sort),
-                                        ZenithToggleOption(text = "Recent", icon = Icons.Outlined.Schedule)
+                                        ZenithToggleOption(text = "用量", icon = Icons.Outlined.Sort),
+                                        ZenithToggleOption(text = "最近", icon = Icons.Outlined.Schedule)
                                     ),
                                     selectedIndices = setOf(if (hourlySortType == HourlySortType.USAGE_TIME) 0 else 1),
                                     onToggle = { index ->
@@ -345,14 +345,14 @@ fun BedtimeScreen(
                                 ListItem(
                                     headlineContent = {
                                         Text(
-                                            text = "Other Websites",
+                                            text = "其他网站",
                                             style = MaterialTheme.typography.titleMedium,
                                             fontWeight = FontWeight.Bold
                                         )
                                     },
                                     supportingContent = {
                                         Text(
-                                            text = "${hourlyWebsiteUsage.size} domains visited",
+                                            text = "访问了 ${hourlyWebsiteUsage.size} 个域名",
                                             style = MaterialTheme.typography.bodyMedium,
                                             color = MaterialTheme.colorScheme.tertiary
                                         )
@@ -437,14 +437,14 @@ fun BedtimeScreen(
                                 ListItem(
                                     headlineContent = {
                                         Text(
-                                            text = "Other Apps",
+                                            text = "其他应用",
                                             style = MaterialTheme.typography.titleMedium,
                                             fontWeight = FontWeight.Bold
                                         )
                                     },
                                     supportingContent = {
                                         Text(
-                                            text = "${lowUsageHourApps.size} apps with minimal usage",
+                                            text = "${lowUsageHourApps.size} 个使用较少的应用",
                                             style = MaterialTheme.typography.bodyMedium,
                                             color = MaterialTheme.colorScheme.tertiary
                                         )
@@ -520,7 +520,7 @@ fun BedtimeScreen(
                         targetMillis = bedtimeTargetMillis,
                         focusType = FocusType.SHIELD,
                         formatDuration = { viewModel.formatDuration(it) },
-                        title = "History",
+                        title = "历史记录",
                         containerColor = containerColor,
                         shape = RoundedCornerShape(8.dp)
                     )
@@ -557,7 +557,7 @@ fun BedtimeScreen(
                     verticalAlignment = Alignment.CenterVertically
                 ) {
                     Text(
-                        text = "Settings",
+                        text = "设置",
                         style = MaterialTheme.typography.titleMedium,
                         fontWeight = FontWeight.Bold,
                         color = MaterialTheme.colorScheme.onSurface
@@ -581,8 +581,8 @@ fun BedtimeScreen(
                 Column(modifier = Modifier.animateItem()) {
                     FeatureCard(
                         icon = Icons.Outlined.NotificationsActive,
-                        title = "Wind Down Notification",
-                        subtitle = "Notify 30 minutes before bedtime",
+                        title = "睡前放松提醒",
+                        subtitle = "睡前 30 分钟通知你",
                         enabled = preferences.bedtimeNotificationEnabled,
                         onToggle = { viewModel.setBedtimeNotificationEnabled(it) },
                         containerColor = containerColor,
@@ -596,12 +596,12 @@ fun BedtimeScreen(
                 Column(modifier = Modifier.animateItem()) {
                     FeatureCard(
                         icon = Icons.Outlined.DoNotDisturbOn,
-                        title = "Do Not Disturb",
-                        subtitle = "Silence notifications during bedtime",
+                        title = "勿扰模式",
+                        subtitle = "睡眠期间静音通知",
                         enabled = preferences.bedtimeDndEnabled,
                         onToggle = {
                             if (it && !hasNotificationPolicyAccess(bedtimeContext)) {
-                                Toast.makeText(bedtimeContext, "Allow Do Not Disturb access in settings", Toast.LENGTH_LONG).show()
+                                Toast.makeText(bedtimeContext, "请在设置中允许勿扰访问", Toast.LENGTH_LONG).show()
                                 bedtimeContext.startActivity(
                                     Intent(Settings.ACTION_NOTIFICATION_POLICY_ACCESS_SETTINGS)
                                         .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
@@ -621,8 +621,8 @@ fun BedtimeScreen(
                 Column(modifier = Modifier.animateItem()) {
                     FeatureCard(
                         icon = Icons.Outlined.Block,
-                        title = "Wind Down Restrictions",
-                        subtitle = "Restrict app usage 30-min before bedtime",
+                        title = "睡前放松限制",
+                        subtitle = "睡前 30 分钟限制应用使用",
                         enabled = preferences.bedtimeWindDownEnabled,
                         onToggle = { viewModel.setBedtimeWindDownEnabled(it) },
                         containerColor = containerColor,
@@ -718,8 +718,8 @@ fun BedtimeStatusProgress(
             val minutes = remaining.toMinutes() % 60
             
             Triple(
-                "Bedtime ends in",
-                if (hours > 0) "${hours}h ${minutes}m" else "${minutes}m",
+                "距睡眠模式结束",
+                if (hours > 0) "${hours} 小时 ${minutes} 分" else "${minutes} 分钟",
                 (elapsed.toMinutes().toFloat() / totalDuration.toMinutes().toFloat()).coerceIn(0f, 1f)
             )
         } else {
@@ -733,8 +733,8 @@ fun BedtimeStatusProgress(
             val minutes = timeToStart.toMinutes() % 60
             
             Triple(
-                "Starts in",
-                if (hours > 0) "${hours}h ${minutes}m" else "${minutes}m",
+                "距开始",
+                if (hours > 0) "${hours} 小时 ${minutes} 分" else "${minutes} 分钟",
                 1f - (timeToStart.toMinutes().toFloat() / (24 * 60).toFloat()).coerceIn(0f, 1f)
             )
         }
@@ -845,7 +845,7 @@ fun BedtimeHourlyUsageChart(
                     )
                     Spacer(modifier = Modifier.width(8.dp))
                     Text(
-                        text = "Bedtime Activity",
+                        text = "睡眠时段活动",
                         style = MaterialTheme.typography.titleSmall,
                         fontWeight = FontWeight.Bold
                     )
@@ -939,7 +939,7 @@ fun BedtimeHourlyUsageChart(
             ) {
                 if (hourlyUsage.isNotEmpty()) {
                     Text(String.format(locale, "%02d:00", hourlyUsage.first().hour), style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                    Text("Time distribution", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.5f))
+                    Text("时间分布", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.5f))
                     Text(String.format(locale, "%02d:00", (hourlyUsage.last().hour + 1) % 24), style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 }
             }
@@ -988,12 +988,12 @@ fun BedtimeEfficiencyCard(
                 Spacer(modifier = Modifier.width(16.dp))
                 Column(modifier = Modifier.weight(1f)) {
                     Text(
-                        text = "Usage Efficiency",
+                        text = "使用效率",
                         style = MaterialTheme.typography.titleMedium,
                         fontWeight = FontWeight.Bold
                     )
                     Text(
-                        text = if (isGoalMet) "Great job! Very low usage." else "High usage during bedtime.",
+                        text = if (isGoalMet) "做得好！使用量很低。" else "睡眠时段使用较多。",
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
@@ -1053,7 +1053,7 @@ fun BedtimeEfficiencyCard(
                 ) {
                     Column {
                         Text(
-                            text = "Usage",
+                            text = "使用量",
                             style = MaterialTheme.typography.labelSmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
@@ -1066,7 +1066,7 @@ fun BedtimeEfficiencyCard(
                     }
                     Column(horizontalAlignment = Alignment.End) {
                         Text(
-                            text = "Total Period",
+                            text = "总时长",
                             style = MaterialTheme.typography.labelSmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
@@ -1081,7 +1081,7 @@ fun BedtimeEfficiencyCard(
 
                 Column(horizontalAlignment = Alignment.CenterHorizontally) {
                     Text(
-                        text = if (isExceeded) "Exceeded" else "Left",
+                        text = if (isExceeded) "已超出" else "剩余",
                         style = MaterialTheme.typography.labelSmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
@@ -1138,12 +1138,12 @@ fun BedtimeToggleCard(enabled: Boolean, onToggle: (Boolean) -> Unit) {
             Spacer(modifier = Modifier.width(16.dp))
             Column(modifier = Modifier.weight(1f)) {
                 Text(
-                    text = "Bedtime Mode",
+                    text = "睡眠模式",
                     style = MaterialTheme.typography.titleMedium,
                     fontWeight = FontWeight.Bold
                 )
                 Text(
-                    text = if (enabled) "Active based on schedule" else "Currently disabled",
+                    text = if (enabled) "按计划生效" else "当前已关闭",
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
@@ -1231,7 +1231,7 @@ fun TimeSelectionRow(
                     }
                     Spacer(modifier = Modifier.width(12.dp))
                     Text(
-                        text = "Start", 
+                        text = "开始", 
                         style = MaterialTheme.typography.labelLarge, 
                         color = MaterialTheme.colorScheme.primary, 
                         fontWeight = FontWeight.Bold
@@ -1273,7 +1273,7 @@ fun TimeSelectionRow(
                     }
                     Spacer(modifier = Modifier.width(12.dp))
                     Text(
-                        text = "End", 
+                        text = "结束", 
                         style = MaterialTheme.typography.labelLarge, 
                         color = MaterialTheme.colorScheme.primary, 
                         fontWeight = FontWeight.Bold
@@ -1322,7 +1322,7 @@ fun DaysSelectionCard(
                 }
                 Spacer(modifier = Modifier.width(16.dp))
                 Text(
-                    text = "Repeat Days",
+                    text = "重复日期",
                     style = MaterialTheme.typography.titleMedium,
                     fontWeight = FontWeight.Bold
                 )
@@ -1356,7 +1356,7 @@ fun BedtimeStreakCard(
         ) {
             Column {
                 Text(
-                    text = "Bedtime Streak",
+                    text = "睡眠连续天数",
                     style = MaterialTheme.typography.labelMedium,
                     color = MaterialTheme.colorScheme.tertiary,
                     fontWeight = FontWeight.Bold
@@ -1369,7 +1369,7 @@ fun BedtimeStreakCard(
                     color = MaterialTheme.colorScheme.onSurface
                 )
                 Text(
-                    text = "Best Streak",
+                    text = "最佳连续天数",
                     style = MaterialTheme.typography.labelSmall,
                     color = MaterialTheme.colorScheme.outline
                 )
@@ -1392,7 +1392,7 @@ fun BedtimeStreakCard(
                 }
                 Spacer(modifier = Modifier.height(4.dp))
                 Text(
-                    text = "night streak",
+                    text = "连续晚数",
                     style = MaterialTheme.typography.labelMedium,
                     fontWeight = FontWeight.Bold,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
@@ -1404,7 +1404,7 @@ fun BedtimeStreakCard(
 
 @Composable
 fun DaysSelector(selectedDays: Set<Int>, onDaysChange: (Set<Int>) -> Unit) {
-    val days = listOf("S", "M", "T", "W", "T", "F", "S")
+    val days = listOf("日", "一", "二", "三", "四", "五", "六")
     ZenithToggleButtonGroup(
         options = days.map { ZenithToggleOption(text = it) },
         selectedIndices = selectedDays.map { it - 1 }.toSet(),
@@ -1476,10 +1476,10 @@ fun UsageItem(
                         else -> MaterialTheme.colorScheme.secondary
                     }
                     val badgeText = when (type) {
-                        "GOAL" -> "Goal"
-                        "SHIELD" -> "Shield"
-                        "ALLOWED" -> "Allowed"
-                        else -> "Other"
+                        "GOAL" -> "目标"
+                        "SHIELD" -> "屏蔽"
+                        "ALLOWED" -> "允许"
+                        else -> "其他"
                     }
                     Surface(
                         color = badgeColor.copy(alpha = 0.1f),
@@ -1566,8 +1566,8 @@ fun AllowedAppsCard(
             }
             Spacer(modifier = Modifier.width(16.dp))
             Column(modifier = Modifier.weight(1f)) {
-                Text(text = "Allowed Apps", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
-                Text(text = "$allowedCount apps bypass bedtime", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                Text(text = "允许的应用", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
+                Text(text = "$allowedCount 个应用可跳过睡眠模式", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
             Icon(
                 imageVector = Icons.Outlined.ChevronRight,
@@ -1677,10 +1677,10 @@ fun TimePickerDialog(
             TextButton(onClick = {
                 val time = String.format(locale, "%02d:%02d", timeState.hour, timeState.minute)
                 onTimeSelected(time)
-            }) { Text("OK") }
+            }) { Text("确定") }
         },
         dismissButton = {
-            TextButton(onClick = onDismiss) { Text("Cancel") }
+            TextButton(onClick = onDismiss) { Text("取消") }
         },
         text = {
             MaterialTheme(

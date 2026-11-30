@@ -31,7 +31,7 @@ class NotificationInsightsWorker(context: Context, params: WorkerParameters) : C
         val manager = applicationContext.getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
         if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.O) {
             if (manager.getNotificationChannel(channelId) == null) {
-                val channel = NotificationChannel(channelId, "Insights", NotificationManager.IMPORTANCE_DEFAULT)
+                val channel = NotificationChannel(channelId, "通知洞察", NotificationManager.IMPORTANCE_DEFAULT)
                 manager.createNotificationChannel(channel)
             }
         }
@@ -74,25 +74,25 @@ class NotificationInsightsWorker(context: Context, params: WorkerParameters) : C
 
                 val targetMinutes = prefs.screenTimeTargetMinutes
                 val message = buildString {
-                    append("Total screen time: ${formatDuration(todayMinutes)}")
+                    append("屏幕时间总计：${formatDuration(todayMinutes)}")
                     if (targetMinutes > 0) {
                         val diff = todayMinutes - targetMinutes
-                        if (diff > 0) append(" (${formatDuration(diff)} over target)")
-                        else append(" (${formatDuration(-diff)} under target)")
+                        if (diff > 0) append("（超出目标 ${formatDuration(diff)}）")
+                        else append("（低于目标 ${formatDuration(-diff)}）")
                     }
                     if (yesterdayMinutes > 0) {
                         val change = ((todayMinutes - yesterdayMinutes).toFloat() / yesterdayMinutes * 100).toInt()
-                        append(" | ${if (change >= 0) "+" else ""}$change% vs yesterday")
+                        append(" | 较昨天 ${if (change >= 0) "+" else ""}$change%")
                     }
                 }
 
                 val detailLines = mutableListOf<String>()
-                if (shieldMinutes > 0) detailLines.add("Blocked usage: ${formatDuration(shieldMinutes)}")
-                if (goalMinutes > 0) detailLines.add("Goal usage: ${formatDuration(goalMinutes)}")
-                if (otherMinutes > 0) detailLines.add("Other: ${formatDuration(otherMinutes)}")
+                if (shieldMinutes > 0) detailLines.add("屏蔽用量：${formatDuration(shieldMinutes)}")
+                if (goalMinutes > 0) detailLines.add("目标用量：${formatDuration(goalMinutes)}")
+                if (otherMinutes > 0) detailLines.add("其他：${formatDuration(otherMinutes)}")
 
                 val notification = NotificationCompat.Builder(applicationContext, channelId)
-                    .setContentTitle("Daily Focus Recap")
+                    .setContentTitle("每日专注回顾")
                     .setContentText(message)
                     .setStyle(NotificationCompat.BigTextStyle().bigText(
                         if (detailLines.isNotEmpty()) "$message\n\n${detailLines.joinToString("\n")}" else message
@@ -134,13 +134,13 @@ class NotificationInsightsWorker(context: Context, params: WorkerParameters) : C
                 val bestDay = dailyValues.maxOrNull() ?: 0
                 val worstDay = dailyValues.minOrNull() ?: 0
 
-                val title = "Weekly Insight"
-                val message = "${formatDuration(weeklyMinutes)} total this week"
+                val title = "每周洞察"
+                val message = "本周共 ${formatDuration(weeklyMinutes)}"
                 val detailLines = mutableListOf<String>()
-                detailLines.add("Daily avg: ${formatDuration(avgDaily.toLong())}")
-                detailLines.add("Most: ${formatDuration(bestDay)} | Least: ${formatDuration(worstDay)}")
-                if (blockedTotal > 0) detailLines.add("Blocked: ${formatDuration(blockedTotal / 60000)}")
-                if (goalTotal > 0) detailLines.add("Goals: ${formatDuration(goalTotal / 60000)}")
+                detailLines.add("日均：${formatDuration(avgDaily.toLong())}")
+                detailLines.add("最多：${formatDuration(bestDay)} | 最少：${formatDuration(worstDay)}")
+                if (blockedTotal > 0) detailLines.add("屏蔽：${formatDuration(blockedTotal / 60000)}")
+                if (goalTotal > 0) detailLines.add("目标：${formatDuration(goalTotal / 60000)}")
 
                 val notification = NotificationCompat.Builder(applicationContext, channelId)
                     .setContentTitle(title)
@@ -186,11 +186,11 @@ class NotificationInsightsWorker(context: Context, params: WorkerParameters) : C
                     android.app.PendingIntent.FLAG_UPDATE_CURRENT or android.app.PendingIntent.FLAG_IMMUTABLE
                 )
 
-                val message = "${formatDuration(monthTotal / 60000)} across $monthDays days"
+                val message = "共 $monthDays 天，累计 ${formatDuration(monthTotal / 60000)}"
                 val notification = NotificationCompat.Builder(applicationContext, channelId)
-                    .setContentTitle("$monthName recap is ready")
+                    .setContentTitle("$monthName 回顾已就绪")
                     .setContentText(message)
-                    .setStyle(NotificationCompat.BigTextStyle().bigText("$message\n\nScratch the card to see the whole month."))
+                    .setStyle(NotificationCompat.BigTextStyle().bigText("$message\n\n刮开卡片，查看整月数据。"))
                     .setSmallIcon(R.drawable.ic_calendar)
                     .setContentIntent(openApp)
                     .setPriority(NotificationCompat.PRIORITY_DEFAULT)
@@ -213,18 +213,18 @@ class NotificationInsightsWorker(context: Context, params: WorkerParameters) : C
                 when (milestoneType) {
                     MILESTONE_SCREEN_TIME -> {
                         val days = value
-                        title = "Milestone Reached!"
-                        message = "You've kept under your screen time target for $days days in a row!"
+                        title = "达成里程碑！"
+                        message = "已连续 $days 天低于屏幕时间目标！"
                     }
                     MILESTONE_STREAK -> {
                         val streakDays = value
-                        title = "Streak Achievement!"
-                        message = "New best streak: $streakDays days! Keep the momentum going!"
+                        title = "连续天数成就！"
+                        message = "连续天数新高：$streakDays 天！继续保持！"
                     }
                     MILESTONE_FOCUS_HOURS -> {
                         val hours = value
-                        title = "Focus Achievement!"
-                        message = "You've accumulated $hours hours of focused time this week!"
+                        title = "专注成就！"
+                        message = "本周累计专注 $hours 小时！"
                     }
                     else -> return Result.success()
                 }

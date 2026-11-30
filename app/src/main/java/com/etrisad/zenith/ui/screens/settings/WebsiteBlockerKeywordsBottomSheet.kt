@@ -77,26 +77,26 @@ fun WebsiteBlockerKeywordsBottomSheet(
     val presetCategories = remember {
         listOf(
             KeywordPresetCategory(
-                title = "Shorts & Reels",
-                description = "Block short-form video feeds",
+                title = "Shorts 与 Reels",
+                description = "屏蔽短视频信息流",
                 icon = Icons.Outlined.Videocam,
                 keywords = listOf("shorts", "reels", "clips")
             ),
             KeywordPresetCategory(
-                title = "Gambling & Casino",
-                description = "Block online gambling and betting",
+                title = "赌博与博彩",
+                description = "屏蔽网络赌博和投注",
                 icon = Icons.Outlined.Casino,
                 keywords = listOf("casino", "bet", "poker", "slot", "gambling", "betting")
             ),
             KeywordPresetCategory(
-                title = "Adult & Dating",
-                description = "Block explicit adult content and dating",
+                title = "成人与交友",
+                description = "屏蔽露骨成人内容和交友",
                 icon = Icons.Outlined.Security,
                 keywords = listOf("adult", "porn", "nsfw", "dating", "xxx")
             ),
             KeywordPresetCategory(
-                title = "Live Streams",
-                description = "Block live streaming platforms",
+                title = "直播",
+                description = "屏蔽直播平台",
                 icon = Icons.Outlined.LocalFireDepartment,
                 keywords = listOf("live", "stream", "twitch", "kick")
             )
@@ -107,7 +107,7 @@ fun WebsiteBlockerKeywordsBottomSheet(
         val trimmed = raw.trim().lowercase()
         if (trimmed.isEmpty()) return
         if (keywords.contains(trimmed)) {
-            errorMessage = "Keyword already added."
+            errorMessage = "关键词已添加。"
             return
         }
         keywords.add(trimmed)
@@ -178,18 +178,18 @@ fun WebsiteBlockerKeywordsBottomSheet(
                         }
                         Spacer(modifier = Modifier.height(12.dp))
                         Text(
-                            text = "Website Blocker",
+                            text = "网站屏蔽",
                             style = MaterialTheme.typography.headlineSmall,
                             fontWeight = FontWeight.Bold
                         )
                         Spacer(modifier = Modifier.height(4.dp))
                         Text(
-                            text = "Rules & Keywords",
+                            text = "规则与关键词",
                             style = MaterialTheme.typography.bodyMedium,
                             color = MaterialTheme.colorScheme.primary
                         )
                         Text(
-                            text = "Toggle quick categories or add custom plain-text words",
+                            text = "开关快捷分类，或添加自定义文字关键词",
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                             fontWeight = FontWeight.Medium
@@ -206,7 +206,7 @@ fun WebsiteBlockerKeywordsBottomSheet(
                     ) {
                         Spacer(modifier = Modifier.height(8.dp))
 
-                        PreferenceCategory(title = "Quick Categories")
+                        PreferenceCategory(title = "快捷分类")
                         Spacer(modifier = Modifier.height(8.dp))
 
                         presetCategories.forEachIndexed { index, preset ->
@@ -230,7 +230,7 @@ fun WebsiteBlockerKeywordsBottomSheet(
                         }
 
                         Spacer(modifier = Modifier.height(24.dp))
-                        PreferenceCategory(title = "Custom Keywords")
+                        PreferenceCategory(title = "自定义关键词")
                         Spacer(modifier = Modifier.height(8.dp))
 
                         CardGroup(shape = singleShape, containerColor = containerColor) {
@@ -272,7 +272,7 @@ fun WebsiteBlockerKeywordsBottomSheet(
                                                 ) {
                                                     if (customInput.isEmpty()) {
                                                         Text(
-                                                            text = "Type word (e.g. distraction)",
+                                                            text = "输入关键词（如 distraction）",
                                                             style = MaterialTheme.typography.bodyLarge,
                                                             color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.6f)
                                                         )
@@ -292,7 +292,7 @@ fun WebsiteBlockerKeywordsBottomSheet(
                                         ) {
                                             Icon(
                                                 Icons.Default.Add,
-                                                contentDescription = "Add keyword",
+                                                contentDescription = "添加关键词",
                                                 tint = MaterialTheme.colorScheme.onPrimary,
                                                 modifier = Modifier.size(20.dp)
                                             )
@@ -315,7 +315,7 @@ fun WebsiteBlockerKeywordsBottomSheet(
                                     Spacer(modifier = Modifier.height(12.dp))
 
                                     Text(
-                                        text = "Active Keywords (${keywords.size})",
+                                        text = "已启用关键词（${keywords.size}）",
                                         style = MaterialTheme.typography.labelMedium,
                                         color = MaterialTheme.colorScheme.primary,
                                         fontWeight = FontWeight.Bold
@@ -357,7 +357,7 @@ fun WebsiteBlockerKeywordsBottomSheet(
                                                 ) {
                                                     Icon(
                                                         Icons.Outlined.Delete,
-                                                        contentDescription = "Remove",
+                                                        contentDescription = "移除",
                                                         tint = MaterialTheme.colorScheme.error,
                                                         modifier = Modifier.size(18.dp)
                                                     )
@@ -409,7 +409,7 @@ fun WebsiteBlockerKeywordsBottomSheet(
                                 onDismiss()
                             }
                         },
-                        text = "Done",
+                        text = "完成",
                         type = ZenithButtonType.Filled,
                         weight = 1f,
                         isFirst = true,

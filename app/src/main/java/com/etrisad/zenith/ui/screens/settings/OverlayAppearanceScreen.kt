@@ -86,7 +86,7 @@ fun OverlayAppearanceScreen(
             .padding(top = innerPadding.calculateTopPadding() + 16.dp)
             .verticalScroll(rememberScrollState()),
     ) {
-        PreferenceCategory(title = "Preview")
+        PreferenceCategory(title = "预览")
 
         Card(
             modifier = Modifier.fillMaxWidth(),
@@ -112,7 +112,7 @@ fun OverlayAppearanceScreen(
                     MaterialTheme(colorScheme = paletteScheme) {
                         ShieldOverlay(
                             packageName = "com.example.app",
-                            appName = "Example App",
+                            appName = "示例应用",
                             shield = null,
                             totalUsageToday = 0L,
                             totalGlobalUsageToday = 0L,
@@ -128,7 +128,7 @@ fun OverlayAppearanceScreen(
         }
 
         Spacer(modifier = Modifier.height(16.dp))
-        PreferenceCategory(title = "Sheet Customization")
+        PreferenceCategory(title = "面板自定义")
 
         ColorPaletteSelector(
             palettes = predefinedPalettes,
@@ -166,8 +166,8 @@ fun OverlayAppearanceScreen(
         Spacer(modifier = Modifier.height(4.dp))
 
         SettingsToggle(
-            title = "Full Screen",
-            description = "Sheet fills the entire screen",
+            title = "全屏",
+            description = "面板占满整个屏幕",
             checked = fullScreen,
             onCheckedChange = { scope.launch { repository.setOverlayFullScreen(it) } },
             icon = Icons.Outlined.Fullscreen,
@@ -221,12 +221,12 @@ fun ColorPaletteSelector(
                 Spacer(modifier = Modifier.width(16.dp))
                 Column(modifier = Modifier.weight(1f)) {
                     Text(
-                        text = "Color Theme",
+                        text = "配色主题",
                         style = MaterialTheme.typography.titleMedium,
                         fontWeight = FontWeight.Bold
                     )
                     Text(
-                        text = "Choose overlay base color palette",
+                        text = "选择悬浮窗基础配色",
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
@@ -435,12 +435,12 @@ fun OpacitySelector(
                 Spacer(modifier = Modifier.width(16.dp))
                 Column(modifier = Modifier.weight(1f)) {
                     Text(
-                        text = "Opacity",
+                        text = "不透明度",
                         style = MaterialTheme.typography.titleMedium,
                         fontWeight = FontWeight.Bold
                     )
                     Text(
-                        text = "Adjust sheet transparency",
+                        text = "调整面板透明度",
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
@@ -470,7 +470,7 @@ fun OpacitySelector(
                 )
             }
             Text(
-                text = "Opacity: ${(opacity * 100).toInt()}%",
+                text = "不透明度：${(opacity * 100).toInt()}%",
                 style = MaterialTheme.typography.labelMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 modifier = Modifier.align(Alignment.CenterHorizontally)
@@ -520,12 +520,12 @@ fun HueSelector(
                 Spacer(modifier = Modifier.width(16.dp))
                 Column(modifier = Modifier.weight(1f)) {
                     Text(
-                        text = "Hue",
+                        text = "色相",
                         style = MaterialTheme.typography.titleMedium,
                         fontWeight = FontWeight.Bold
                     )
                     Text(
-                        text = "Adjust custom palette color",
+                        text = "调整自定义配色",
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
@@ -580,7 +580,7 @@ fun HueSelector(
             }
 
             Text(
-                text = "Hue: ${hue.toInt()}°",
+                text = "色相：${hue.toInt()}°",
                 style = MaterialTheme.typography.labelMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 modifier = Modifier.align(Alignment.CenterHorizontally)

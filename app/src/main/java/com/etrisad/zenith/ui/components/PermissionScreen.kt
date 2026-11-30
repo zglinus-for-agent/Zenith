@@ -80,7 +80,7 @@ fun PermissionScreen(
             Spacer(modifier = Modifier.height(24.dp))
             
             Text(
-                text = "Setup Required",
+                text = "需要完成设置",
                 style = MaterialTheme.typography.headlineMedium,
                 fontWeight = FontWeight.Bold
             )
@@ -88,7 +88,7 @@ fun PermissionScreen(
             Spacer(modifier = Modifier.height(12.dp))
             
             Text(
-                text = "To help you stay focused, Zenith needs a few permissions to monitor and shield your apps.",
+                text = "为了帮你保持专注，Zenith 需要几项权限来监测并屏蔽应用。",
                 style = MaterialTheme.typography.bodyLarge,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 textAlign = TextAlign.Center,
@@ -98,8 +98,8 @@ fun PermissionScreen(
             Spacer(modifier = Modifier.height(32.dp))
 
             PermissionItemCard(
-                title = "Usage Stats",
-                description = "Required to see which apps are being used and track your focus time.",
+                title = "使用情况访问",
+                description = "用于查看哪些应用正在被使用，并记录你的专注时间。",
                 isGranted = hasUsageStats,
                 onClick = {
                     context.startActivity(Intent(Settings.ACTION_USAGE_ACCESS_SETTINGS).apply {
@@ -110,8 +110,8 @@ fun PermissionScreen(
             )
 
             PermissionItemCard(
-                title = "System Overlay",
-                description = "Required to show the focus shield over distracting apps.",
+                title = "系统悬浮窗",
+                description = "用于在分心应用上显示专注屏蔽。",
                 isGranted = hasOverlay,
                 onClick = {
                     val intent = Intent(Settings.ACTION_MANAGE_OVERLAY_PERMISSION).apply {
@@ -124,8 +124,8 @@ fun PermissionScreen(
             )
 
             PermissionItemCard(
-                title = "Accessibility Service",
-                description = "Required for instant detection and blocking of shielded apps.",
+                title = "无障碍服务",
+                description = "用于即时识别并屏蔽受屏蔽的应用。",
                 isGranted = hasAccessibility,
                 onClick = {
                     showBankingWarning = true
@@ -141,11 +141,11 @@ fun PermissionScreen(
                     modifier = Modifier.fillMaxWidth(),
                     shape = RoundedCornerShape(16.dp)
                 ) {
-                    Text("Continue to App", modifier = Modifier.padding(vertical = 8.dp))
+                    Text("进入应用", modifier = Modifier.padding(vertical = 8.dp))
                 }
             } else {
                 Text(
-                    text = "Please grant all permissions to continue",
+                    text = "请授予全部权限后继续",
                     style = MaterialTheme.typography.labelMedium,
                     color = MaterialTheme.colorScheme.primary
                 )
@@ -205,7 +205,7 @@ private fun PermissionItemCard(
                 if (isGranted) {
                     Icon(
                         Icons.Outlined.CheckCircle,
-                        contentDescription = "Granted",
+                        contentDescription = "已授予",
                         tint = MaterialTheme.colorScheme.primary
                     )
                 } else {
@@ -214,7 +214,7 @@ private fun PermissionItemCard(
                         shape = RoundedCornerShape(12.dp),
                         contentPadding = PaddingValues(horizontal = 16.dp, vertical = 0.dp)
                     ) {
-                        Text("Grant", style = MaterialTheme.typography.labelLarge)
+                        Text("授予", style = MaterialTheme.typography.labelLarge)
                     }
                 }
             },

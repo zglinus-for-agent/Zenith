@@ -39,11 +39,11 @@ fun DataManagementSettings(
     onRestore: () -> Unit
 ) {
     Column(modifier = Modifier.onboardingAnchor("settings.data")) {
-        PreferenceCategory(title = "Backup & Restore")
+        PreferenceCategory(title = "备份与恢复")
 
         SettingsToggle(
-            title = "Auto Backup",
-            description = "Periodically copy the full database (history included) to a folder",
+            title = "自动备份",
+            description = "定期把完整数据库（含记录）复制到指定文件夹",
             checked = preferences.autoBackupEnabled,
             onCheckedChange = onAutoBackupEnabledChange,
             icon = Icons.Outlined.AutoMode,
@@ -73,8 +73,8 @@ fun DataManagementSettings(
 
         Spacer(modifier = Modifier.height(4.dp))
         SettingsActionItem(
-            title = "Manual Backup",
-            summary = "Save a full local copy (usage history + settings) to a file now",
+            title = "手动备份",
+            summary = "立即把完整本地副本（使用记录 + 设置）保存为文件",
             onClick = onBackup,
             icon = Icons.Outlined.Backup,
             shape = RoundedCornerShape(topStart = 8.dp, topEnd = 8.dp, bottomStart = 8.dp, bottomEnd = 8.dp)
@@ -82,19 +82,19 @@ fun DataManagementSettings(
 
         Spacer(modifier = Modifier.height(4.dp))
         SettingsActionItem(
-            title = "Restore Data",
-            summary = "Load data from a previous backup file",
+            title = "恢复数据",
+            summary = "从之前的备份文件载入数据",
             onClick = onRestore,
             icon = Icons.Outlined.Restore,
             shape = RoundedCornerShape(topStart = 8.dp, topEnd = 8.dp, bottomStart = 24.dp, bottomEnd = 24.dp)
         )
 
         Spacer(modifier = Modifier.height(16.dp))
-        PreferenceCategory(title = "Sync & Maintenance")
+        PreferenceCategory(title = "同步与维护")
 
         SettingsToggle(
-            title = "Sync on Entry",
-            description = "Refresh usage stats every time you open the stats screen. Enable this if you experience data inconsistency.",
+            title = "进入时同步",
+            description = "每次打开统计页都刷新使用情况。若遇到数据不一致，可开启此项。",
             checked = preferences.refreshOnOpenUsageStats,
             onCheckedChange = onRefreshOnOpenUsageStatsChange,
             icon = Icons.Outlined.Sync,
@@ -133,7 +133,7 @@ fun AutoBackupSettings(
     }
 
     val readablePath = remember(directoryUri) {
-        if (directoryUri.isEmpty()) "Not selected"
+        if (directoryUri.isEmpty()) "未选择"
         else {
             try {
                 val uri = android.net.Uri.parse(directoryUri)
@@ -144,13 +144,13 @@ fun AutoBackupSettings(
                     path
                 }
             } catch (e: Exception) {
-                "Selected Folder"
+                "已选文件夹"
             }
         }
     }
 
     val lastBackupText = remember(lastBackupTimestamp) {
-        if (lastBackupTimestamp == 0L) "Never"
+        if (lastBackupTimestamp == 0L) "从未"
         else {
             val formatter = DateTimeFormatter.ofPattern("MMM d, yyyy HH:mm")
                 .withLocale(Locale.getDefault())
@@ -168,7 +168,7 @@ fun AutoBackupSettings(
     ) {
         Column(modifier = Modifier.padding(16.dp)) {
             Text(
-                text = "Auto Backup Configuration",
+                text = "自动备份配置",
                 style = MaterialTheme.typography.titleSmall,
                 fontWeight = FontWeight.Bold,
                 color = MaterialTheme.colorScheme.primary
@@ -204,9 +204,9 @@ fun AutoBackupSettings(
                     }
                     Spacer(modifier = Modifier.width(16.dp))
                     Column(modifier = Modifier.weight(1f)) {
-                        Text("Backup Location", style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.Bold)
+                        Text("备份位置", style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.Bold)
                         Text(
-                            text = if (directoryUri.isNotEmpty() && !isLocationValid) "Location inaccessible" else readablePath,
+                            text = if (directoryUri.isNotEmpty() && !isLocationValid) "位置不可访问" else readablePath,
                             style = MaterialTheme.typography.bodySmall,
                             color = if (directoryUri.isEmpty() || !isLocationValid) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.onSurfaceVariant,
                             maxLines = 1,
@@ -216,7 +216,7 @@ fun AutoBackupSettings(
                     if (!isLocationValid && directoryUri.isNotEmpty()) {
                         Icon(
                             imageVector = Icons.Outlined.ErrorOutline,
-                            contentDescription = "Error",
+                            contentDescription = "错误",
                             tint = MaterialTheme.colorScheme.error,
                             modifier = Modifier.size(20.dp).padding(end = 4.dp)
                         )
@@ -254,7 +254,7 @@ fun AutoBackupSettings(
                     }
                     Spacer(modifier = Modifier.width(16.dp))
                     Column {
-                        Text("Last Backup", style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.Bold)
+                        Text("上次备份", style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.Bold)
                         Text(
                             text = lastBackupText,
                             style = MaterialTheme.typography.bodySmall,
@@ -268,7 +268,7 @@ fun AutoBackupSettings(
             HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
             Spacer(modifier = Modifier.height(16.dp))
 
-            Text("Backup Interval", style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.Bold)
+            Text("备份间隔", style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.Bold)
             Spacer(modifier = Modifier.height(12.dp))
             
             val intervals = listOf(3, 6, 12, 24)
@@ -284,7 +284,7 @@ fun AutoBackupSettings(
 
             ZenithButton(
                 onClick = onBackupNow,
-                text = "Backup Now",
+                text = "立即备份",
                 icon = Icons.Outlined.CloudUpload,
                 type = ZenithButtonType.Tonal,
                 size = ZenithButtonSize.Medium,

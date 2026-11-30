@@ -88,7 +88,7 @@ fun DatabaseDebugScreen(
                     )
                     Spacer(modifier = Modifier.height(24.dp))
                     Text(
-                        "Analysing database history...",
+                        "正在分析数据库历史…",
                         style = MaterialTheme.typography.titleMedium,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
@@ -107,13 +107,13 @@ fun DatabaseDebugScreen(
                     modifier = Modifier.padding(24.dp)
                 ) {
                     Text(
-                        "No history data in the database.",
+                        "数据库中没有历史数据。",
                         style = MaterialTheme.typography.titleMedium,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
                     Spacer(modifier = Modifier.height(8.dp))
                     Text(
-                        "Usage syncs here once tracking runs.",
+                        "开始记录后，使用情况会同步到这里。",
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
@@ -140,7 +140,7 @@ fun DatabaseDebugScreen(
                     end = 24.dp
                 ),
             icon = { Icon(Icons.Outlined.CleaningServices, contentDescription = null) },
-            text = { Text("Manage Carryover") },
+            text = { Text("管理结转") },
             containerColor = MaterialTheme.colorScheme.primary,
             contentColor = MaterialTheme.colorScheme.onPrimary
         )
@@ -160,12 +160,12 @@ fun DatabaseDebugScreen(
                         .navigationBarsPadding()
                 ) {
                     Text(
-                        "Hourly Carryover",
+                        "整点结转",
                         style = MaterialTheme.typography.headlineSmall,
                         fontWeight = FontWeight.ExtraBold
                     )
                     Text(
-                        "These records exist in the hourly breakdown for today. Delete entries that look incorrect.",
+                        "这些是今天按小时明细中的记录。删掉看着不对的条目。",
                         style = MaterialTheme.typography.bodyMedium,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
@@ -177,7 +177,7 @@ fun DatabaseDebugScreen(
                             modifier = Modifier.fillMaxWidth().height(200.dp),
                             contentAlignment = Alignment.Center
                         ) {
-                            Text("No hourly records found for today.")
+                            Text("今天没有按小时记录。")
                         }
                     } else {
                         LazyColumn(
@@ -227,7 +227,7 @@ fun DatabaseDebugScreen(
                     ) {
                         Icon(Icons.Outlined.Delete, contentDescription = null)
                         Spacer(modifier = Modifier.width(8.dp))
-                        Text("Reset All Hourly Data")
+                        Text("重置小时数据")
                     }
                 }
             }
@@ -333,7 +333,7 @@ fun CarryOverItem(
                     contentColor = MaterialTheme.colorScheme.error
                 )
             ) {
-                Icon(Icons.Outlined.Delete, contentDescription = "Delete", modifier = Modifier.size(16.dp))
+                Icon(Icons.Outlined.Delete, contentDescription = "删除", modifier = Modifier.size(16.dp))
             }
         }
     }

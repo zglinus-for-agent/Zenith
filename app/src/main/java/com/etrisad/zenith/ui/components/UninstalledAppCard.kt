@@ -41,7 +41,7 @@ fun UninstalledAppCard(
                 )
                 Spacer(modifier = Modifier.width(8.dp))
                 Text(
-                    text = "\"$appName\" is no longer installed on your device",
+                    text = "「$appName」已从设备卸载",
                     style = MaterialTheme.typography.labelMedium,
                     fontWeight = FontWeight.Medium,
                     color = MaterialTheme.colorScheme.onTertiaryContainer,
@@ -54,7 +54,7 @@ fun UninstalledAppCard(
             ZenithGroupedButton(size = ZenithButtonSize.Small) {
                 ZenithButtonWeighted(
                     onClick = onDismissToday,
-                    text = "Remind tomorrow",
+                    text = "明天提醒",
                     icon = Icons.Outlined.Snooze,
                     size = ZenithButtonSize.Small,
                     type = ZenithButtonType.Tonal,
@@ -63,7 +63,7 @@ fun UninstalledAppCard(
                 )
                 ZenithButtonWeighted(
                     onClick = onDelete,
-                    text = "Remove from Zenith",
+                    text = "从 Zenith 移除",
                     icon = Icons.Outlined.Delete,
                     size = ZenithButtonSize.Small,
                     type = ZenithButtonType.Tonal,

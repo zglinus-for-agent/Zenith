@@ -277,12 +277,12 @@ fun AppCategoriesScreen(
                         modifier = Modifier
                             .fillMaxWidth()
                             .padding(top = 8.dp),
-                        placeholder = { Text("Search apps and websites...") },
+                        placeholder = { Text("搜索应用和网站…") },
                         leadingIcon = { Icon(Icons.Outlined.Search, contentDescription = null) },
                         trailingIcon = {
                             if (searchQuery.isNotEmpty()) {
                                 IconButton(onClick = { searchQuery = "" }) {
-                                    Icon(Icons.Outlined.Close, contentDescription = "Clear search")
+                                    Icon(Icons.Outlined.Close, contentDescription = "清除搜索")
                                 }
                             }
                         },
@@ -298,7 +298,7 @@ fun AppCategoriesScreen(
                         Column(modifier = Modifier.padding(top = 8.dp)) {
                             ZenithButton(
                                 onClick = { startCategoryWizard() },
-                                text = "Start Setup Wizard",
+                                text = "开始设置向导",
                                 icon = Icons.Outlined.AutoAwesome,
                                 type = ZenithButtonType.Tonal,
                                 size = ZenithButtonSize.Medium,
@@ -306,7 +306,7 @@ fun AppCategoriesScreen(
                             )
                             Spacer(modifier = Modifier.height(6.dp))
                             Text(
-                                text = "$uncategorizedCount apps still need a category",
+                                text = "还有 $uncategorizedCount 个应用未设置分类",
                                 style = MaterialTheme.typography.labelSmall,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                                 modifier = Modifier.padding(horizontal = 8.dp)
@@ -319,7 +319,7 @@ fun AppCategoriesScreen(
             if (!isLoading) {
                 item(key = "default_categories_header") {
                     Box(modifier = Modifier.animateItem()) {
-                        CategorySectionHeader(title = "Default Categories", count = defaultCategories.size)
+                        CategorySectionHeader(title = "默认分类", count = defaultCategories.size)
                     }
                 }
                 itemsIndexed(
@@ -343,7 +343,7 @@ fun AppCategoriesScreen(
                 if (preferences.customCategories.isNotEmpty()) {
                     item(key = "your_categories_header") {
                         Box(modifier = Modifier.animateItem()) {
-                            CategorySectionHeader(title = "Your Categories", count = preferences.customCategories.size)
+                            CategorySectionHeader(title = "你的分类", count = preferences.customCategories.size)
                         }
                     }
                     itemsIndexed(
@@ -368,7 +368,7 @@ fun AppCategoriesScreen(
                 item(key = "category_sort_header") {
                     Box(modifier = Modifier.animateItem()) {
                         CategorySortHeader(
-                            title = "Apps & Websites",
+                            title = "应用与网站",
                             sortMode = sortMode,
                             onSortModeChange = { sortMode = it },
                             modifier = Modifier.padding(top = 8.dp)
@@ -392,7 +392,7 @@ fun AppCategoriesScreen(
 
                 filtered.isEmpty() -> item(key = "category_empty") {
                     Text(
-                        text = if (searchQuery.isBlank()) "No apps or websites found" else "Nothing matches \"$searchQuery\"",
+                        text = if (searchQuery.isBlank()) "未找到应用或网站" else "没有与「$searchQuery」匹配的结果",
                         style = MaterialTheme.typography.bodyMedium,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                         modifier = Modifier
@@ -405,7 +405,7 @@ fun AppCategoriesScreen(
                     if (websiteItems.isNotEmpty()) {
                         item(key = "category_websites_header") {
                             Box(modifier = Modifier.animateItem()) {
-                                CategorySectionHeader(title = "Websites", count = websiteItems.size)
+                                CategorySectionHeader(title = "网站", count = websiteItems.size)
                             }
                         }
                         itemsIndexed(
@@ -427,7 +427,7 @@ fun AppCategoriesScreen(
                     if (appItems.isNotEmpty()) {
                         item(key = "category_apps_header") {
                             Box(modifier = Modifier.animateItem()) {
-                                CategorySectionHeader(title = "Apps", count = appItems.size)
+                                CategorySectionHeader(title = "应用", count = appItems.size)
                             }
                         }
                         itemsIndexed(
@@ -468,7 +468,7 @@ fun AppCategoriesScreen(
             ) {
                 Icon(
                     imageVector = Icons.Filled.Add,
-                    contentDescription = "Create Custom Category",
+                    contentDescription = "新建自定义分类",
                     modifier = Modifier.size(36.dp)
                 )
             }
@@ -651,7 +651,7 @@ private fun CategoryStatusProgress(
                 )
                 Spacer(modifier = Modifier.height(2.dp))
                 Text(
-                    text = if (isLoading) "Loading..." else "$taggedCount/$totalCount categorized",
+                    text = if (isLoading) "加载中…" else "已分类 $taggedCount/$totalCount",
                     style = MaterialTheme.typography.labelMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     textAlign = TextAlign.Center
@@ -665,9 +665,9 @@ private fun CategoryStatusProgress(
             horizontalArrangement = Arrangement.spacedBy(6.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
-            CategoryMiniPill(icon = Icons.Outlined.Apps, label = "$installCount apps")
-            CategoryMiniPill(icon = Icons.Outlined.Language, label = "$websiteCount sites")
-            CategoryMiniPill(icon = Icons.Outlined.Add, label = "$customCount custom")
+            CategoryMiniPill(icon = Icons.Outlined.Apps, label = "$installCount 个应用")
+            CategoryMiniPill(icon = Icons.Outlined.Language, label = "$websiteCount 个网站")
+            CategoryMiniPill(icon = Icons.Outlined.Add, label = "$customCount 个自定义")
         }
     }
 }
@@ -766,7 +766,7 @@ private fun AppCategoryRow(
                     overflow = TextOverflow.Ellipsis
                 )
                 Text(
-                    text = if (app.isWebsite) "Website" else app.packageName,
+                    text = if (app.isWebsite) "网站" else app.packageName,
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     maxLines = 1,
@@ -784,7 +784,7 @@ private fun AppCategoryRow(
                         color = MaterialTheme.colorScheme.primaryContainer
                     ) {
                         Text(
-                            text = "Suggested",
+                            text = "建议",
                             style = MaterialTheme.typography.labelSmall,
                             fontWeight = FontWeight.Bold,
                             color = MaterialTheme.colorScheme.onPrimaryContainer,
@@ -936,7 +936,7 @@ private fun CategoryListRow(
                 )
                 Text(
                     text = buildString {
-                        append("$appCount ${if (appCount == 1) "app" else "apps"}")
+                        append("$appCount ${if (appCount == 1) "个应用" else "个应用"}")
                         if (category.description.isNotBlank()) {
                             append(" · ")
                             append(category.description)

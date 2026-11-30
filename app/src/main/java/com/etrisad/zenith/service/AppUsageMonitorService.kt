@@ -258,7 +258,7 @@ class AppUsageMonitorService : Service() {
                         System.currentTimeMillis() + 10 * 60 * 1000L,
                         pendingIntent
                     )
-                    Toast.makeText(this, "Test goal caller in 10 min", Toast.LENGTH_SHORT).show()
+                    Toast.makeText(this, "10 分钟后触发测试目标提醒", Toast.LENGTH_SHORT).show()
                 } catch (e: Exception) {
                 }
             }
@@ -663,8 +663,8 @@ class AppUsageMonitorService : Service() {
         }
 
         val notification = NotificationCompat.Builder(this, channelId)
-            .setContentTitle("Time for ${goal.appName}?")
-            .setContentText("Your goal setting suggests it's time to open ${goal.appName} and make some progress!")
+            .setContentTitle("该打开 ${goal.appName} 了？")
+            .setContentText("目标设置建议现在打开 ${goal.appName}，推进一下进度！")
             .setSmallIcon(R.drawable.ic_flag)
             .setLargeIcon(iconBitmap)
             .setPriority(NotificationCompat.PRIORITY_DEFAULT)
@@ -687,9 +687,9 @@ class AppUsageMonitorService : Service() {
             if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.O) {
                 if (manager.getNotificationChannel(channelId) == null) {
                     val channel = NotificationChannel(
-                        channelId, "Goal Caller", NotificationManager.IMPORTANCE_HIGH
+                        channelId, "目标唤起", NotificationManager.IMPORTANCE_HIGH
                     ).apply {
-                        description = "Full-screen goal caller alerts"
+                        description = "全屏目标唤起提醒"
                     }
                     manager.createNotificationChannel(channel)
                 }
@@ -709,8 +709,8 @@ class AppUsageMonitorService : Service() {
             )
 
             val builder = NotificationCompat.Builder(this, channelId)
-                .setContentTitle("Time for ${firstGoal.appName}?")
-                .setContentText("Your goal setting suggests it's time to open ${firstGoal.appName} and make some progress!")
+                .setContentTitle("该打开 ${firstGoal.appName} 了？")
+                .setContentText("目标设置建议现在打开 ${firstGoal.appName}，推进一下进度！")
                 .setSmallIcon(R.drawable.ic_flag)
                 .setPriority(NotificationCompat.PRIORITY_HIGH)
                 .setCategory(NotificationCompat.CATEGORY_CALL)
@@ -770,9 +770,9 @@ class AppUsageMonitorService : Service() {
             if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.O) {
                 if (manager.getNotificationChannel(channelId) == null) {
                     val channel = NotificationChannel(
-                        channelId, "Goal Caller", NotificationManager.IMPORTANCE_HIGH
+                        channelId, "目标唤起", NotificationManager.IMPORTANCE_HIGH
                     ).apply {
-                        description = "Full-screen goal caller alerts"
+                        description = "全屏目标唤起提醒"
                     }
                     manager.createNotificationChannel(channel)
                 }
@@ -796,8 +796,8 @@ class AppUsageMonitorService : Service() {
         )
 
         val builder = NotificationCompat.Builder(this, channelId)
-            .setContentTitle("Test: Time for $testAppName?")
-            .setContentText("[TEST] Your goal setting suggests it's time to open $testAppName and make some progress!")
+            .setContentTitle("测试：该打开 $testAppName 了？")
+            .setContentText("【测试】目标设置建议现在打开 $testAppName，推进一下进度！")
             .setSmallIcon(R.drawable.ic_flag)
             .setPriority(NotificationCompat.PRIORITY_HIGH)
             .setCategory(NotificationCompat.CATEGORY_CALL)
@@ -855,9 +855,9 @@ class AppUsageMonitorService : Service() {
             val manager = getSystemService(NotificationManager::class.java)
             if (manager.getNotificationChannel(channelId) == null) {
                 val channel = NotificationChannel(
-                    channelId, "Goal Reminders", NotificationManager.IMPORTANCE_DEFAULT
+                    channelId, "目标提醒", NotificationManager.IMPORTANCE_DEFAULT
                 ).apply {
-                    description = "Notifies you when you reach your app usage goals"
+                    description = "达到应用使用目标时通知你"
                 }
                 manager.createNotificationChannel(channel)
             }
@@ -1438,7 +1438,7 @@ class AppUsageMonitorService : Service() {
             allowedApps.remove(target)
             withContext(Dispatchers.Main) {
                 sessionUsageOverlayManager.hideHUD(target)
-                Toast.makeText(this@AppUsageMonitorService, "Early Kick: 5 minutes remaining", Toast.LENGTH_LONG).show()
+                Toast.makeText(this@AppUsageMonitorService, "提前提醒：还剩 5 分钟", Toast.LENGTH_LONG).show()
             }
             goToHomeScreen()
             lastForegroundApp = currentApp
@@ -1893,8 +1893,8 @@ class AppUsageMonitorService : Service() {
         val manager = getSystemService(NotificationManager::class.java)
 
         val notification = NotificationCompat.Builder(this, channelId)
-            .setContentTitle("Goal Achieved!")
-            .setContentText("You've reached your target usage for $appName. Keep it up!")
+            .setContentTitle("目标达成！")
+            .setContentText("你已达到 $appName 的目标使用量，继续保持！")
             .setSmallIcon(R.drawable.ic_flag)
             .setPriority(NotificationCompat.PRIORITY_DEFAULT)
             .setAutoCancel(true)
@@ -1908,9 +1908,9 @@ class AppUsageMonitorService : Service() {
             val manager = getSystemService(NotificationManager::class.java)
             if (manager.getNotificationChannel(BEDTIME_CHANNEL_ID) == null) {
                 val channel = NotificationChannel(
-                    BEDTIME_CHANNEL_ID, "Bedtime & Wind Down", NotificationManager.IMPORTANCE_DEFAULT
+                    BEDTIME_CHANNEL_ID, "睡眠与睡前放松", NotificationManager.IMPORTANCE_DEFAULT
                 ).apply {
-                    description = "Notifications for bedtime and wind down mode"
+                    description = "睡眠模式与睡前放松的通知"
                 }
                 manager.createNotificationChannel(channel)
             }
@@ -1926,8 +1926,8 @@ class AppUsageMonitorService : Service() {
         )
 
         val notification = NotificationCompat.Builder(this, BEDTIME_CHANNEL_ID)
-            .setContentTitle("Time for Wind Down")
-            .setContentText("Bedtime is in 30 minutes. Prepare and get ready for bed.")
+            .setContentTitle("该睡前放松了")
+            .setContentText("距离睡眠时间还有 30 分钟，收拾一下准备入睡吧。")
             .setSmallIcon(R.drawable.ic_fire_department_outlined)
             .setPriority(NotificationCompat.PRIORITY_DEFAULT)
             .setContentIntent(pendingIntent)
@@ -1943,8 +1943,8 @@ class AppUsageMonitorService : Service() {
         val manager = getSystemService(NotificationManager::class.java)
 
         val notification = NotificationCompat.Builder(this, channelId)
-            .setContentTitle("Test Notification âœ…")
-            .setContentText("Notifications are working correctly!")
+            .setContentTitle("测试通知 ✅")
+            .setContentText("通知功能正常！")
             .setSmallIcon(R.drawable.ic_check)
             .setPriority(NotificationCompat.PRIORITY_DEFAULT)
             .setAutoCancel(true)
@@ -2599,7 +2599,7 @@ class AppUsageMonitorService : Service() {
     private fun createMonitorNotificationChannel() {
         val channelId = "zenith_monitor_channel"
         val channel = NotificationChannel(
-            channelId, "Zenith Monitor Service", NotificationManager.IMPORTANCE_LOW
+            channelId, "Zenith 监控服务", NotificationManager.IMPORTANCE_LOW
         ).apply { setShowBadge(false) }
         val manager = getSystemService(NotificationManager::class.java)
         manager.createNotificationChannel(channel)
@@ -2608,7 +2608,7 @@ class AppUsageMonitorService : Service() {
     private fun createNotification(statusText: String? = null): Notification {
         val channelId = "zenith_monitor_channel"
         return NotificationCompat.Builder(this, channelId)
-            .setContentTitle("Zenith is active")
+            .setContentTitle("Zenith 正在运行")
             .setContentText(statusText ?: createNotificationStatusText())
             .setSmallIcon(R.drawable.ic_zenith)
             .setPriority(NotificationCompat.PRIORITY_LOW)
@@ -2647,7 +2647,7 @@ class AppUsageMonitorService : Service() {
         false
     }
     private fun startForegroundSafely(): Boolean {
-        val notification = createNotification("Protecting your focus...")
+        val notification = createNotification("正在守护你的专注…")
         val prefs = SharedMonitoringState.currentPreferences
         val wantCamera = cameraTypeActive || (prefs != null && canAddCameraType(prefs))
         if (tryStartForeground(notification, wantCamera)) {

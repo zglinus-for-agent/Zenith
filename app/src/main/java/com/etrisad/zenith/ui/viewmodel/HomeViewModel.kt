@@ -114,8 +114,8 @@ data class HomeUiState(
 )
 
 enum class StatsRange(val days: Int, val label: String) {
-    MONTHLY(30, "Monthly"),
-    YEARLY(365, "Yearly")
+    MONTHLY(30, "月度"),
+    YEARLY(365, "年度")
 }
 
 @OptIn(kotlinx.coroutines.FlowPreview::class, ExperimentalCoroutinesApi::class)
@@ -167,7 +167,7 @@ class HomeViewModel(
                 cal.set(java.util.Calendar.DAY_OF_MONTH, 1)
                 cal.add(java.util.Calendar.MONTH, -offset)
                 val fmt = java.text.SimpleDateFormat("MMMM yyyy", java.util.Locale.getDefault())
-                if (offset == 0) "This month" else fmt.format(cal.time)
+                if (offset == 0) "本月" else fmt.format(cal.time)
             }
             StatsRange.YEARLY -> {
                 cal.set(java.util.Calendar.DAY_OF_YEAR, 1)
@@ -245,7 +245,7 @@ class HomeViewModel(
         if (keyFmt.format(java.util.Date(periodDays.first())) < earliest) {
             val parsed = try { keyFmt.parse(earliest) } catch (_: Exception) { null } ?: return null
             val pretty = java.text.SimpleDateFormat("d MMM yyyy", java.util.Locale.ENGLISH)
-            return "Data available since ${pretty.format(parsed)}"
+            return "数据自 ${pretty.format(parsed)} 起记录"
         }
         return null
     }

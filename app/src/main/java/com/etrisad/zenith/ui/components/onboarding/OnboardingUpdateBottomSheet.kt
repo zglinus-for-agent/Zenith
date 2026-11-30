@@ -59,12 +59,12 @@ fun OnboardingUpdateBottomSheet(
             )
             Spacer(modifier = Modifier.height(16.dp))
             Text(
-                text = "Stay Up to Date",
+                text = "保持更新",
                 style = MaterialTheme.typography.headlineSmall,
                 fontWeight = FontWeight.Bold
             )
             Text(
-                text = "Keep Zenith updated with the latest features and stability improvements.",
+                text = "让 Zenith 保持最新，获得新功能与稳定性改进。",
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 textAlign = TextAlign.Center,
@@ -73,8 +73,8 @@ fun OnboardingUpdateBottomSheet(
             Spacer(modifier = Modifier.height(24.dp))
 
             ToggleItemRow(
-                title = "Check update on start",
-                description = "Automatically check for updates when the app starts",
+                title = "启动时检查更新",
+                description = "应用启动时自动检查更新",
                 checked = checkUpdateEnabled,
                 onCheckedChange = { checkUpdateEnabled = it },
                 icon = Icons.Outlined.SystemUpdate
@@ -92,7 +92,7 @@ fun OnboardingUpdateBottomSheet(
                     }
                 },
                 modifier = Modifier.fillMaxWidth(),
-                text = "Continue"
+                text = "继续"
             )
         }
     }

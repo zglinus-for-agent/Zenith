@@ -141,7 +141,7 @@ private fun WaitingTask(
             trackColor = MaterialTheme.colorScheme.outlineVariant,
         )
         Text(
-            text = "${secondsLeft.value}s",
+            text = "${secondsLeft.value} 秒",
             style = MaterialTheme.typography.headlineLarge,
             fontWeight = FontWeight.Black,
             color = MaterialTheme.colorScheme.primary
@@ -155,19 +155,19 @@ private fun BreathingTask(
     onCompleted: () -> Unit
 ) {
     var currentRound by remember { mutableIntStateOf(0) }
-    var phase by remember { mutableStateOf("Inhale") }
+    var phase by remember { mutableStateOf("吸气") }
     var phaseProgress by remember { mutableFloatStateOf(0f) }
     val animatable = remember { Animatable(0f) }
 
     LaunchedEffect(Unit) {
         for (round in 0 until task.rounds) {
             currentRound = round
-            phase = "Inhale"
+            phase = "吸气"
             animatable.snapTo(0f)
             animatable.animateTo(1f, animationSpec = tween(4000, easing = LinearEasing))
-            phase = "Hold"
+            phase = "屏息"
             animatable.animateTo(1f, animationSpec = tween(2000, easing = LinearEasing))
-            phase = "Exhale"
+            phase = "呼气"
             animatable.animateTo(0f, animationSpec = tween(4000, easing = LinearEasing))
         }
         onCompleted()
@@ -184,8 +184,8 @@ private fun BreathingTask(
             style = MaterialTheme.typography.headlineMedium,
             fontWeight = FontWeight.Bold,
             color = when (phase) {
-                "Inhale" -> MaterialTheme.colorScheme.primary
-                "Hold" -> MaterialTheme.colorScheme.tertiary
+                "吸气" -> MaterialTheme.colorScheme.primary
+                "屏息" -> MaterialTheme.colorScheme.tertiary
                 else -> MaterialTheme.colorScheme.secondary
             }
         )
@@ -208,7 +208,7 @@ private fun BreathingTask(
         }
 
         Text(
-            text = "Round ${currentRound + 1}/${task.rounds}",
+            text = "第 ${currentRound + 1}/${task.rounds} 轮",
             style = MaterialTheme.typography.bodyMedium,
             color = MaterialTheme.colorScheme.onSurfaceVariant
         )
@@ -323,8 +323,8 @@ private fun WalkTask(
         )
 
         Text(
-            text = if (sensorAvailable) "Walk naturally, your steps are counted by the accelerometer"
-            else "Your device has no accelerometer. Tap to count instead.",
+            text = if (sensorAvailable) "正常走路即可，加速度计会记录步数"
+            else "此设备没有加速度计。改为点按计数。",
             style = MaterialTheme.typography.bodyMedium,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
             textAlign = TextAlign.Center
@@ -337,7 +337,7 @@ private fun WalkTask(
                     currentOnUserActivity()
                     if (stepsDone >= task.steps) currentOnCompleted()
                 },
-                text = if (stepsDone < task.steps) "Step ($stepsDone)" else "Done!",
+                text = if (stepsDone < task.steps) "走一步（$stepsDone）" else "完成！",
                 type = if (stepsDone < task.steps) ZenithButtonType.Filled else ZenithButtonType.Tonal,
                 size = ZenithButtonSize.Large,
                 modifier = Modifier.fillMaxWidth()
@@ -378,7 +378,7 @@ private fun QrScanTask(
                 QrScanner(
                     active = true,
                     permissionGranted = cameraGranted,
-                    permissionMessage = "Camera permission is required to scan a saved QR code",
+                    permissionMessage = "扫描已保存的二维码需要相机权限",
                     onQrDetected = { scanned ->
                         onUserActivity()
                         if (task.acceptAny || scanned.trim() in task.validCodes) {
@@ -399,14 +399,14 @@ private fun QrScanTask(
             )
 
             Text(
-                text = "QR Code: ${task.code}",
+                text = "二维码：${task.code}",
                 style = MaterialTheme.typography.bodyLarge,
                 fontWeight = FontWeight.Bold,
                 color = MaterialTheme.colorScheme.onSurface
             )
 
             Text(
-                text = "Show this code to your camera\nto simulate scanning",
+                text = "把这个码对准相机\n即可模拟扫描",
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 textAlign = TextAlign.Center
@@ -415,7 +415,7 @@ private fun QrScanTask(
 
         if (showError) {
             Text(
-                text = "Wrong code, scan one of your saved QR codes",
+                text = "码不对，请扫描你保存的二维码",
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.error,
                 textAlign = TextAlign.Center
@@ -424,8 +424,8 @@ private fun QrScanTask(
 
         if (showScanner) {
             Text(
-                text = if (task.acceptAny) "Align any QR code within the frame"
-                else "Align a saved QR code within the frame",
+                text = if (task.acceptAny) "把任意二维码对准取景框"
+                else "把已保存的二维码对准取景框",
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 textAlign = TextAlign.Center
@@ -504,14 +504,14 @@ private fun NfcScanTask(
         when {
             !supported -> {
                 Text(
-                    text = "NFC is not supported on this device",
+                    text = "此设备不支持 NFC",
                     style = MaterialTheme.typography.bodyMedium,
                     fontWeight = FontWeight.SemiBold,
                     color = MaterialTheme.colorScheme.error,
                     textAlign = TextAlign.Center
                 )
                 Text(
-                    text = "Enable another Pause Point type to continue, or register tags on an NFC-capable device.",
+                    text = "请启用其他停顿点类型，或在支持 NFC 的设备上登记标签。",
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     textAlign = TextAlign.Center
@@ -519,7 +519,7 @@ private fun NfcScanTask(
             }
             !nfcEnabled -> {
                 Text(
-                    text = "NFC is turned off",
+                    text = "NFC 已关闭",
                     style = MaterialTheme.typography.bodyMedium,
                     fontWeight = FontWeight.SemiBold,
                     color = MaterialTheme.colorScheme.onSurface,
@@ -527,7 +527,7 @@ private fun NfcScanTask(
                 )
                 ZenithButton(
                     onClick = { openNfcSettings(context) },
-                    text = "Turn On NFC",
+                    text = "开启 NFC",
                     icon = Icons.Outlined.Nfc,
                     type = ZenithButtonType.Filled,
                     size = ZenithButtonSize.Large,
@@ -537,7 +537,7 @@ private fun NfcScanTask(
             else -> {
                 if (normalizedValid.isNotEmpty() && !task.acceptAny) {
                     Text(
-                        text = "${normalizedValid.size} registered tag${if (normalizedValid.size == 1) "" else "s"}, any of them passes",
+                        text = "已登记 ${normalizedValid.size} 个标签${if (normalizedValid.size == 1) "" else ""}，任意一个都可通过",
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                         textAlign = TextAlign.Center
@@ -561,14 +561,14 @@ private fun NfcScanTask(
                             } catch (_: Exception) {}
                         }
                     },
-                    text = "Scan NFC Tag",
+                    text = "扫描 NFC 标签",
                     icon = Icons.Outlined.Nfc,
                     type = ZenithButtonType.Filled,
                     size = ZenithButtonSize.Large,
                     modifier = Modifier.fillMaxWidth()
                 )
                 Text(
-                    text = "Tap to open the scanner, then hold a registered tag near your phone",
+                    text = "点按打开扫描器，再把已登记的标签贴近手机",
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     textAlign = TextAlign.Center
@@ -578,8 +578,8 @@ private fun NfcScanTask(
 
         if (showError) {
             Text(
-                text = if (wrongTagId != null) "Wrong tag ($wrongTagId), use one of your registered tags"
-                else "Wrong tag, use one of your registered tags",
+                text = if (wrongTagId != null) "标签不对（$wrongTagId），请用已登记的标签"
+                else "标签不对，请用已登记的标签",
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.error,
                 textAlign = TextAlign.Center
@@ -635,7 +635,7 @@ private fun NumberSlideTask(
         verticalArrangement = Arrangement.spacedBy(12.dp)
     ) {
         Text(
-            text = "Moves: $moves",
+            text = "移动次数：$moves",
             style = MaterialTheme.typography.bodyMedium,
             color = MaterialTheme.colorScheme.onSurfaceVariant
         )
@@ -682,7 +682,7 @@ private fun NumberSlideTask(
 
         if (solved.value && moves > 0) {
             Text(
-                text = "Puzzle solved in $moves moves!",
+                text = "拼图完成，共 $moves 步！",
                 style = MaterialTheme.typography.bodyLarge,
                 fontWeight = FontWeight.Bold,
                 color = MaterialTheme.colorScheme.primary
@@ -761,7 +761,7 @@ private fun SwitchTask(
     ) {
         if (timeoutSeconds != null) {
             Text(
-                text = if (timedOut) "Time's up, sequence resets, try again!" else "Time remaining: ${timeLeft}s",
+                text = if (timedOut) "时间到，序列已重置，再试一次！" else "剩余时间：${timeLeft} 秒",
                 style = MaterialTheme.typography.labelLarge,
                 fontWeight = FontWeight.Black,
                 color = if (timedOut || timeLeft <= 5) MaterialTheme.colorScheme.error
@@ -785,7 +785,7 @@ private fun SwitchTask(
                 ) {
                     Box(contentAlignment = Alignment.Center) {
                         Text(
-                            if (isOn) "ON" else "OFF",
+                            if (isOn) "开" else "关",
                             style = MaterialTheme.typography.labelSmall,
                             fontWeight = FontWeight.Bold,
                             color = if (isOn) MaterialTheme.colorScheme.onPrimaryContainer else MaterialTheme.colorScheme.onSurfaceVariant
@@ -814,7 +814,7 @@ private fun SwitchTask(
 
         if (solved.value) {
             Text(
-                text = "Sequence matched!",
+                text = "序列匹配成功！",
                 style = MaterialTheme.typography.bodyLarge,
                 fontWeight = FontWeight.Bold,
                 color = MaterialTheme.colorScheme.primary
@@ -899,14 +899,14 @@ private fun CountingTask(
             ) {
                 if (cooling) {
                     Text(
-                        text = "${(cooldownRemainingMs / 1000L) + 1}s",
+                        text = "${(cooldownRemainingMs / 1000L) + 1} 秒",
                         style = MaterialTheme.typography.titleMedium,
                         fontWeight = FontWeight.Bold,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
                 } else {
                     Text(
-                        text = "Tap",
+                        text = "点按",
                         style = MaterialTheme.typography.titleMedium,
                         fontWeight = FontWeight.Bold,
                         color = MaterialTheme.colorScheme.onPrimaryContainer
@@ -916,7 +916,7 @@ private fun CountingTask(
 
             if (cooling) {
                 Text(
-                    text = "Too fast, wait out the penalty",
+                    text = "点太快了，等倒计时结束",
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.error,
                     textAlign = TextAlign.Center
@@ -990,7 +990,7 @@ private fun TypingTask(
                         onKeyboardFocusChange(focused)
                     }
                 },
-            placeholder = { Text("Type the sentence above") },
+            placeholder = { Text("输入上面的句子") },
             singleLine = false,
             maxLines = 3,
             shape = RoundedCornerShape(20.dp),
@@ -1017,7 +1017,7 @@ private fun TypingTask(
 
         if (typedText.isNotEmpty() && !isCorrect) {
             Text(
-                text = "Keep typing...",
+                text = "继续输入……",
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.error
             )
@@ -1025,14 +1025,14 @@ private fun TypingTask(
 
         if (isCorrect) {
             Text(
-                text = "Correct!",
+                text = "正确！",
                 style = MaterialTheme.typography.bodyLarge,
                 fontWeight = FontWeight.Bold,
                 color = MaterialTheme.colorScheme.primary
             )
             ZenithButton(
                 onClick = onCompleted,
-                text = "Continue",
+                text = "继续",
                 type = ZenithButtonType.Filled,
                 size = ZenithButtonSize.Large,
                 modifier = Modifier.fillMaxWidth()
@@ -1131,7 +1131,7 @@ private fun MathTask(
 
         if (answer.isNotEmpty() && !isCorrect) {
             Text(
-                text = "Try again",
+                text = "再试试",
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.error
             )
@@ -1139,14 +1139,14 @@ private fun MathTask(
 
         if (isCorrect) {
             Text(
-                text = "Correct!",
+                text = "正确！",
                 style = MaterialTheme.typography.bodyLarge,
                 fontWeight = FontWeight.Bold,
                 color = MaterialTheme.colorScheme.primary
             )
             ZenithButton(
                 onClick = { fireOnce() },
-                text = "Continue",
+                text = "继续",
                 type = ZenithButtonType.Filled,
                 size = ZenithButtonSize.Large,
                 modifier = Modifier.fillMaxWidth()
@@ -1322,7 +1322,7 @@ private fun ChooseAppTask(
         }
 
         Text(
-            text = "How about using",
+            text = "不如换成",
             style = MaterialTheme.typography.bodyLarge,
             color = MaterialTheme.colorScheme.onSurfaceVariant
         )
@@ -1336,7 +1336,7 @@ private fun ChooseAppTask(
         )
 
         Text(
-            text = "instead?",
+            text = "试试？",
             style = MaterialTheme.typography.bodyLarge,
             color = MaterialTheme.colorScheme.onSurfaceVariant
         )
@@ -1345,7 +1345,7 @@ private fun ChooseAppTask(
             ZenithButton(
                 onClick = { currentOnOpenApp?.invoke(task.suggestedPackage) },
                 icon = Icons.AutoMirrored.Outlined.OpenInNew,
-                text = "Open ${task.suggestedAppName}",
+                text = "打开 ${task.suggestedAppName}",
                 type = ZenithButtonType.Filled,
                 size = ZenithButtonSize.ExtraLarge,
                 fillMaxWidth = true,
@@ -1360,9 +1360,9 @@ private fun ChooseAppTask(
                 onClick = {},
                 text = if (isPressed) {
                     val seconds = ceil(5 * (1f - holdProgress.value)).toInt()
-                    "Hold ${seconds}s to dismiss"
+                    "按住 ${seconds} 秒关闭"
                 } else {
-                    "I'll do it later (hold 5s)"
+                    "稍后再说（长按 5 秒）"
                 },
                 type = ZenithButtonType.Tonal,
                 size = ZenithButtonSize.ExtraLarge,

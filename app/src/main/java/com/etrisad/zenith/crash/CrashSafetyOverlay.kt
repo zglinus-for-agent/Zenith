@@ -87,12 +87,12 @@ fun CrashSafetyOverlay(modifier: Modifier = Modifier) {
                     Spacer(Modifier.width(10.dp))
                     Column(modifier = Modifier.weight(1f)) {
                         Text(
-                            text = "SAFE MODE",
+                            text = "安全模式",
                             style = MaterialTheme.typography.titleSmall,
                             fontWeight = FontWeight.Bold
                         )
                         Text(
-                            text = "Your saved data is not loaded",
+                            text = "未加载你保存的数据",
                             style = MaterialTheme.typography.bodySmall
                         )
                     }
@@ -102,12 +102,12 @@ fun CrashSafetyOverlay(modifier: Modifier = Modifier) {
                             SafeMode.restartApp(context)
                         }
                     ) {
-                        Text("Restart", color = MaterialTheme.colorScheme.onErrorContainer)
+                        Text("重启", color = MaterialTheme.colorScheme.onErrorContainer)
                     }
                     IconButton(onClick = { safeBannerDismissed = true }) {
                         Icon(
                             Icons.Outlined.Close,
-                            contentDescription = "Dismiss",
+                            contentDescription = "关闭",
                             modifier = Modifier.size(18.dp)
                         )
                     }
@@ -149,7 +149,7 @@ fun CrashSafetyOverlay(modifier: Modifier = Modifier) {
                     )
                     Spacer(Modifier.width(8.dp))
                     Text(
-                        text = "App crashed - view report",
+                        text = "应用已崩溃，查看报告",
                         style = MaterialTheme.typography.labelLarge
                     )
                     Spacer(Modifier.width(6.dp))
@@ -162,7 +162,7 @@ fun CrashSafetyOverlay(modifier: Modifier = Modifier) {
                     ) {
                         Icon(
                             Icons.Outlined.Close,
-                            contentDescription = "Dismiss",
+                            contentDescription = "关闭",
                             modifier = Modifier.size(16.dp)
                         )
                     }

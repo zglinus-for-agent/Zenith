@@ -98,7 +98,7 @@ fun BankingWarningBottomSheet(
             Spacer(modifier = Modifier.height(16.dp))
 
             Text(
-                text = "Before You Continue",
+                text = "继续之前",
                 style = MaterialTheme.typography.headlineSmall,
                 fontWeight = FontWeight.Bold
             )
@@ -107,14 +107,14 @@ fun BankingWarningBottomSheet(
 
             Text(
                 text = buildAnnotatedString {
-                    withStyle(SpanStyle(fontWeight = FontWeight.Bold)) { append("Zenith is safe. ") }
-                    append("All data is ")
-                    withStyle(SpanStyle(fontWeight = FontWeight.Bold)) { append("processed entirely on your device") }
-                    append(" and ")
-                    withStyle(SpanStyle(fontWeight = FontWeight.Bold)) { append("never leaves it") }
-                    append(". The accessibility service is ")
-                    withStyle(SpanStyle(fontWeight = FontWeight.Bold)) { append("only used to detect which app is currently open") }
-                    append(" nothing else.")
+                    withStyle(SpanStyle(fontWeight = FontWeight.Bold)) { append("Zenith 是安全的。") }
+                    append("所有数据")
+                    withStyle(SpanStyle(fontWeight = FontWeight.Bold)) { append("都在本机处理") }
+                    append("，")
+                    withStyle(SpanStyle(fontWeight = FontWeight.Bold)) { append("绝不外传") }
+                    append("。无障碍服务")
+                    withStyle(SpanStyle(fontWeight = FontWeight.Bold)) { append("仅用于识别当前打开的应用") }
+                    append("，不涉及其他内容。")
                 },
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurface
@@ -123,7 +123,7 @@ fun BankingWarningBottomSheet(
             Spacer(modifier = Modifier.height(20.dp))
 
             Text(
-                text = "Some banking apps block access when a third-party accessibility service is detected. This notice helps you avoid being locked out.",
+                text = "部分银行应用检测到第三方无障碍服务时会阻止访问。本提示帮你避免被锁在门外。",
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant
             )
@@ -147,7 +147,7 @@ fun BankingWarningBottomSheet(
                         )
                         Spacer(modifier = Modifier.width(10.dp))
                         Text(
-                            text = "What you need to do",
+                            text = "你需要做什么",
                             style = MaterialTheme.typography.titleSmall,
                             fontWeight = FontWeight.Bold,
                             color = MaterialTheme.colorScheme.onSecondaryContainer
@@ -166,9 +166,9 @@ fun BankingWarningBottomSheet(
                         )
                         Text(
                             text = buildAnnotatedString {
-                                append("After enabling Zenith, ")
-                                withStyle(SpanStyle(fontWeight = FontWeight.Bold)) { append("disable it before opening any mobile banking app") }
-                                append(".")
+                                append("启用 Zenith 后，")
+                                withStyle(SpanStyle(fontWeight = FontWeight.Bold)) { append("打开任何手机银行应用前先关闭它") }
+                                append("。")
                             },
                             style = MaterialTheme.typography.bodyMedium,
                             color = MaterialTheme.colorScheme.onSecondaryContainer
@@ -187,11 +187,11 @@ fun BankingWarningBottomSheet(
                         )
                         Text(
                             text = buildAnnotatedString {
-                                append("If a banking app ")
-                                withStyle(SpanStyle(fontWeight = FontWeight.Bold)) { append("blocks your access") }
-                                append(" or shows a security warning, go to ")
-                                withStyle(SpanStyle(fontWeight = FontWeight.Bold)) { append("Settings > Accessibility > Zenith") }
-                                append(" and turn it off.")
+                                append("如果银行应用")
+                                withStyle(SpanStyle(fontWeight = FontWeight.Bold)) { append("阻止你访问") }
+                                append("或弹出安全警告，请前往")
+                                withStyle(SpanStyle(fontWeight = FontWeight.Bold)) { append("设置 > 无障碍 > Zenith") }
+                                append("并关闭它。")
                             },
                             style = MaterialTheme.typography.bodyMedium,
                             color = MaterialTheme.colorScheme.onSecondaryContainer
@@ -210,9 +210,9 @@ fun BankingWarningBottomSheet(
                         )
                         Text(
                             text = buildAnnotatedString {
-                                append("You can safely ")
-                                withStyle(SpanStyle(fontWeight = FontWeight.Bold)) { append("re-enable Zenith afterwards") }
-                                append(" no data was collected or shared during the time it was off.")
+                                append("之后你可以安心")
+                                withStyle(SpanStyle(fontWeight = FontWeight.Bold)) { append("重新启用 Zenith") }
+                                append("，关闭期间未收集或共享任何数据。")
                             },
                             style = MaterialTheme.typography.bodyMedium,
                             color = MaterialTheme.colorScheme.onSecondaryContainer
@@ -231,11 +231,11 @@ fun BankingWarningBottomSheet(
                         )
                         Text(
                             text = buildAnnotatedString {
-                                append("You can also add sensitive apps to ")
-                                withStyle(SpanStyle(fontWeight = FontWeight.Bold)) { append("Settings > Privacy & Data > Private & Hidden Apps > Private") }
-                                append(" so Zenith will completely ignore them. You can also enable ")
-                                withStyle(SpanStyle(fontWeight = FontWeight.Bold)) { append("Limited Mode") }
-                                append(" under Privacy & Data to reduce accessibility access to app-switch events only.")
+                                append("你也可以把敏感应用加入")
+                                withStyle(SpanStyle(fontWeight = FontWeight.Bold)) { append("设置 > 隐私与数据 > 私密与隐藏应用 > 私密") }
+                                append("，让 Zenith 完全忽略它们。还可在隐私与数据中开启")
+                                withStyle(SpanStyle(fontWeight = FontWeight.Bold)) { append("限制模式") }
+                                append("，把无障碍访问收窄到只监听应用切换事件。")
                             },
                             style = MaterialTheme.typography.bodyMedium,
                             color = MaterialTheme.colorScheme.onSecondaryContainer
@@ -253,8 +253,8 @@ fun BankingWarningBottomSheet(
 
                     Text(
                         text = buildAnnotatedString {
-                            withStyle(SpanStyle(fontWeight = FontWeight.Bold)) { append("Why does this happen?") }
-                            append(" Some banking apps detect third-party accessibility services as a security measure. This is unrelated to Zenith. The same block happens with any accessibility service.")
+                            withStyle(SpanStyle(fontWeight = FontWeight.Bold)) { append("为什么会这样？") }
+                            append("部分银行应用把第三方无障碍服务视为安全风险。这与 Zenith 无关，任何无障碍服务都会遇到同样的拦截。")
                         },
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSecondaryContainer.copy(alpha = 0.8f)
@@ -272,7 +272,7 @@ fun BankingWarningBottomSheet(
                     Column(modifier = Modifier.padding(16.dp)) {
                         Text(
                             text = buildAnnotatedString {
-                                withStyle(SpanStyle(fontWeight = FontWeight.Bold)) { append("Banking apps detected on your device:") }
+                                withStyle(SpanStyle(fontWeight = FontWeight.Bold)) { append("检测到你设备上的银行应用：") }
                             },
                             style = MaterialTheme.typography.labelLarge
                         )
@@ -367,7 +367,7 @@ fun BankingWarningBottomSheet(
                     Spacer(modifier = Modifier.width(8.dp))
                     Text(
                         text = buildAnnotatedString {
-                            append("I have read and understand the above. I accept the risks of using Zenith alongside my banking apps.")
+                            append("我已阅读并理解以上内容，并接受将 Zenith 与银行应用同时使用带来的风险。")
                             append(" ")
                             withStyle(
                                 SpanStyle(
@@ -388,7 +388,7 @@ fun BankingWarningBottomSheet(
                 exit = fadeOut(animationSpec = spring(dampingRatio = 0.8f, stiffness = 600f)) + slideOutVertically { it / 2 }
             ) {
                 Text(
-                    text = "Please check this box before proceeding",
+                    text = "继续前请勾选此项",
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.error,
                     modifier = Modifier.padding(start = 16.dp, top = 4.dp)
@@ -409,7 +409,7 @@ fun BankingWarningBottomSheet(
                 )
                 Spacer(modifier = Modifier.width(8.dp))
                 Text(
-                    text = "Show persistent warning notification",
+                    text = "显示常驻警告通知",
                     style = MaterialTheme.typography.bodySmall,
                     modifier = Modifier.weight(1f)
                 )
@@ -427,7 +427,7 @@ fun BankingWarningBottomSheet(
                 )
                 Spacer(modifier = Modifier.width(8.dp))
                 Text(
-                    text = "Don't show this again",
+                    text = "不再显示",
                     style = MaterialTheme.typography.bodySmall,
                     modifier = Modifier.weight(1f)
                 )
@@ -443,7 +443,7 @@ fun BankingWarningBottomSheet(
                             onDismiss()
                         }
                     },
-                    text = "Back",
+                    text = "返回",
                     type = ZenithButtonType.Outlined,
                     isLast = false,
                     size = ZenithButtonSize.ExtraLarge
@@ -456,7 +456,7 @@ fun BankingWarningBottomSheet(
                         }
                         onProceed()
                     },
-                    text = "Proceed",
+                    text = "继续",
                     type = ZenithButtonType.Filled,
                     isFirst = false,
                     size = ZenithButtonSize.ExtraLarge,

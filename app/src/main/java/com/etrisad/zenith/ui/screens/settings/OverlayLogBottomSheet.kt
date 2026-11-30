@@ -83,12 +83,12 @@ fun OverlayLogBottomSheet(
             ) {
                 Column(modifier = Modifier.weight(1f)) {
                     Text(
-                        text = "Overlay Log Viewer",
+                        text = "悬浮窗日志",
                         style = MaterialTheme.typography.headlineSmall,
                         fontWeight = FontWeight.ExtraBold
                     )
                     Text(
-                        text = "${entries.size} entries${if (selectedFilter != null) " (filtered: $selectedFilter)" else ""}",
+                        text = "${entries.size} 条记录${if (selectedFilter != null) "（已筛选：$selectedFilter）" else ""}",
                         style = MaterialTheme.typography.bodyMedium,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
@@ -97,7 +97,7 @@ fun OverlayLogBottomSheet(
                 FilterChip(
                     selected = autoRefresh,
                     onClick = { autoRefresh = !autoRefresh },
-                    label = { Text("Live", fontSize = 11.sp) },
+                    label = { Text("实时", fontSize = 11.sp) },
                     leadingIcon = {
                         Box(
                             modifier = Modifier
@@ -118,13 +118,13 @@ fun OverlayLogBottomSheet(
             ) {
                 ActionButton(
                     icon = Icons.Outlined.ContentCopy,
-                    label = "All",
+                    label = "全部",
                     onClick = { copyToClipboard(context, OverlayLogBuffer.copyAll()) },
                     modifier = Modifier.weight(1f)
                 )
                 ActionButton(
                     icon = Icons.Outlined.Refresh,
-                    label = "Refresh",
+                    label = "刷新",
                     onClick = {
                         entries = if (selectedFilter != null) {
                             OverlayLogBuffer.getFiltered(tag = selectedFilter)
@@ -136,7 +136,7 @@ fun OverlayLogBottomSheet(
                 )
                 ActionButton(
                     icon = Icons.Outlined.Delete,
-                    label = "Clear",
+                    label = "清空",
                     onClick = {
                         OverlayLogBuffer.clear()
                         entries = emptyList()
@@ -160,7 +160,7 @@ fun OverlayLogBottomSheet(
                             selectedFilter = null
                             entries = OverlayLogBuffer.getAll()
                         },
-                        label = { Text("All tags", fontSize = 11.sp) },
+                        label = { Text("全部标签", fontSize = 11.sp) },
                         shape = RoundedCornerShape(12.dp)
                     )
                     tags.forEach { tag ->
@@ -199,7 +199,7 @@ fun OverlayLogBottomSheet(
                         )
                         Spacer(modifier = Modifier.height(8.dp))
                         Text(
-                            "No log entries yet",
+                            "暂无日志记录",
                             style = MaterialTheme.typography.bodyMedium,
                             color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
@@ -282,7 +282,7 @@ private fun OverlayLogEntryRow(
         onClick = {
             val clipboard = context.getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
             clipboard.setPrimaryClip(ClipData.newPlainText("log", entry.format()))
-            Toast.makeText(context, "Copied", Toast.LENGTH_SHORT).show()
+            Toast.makeText(context, "已复制", Toast.LENGTH_SHORT).show()
         },
         shape = shape,
         color = bgColor
@@ -344,5 +344,5 @@ private fun ActionButton(
 private fun copyToClipboard(context: Context, text: String) {
     val clipboard = context.getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
     clipboard.setPrimaryClip(ClipData.newPlainText("zenith_overlay_logs", text))
-    Toast.makeText(context, "Logs copied to clipboard", Toast.LENGTH_SHORT).show()
+    Toast.makeText(context, "日志已复制到剪贴板", Toast.LENGTH_SHORT).show()
 }

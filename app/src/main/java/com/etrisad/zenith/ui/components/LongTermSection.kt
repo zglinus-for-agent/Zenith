@@ -135,8 +135,8 @@ fun LongTermSection(
         Spacer(modifier = Modifier.height(12.dp))
         ZenithToggleButtonGroup(
             options = listOf(
-                ZenithToggleOption(text = "Monthly"),
-                ZenithToggleOption(text = "Yearly")
+                ZenithToggleOption(text = "月度"),
+                ZenithToggleOption(text = "年度")
             ),
             selectedIndices = setOf(
                 when (selectedRange) {
@@ -191,14 +191,14 @@ fun LongTermSection(
                 horizontalArrangement = Arrangement.spacedBy(4.dp)
             ) {
                 StatTile(
-                    caption = "Daily avg",
+                    caption = "日均",
                     value = formatDuration(avg),
                     index = 0,
                     total = 4,
                     modifier = Modifier.weight(1f)
                 )
                 StatTile(
-                    caption = "Best day",
+                    caption = "最佳日",
                     value = if (bestVal > 0L && bestMillis != null) {
                         "${eeFmt.format(java.util.Date(bestMillis))} ${formatShortDuration(bestVal)}"
                     } else "-",
@@ -220,14 +220,14 @@ fun LongTermSection(
                     } else null
                 )
                 StatTile(
-                    caption = "Active",
+                    caption = "活跃日",
                     value = if (totals.isEmpty()) "-" else "${totals.count { it > 0L }}/${totals.size}",
                     index = 2,
                     total = 4,
                     modifier = Modifier.weight(1f)
                 )
                 StatTile(
-                    caption = "vs last",
+                    caption = "较上期",
                     value = deltaPct?.let {
                         val r = Math.round(it * 100)
                         if (r > 0) "+$r%" else if (r < 0) "-$r%" else "0%"
@@ -421,7 +421,7 @@ fun LongTermSection(
                                 ) {
                                     Icon(
                                         imageVector = Icons.AutoMirrored.Filled.KeyboardArrowLeft,
-                                        contentDescription = "Scroll to earlier weeks",
+                                        contentDescription = "滚动到更早的周",
                                         modifier = Modifier.size(20.dp)
                                     )
                                 }
@@ -440,7 +440,7 @@ fun LongTermSection(
                                 ) {
                                     Icon(
                                         imageVector = Icons.AutoMirrored.Filled.KeyboardArrowRight,
-                                        contentDescription = "Scroll to later weeks",
+                                        contentDescription = "滚动到更晚的周",
                                         modifier = Modifier.size(20.dp)
                                     )
                                 }
@@ -454,7 +454,7 @@ fun LongTermSection(
                             verticalAlignment = Alignment.CenterVertically
                         ) {
                             Text(
-                                "Less",
+                                "少",
                                 style = MaterialTheme.typography.labelSmall,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant
                             )
@@ -469,7 +469,7 @@ fun LongTermSection(
                                 Spacer(modifier = Modifier.width(4.dp))
                             }
                             Text(
-                                "More",
+                                "多",
                                 style = MaterialTheme.typography.labelSmall,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant
                             )
@@ -519,7 +519,7 @@ fun LongTermSection(
                                     Column {
                                     if (dayAppLoader != null) {
                                         Text(
-                                            "Apps - " + com.etrisad.zenith.util.DateTimeUtils.formatDateRange(animWeek.first(), animWeek.last()),
+                                            "应用 - " + com.etrisad.zenith.util.DateTimeUtils.formatDateRange(animWeek.first(), animWeek.last()),
                                             style = MaterialTheme.typography.labelMedium,
                                             fontWeight = FontWeight.Bold
                                         )
@@ -542,7 +542,7 @@ fun LongTermSection(
                                                     color = accentColor
                                                 )
                                                 Text(
-                                                    "- ${formatDuration(animWeek.sumOf { dayMap[it]?.totalTime ?: 0L })} this week",
+                                                    "- 本周 ${formatDuration(animWeek.sumOf { dayMap[it]?.totalTime ?: 0L })}",
                                                     style = MaterialTheme.typography.bodyMedium,
                                                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                                                     modifier = Modifier.padding(start = 8.dp, bottom = 2.dp)
@@ -564,7 +564,7 @@ fun LongTermSection(
                                         }
                                     } else if (dayAppLoader != null && animList.apps.isEmpty()) {
                                         Text(
-                                            "No app data for this week",
+                                            "本周没有应用数据",
                                             style = MaterialTheme.typography.bodySmall,
                                             color = MaterialTheme.colorScheme.onSurfaceVariant
                                         )
@@ -594,7 +594,7 @@ fun LongTermSection(
                                                 ListItem(
                                                     headlineContent = {
                                                         Text(
-                                                            text = "Other Apps",
+                                                            text = "其他应用",
                                                             style = MaterialTheme.typography.titleMedium,
                                                             fontWeight = FontWeight.Bold,
                                                             color = MaterialTheme.colorScheme.onSecondaryContainer
@@ -602,7 +602,7 @@ fun LongTermSection(
                                                     },
                                                     supportingContent = {
                                                         Text(
-                                                            text = "${restApps.size} more apps",
+                                                            text = "另外 ${restApps.size} 个应用",
                                                             style = MaterialTheme.typography.bodyMedium,
                                                             color = MaterialTheme.colorScheme.onSecondaryContainer
                                                         )
@@ -678,7 +678,7 @@ fun LongTermSection(
         Spacer(modifier = Modifier.height(8.dp))
     }
 
-private val CalWeekdayLetters = listOf("M", "T", "W", "T", "F", "S", "S")
+private val CalWeekdayLetters = listOf("一", "二", "三", "四", "五", "六", "日")
 
 private data class CalWeek(val days: List<Long?>, val monthLabel: String?)
 private data class DayListState(
@@ -810,10 +810,10 @@ private fun DayAppRow(
                         else -> MaterialTheme.colorScheme.secondary
                     }
                     val badgeText = when (type) {
-                        "GOAL" -> "Goal"
-                        "SHIELD" -> "Shield"
-                        "WEBSITE" -> "Website"
-                        else -> "Other"
+                        "GOAL" -> "目标"
+                        "SHIELD" -> "屏蔽"
+                        "WEBSITE" -> "网站"
+                        else -> "其他"
                     }
                     val isWebsitePackage = app.packageName.startsWith("zenith-web:")
                     if (isWebsitePackage && (type == "SHIELD" || type == "GOAL")) {
@@ -823,7 +823,7 @@ private fun DayAppRow(
                         ) {
                             Icon(
                                 imageVector = Icons.Outlined.Language,
-                                contentDescription = "Website",
+                                contentDescription = "网站",
                                 tint = badgeColor,
                                 modifier = Modifier.size(10.dp)
                             )

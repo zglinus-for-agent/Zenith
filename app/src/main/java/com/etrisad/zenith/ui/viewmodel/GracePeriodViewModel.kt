@@ -36,7 +36,7 @@ class GracePeriodViewModel(
         if (remaining <= 0L) return null
         val days = remaining / (24 * 60 * 60 * 1000L)
         val hours = (remaining % (24 * 60 * 60 * 1000L)) / (60 * 60 * 1000L)
-        return if (days > 0) "${days}d ${hours}h remaining" else "${hours}h remaining"
+        return if (days > 0) "剩余 ${days}天 ${hours}小时" else "剩余 ${hours}小时"
     }
 
     fun setGracePeriodEnabled(enabled: Boolean) {
@@ -45,7 +45,7 @@ class GracePeriodViewModel(
                 val prefs = userPreferences.value
                 val remaining = userPreferencesRepository.getGracePeriodCooldownRemaining(prefs)
                 if (remaining > 0L) {
-                    _editError.value = "Grace Period settings are edit-locked (one change per week). ${getCooldownText(prefs)}"
+                    _editError.value = "宽限期设置已锁定编辑（每周只能改一次）。${getCooldownText(prefs)}"
                     return@launch
                 }
             }
@@ -64,15 +64,15 @@ class GracePeriodViewModel(
             val prefs = userPreferences.value
             val remaining = userPreferencesRepository.getGracePeriodCooldownRemaining(prefs)
             if (remaining > 0L) {
-                _editError.value = "Grace Period settings are edit-locked (one change per week). ${getCooldownText(prefs)}"
+                _editError.value = "宽限期设置已锁定编辑（每周只能改一次）。${getCooldownText(prefs)}"
                 return@launch
             }
             if (!userPreferencesRepository.isGracePeriodDurationValid(time, prefs.gracePeriodEndTime)) {
-                _editError.value = "Grace period cannot exceed ${UserPreferencesRepository.GRACE_PERIOD_MAX_DURATION_MINUTES / 60} hours"
+                _editError.value = "宽限期不能超过 ${UserPreferencesRepository.GRACE_PERIOD_MAX_DURATION_MINUTES / 60} 小时"
                 return@launch
             }
             val ok = userPreferencesRepository.setGracePeriodStartTime(time)
-            if (!ok) _editError.value = "Failed to update grace period"
+            if (!ok) _editError.value = "宽限期更新失败"
         }
     }
 
@@ -81,15 +81,15 @@ class GracePeriodViewModel(
             val prefs = userPreferences.value
             val remaining = userPreferencesRepository.getGracePeriodCooldownRemaining(prefs)
             if (remaining > 0L) {
-                _editError.value = "Grace Period settings are edit-locked (one change per week). ${getCooldownText(prefs)}"
+                _editError.value = "宽限期设置已锁定编辑（每周只能改一次）。${getCooldownText(prefs)}"
                 return@launch
             }
             if (!userPreferencesRepository.isGracePeriodDurationValid(prefs.gracePeriodStartTime, time)) {
-                _editError.value = "Grace period cannot exceed ${UserPreferencesRepository.GRACE_PERIOD_MAX_DURATION_MINUTES / 60} hours"
+                _editError.value = "宽限期不能超过 ${UserPreferencesRepository.GRACE_PERIOD_MAX_DURATION_MINUTES / 60} 小时"
                 return@launch
             }
             val ok = userPreferencesRepository.setGracePeriodEndTime(time)
-            if (!ok) _editError.value = "Failed to update grace period"
+            if (!ok) _editError.value = "宽限期更新失败"
         }
     }
 
@@ -98,11 +98,11 @@ class GracePeriodViewModel(
             val prefs = userPreferences.value
             val remaining = userPreferencesRepository.getGracePeriodCooldownRemaining(prefs)
             if (remaining > 0L) {
-                _editError.value = "Grace Period settings are edit-locked (one change per week). ${getCooldownText(prefs)}"
+                _editError.value = "宽限期设置已锁定编辑（每周只能改一次）。${getCooldownText(prefs)}"
                 return@launch
             }
             val ok = userPreferencesRepository.setGracePeriodDays(days)
-            if (!ok) _editError.value = "Failed to update grace period"
+            if (!ok) _editError.value = "宽限期更新失败"
         }
     }
 }

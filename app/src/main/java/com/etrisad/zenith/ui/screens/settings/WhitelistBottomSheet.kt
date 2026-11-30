@@ -51,8 +51,8 @@ fun WhitelistBottomSheet(
     initialWhitelisted: Set<String>,
     onDismiss: () -> Unit,
     onSave: (Set<String>) -> Unit,
-    title: String = "Bypass Restrictions",
-    subtitle: String = "Still tracked in stats, but skips schedules, shields, and goals.",
+    title: String = "跳过限制",
+    subtitle: String = "仍计入统计，但跳过计划、屏蔽和目标。",
     allowedPackages: Set<String>? = null,
     priorityPackages: Set<String> = emptySet(),
     autoSelectSystemApps: Boolean = true
@@ -185,12 +185,12 @@ fun WhitelistBottomSheet(
                                 onSearch = { },
                                 expanded = false,
                                 onExpandedChange = {},
-                                placeholder = { Text("Search apps...") },
+                                placeholder = { Text("搜索应用…") },
                                 leadingIcon = { Icon(Icons.Outlined.Search, contentDescription = null) },
                                 trailingIcon = {
                                     if (searchQuery.isNotEmpty()) {
                                         IconButton(onClick = { searchQuery = "" }) {
-                                            Icon(Icons.Outlined.Close, contentDescription = "Clear search")
+                                            Icon(Icons.Outlined.Close, contentDescription = "清除搜索")
                                         }
                                     }
                                 }
@@ -247,7 +247,7 @@ fun WhitelistBottomSheet(
                             if (userApps.isNotEmpty()) {
                                 item(key = "user_apps_header") {
                                     Text(
-                                        "User Apps",
+                                        "用户应用",
                                         style = MaterialTheme.typography.labelLarge,
                                         fontWeight = FontWeight.Bold,
                                         color = MaterialTheme.colorScheme.primary,
@@ -277,7 +277,7 @@ fun WhitelistBottomSheet(
                             if (preinstalledApps.isNotEmpty()) {
                                 item(key = "preinstalled_apps_header") {
                                     Text(
-                                        "Preinstalled Apps",
+                                        "预装应用",
                                         style = MaterialTheme.typography.labelLarge,
                                         fontWeight = FontWeight.Bold,
                                         color = MaterialTheme.colorScheme.secondary,
@@ -317,13 +317,13 @@ fun WhitelistBottomSheet(
                                         ListItem(
                                             headlineContent = {
                                                 Text(
-                                                    "System Apps",
+                                                    "系统应用",
                                                     style = MaterialTheme.typography.titleMedium,
                                                     fontWeight = FontWeight.SemiBold
                                                 )
                                             },
                                             supportingContent = {
-                                                Text("${systemApps.size} apps hidden by default")
+                                                Text("${systemApps.size} 个应用默认隐藏")
                                             },
                                             trailingContent = {
                                                 Icon(
@@ -375,7 +375,7 @@ fun WhitelistBottomSheet(
                     .padding(24.dp),
                 containerColor = MaterialTheme.colorScheme.primary
             ) {
-                Icon(Icons.AutoMirrored.Outlined.ArrowForward, contentDescription = "Save selection")
+                Icon(Icons.AutoMirrored.Outlined.ArrowForward, contentDescription = "保存选择")
             }
         }
     }
@@ -441,13 +441,13 @@ fun WhitelistAppItem(
                     Text(app.packageName, style = MaterialTheme.typography.bodySmall)
                     if (app.isSystemApp) {
                         Text(
-                            text = "System Core",
+                            text = "系统核心",
                             style = MaterialTheme.typography.labelSmall,
                             color = MaterialTheme.colorScheme.primary
                         )
                     } else if (app.isPreinstalledApp) {
                         Text(
-                            text = "Preinstalled",
+                            text = "预装",
                             style = MaterialTheme.typography.labelSmall,
                             color = MaterialTheme.colorScheme.secondary
                         )

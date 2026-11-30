@@ -93,13 +93,13 @@ import androidx.compose.ui.graphics.vector.ImageVector
 const val PROFILE_XP_BASE = 500
 const val PROFILE_XP_CURVE = 1.35
 enum class ProfileTier(val value: Int, val icon: ImageVector, val title: String) {
-    I(1, Icons.Outlined.StarOutline, "Spark"),
-    V(5, Icons.Outlined.Hive, "Nest"),
-    X(10, Icons.Outlined.Token, "Mint"),
-    L(50, Icons.Outlined.Cyclone, "Vortex"),
-    C(100, Icons.Outlined.FilterVintage, "Bloom"),
-    D(500, Icons.Outlined.MilitaryTech, "Valor"),
-    M(1000, Icons.Outlined.EmojiEvents, "Legend");
+    I(1, Icons.Outlined.StarOutline, "火花"),
+    V(5, Icons.Outlined.Hive, "巢穴"),
+    X(10, Icons.Outlined.Token, "薄荷"),
+    L(50, Icons.Outlined.Cyclone, "漩涡"),
+    C(100, Icons.Outlined.FilterVintage, "绽放"),
+    D(500, Icons.Outlined.MilitaryTech, "英勇"),
+    M(1000, Icons.Outlined.EmojiEvents, "传奇");
 
     companion object {
         fun highestAtOrBelow(value: Long): ProfileTier? =
@@ -187,81 +187,81 @@ data class AvatarBorder(
 )
 
 val LEVEL_TITLES = listOf(
-    LevelTitle("initiate", "Initiate", 2),
-    LevelTitle("keeper", "Keeper", 5),
-    LevelTitle("warden", "Warden", 10),
-    LevelTitle("sentinel", "Sentinel", 15),
-    LevelTitle("paragon", "Paragon", 20),
-    LevelTitle("luminary", "Luminary", 25),
+    LevelTitle("initiate", "入门", 2),
+    LevelTitle("keeper", "守望者", 5),
+    LevelTitle("warden", "守卫者", 10),
+    LevelTitle("sentinel", "哨卫", 15),
+    LevelTitle("paragon", "典范", 20),
+    LevelTitle("luminary", "启明", 25),
     LevelTitle("zenith", "Zenith", 30),
-    LevelTitle("celestial", "Celestial", 35),
-    LevelTitle("eternal", "Eternal", 40),
-    LevelTitle("mythic", "Mythic", 45),
-    LevelTitle("transcendent", "Transcendent", 50),
-    LevelTitle("infinite", "Infinite", 55)
+    LevelTitle("celestial", "苍穹", 35),
+    LevelTitle("eternal", "永恒", 40),
+    LevelTitle("mythic", "神话", 45),
+    LevelTitle("transcendent", "超凡", 50),
+    LevelTitle("infinite", "无极", 55)
 )
 val AVATAR_BORDERS = listOf(
-    AvatarBorder("ember", "Ember", 3, listOf(Color(0xFFFF7043))),
-    AvatarBorder("tide", "Tide", 5, listOf(Color(0xFF29B6F6))),
-    AvatarBorder("leaf", "Leaf", 7, listOf(Color(0xFF66BB6A))),
-    AvatarBorder("violet", "Violet", 9, listOf(Color(0xFF7E57C2))),
-    AvatarBorder("rose", "Rose", 11, listOf(Color(0xFFEC407A)), BorderEffect.SHINE),
-    AvatarBorder("moss", "Moss", 14, listOf(Color(0xFF9CCC65), Color(0xFF2E7D32))),
-    AvatarBorder("gold", "Gold", 17, listOf(Color(0xFFFFE082), Color(0xFFFF8F00))),
-    AvatarBorder("frost", "Frost", 20, listOf(Color(0xFF80DEEA), Color(0xFF00838F))),
-    AvatarBorder("magma", "Magma", 23, listOf(Color(0xFFFF8A65), Color(0xFFBF360C))),
-    AvatarBorder("lagoon", "Lagoon", 26, listOf(Color(0xFF4DD0E1), Color(0xFF0D47A1)), BorderEffect.SPIN),
+    AvatarBorder("ember", "余烬", 3, listOf(Color(0xFFFF7043))),
+    AvatarBorder("tide", "潮汐", 5, listOf(Color(0xFF29B6F6))),
+    AvatarBorder("leaf", "新叶", 7, listOf(Color(0xFF66BB6A))),
+    AvatarBorder("violet", "紫罗兰", 9, listOf(Color(0xFF7E57C2))),
+    AvatarBorder("rose", "玫瑰", 11, listOf(Color(0xFFEC407A)), BorderEffect.SHINE),
+    AvatarBorder("moss", "苔藓", 14, listOf(Color(0xFF9CCC65), Color(0xFF2E7D32))),
+    AvatarBorder("gold", "鎏金", 17, listOf(Color(0xFFFFE082), Color(0xFFFF8F00))),
+    AvatarBorder("frost", "霜华", 20, listOf(Color(0xFF80DEEA), Color(0xFF00838F))),
+    AvatarBorder("magma", "岩浆", 23, listOf(Color(0xFFFF8A65), Color(0xFFBF360C))),
+    AvatarBorder("lagoon", "潟湖", 26, listOf(Color(0xFF4DD0E1), Color(0xFF0D47A1)), BorderEffect.SPIN),
     AvatarBorder(
-        "dusk", "Dusk", 29,
+        "dusk", "黄昏", 29,
         listOf(Color(0xFFCE93D8), Color(0xFF7B1FA2), Color(0xFF311B92))
     ),
     AvatarBorder(
-        "sunset", "Sunset", 32,
+        "sunset", "日落", 32,
         listOf(Color(0xFFFFD54F), Color(0xFFFF7043), Color(0xFFAD1457))
     ),
     AvatarBorder(
-        "ocean", "Ocean", 35,
+        "ocean", "海洋", 35,
         listOf(Color(0xFF80DEEA), Color(0xFF1E88E5), Color(0xFF0D47A1))
     ),
     AvatarBorder(
-        "forest", "Forest", 38,
+        "forest", "森林", 38,
         listOf(Color(0xFFAED581), Color(0xFF43A047), Color(0xFF1B5E20))
     ),
     AvatarBorder(
-        "candy", "Candy", 41,
+        "candy", "糖果", 41,
         listOf(Color(0xFFF48FB1), Color(0xFFEC407A), Color(0xFF880E4F)),
         BorderEffect.SPIN
     ),
     AvatarBorder(
-        "treasure", "Treasure", 44,
+        "treasure", "宝藏", 44,
         listOf(
             Color(0xFFFFF176), Color(0xFFFFC107),
             Color(0xFFFF8F00), Color(0xFFE65100)
         )
     ),
     AvatarBorder(
-        "aurora", "Aurora", 47,
+        "aurora", "极光", 47,
         listOf(
             Color(0xFFA7FFEB), Color(0xFF4DD0E1),
             Color(0xFF7B1FA2), Color(0xFF311B92)
         )
     ),
     AvatarBorder(
-        "inferno", "Inferno", 50,
+        "inferno", "炼狱", 50,
         listOf(
             Color(0xFFFFD180), Color(0xFFFF7043),
             Color(0xFFD84315), Color(0xFF3E2723)
         )
     ),
     AvatarBorder(
-        "glacier", "Glacier", 53,
+        "glacier", "冰川", 53,
         listOf(
             Color(0xFFE1F5FE), Color(0xFF80DEEA),
             Color(0xFF00838F), Color(0xFF004D40)
         )
     ),
     AvatarBorder(
-        "spring", "Spring", 56,
+        "spring", "春晓", 56,
         listOf(
             Color(0xFFF0F4C3), Color(0xFFAED581),
             Color(0xFF689F38), Color(0xFF33691E)
@@ -269,7 +269,7 @@ val AVATAR_BORDERS = listOf(
         BorderEffect.SPIN
     ),
     AvatarBorder(
-        "crimson_flame", "Crimson Flame", 59,
+        "crimson_flame", "炽焰", 59,
         listOf(
             Color(0xFFE91E63), Color(0xFFFF4081), Color(0xFFFF1744),
             Color(0xFFFF5722), Color(0xFFFFAB00)
@@ -277,7 +277,7 @@ val AVATAR_BORDERS = listOf(
         BorderEffect.SPIN
     ),
     AvatarBorder(
-        "solar_flare", "Solar Flare", 62,
+        "solar_flare", "耀斑", 62,
         listOf(
             Color(0xFFFF4081), Color(0xFFFF1744), Color(0xFFFF6D00),
             Color(0xFFFFAB00), Color(0xFFFFD600)
@@ -285,7 +285,7 @@ val AVATAR_BORDERS = listOf(
         BorderEffect.SHINE
     ),
     AvatarBorder(
-        "emerald_forest", "Emerald Forest", 65,
+        "emerald_forest", "翡翠林", 65,
         listOf(
             Color(0xFFFFD600), Color(0xFF76FF03), Color(0xFF00C853),
             Color(0xFF69F0AE), Color(0xFF00B8D4)
@@ -293,7 +293,7 @@ val AVATAR_BORDERS = listOf(
         BorderEffect.SPIN
     ),
     AvatarBorder(
-        "ocean_wave", "Ocean Wave", 68,
+        "ocean_wave", "浪涛", 68,
         listOf(
             Color(0xFF69F0AE), Color(0xFF00B8D4), Color(0xFF2979FF),
             Color(0xFF3F51B5), Color(0xFF6200EA)
@@ -301,7 +301,7 @@ val AVATAR_BORDERS = listOf(
         BorderEffect.SHINE
     ),
     AvatarBorder(
-        "royal_amethyst", "Royal Amethyst", 71,
+        "royal_amethyst", "紫晶", 71,
         listOf(
             Color(0xFF2979FF), Color(0xFF651FFF), Color(0xFF6200EA),
             Color(0xFFD500F9), Color(0xFFFF007F)
@@ -320,23 +320,23 @@ data class ProfileShapeDef(
 
 @OptIn(ExperimentalMaterial3ExpressiveApi::class)
 val PROFILE_SHAPES = listOf(
-    ProfileShapeDef("circle", "Circle", 1) { CircleShape },
-    ProfileShapeDef("square", "Square", 4) { MaterialShapes.Square.toShape() },
-    ProfileShapeDef("pill", "Pill", 8) { MaterialShapes.Pill.toShape() },
-    ProfileShapeDef("pentagon", "Pentagon", 12) { MaterialShapes.Pentagon.toShape() },
-    ProfileShapeDef("gem", "Gem", 16) { MaterialShapes.Gem.toShape() },
-    ProfileShapeDef("cookie7", "Cookie 7", 20) { MaterialShapes.Cookie7Sided.toShape() },
-    ProfileShapeDef("sunny", "Sunny", 24) { MaterialShapes.Sunny.toShape() },
-    ProfileShapeDef("slanted", "Slanted", 28) { MaterialShapes.Slanted.toShape() },
-    ProfileShapeDef("arch", "Arch", 32) { MaterialShapes.Arch.toShape() },
-    ProfileShapeDef("burst", "Burst", 36) { MaterialShapes.Burst.toShape() },
-    ProfileShapeDef("puffy", "Puffy", 40) { MaterialShapes.Puffy.toShape() },
-    ProfileShapeDef("bun", "Bun", 44) { MaterialShapes.Bun.toShape() },
-    ProfileShapeDef("pixel", "Pixel Circle", 48) { MaterialShapes.PixelCircle.toShape() },
-    ProfileShapeDef("flower", "Flower", 52) { MaterialShapes.Flower.toShape() },
-    ProfileShapeDef("cookie12", "Cookie 12", 58) { MaterialShapes.Cookie12Sided.toShape() },
-    ProfileShapeDef("clover", "Clover 4", 64) { MaterialShapes.Clover4Leaf.toShape() },
-    ProfileShapeDef("verysunny", "Very Sunny", 70) { MaterialShapes.VerySunny.toShape() }
+    ProfileShapeDef("circle", "圆形", 1) { CircleShape },
+    ProfileShapeDef("square", "方形", 4) { MaterialShapes.Square.toShape() },
+    ProfileShapeDef("pill", "胶囊", 8) { MaterialShapes.Pill.toShape() },
+    ProfileShapeDef("pentagon", "五边形", 12) { MaterialShapes.Pentagon.toShape() },
+    ProfileShapeDef("gem", "宝石", 16) { MaterialShapes.Gem.toShape() },
+    ProfileShapeDef("cookie7", "饼干 7", 20) { MaterialShapes.Cookie7Sided.toShape() },
+    ProfileShapeDef("sunny", "晴日", 24) { MaterialShapes.Sunny.toShape() },
+    ProfileShapeDef("slanted", "斜切", 28) { MaterialShapes.Slanted.toShape() },
+    ProfileShapeDef("arch", "拱形", 32) { MaterialShapes.Arch.toShape() },
+    ProfileShapeDef("burst", "爆裂", 36) { MaterialShapes.Burst.toShape() },
+    ProfileShapeDef("puffy", "蓬松", 40) { MaterialShapes.Puffy.toShape() },
+    ProfileShapeDef("bun", "圆髻", 44) { MaterialShapes.Bun.toShape() },
+    ProfileShapeDef("pixel", "像素圆", 48) { MaterialShapes.PixelCircle.toShape() },
+    ProfileShapeDef("flower", "花形", 52) { MaterialShapes.Flower.toShape() },
+    ProfileShapeDef("cookie12", "饼干 12", 58) { MaterialShapes.Cookie12Sided.toShape() },
+    ProfileShapeDef("clover", "四叶草", 64) { MaterialShapes.Clover4Leaf.toShape() },
+    ProfileShapeDef("verysunny", "烈日", 70) { MaterialShapes.VerySunny.toShape() }
 )
 
 @OptIn(ExperimentalMaterial3ExpressiveApi::class)
@@ -345,27 +345,27 @@ fun ProfileShapeDef.resolveShape(): Shape = shapeResolver()
 
 @OptIn(ExperimentalMaterial3ExpressiveApi::class)
 val HERO_SHAPES = listOf(
-    ProfileShapeDef("sunny", "Sunny", 1) { MaterialShapes.Sunny.toShape() },
-    ProfileShapeDef("cookie4", "Cookie 4", 2) { MaterialShapes.Cookie4Sided.toShape() },
-    ProfileShapeDef("softburst", "Soft Burst", 3) { MaterialShapes.SoftBurst.toShape() },
-    ProfileShapeDef("burst", "Burst", 4) { MaterialShapes.Burst.toShape() },
-    ProfileShapeDef("flower", "Flower", 5) { MaterialShapes.Flower.toShape() },
-    ProfileShapeDef("clover8", "Clover 8", 6) { MaterialShapes.Clover8Leaf.toShape() },
-    ProfileShapeDef("softboom", "Soft Boom", 7) { MaterialShapes.SoftBoom.toShape() },
-    ProfileShapeDef("boom", "Boom", 8) { MaterialShapes.Boom.toShape() },
-    ProfileShapeDef("cookie6", "Cookie 6", 9) { MaterialShapes.Cookie6Sided.toShape() },
-    ProfileShapeDef("cookie7", "Cookie 7", 10) { MaterialShapes.Cookie7Sided.toShape() },
-    ProfileShapeDef("cookie9", "Cookie 9", 12) { MaterialShapes.Cookie9Sided.toShape() },
-    ProfileShapeDef("cookie12", "Cookie 12", 14) { MaterialShapes.Cookie12Sided.toShape() },
-    ProfileShapeDef("verysunny", "Very Sunny", 16) { MaterialShapes.VerySunny.toShape() }
+    ProfileShapeDef("sunny", "晴日", 1) { MaterialShapes.Sunny.toShape() },
+    ProfileShapeDef("cookie4", "饼干 4", 2) { MaterialShapes.Cookie4Sided.toShape() },
+    ProfileShapeDef("softburst", "柔光爆裂", 3) { MaterialShapes.SoftBurst.toShape() },
+    ProfileShapeDef("burst", "爆裂", 4) { MaterialShapes.Burst.toShape() },
+    ProfileShapeDef("flower", "花形", 5) { MaterialShapes.Flower.toShape() },
+    ProfileShapeDef("clover8", "八叶草", 6) { MaterialShapes.Clover8Leaf.toShape() },
+    ProfileShapeDef("softboom", "柔光星爆", 7) { MaterialShapes.SoftBoom.toShape() },
+    ProfileShapeDef("boom", "星爆", 8) { MaterialShapes.Boom.toShape() },
+    ProfileShapeDef("cookie6", "饼干 6", 9) { MaterialShapes.Cookie6Sided.toShape() },
+    ProfileShapeDef("cookie7", "饼干 7", 10) { MaterialShapes.Cookie7Sided.toShape() },
+    ProfileShapeDef("cookie9", "饼干 9", 12) { MaterialShapes.Cookie9Sided.toShape() },
+    ProfileShapeDef("cookie12", "饼干 12", 14) { MaterialShapes.Cookie12Sided.toShape() },
+    ProfileShapeDef("verysunny", "烈日", 16) { MaterialShapes.VerySunny.toShape() }
 )
 
 @OptIn(ExperimentalMaterial3ExpressiveApi::class)
 fun nextLevelReward(level: Int): Pair<Int, String>? {
     val upcoming = (LEVEL_TITLES.map { it.requiredLevel to it.name } +
-        AVATAR_BORDERS.map { it.requiredLevel to "${it.name} Border" } +
-        PROFILE_SHAPES.map { it.requiredLevel to "${it.name} Shape" } +
-        HERO_SHAPES.map { it.requiredLevel to "${it.name} Background" })
+        AVATAR_BORDERS.map { it.requiredLevel to "${it.name}边框" } +
+        PROFILE_SHAPES.map { it.requiredLevel to "${it.name}造型" } +
+        HERO_SHAPES.map { it.requiredLevel to "${it.name}背景" })
         .filter { it.first > level }
     return upcoming.minByOrNull { it.first }
 }
@@ -594,31 +594,31 @@ fun levelForHistoryKey(def: AchievementDef, key: Int): Int {
 }
 
 private val TIER_ADJECTIVES = listOf(
-    "Amber", "Arctic", "Astral", "Bouncy", "Brisk", "Cardinal",
-    "Celestial", "Cheerful", "Cinder", "Clockwork", "Cosmic", "Crimson",
-    "Dapper", "Drowsy", "Electric", "Ember", "Fern", "Fizz",
-    "Foggy", "Gallant", "Gilded", "Ginger", "Glacier", "Gleeful",
-    "Granite", "Hazel", "Honeyed", "Indigo", "Iron", "Ivory",
-    "Jolly", "Juniper", "Lively", "Lunar", "Maple", "Marble",
-    "Mellow", "Midnight", "Misty", "Molasses", "Mossy", "Neon",
-    "Nimble", "Onyx", "Opal", "Paprika", "Pebble", "Pepper",
-    "Quartz", "Ripple", "Roaring", "Ruby", "Saffron", "Sassy",
-    "Scarlet", "Solar", "Stellar", "Thunder", "Topaz", "Velvet",
-    "Wandering", "Whisper", "Willow", "Zephyr"
+    "琥珀", "极地", "星辰", "蹦跳", "轻快", "深红",
+    "天穹", "欢畅", "灰烬", "机巧", "宇宙", "绯红",
+    "翩翩", "慵懒", "电光", "余烬", "蕨叶", "气泡",
+    "迷雾", "英勇", "鎏金", "姜黄", "冰川", "欢欣",
+    "花岗", "榛果", "蜜糖", "靛蓝", "精铁", "象牙",
+    "快活", "杜松", "活力", "月华", "枫木", "云石",
+    "温柔", "午夜", "薄雾", "糖蜜", "苔绿", "霓虹",
+    "轻灵", "黑曜", "乳白", "红椒", "卵石", "胡椒",
+    "水晶", "涟漪", "咆哮", "红宝", "藏红", "俏皮",
+    "猩红", "日耀", "恒星", "雷霆", "黄玉", "丝绒",
+    "游荡", "低语", "柳枝", "和风"
 )
 
 private val TIER_NOUNS = listOf(
-    "Acorn", "Badger", "Beacon", "Bison", "Bluff", "Bonsai",
-    "Boulder", "Breeze", "Brook", "Burrow", "Cabin", "Cactus",
-    "Canoe", "Canyon", "Carousel", "Castle", "Cedar", "Comet",
-    "Compass", "Cougar", "Coyote", "Crane", "Dune", "Eagle",
-    "Elm", "Falcon", "Fox", "Galaxy", "Gecko", "Grove",
-    "Harbor", "Hawk", "Hedgehog", "Heron", "Hollow", "Ibex",
-    "Island", "Jackal", "Jaguar", "Jasper", "Kestrel", "Lagoon",
-    "Lark", "Lighthouse", "Lynx", "Mammoth", "Manatee", "Meadow",
-    "Mesa", "Meteor", "Mole", "Monarch", "Moose", "Narwhal",
-    "Nugget", "Otter", "Owl", "Oxbow", "Panda", "Pine",
-    "Pinnacle", "Plover", "Quail", "Raccoon"
+    "橡果", "獾", "信标", "野牛", "断崖", "盆栽",
+    "巨石", "微风", "溪流", "土穴", "木屋", "仙人掌",
+    "独木舟", "峡谷", "木马", "城堡", "雪松", "彗星",
+    "罗盘", "美洲狮", "郊狼", "仙鹤", "沙丘", "雄鹰",
+    "榆树", "猎隼", "狐狸", "星河", "壁虎", "树林",
+    "港湾", "苍鹰", "刺猬", "白鹭", "幽谷", "岩羊",
+    "海岛", "胡狼", "美洲豹", "碧玉", "红隼", "潟湖",
+    "云雀", "灯塔", "猞猁", "猛犸", "海牛", "草甸",
+    "台地", "流星", "鼹鼠", "帝王蝶", "驼鹿", "独角鲸",
+    "金块", "水獭", "猫头鹰", "河湾", "熊猫", "松林",
+    "尖峰", "沙鸻", "鹌鹑", "浣熊"
 )
 
 private val generatedNameOrder = java.util.concurrent.ConcurrentHashMap<String, List<Int>>()
@@ -646,44 +646,44 @@ fun countTierSymbols(achievements: List<AchievementState>): Map<ProfileTier, Int
 
 fun buildAchievementDefs(): List<AchievementDef> = listOf(
     AchievementDef(
-        id = "onboarding_path", title = "Pathfinder",
-        desc = "Complete the Zenith guided path",
+        id = "onboarding_path", title = "引路者",
+        desc = "完成 Zenith 引导之旅",
         icon = Icons.Outlined.Explore, category = AchievementCategory.EXPLORER,
         thresholds = listOf(
-            TierThreshold(ProfileTier.I, 1, "1 chapter"),
-            TierThreshold(ProfileTier.V, 2, "2 chapters"),
-            TierThreshold(ProfileTier.X, 3, "3 chapters"),
-            TierThreshold(ProfileTier.L, 4, "4 chapters"),
-            TierThreshold(ProfileTier.C, 5, "5 chapters"),
-            TierThreshold(ProfileTier.D, 6, "6 chapters"),
-            TierThreshold(ProfileTier.M, 7, "Mastery")
+            TierThreshold(ProfileTier.I, 1, "1 章"),
+            TierThreshold(ProfileTier.V, 2, "2 章"),
+            TierThreshold(ProfileTier.X, 3, "3 章"),
+            TierThreshold(ProfileTier.L, 4, "4 章"),
+            TierThreshold(ProfileTier.C, 5, "5 章"),
+            TierThreshold(ProfileTier.D, 6, "6 章"),
+            TierThreshold(ProfileTier.M, 7, "通关")
         ),
         tierNames = listOf(
-            "First Light", "Shieldbearer", "Stillness",
-            "Timekeeper", "Oracle", "Curator", "Zenith Master"
+            "初见微光", "持盾者", "静水",
+            "守时者", "神谕", "典藏者", "Zenith 大师"
         )
     ),
     AchievementDef(
-        id = "pomo_first", title = "Focus Starter",
-        desc = "Complete a Pomodoro focus session",
+        id = "pomo_first", title = "专注起步",
+        desc = "完成一次番茄钟专注",
         icon = Icons.Outlined.Timer, category = AchievementCategory.EXPLORER,
         thresholds = listOf(
-            TierThreshold(ProfileTier.I, 1, "1 session"),
-            TierThreshold(ProfileTier.V, 10, "10 sessions"),
-            TierThreshold(ProfileTier.X, 50, "50 sessions"),
-            TierThreshold(ProfileTier.L, 100, "100 sessions"),
-            TierThreshold(ProfileTier.C, 250, "250 sessions"),
-            TierThreshold(ProfileTier.D, 500, "500 sessions"),
-            TierThreshold(ProfileTier.M, 1000, "1000 sessions")
+            TierThreshold(ProfileTier.I, 1, "1 次"),
+            TierThreshold(ProfileTier.V, 10, "10 次"),
+            TierThreshold(ProfileTier.X, 50, "50 次"),
+            TierThreshold(ProfileTier.L, 100, "100 次"),
+            TierThreshold(ProfileTier.C, 250, "250 次"),
+            TierThreshold(ProfileTier.D, 500, "500 次"),
+            TierThreshold(ProfileTier.M, 1000, "1000 次")
         ),
         tierNames = listOf(
-            "First Spark", "Focus Starter", "Rhythm Finder", "Habit Former",
-            "Session Machine", "Century Club", "Focus Sage"
+            "初燃", "专注起步", "节奏捕手", "习惯养成",
+            "专注机器", "百次俱乐部", "专注贤者"
         )
     ),
     AchievementDef(
-        id = "focus_hours", title = "Deep Focus",
-        desc = "Accumulate Pomodoro focus time",
+        id = "focus_hours", title = "深度专注",
+        desc = "累计番茄钟专注时长",
         icon = Icons.Outlined.HourglassEmpty, category = AchievementCategory.ACCUMULATION,
         thresholds = listOf(
             TierThreshold(ProfileTier.I, 3_600_000L, "1h"),
@@ -695,689 +695,689 @@ fun buildAchievementDefs(): List<AchievementDef> = listOf(
             TierThreshold(ProfileTier.M, 1_800_000_000L, "500h")
         ),
         tierNames = listOf(
-            "First Hour", "Deep Focus", "Flow Finder", "Flow Keeper",
-            "Marathon Mind", "Centurion", "Enlightened"
+            "首个小时", "深度专注", "心流捕手", "心流守望",
+            "马拉松之心", "百夫长", "彻悟"
         )
     ),
     AchievementDef(
-        id = "streak_keeper", title = "Streak Keeper",
-        desc = "Grow your best screen time streak",
+        id = "streak_keeper", title = "连续天数守望",
+        desc = "拉长你的最佳连续天数",
         icon = Icons.Outlined.LocalFireDepartment, category = AchievementCategory.ACCUMULATION,
         thresholds = listOf(
-            TierThreshold(ProfileTier.I, 5, "5 days"),
-            TierThreshold(ProfileTier.V, 15, "15 days"),
-            TierThreshold(ProfileTier.X, 30, "30 days"),
-            TierThreshold(ProfileTier.L, 50, "50 days"),
-            TierThreshold(ProfileTier.C, 100, "100 days"),
-            TierThreshold(ProfileTier.D, 200, "200 days"),
-            TierThreshold(ProfileTier.M, 365, "365 days")
+            TierThreshold(ProfileTier.I, 5, "5 天"),
+            TierThreshold(ProfileTier.V, 15, "15 天"),
+            TierThreshold(ProfileTier.X, 30, "30 天"),
+            TierThreshold(ProfileTier.L, 50, "50 天"),
+            TierThreshold(ProfileTier.C, 100, "100 天"),
+            TierThreshold(ProfileTier.D, 200, "200 天"),
+            TierThreshold(ProfileTier.M, 365, "365 天")
         ),
         tierNames = listOf(
-            "Streak in a Cup", "Streak in a Bag", "Streak Keeper", "Streak Warden",
-            "Streak Guardian", "Streak Legend", "Streak Eternal"
+            "一杯起步", "一袋收获", "连续守望", "连续守卫",
+            "连续护卫", "连续传奇", "连续永恒"
         )
     ),
     AchievementDef(
-        id = "time_saver", title = "Time Saver",
-        desc = "Save time under shield limits",
+        id = "time_saver", title = "省时达人",
+        desc = "在屏蔽时限内省下时间",
         icon = Icons.Outlined.Shield, category = AchievementCategory.ACCUMULATION,
         thresholds = listOf(
-            TierThreshold(ProfileTier.I, 3_600_000L, "1h saved"),
-            TierThreshold(ProfileTier.V, 18_000_000L, "5h saved"),
-            TierThreshold(ProfileTier.X, 72_000_000L, "20h saved"),
-            TierThreshold(ProfileTier.L, 180_000_000L, "50h saved"),
-            TierThreshold(ProfileTier.C, 360_000_000L, "100h saved"),
-            TierThreshold(ProfileTier.D, 900_000_000L, "250h saved"),
-            TierThreshold(ProfileTier.M, 1_800_000_000L, "500h saved")
+            TierThreshold(ProfileTier.I, 3_600_000L, "1h 已省下"),
+            TierThreshold(ProfileTier.V, 18_000_000L, "5h 已省下"),
+            TierThreshold(ProfileTier.X, 72_000_000L, "20h 已省下"),
+            TierThreshold(ProfileTier.L, 180_000_000L, "50h 已省下"),
+            TierThreshold(ProfileTier.C, 360_000_000L, "100h 已省下"),
+            TierThreshold(ProfileTier.D, 900_000_000L, "250h 已省下"),
+            TierThreshold(ProfileTier.M, 1_800_000_000L, "500h 已省下")
         ),
         tierNames = listOf(
-            "Penny Saved", "Time Saver", "Hour Hoarder", "Time Vault",
-            "Time Banker", "Time Tycoon", "Time Lord"
+            "分文必省", "省时达人", "囤时者", "时间金库",
+            "时间银行家", "时间大亨", "时间领主"
         )
     ),
     AchievementDef(
-        id = "app_streaker", title = "App Streaker",
-        desc = "Best streak on any single app",
+        id = "app_streaker", title = "单应用连续",
+        desc = "任一应用的最长连续天数",
         icon = Icons.Outlined.TrackChanges, category = AchievementCategory.ACCUMULATION,
         thresholds = listOf(
-            TierThreshold(ProfileTier.I, 5, "5 days"),
-            TierThreshold(ProfileTier.V, 15, "15 days"),
-            TierThreshold(ProfileTier.X, 30, "30 days"),
-            TierThreshold(ProfileTier.L, 50, "50 days"),
-            TierThreshold(ProfileTier.C, 100, "100 days"),
-            TierThreshold(ProfileTier.D, 200, "200 days"),
-            TierThreshold(ProfileTier.M, 365, "365 days")
+            TierThreshold(ProfileTier.I, 5, "5 天"),
+            TierThreshold(ProfileTier.V, 15, "15 天"),
+            TierThreshold(ProfileTier.X, 30, "30 天"),
+            TierThreshold(ProfileTier.L, 50, "50 天"),
+            TierThreshold(ProfileTier.C, 100, "100 天"),
+            TierThreshold(ProfileTier.D, 200, "200 天"),
+            TierThreshold(ProfileTier.M, 365, "365 天")
         ),
         tierNames = listOf(
-            "App Sprout", "App Streaker", "App Regular", "App Devotee",
-            "App Champion", "App Legend", "App Immortal"
+            "应用萌芽", "单应用连续", "应用常客", "应用信徒",
+            "应用冠军", "应用传奇", "应用不朽"
         )
     ),
     AchievementDef(
-        id = "lockdown_explorer", title = "Lockdown Explorer",
-        desc = "Try Lockdown mode", icon = Icons.Outlined.Lock,
+        id = "lockdown_explorer", title = "锁定模式探索",
+        desc = "试用锁定模式", icon = Icons.Outlined.Lock,
         category = AchievementCategory.EXPLORER,
-        thresholds = listOf(TierThreshold(ProfileTier.I, 1, "Enabled once"))
+        thresholds = listOf(TierThreshold(ProfileTier.I, 1, "开启一次"))
     ),
     AchievementDef(
-        id = "bedtime_explorer", title = "Bedtime Explorer",
-        desc = "Try Bedtime mode", icon = Icons.Outlined.Bedtime,
+        id = "bedtime_explorer", title = "睡眠模式探索",
+        desc = "试用睡眠模式", icon = Icons.Outlined.Bedtime,
         category = AchievementCategory.EXPLORER,
-        thresholds = listOf(TierThreshold(ProfileTier.I, 1, "Enabled once"))
+        thresholds = listOf(TierThreshold(ProfileTier.I, 1, "开启一次"))
     ),
     AchievementDef(
-        id = "alarm_explorer", title = "Alarm Explorer",
-        desc = "Set an alarm", icon = Icons.Outlined.Alarm,
+        id = "alarm_explorer", title = "闹钟探索",
+        desc = "设置闹钟", icon = Icons.Outlined.Alarm,
         category = AchievementCategory.EXPLORER,
-        thresholds = listOf(TierThreshold(ProfileTier.I, 1, "1 alarm"))
+        thresholds = listOf(TierThreshold(ProfileTier.I, 1, "1 个闹钟"))
     ),
     AchievementDef(
-        id = "pausepoint_explorer", title = "Pause Point Explorer",
-        desc = "Try Pause Point", icon = Icons.Outlined.PauseCircle,
+        id = "pausepoint_explorer", title = "停顿点探索",
+        desc = "试用停顿点", icon = Icons.Outlined.PauseCircle,
         category = AchievementCategory.EXPLORER,
-        thresholds = listOf(TierThreshold(ProfileTier.I, 1, "Enabled once"))
+        thresholds = listOf(TierThreshold(ProfileTier.I, 1, "开启一次"))
     ),
     AchievementDef(
-        id = "goal_setter", title = "Goal Setter",
-        desc = "Create a goal app", icon = Icons.Outlined.TrackChanges,
+        id = "goal_setter", title = "目标设定",
+        desc = "创建目标应用", icon = Icons.Outlined.TrackChanges,
         category = AchievementCategory.EXPLORER,
-        thresholds = listOf(TierThreshold(ProfileTier.I, 1, "1 goal"))
+        thresholds = listOf(TierThreshold(ProfileTier.I, 1, "1 个目标"))
     ),
     AchievementDef(
-        id = "shield_setter", title = "Shield Bearer",
-        desc = "Protect an app with Shield", icon = Icons.Outlined.Shield,
+        id = "shield_setter", title = "屏蔽先锋",
+        desc = "用屏蔽保护应用", icon = Icons.Outlined.Shield,
         category = AchievementCategory.EXPLORER,
-        thresholds = listOf(TierThreshold(ProfileTier.I, 1, "1 shield"))
+        thresholds = listOf(TierThreshold(ProfileTier.I, 1, "1 个屏蔽"))
     ),
     AchievementDef(
-        id = "eyecare_explorer", title = "Eye Care Explorer",
-        desc = "Try Eye Care reminders", icon = Icons.Outlined.LightMode,
+        id = "eyecare_explorer", title = "护眼探索",
+        desc = "试用护眼提醒", icon = Icons.Outlined.LightMode,
         category = AchievementCategory.EXPLORER,
-        thresholds = listOf(TierThreshold(ProfileTier.I, 1, "Enabled once"))
+        thresholds = listOf(TierThreshold(ProfileTier.I, 1, "开启一次"))
     ),
     AchievementDef(
-        id = "grace_explorer", title = "Grace Explorer",
-        desc = "Try Grace Period", icon = Icons.Outlined.HourglassEmpty,
+        id = "grace_explorer", title = "宽限期探索",
+        desc = "试用宽限期", icon = Icons.Outlined.HourglassEmpty,
         category = AchievementCategory.EXPLORER,
-        thresholds = listOf(TierThreshold(ProfileTier.I, 1, "Enabled once"))
+        thresholds = listOf(TierThreshold(ProfileTier.I, 1, "开启一次"))
     ),
     AchievementDef(
-        id = "hud_pilot", title = "HUD Pilot",
-        desc = "Enable the session usage overlay", icon = Icons.Outlined.PictureInPicture,
+        id = "hud_pilot", title = "会话悬浮窗",
+        desc = "启用会话用量悬浮窗", icon = Icons.Outlined.PictureInPicture,
         category = AchievementCategory.EXPLORER,
-        thresholds = listOf(TierThreshold(ProfileTier.I, 1, "Enabled once"))
+        thresholds = listOf(TierThreshold(ProfileTier.I, 1, "开启一次"))
     ),
     AchievementDef(
-        id = "patient_player", title = "Patient Player",
-        desc = "Delay an app instead of blocking it", icon = Icons.Outlined.HourglassFull,
+        id = "patient_player", title = "耐心玩家",
+        desc = "延迟开启而非直接屏蔽", icon = Icons.Outlined.HourglassFull,
         category = AchievementCategory.EXPLORER,
-        thresholds = listOf(TierThreshold(ProfileTier.I, 1, "1 delayed app"))
+        thresholds = listOf(TierThreshold(ProfileTier.I, 1, "1 个延迟应用"))
     ),
     AchievementDef(
-        id = "strict_enforcer", title = "Strict Enforcer",
-        desc = "Turn on strict mode on a shield", icon = Icons.Outlined.Gavel,
+        id = "strict_enforcer", title = "严格执行者",
+        desc = "在屏蔽上开启严格模式", icon = Icons.Outlined.Gavel,
         category = AchievementCategory.EXPLORER,
-        thresholds = listOf(TierThreshold(ProfileTier.I, 1, "Enabled once"))
+        thresholds = listOf(TierThreshold(ProfileTier.I, 1, "开启一次"))
     ),
     AchievementDef(
-        id = "caller_tuned", title = "Voice of Goals",
-        desc = "Enable the goal caller voice", icon = Icons.Outlined.Call,
+        id = "caller_tuned", title = "目标之声",
+        desc = "启用目标语音播报", icon = Icons.Outlined.Call,
         category = AchievementCategory.EXPLORER,
-        thresholds = listOf(TierThreshold(ProfileTier.I, 1, "Enabled once"))
+        thresholds = listOf(TierThreshold(ProfileTier.I, 1, "开启一次"))
     ),
     AchievementDef(
-        id = "auto_quitter", title = "Auto Quitter",
-        desc = "Let Zenith auto-quit an app", icon = Icons.Outlined.ExitToApp,
+        id = "auto_quitter", title = "自动退出",
+        desc = "让 Zenith 自动退出应用", icon = Icons.Outlined.ExitToApp,
         category = AchievementCategory.EXPLORER,
-        thresholds = listOf(TierThreshold(ProfileTier.I, 1, "Enabled once"))
+        thresholds = listOf(TierThreshold(ProfileTier.I, 1, "开启一次"))
     ),
     AchievementDef(
-        id = "target_setter", title = "Target Setter",
-        desc = "Set a daily screen time target", icon = Icons.Outlined.Adjust,
+        id = "target_setter", title = "时长目标",
+        desc = "设定每日屏幕时间目标", icon = Icons.Outlined.Adjust,
         category = AchievementCategory.EXPLORER,
-        thresholds = listOf(TierThreshold(ProfileTier.I, 1, "Target set"))
+        thresholds = listOf(TierThreshold(ProfileTier.I, 1, "目标已设"))
     ),
     AchievementDef(
-        id = "web_watcher", title = "Web Watcher",
-        desc = "Enable website auto-tracking", icon = Icons.Outlined.Public,
+        id = "web_watcher", title = "网页监测",
+        desc = "启用网站自动追踪", icon = Icons.Outlined.Public,
         category = AchievementCategory.EXPLORER,
-        thresholds = listOf(TierThreshold(ProfileTier.I, 1, "Enabled once"))
+        thresholds = listOf(TierThreshold(ProfileTier.I, 1, "开启一次"))
     ),
     AchievementDef(
-        id = "dev_mode", title = "Developer Mode",
-        desc = "Unlock developer options", icon = Icons.Outlined.Code,
+        id = "dev_mode", title = "开发者模式",
+        desc = "解锁开发者选项", icon = Icons.Outlined.Code,
         category = AchievementCategory.EXPLORER,
-        thresholds = listOf(TierThreshold(ProfileTier.I, 1, "Enabled once"))
+        thresholds = listOf(TierThreshold(ProfileTier.I, 1, "开启一次"))
     ),
     AchievementDef(
-        id = "perf_tuner", title = "Performance Tuner",
-        desc = "Craft a custom performance profile", icon = Icons.Outlined.Tune,
+        id = "perf_tuner", title = "性能调校",
+        desc = "自定义性能方案", icon = Icons.Outlined.Tune,
         category = AchievementCategory.EXPLORER,
-        thresholds = listOf(TierThreshold(ProfileTier.I, 1, "Custom profile"))
+        thresholds = listOf(TierThreshold(ProfileTier.I, 1, "自定义方案"))
     ),
     AchievementDef(
-        id = "data_doctor", title = "Data Doctor",
-        desc = "Enable smart repair on refresh", icon = Icons.Outlined.Healing,
+        id = "data_doctor", title = "数据医生",
+        desc = "刷新时启用智能修复", icon = Icons.Outlined.Healing,
         category = AchievementCategory.EXPLORER,
-        thresholds = listOf(TierThreshold(ProfileTier.I, 1, "Enabled once"))
+        thresholds = listOf(TierThreshold(ProfileTier.I, 1, "开启一次"))
     ),
     AchievementDef(
-        id = "ghost_mode", title = "Ghost Mode",
-        desc = "Add an app to Private & Hidden Apps", icon = Icons.Outlined.VisibilityOff,
+        id = "ghost_mode", title = "幽灵模式",
+        desc = "把应用加入私密与隐藏应用", icon = Icons.Outlined.VisibilityOff,
         category = AchievementCategory.EXPLORER,
-        thresholds = listOf(TierThreshold(ProfileTier.I, 1, "1 excluded app"))
+        thresholds = listOf(TierThreshold(ProfileTier.I, 1, "1 个隐藏应用"))
     ),
     AchievementDef(
-        id = "wind_downer", title = "Wind Downer",
-        desc = "Enable bedtime wind-down", icon = Icons.Outlined.NightsStay,
+        id = "wind_downer", title = "睡前放松",
+        desc = "启用睡前放松", icon = Icons.Outlined.NightsStay,
         category = AchievementCategory.EXPLORER,
-        thresholds = listOf(TierThreshold(ProfileTier.I, 1, "Enabled once"))
+        thresholds = listOf(TierThreshold(ProfileTier.I, 1, "开启一次"))
     ),
     AchievementDef(
-        id = "town_crier", title = "Town Crier",
-        desc = "Share your profile card", icon = Icons.Outlined.Campaign,
+        id = "town_crier", title = "分享达人",
+        desc = "分享你的个人卡片", icon = Icons.Outlined.Campaign,
         category = AchievementCategory.EXPLORER,
-        thresholds = listOf(TierThreshold(ProfileTier.I, 1, "Shared once"))
+        thresholds = listOf(TierThreshold(ProfileTier.I, 1, "分享一次"))
     ),
     AchievementDef(
-        id = "hot_streak", title = "Hot Streak",
-        desc = "Keep the current streak burning",
+        id = "hot_streak", title = "火热连续",
+        desc = "让当前连续天数持续燃烧",
         icon = Icons.Outlined.Whatshot, category = AchievementCategory.ACCUMULATION,
         thresholds = listOf(
-            TierThreshold(ProfileTier.I, 3, "3 days"),
-            TierThreshold(ProfileTier.V, 7, "7 days"),
-            TierThreshold(ProfileTier.X, 14, "14 days"),
-            TierThreshold(ProfileTier.L, 30, "30 days"),
-            TierThreshold(ProfileTier.C, 60, "60 days"),
-            TierThreshold(ProfileTier.D, 100, "100 days"),
-            TierThreshold(ProfileTier.M, 200, "200 days")
+            TierThreshold(ProfileTier.I, 3, "3 天"),
+            TierThreshold(ProfileTier.V, 7, "7 天"),
+            TierThreshold(ProfileTier.X, 14, "14 天"),
+            TierThreshold(ProfileTier.L, 30, "30 天"),
+            TierThreshold(ProfileTier.C, 60, "60 天"),
+            TierThreshold(ProfileTier.D, 100, "100 天"),
+            TierThreshold(ProfileTier.M, 200, "200 天")
         ),
         tierNames = listOf(
-            "Warm Up", "Hot Streak", "On Fire", "Blazing",
-            "Inferno", "Unstoppable", "Eternal Flame"
+            "热身", "火热连续", "燃起来了", "烈焰",
+            "炼狱", "势不可挡", "永恒之火"
         )
     ),
     AchievementDef(
-        id = "escape_artist", title = "Escape Artist",
-        desc = "Total emergency uses spent",
+        id = "escape_artist", title = "逃脱大师",
+        desc = "应急使用的总次数",
         icon = Icons.Outlined.DirectionsRun, category = AchievementCategory.ACCUMULATION,
         thresholds = listOf(
-            TierThreshold(ProfileTier.I, 1, "1 escape"),
-            TierThreshold(ProfileTier.V, 3, "3 escapes"),
-            TierThreshold(ProfileTier.X, 5, "5 escapes"),
-            TierThreshold(ProfileTier.L, 10, "10 escapes"),
-            TierThreshold(ProfileTier.C, 20, "20 escapes"),
-            TierThreshold(ProfileTier.D, 35, "35 escapes"),
-            TierThreshold(ProfileTier.M, 50, "50 escapes")
+            TierThreshold(ProfileTier.I, 1, "1 次"),
+            TierThreshold(ProfileTier.V, 3, "3 次"),
+            TierThreshold(ProfileTier.X, 5, "5 次"),
+            TierThreshold(ProfileTier.L, 10, "10 次"),
+            TierThreshold(ProfileTier.C, 20, "20 次"),
+            TierThreshold(ProfileTier.D, 35, "35 次"),
+            TierThreshold(ProfileTier.M, 50, "50 次")
         ),
         tierNames = listOf(
-            "First Escape", "Escape Artist", "Sneaky", "Houdini Act",
-            "Ghost Protocol", "Phantom", "Uncontainable"
+            "首次逃脱", "逃脱大师", "鬼祟", "遁形术",
+            "幽灵协议", "幻影", "无法拘束"
         )
     ),
     AchievementDef(
-        id = "scheduler_pro", title = "Scheduler",
-        desc = "Active focus schedules",
+        id = "scheduler_pro", title = "计划编排",
+        desc = "启用中的专注计划",
         icon = Icons.Outlined.CalendarMonth, category = AchievementCategory.ACCUMULATION,
         thresholds = listOf(
-            TierThreshold(ProfileTier.I, 1, "1 schedule"),
-            TierThreshold(ProfileTier.V, 2, "2 schedules"),
-            TierThreshold(ProfileTier.X, 3, "3 schedules"),
-            TierThreshold(ProfileTier.L, 5, "5 schedules"),
-            TierThreshold(ProfileTier.M, 8, "8 schedules")
+            TierThreshold(ProfileTier.I, 1, "1 个计划"),
+            TierThreshold(ProfileTier.V, 2, "2 个计划"),
+            TierThreshold(ProfileTier.X, 3, "3 个计划"),
+            TierThreshold(ProfileTier.L, 5, "5 个计划"),
+            TierThreshold(ProfileTier.M, 8, "8 个计划")
         ),
         tierNames = listOf(
-            "First Plan", "Scheduler", "Planner", "Timetable Keeper", "Grand Scheduler"
+            "首个计划", "计划编排", "规划师", "时间表守望", "计划宗师"
         )
     ),
     AchievementDef(
-        id = "alarm_collector", title = "Alarm Collector",
-        desc = "Alarms ringing for you",
+        id = "alarm_collector", title = "闹钟收藏家",
+        desc = "为你响起的闹钟",
         icon = Icons.Outlined.AlarmOn, category = AchievementCategory.ACCUMULATION,
         thresholds = listOf(
-            TierThreshold(ProfileTier.I, 1, "1 alarm"),
-            TierThreshold(ProfileTier.V, 2, "2 alarms"),
-            TierThreshold(ProfileTier.X, 3, "3 alarms"),
-            TierThreshold(ProfileTier.L, 5, "5 alarms"),
-            TierThreshold(ProfileTier.M, 8, "8 alarms")
+            TierThreshold(ProfileTier.I, 1, "1 个闹钟"),
+            TierThreshold(ProfileTier.V, 2, "2 个闹钟"),
+            TierThreshold(ProfileTier.X, 3, "3 个闹钟"),
+            TierThreshold(ProfileTier.L, 5, "5 个闹钟"),
+            TierThreshold(ProfileTier.M, 8, "8 个闹钟")
         ),
         tierNames = listOf(
-            "First Bell", "Alarm Collector", "Double Shift", "Morning Crew", "Ring Master"
+            "第一声铃", "闹钟收藏家", "双班倒", "晨间小队", "铃声大师"
         )
     ),
     AchievementDef(
-        id = "goal_getter", title = "Goal Getter",
-        desc = "Goals you are growing",
+        id = "goal_getter", title = "目标起步",
+        desc = "你正在培养的目标",
         icon = Icons.Outlined.Flag, category = AchievementCategory.ACCUMULATION,
         thresholds = listOf(
-            TierThreshold(ProfileTier.I, 1, "1 goal"),
-            TierThreshold(ProfileTier.V, 2, "2 goals"),
-            TierThreshold(ProfileTier.X, 3, "3 goals"),
-            TierThreshold(ProfileTier.L, 5, "5 goals"),
-            TierThreshold(ProfileTier.M, 8, "8 goals")
+            TierThreshold(ProfileTier.I, 1, "1 个目标"),
+            TierThreshold(ProfileTier.V, 2, "2 个目标"),
+            TierThreshold(ProfileTier.X, 3, "3 个目标"),
+            TierThreshold(ProfileTier.L, 5, "5 个目标"),
+            TierThreshold(ProfileTier.M, 8, "8 个目标")
         ),
         tierNames = listOf(
-            "First Goal", "Goal Getter", "Goal Hunter", "Goal Crusher", "Goal Machine"
+            "首个目标", "目标起步", "目标猎手", "目标碾碎者", "目标机器"
         )
     ),
     AchievementDef(
-        id = "xp_hoarder", title = "XP Hoarder",
-        desc = "Lifetime XP piled up",
+        id = "xp_hoarder", title = "经验值囤积",
+        desc = "累计经验值",
         icon = Icons.Outlined.Savings, category = AchievementCategory.ACCUMULATION,
         thresholds = listOf(
-            TierThreshold(ProfileTier.I, 500, "500 XP"),
-            TierThreshold(ProfileTier.V, 1000, "1000 XP"),
-            TierThreshold(ProfileTier.X, 2500, "2500 XP"),
-            TierThreshold(ProfileTier.L, 5000, "5000 XP"),
-            TierThreshold(ProfileTier.C, 10000, "10000 XP"),
-            TierThreshold(ProfileTier.D, 25000, "25000 XP"),
-            TierThreshold(ProfileTier.M, 50000, "50000 XP")
+            TierThreshold(ProfileTier.I, 500, "500 经验值"),
+            TierThreshold(ProfileTier.V, 1000, "1000 经验值"),
+            TierThreshold(ProfileTier.X, 2500, "2500 经验值"),
+            TierThreshold(ProfileTier.L, 5000, "5000 经验值"),
+            TierThreshold(ProfileTier.C, 10000, "10000 经验值"),
+            TierThreshold(ProfileTier.D, 25000, "25000 经验值"),
+            TierThreshold(ProfileTier.M, 50000, "50000 经验值")
         ),
         tierNames = listOf(
-            "First Hoard", "XP Hoarder", "XP Stacker", "XP Vault",
-            "XP Tycoon", "XP Legend", "XP Deity"
+            "首笔积累", "经验值囤积", "经验值堆叠", "经验值金库",
+            "经验值大亨", "经验值传奇", "经验值之神"
         )
     ),
     AchievementDef(
-        id = "taskmaster", title = "Taskmaster",
-        desc = "Pause Point task types mastered",
+        id = "taskmaster", title = "任务大师",
+        desc = "已掌握的停顿点任务类型",
         icon = Icons.Outlined.Assignment, category = AchievementCategory.ACCUMULATION,
         thresholds = listOf(
-            TierThreshold(ProfileTier.I, 1, "1 type"),
-            TierThreshold(ProfileTier.V, 2, "2 types"),
-            TierThreshold(ProfileTier.X, 4, "4 types"),
-            TierThreshold(ProfileTier.M, 6, "6 types")
+            TierThreshold(ProfileTier.I, 1, "1 种"),
+            TierThreshold(ProfileTier.V, 2, "2 种"),
+            TierThreshold(ProfileTier.X, 4, "4 种"),
+            TierThreshold(ProfileTier.M, 6, "6 种")
         ),
         tierNames = listOf(
-            "First Task", "Taskmaster", "Drill Sergeant", "Ringmaster"
+            "首个任务", "任务大师", "教官", "总指挥"
         )
     ),
     AchievementDef(
-        id = "palette_painter", title = "Palette Painter",
-        desc = "Paint overlays a custom hue", icon = Icons.Outlined.Colorize,
+        id = "palette_painter", title = "调色画师",
+        desc = "为悬浮窗自定义色调", icon = Icons.Outlined.Colorize,
         category = AchievementCategory.EXPLORER,
-        thresholds = listOf(TierThreshold(ProfileTier.I, 1, "Custom hue"))
+        thresholds = listOf(TierThreshold(ProfileTier.I, 1, "自定义色调"))
     ),
     AchievementDef(
-        id = "floater", title = "Floater",
-        desc = "Float the tab bar", icon = Icons.Outlined.Dock,
+        id = "floater", title = "悬浮底栏",
+        desc = "让底栏悬浮", icon = Icons.Outlined.Dock,
         category = AchievementCategory.EXPLORER,
-        thresholds = listOf(TierThreshold(ProfileTier.I, 1, "Enabled once"))
+        thresholds = listOf(TierThreshold(ProfileTier.I, 1, "开启一次"))
     ),
     AchievementDef(
-        id = "pill_keeper", title = "Pill Keeper",
-        desc = "Pin the total usage pill", icon = Icons.Outlined.Medication,
+        id = "pill_keeper", title = "胶囊常驻",
+        desc = "固定总用量胶囊", icon = Icons.Outlined.Medication,
         category = AchievementCategory.EXPLORER,
-        thresholds = listOf(TierThreshold(ProfileTier.I, 1, "Enabled once"))
+        thresholds = listOf(TierThreshold(ProfileTier.I, 1, "开启一次"))
     ),
     AchievementDef(
-        id = "locked_in", title = "Locked In",
-        desc = "Arm the incentive lock", icon = Icons.Outlined.Lock,
+        id = "locked_in", title = "锁定就位",
+        desc = "启用激励解锁", icon = Icons.Outlined.Lock,
         category = AchievementCategory.EXPLORER,
-        thresholds = listOf(TierThreshold(ProfileTier.I, 1, "Enabled once"))
+        thresholds = listOf(TierThreshold(ProfileTier.I, 1, "开启一次"))
     ),
     AchievementDef(
-        id = "head_start", title = "Head Start",
-        desc = "Enable the early kick", icon = Icons.Outlined.Bolt,
+        id = "head_start", title = "提前起步",
+        desc = "启用提前提醒", icon = Icons.Outlined.Bolt,
         category = AchievementCategory.EXPLORER,
-        thresholds = listOf(TierThreshold(ProfileTier.I, 1, "Enabled once"))
+        thresholds = listOf(TierThreshold(ProfileTier.I, 1, "开启一次"))
     ),
     AchievementDef(
-        id = "full_charge", title = "Full Charge",
-        desc = "Reset stats on full charge", icon = Icons.Outlined.BatteryChargingFull,
+        id = "full_charge", title = "满电重置",
+        desc = "满电时重置统计", icon = Icons.Outlined.BatteryChargingFull,
         category = AchievementCategory.EXPLORER,
-        thresholds = listOf(TierThreshold(ProfileTier.I, 1, "Enabled once"))
+        thresholds = listOf(TierThreshold(ProfileTier.I, 1, "开启一次"))
     ),
     AchievementDef(
-        id = "day_maker", title = "Day Maker",
-        desc = "Define when your day starts", icon = Icons.Outlined.WbSunny,
+        id = "day_maker", title = "划定一天",
+        desc = "设定你一天的开始", icon = Icons.Outlined.WbSunny,
         category = AchievementCategory.EXPLORER,
-        thresholds = listOf(TierThreshold(ProfileTier.I, 1, "Custom start"))
+        thresholds = listOf(TierThreshold(ProfileTier.I, 1, "自定义起点"))
     ),
     AchievementDef(
-        id = "night_off", title = "Night Off",
-        desc = "Pause tracking in unused hours", icon = Icons.Outlined.BedtimeOff,
+        id = "night_off", title = "夜间停摆",
+        desc = "在闲置时段暂停统计", icon = Icons.Outlined.BedtimeOff,
         category = AchievementCategory.EXPLORER,
-        thresholds = listOf(TierThreshold(ProfileTier.I, 1, "Enabled once"))
+        thresholds = listOf(TierThreshold(ProfileTier.I, 1, "开启一次"))
     ),
     AchievementDef(
-        id = "second_chance", title = "Second Chance",
-        desc = "Recover a broken streak", icon = Icons.Outlined.Replay,
+        id = "second_chance", title = "再来一次",
+        desc = "恢复断掉的连续天数", icon = Icons.Outlined.Replay,
         category = AchievementCategory.EXPLORER,
-        thresholds = listOf(TierThreshold(ProfileTier.I, 1, "Recovered once"))
+        thresholds = listOf(TierThreshold(ProfileTier.I, 1, "恢复一次"))
     ),
     AchievementDef(
-        id = "cleaner", title = "Cleaner",
-        desc = "Dismiss an uninstalled app", icon = Icons.Outlined.CleaningServices,
+        id = "cleaner", title = "清理助手",
+        desc = "清除已卸载的应用", icon = Icons.Outlined.CleaningServices,
         category = AchievementCategory.EXPLORER,
-        thresholds = listOf(TierThreshold(ProfileTier.I, 1, "Cleaned once"))
+        thresholds = listOf(TierThreshold(ProfileTier.I, 1, "清理一次"))
     ),
     AchievementDef(
-        id = "bedtime_bouncer", title = "Bedtime Bouncer",
-        desc = "Curate the bedtime allowlist", icon = Icons.Outlined.Hotel,
+        id = "bedtime_bouncer", title = "睡眠守门",
+        desc = "整理睡眠模式允许清单", icon = Icons.Outlined.Hotel,
         category = AchievementCategory.EXPLORER,
-        thresholds = listOf(TierThreshold(ProfileTier.I, 1, "1 allowed app"))
+        thresholds = listOf(TierThreshold(ProfileTier.I, 1, "1 个允许的应用"))
     ),
     AchievementDef(
-        id = "silent_sleeper", title = "Silent Sleeper",
-        desc = "Sleep behind do-not-disturb", icon = Icons.Outlined.NotificationsOff,
+        id = "silent_sleeper", title = "静默睡眠",
+        desc = "在勿扰模式下睡眠", icon = Icons.Outlined.NotificationsOff,
         category = AchievementCategory.EXPLORER,
-        thresholds = listOf(TierThreshold(ProfileTier.I, 1, "Enabled once"))
+        thresholds = listOf(TierThreshold(ProfileTier.I, 1, "开启一次"))
     ),
     AchievementDef(
-        id = "shorts_spotter", title = "Shorts Spotter",
-        desc = "Catch Shorts in the act", icon = Icons.Outlined.PlayCircle,
+        id = "shorts_spotter", title = "短视频猎手",
+        desc = "逮住正在刷的短视频", icon = Icons.Outlined.PlayCircle,
         category = AchievementCategory.EXPLORER,
-        thresholds = listOf(TierThreshold(ProfileTier.I, 1, "Spotted once"))
+        thresholds = listOf(TierThreshold(ProfileTier.I, 1, "发现一次"))
     ),
     AchievementDef(
-        id = "widget_wielder", title = "Widget Wielder",
-        desc = "Pin Zenith widgets to home",
+        id = "widget_wielder", title = "小部件达人",
+        desc = "把 Zenith 小部件固定到桌面",
         icon = Icons.Outlined.Widgets, category = AchievementCategory.ACCUMULATION,
         thresholds = listOf(
-            TierThreshold(ProfileTier.I, 1, "1 widget"),
-            TierThreshold(ProfileTier.V, 2, "2 widgets"),
-            TierThreshold(ProfileTier.X, 3, "3 widgets"),
-            TierThreshold(ProfileTier.M, 5, "5 widgets")
+            TierThreshold(ProfileTier.I, 1, "1 个部件"),
+            TierThreshold(ProfileTier.V, 2, "2 个部件"),
+            TierThreshold(ProfileTier.X, 3, "3 个部件"),
+            TierThreshold(ProfileTier.M, 5, "5 个部件")
         ),
         tierNames = listOf(
-            "First Pin", "Widget Wielder", "Home Decorator", "Widget Wall"
+            "首次固定", "小部件达人", "桌面装饰师", "小部件墙"
         )
     ),
     AchievementDef(
-        id = "web_cartographer", title = "Web Cartographer",
-        desc = "Distinct domains tracked",
+        id = "web_cartographer", title = "网页测绘师",
+        desc = "追踪到的不同域名",
         icon = Icons.Outlined.Explore, category = AchievementCategory.ACCUMULATION,
         thresholds = listOf(
-            TierThreshold(ProfileTier.I, 3, "3 domains"),
-            TierThreshold(ProfileTier.V, 10, "10 domains"),
-            TierThreshold(ProfileTier.X, 25, "25 domains"),
-            TierThreshold(ProfileTier.M, 50, "50 domains")
+            TierThreshold(ProfileTier.I, 3, "3 个域名"),
+            TierThreshold(ProfileTier.V, 10, "10 个域名"),
+            TierThreshold(ProfileTier.X, 25, "25 个域名"),
+            TierThreshold(ProfileTier.M, 50, "50 个域名")
         ),
         tierNames = listOf(
-            "First Domain", "Web Cartographer", "Domain Mapper", "Magellan"
+            "首个域名", "网页测绘师", "域名制图", "麦哲伦"
         )
     ),
     AchievementDef(
-        id = "interceptor", title = "Interceptor",
-        desc = "Notifications caught by schedules",
+        id = "interceptor", title = "拦截专家",
+        desc = "计划拦下的通知",
         icon = Icons.Outlined.NotificationsActive, category = AchievementCategory.ACCUMULATION,
         thresholds = listOf(
-            TierThreshold(ProfileTier.I, 10, "10 caught"),
-            TierThreshold(ProfileTier.V, 50, "50 caught"),
-            TierThreshold(ProfileTier.X, 200, "200 caught"),
-            TierThreshold(ProfileTier.M, 1000, "1000 caught")
+            TierThreshold(ProfileTier.I, 10, "10 次拦截"),
+            TierThreshold(ProfileTier.V, 50, "50 次拦截"),
+            TierThreshold(ProfileTier.X, 200, "200 次拦截"),
+            TierThreshold(ProfileTier.M, 1000, "1000 次拦截")
         ),
         tierNames = listOf(
-            "First Block", "Interceptor", "Gatekeeper", "Firewall"
+            "首次拦截", "拦截专家", "守门人", "防火墙"
         )
     ),
     AchievementDef(
-        id = "historian", title = "Historian",
-        desc = "Days of history preserved",
+        id = "historian", title = "史官",
+        desc = "保存的历史天数",
         icon = Icons.Outlined.AutoStories, category = AchievementCategory.ACCUMULATION,
         thresholds = listOf(
-            TierThreshold(ProfileTier.I, 7, "7 days"),
-            TierThreshold(ProfileTier.V, 30, "30 days"),
-            TierThreshold(ProfileTier.X, 90, "90 days"),
-            TierThreshold(ProfileTier.L, 180, "180 days"),
-            TierThreshold(ProfileTier.M, 365, "365 days")
+            TierThreshold(ProfileTier.I, 7, "7 天"),
+            TierThreshold(ProfileTier.V, 30, "30 天"),
+            TierThreshold(ProfileTier.X, 90, "90 天"),
+            TierThreshold(ProfileTier.L, 180, "180 天"),
+            TierThreshold(ProfileTier.M, 365, "365 天")
         ),
         tierNames = listOf(
-            "First Week", "Historian", "Chronicler", "Archivist", "Timekeeper"
+            "第一周", "史官", "编年者", "档案官", "守时者"
         )
     ),
     AchievementDef(
-        id = "app_atlas", title = "App Atlas",
-        desc = "Distinct apps ever tracked",
+        id = "app_atlas", title = "应用图册",
+        desc = "追踪过的不同应用",
         icon = Icons.Outlined.Map, category = AchievementCategory.ACCUMULATION,
         thresholds = listOf(
-            TierThreshold(ProfileTier.I, 10, "10 apps"),
-            TierThreshold(ProfileTier.V, 25, "25 apps"),
-            TierThreshold(ProfileTier.X, 50, "50 apps"),
-            TierThreshold(ProfileTier.L, 100, "100 apps"),
-            TierThreshold(ProfileTier.M, 200, "200 apps")
+            TierThreshold(ProfileTier.I, 10, "10 个应用"),
+            TierThreshold(ProfileTier.V, 25, "25 个应用"),
+            TierThreshold(ProfileTier.X, 50, "50 个应用"),
+            TierThreshold(ProfileTier.L, 100, "100 个应用"),
+            TierThreshold(ProfileTier.M, 200, "200 个应用")
         ),
         tierNames = listOf(
-            "First Pin", "App Atlas", "Trailblazer", "Surveyor", "Cartographer"
+            "初次记录", "应用图册", "开路者", "测量师", "制图师"
         )
     ),
     AchievementDef(
-        id = "variant_vanguard", title = "Variant Vanguard",
-        desc = "Custom Pause Point variants",
+        id = "variant_vanguard", title = "变体先锋",
+        desc = "自定义停顿点变体",
         icon = Icons.Outlined.DashboardCustomize, category = AchievementCategory.ACCUMULATION,
         thresholds = listOf(
-            TierThreshold(ProfileTier.I, 1, "1 variant"),
-            TierThreshold(ProfileTier.V, 2, "2 variants"),
-            TierThreshold(ProfileTier.X, 4, "4 variants"),
-            TierThreshold(ProfileTier.M, 6, "6 variants")
+            TierThreshold(ProfileTier.I, 1, "1 种变体"),
+            TierThreshold(ProfileTier.V, 2, "2 种变体"),
+            TierThreshold(ProfileTier.X, 4, "4 种变体"),
+            TierThreshold(ProfileTier.M, 6, "6 种变体")
         ),
         tierNames = listOf(
-            "First Twist", "Variant Vanguard", "Remixer", "Mad Scientist"
+            "首次变形", "变体先锋", "混音师", "疯狂科学家"
         )
     ),
     AchievementDef(
-        id = "under_budget", title = "Under Budget",
-        desc = "Days under the screen target",
+        id = "under_budget", title = "预算之内",
+        desc = "低于屏幕时间目标的天数",
         icon = Icons.Outlined.Savings, category = AchievementCategory.ACCUMULATION,
         thresholds = listOf(
-            TierThreshold(ProfileTier.I, 5, "5 days"),
-            TierThreshold(ProfileTier.V, 10, "10 days"),
-            TierThreshold(ProfileTier.X, 15, "15 days"),
-            TierThreshold(ProfileTier.L, 20, "20 days"),
-            TierThreshold(ProfileTier.M, 25, "25 days")
+            TierThreshold(ProfileTier.I, 5, "5 天"),
+            TierThreshold(ProfileTier.V, 10, "10 天"),
+            TierThreshold(ProfileTier.X, 15, "15 天"),
+            TierThreshold(ProfileTier.L, 20, "20 天"),
+            TierThreshold(ProfileTier.M, 25, "25 天")
         ),
         tierNames = listOf(
-            "First Save", "Under Budget", "Frugal", "Economist", "Minimalist"
+            "首次省下", "预算之内", "节俭", "精算师", "极简者"
         )
     ),
     AchievementDef(
-        id = "info_hunter", title = "Info Hunter",
-        desc = "Tap the info button across screens",
+        id = "info_hunter", title = "信息猎手",
+        desc = "点按各页面上的信息按钮",
         icon = Icons.Outlined.Explore, category = AchievementCategory.ACCUMULATION,
         thresholds = listOf(
-            TierThreshold(ProfileTier.I, 3, "3 screens"),
-            TierThreshold(ProfileTier.V, 8, "8 screens"),
-            TierThreshold(ProfileTier.X, 15, "15 screens"),
-            TierThreshold(ProfileTier.M, 22, "22 screens")
+            TierThreshold(ProfileTier.I, 3, "3 个页面"),
+            TierThreshold(ProfileTier.V, 8, "8 个页面"),
+            TierThreshold(ProfileTier.X, 15, "15 个页面"),
+            TierThreshold(ProfileTier.M, 22, "22 个页面")
         ),
         tierNames = listOf(
-            "Peeker", "Info Hunter", "Curious Cat", "Know-It-All"
+            "偷看者", "信息猎手", "好奇猫", "万事通"
         )
     ),
     AchievementDef(
-        id = "night_owl_lite", title = "Night Owl Lite",
-        desc = "Active during midnight hours",
+        id = "night_owl_lite", title = "夜猫轻版",
+        desc = "在午夜时段活跃",
         icon = Icons.Outlined.Bedtime, category = AchievementCategory.ACCUMULATION,
         thresholds = listOf(
-            TierThreshold(ProfileTier.I, 3, "3 nights"),
-            TierThreshold(ProfileTier.X, 7, "7 nights"),
-            TierThreshold(ProfileTier.M, 14, "14 nights")
+            TierThreshold(ProfileTier.I, 3, "3 晚"),
+            TierThreshold(ProfileTier.X, 7, "7 晚"),
+            TierThreshold(ProfileTier.M, 14, "14 晚")
         ),
         tierNames = listOf(
-            "Night Owl Lite", "Midnight Walker", "Insomniac"
+            "夜猫轻版", "午夜行者", "失眠者"
         )
     ),
     AchievementDef(
-        id = "early_bird", title = "Early Bird",
-        desc = "Active in the fresh morning",
+        id = "early_bird", title = "早起鸟",
+        desc = "清晨就活跃起来",
         icon = Icons.Outlined.WbSunny, category = AchievementCategory.ACCUMULATION,
         thresholds = listOf(
-            TierThreshold(ProfileTier.I, 3, "3 mornings"),
-            TierThreshold(ProfileTier.X, 7, "7 mornings"),
-            TierThreshold(ProfileTier.M, 14, "14 mornings")
+            TierThreshold(ProfileTier.I, 3, "3 个早晨"),
+            TierThreshold(ProfileTier.X, 7, "7 个早晨"),
+            TierThreshold(ProfileTier.M, 14, "14 个早晨")
         ),
         tierNames = listOf(
-            "Early Bird", "Sunrise Chaser", "Morning Person"
+            "早起鸟", "追日者", "晨型人"
         )
     ),
     AchievementDef(
-        id = "weekend_warrior", title = "Weekend Warrior",
-        desc = "Weekends tracked with activity",
+        id = "weekend_warrior", title = "周末战士",
+        desc = "有活动的周末数",
         icon = Icons.Outlined.CalendarViewMonth, category = AchievementCategory.ACCUMULATION,
         thresholds = listOf(
-            TierThreshold(ProfileTier.I, 4, "4 weekends"),
-            TierThreshold(ProfileTier.X, 8, "8 weekends"),
-            TierThreshold(ProfileTier.M, 16, "16 weekends")
+            TierThreshold(ProfileTier.I, 4, "4 个周末"),
+            TierThreshold(ProfileTier.X, 8, "8 个周末"),
+            TierThreshold(ProfileTier.M, 16, "16 个周末")
         ),
         tierNames = listOf(
-            "Weekend Warrior", "Weekend Regular", "Weekend Veteran"
+            "周末战士", "周末常客", "周末老兵"
         )
     ),
     AchievementDef(
-        id = "profile_polisher", title = "Profile Polisher",
-        desc = "Complete your profile identity",
+        id = "profile_polisher", title = "资料打磨",
+        desc = "完善你的个人资料",
         icon = Icons.Outlined.Badge, category = AchievementCategory.ACCUMULATION,
         thresholds = listOf(
-            TierThreshold(ProfileTier.I, 1, "1 field"),
-            TierThreshold(ProfileTier.X, 2, "2 fields"),
-            TierThreshold(ProfileTier.M, 3, "3 fields")
+            TierThreshold(ProfileTier.I, 1, "1 项"),
+            TierThreshold(ProfileTier.X, 2, "2 项"),
+            TierThreshold(ProfileTier.M, 3, "3 项")
         ),
         tierNames = listOf(
-            "First Touch", "Profile Polisher", "Identity Complete"
+            "首次填写", "资料打磨", "身份完善"
         )
     ),
     AchievementDef(
-        id = "streak_roller", title = "Streak Roller",
-        desc = "Keep a week-long streak rolling",
+        id = "streak_roller", title = "连续累积",
+        desc = "让一周连续天数滚起来",
         icon = Icons.Outlined.EventRepeat, category = AchievementCategory.ACCUMULATION,
         thresholds = listOf(
-            TierThreshold(ProfileTier.I, 7, "7 days"),
-            TierThreshold(ProfileTier.X, 14, "14 days"),
-            TierThreshold(ProfileTier.M, 21, "21 days")
+            TierThreshold(ProfileTier.I, 7, "7 天"),
+            TierThreshold(ProfileTier.X, 14, "14 天"),
+            TierThreshold(ProfileTier.M, 21, "21 天")
         ),
         tierNames = listOf(
-            "Seven Up", "Streak Roller", "Fortnight"
+            "七天起步", "连续累积", "两周"
         )
     ),
     AchievementDef(
-        id = "overachiever", title = "Overachiever",
-        desc = "Days you blew past the limit",
+        id = "overachiever", title = "超额选手",
+        desc = "冲过限额的天数",
         icon = Icons.Outlined.LocalFireDepartment, category = AchievementCategory.ACCUMULATION,
         thresholds = listOf(
-            TierThreshold(ProfileTier.I, 1, "1 day"),
-            TierThreshold(ProfileTier.X, 3, "3 days"),
-            TierThreshold(ProfileTier.M, 7, "7 days")
+            TierThreshold(ProfileTier.I, 1, "1 天"),
+            TierThreshold(ProfileTier.X, 3, "3 天"),
+            TierThreshold(ProfileTier.M, 7, "7 天")
         ),
         tierNames = listOf(
-            "Guilty Pleasure", "Overachiever", "No Chill"
+            "甜蜜负担", "超额选手", "停不下来"
         )
     ),
     AchievementDef(
-        id = "midnight_owl", title = "Midnight Owl",
-        desc = "Active after midnight (00:00-04:00)", icon = Icons.Outlined.DarkMode,
+        id = "midnight_owl", title = "午夜猫头鹰",
+        desc = "午夜后仍活跃（00:00-04:00）", icon = Icons.Outlined.DarkMode,
         category = AchievementCategory.EXPLORER,
-        thresholds = listOf(TierThreshold(ProfileTier.I, 1, "Spotted once"))
+        thresholds = listOf(TierThreshold(ProfileTier.I, 1, "发现一次"))
     ),
     AchievementDef(
-        id = "sunrise_club", title = "Sunrise Club",
-        desc = "Up early (05:00-07:00)", icon = Icons.Outlined.LightMode,
+        id = "sunrise_club", title = "日出俱乐部",
+        desc = "起得很早（05:00-07:00）", icon = Icons.Outlined.LightMode,
         category = AchievementCategory.EXPLORER,
-        thresholds = listOf(TierThreshold(ProfileTier.I, 1, "Spotted once"))
+        thresholds = listOf(TierThreshold(ProfileTier.I, 1, "发现一次"))
     ),
     AchievementDef(
-        id = "web_surf", title = "Web Surfer",
-        desc = "A web session sneaked into tracking", icon = Icons.Outlined.Language,
+        id = "web_surf", title = "网页冲浪",
+        desc = "有网页会话被统计进来", icon = Icons.Outlined.Language,
         category = AchievementCategory.EXPLORER,
-        thresholds = listOf(TierThreshold(ProfileTier.I, 1, "Spotted once"))
+        thresholds = listOf(TierThreshold(ProfileTier.I, 1, "发现一次"))
     ),
     AchievementDef(
-        id = "theme_explorer", title = "Theme Explorer",
-        desc = "Try a non-default theme", icon = Icons.Outlined.Palette,
+        id = "theme_explorer", title = "主题探索",
+        desc = "试用非默认主题", icon = Icons.Outlined.Palette,
         category = AchievementCategory.EXPLORER,
-        thresholds = listOf(TierThreshold(ProfileTier.I, 1, "Switched once"))
+        thresholds = listOf(TierThreshold(ProfileTier.I, 1, "切换一次"))
     ),
     AchievementDef(
-        id = "font_explorer", title = "Font Explorer",
-        desc = "Try a different font", icon = Icons.Outlined.TextFields,
+        id = "font_explorer", title = "字体探索",
+        desc = "换一种字体", icon = Icons.Outlined.TextFields,
         category = AchievementCategory.EXPLORER,
-        thresholds = listOf(TierThreshold(ProfileTier.I, 1, "Switched once"))
+        thresholds = listOf(TierThreshold(ProfileTier.I, 1, "切换一次"))
     ),
     AchievementDef(
-        id = "contrast_seeker", title = "Contrast Seeker",
-        desc = "Brave dynamic color off", icon = Icons.Outlined.Contrast,
+        id = "contrast_seeker", title = "对比度探索",
+        desc = "勇敢关掉动态取色", icon = Icons.Outlined.Contrast,
         category = AchievementCategory.EXPLORER,
-        thresholds = listOf(TierThreshold(ProfileTier.I, 1, "Turned off"))
+        thresholds = listOf(TierThreshold(ProfileTier.I, 1, "已关闭"))
     ),
     AchievementDef(
-        id = "calendar_seeker", title = "Calendar Seeker",
-        desc = "Check the calendar overlay", icon = Icons.Outlined.DateRange,
+        id = "calendar_seeker", title = "日历探索",
+        desc = "查看日历悬浮层", icon = Icons.Outlined.DateRange,
         category = AchievementCategory.EXPLORER,
-        thresholds = listOf(TierThreshold(ProfileTier.I, 1, "Opened once"))
+        thresholds = listOf(TierThreshold(ProfileTier.I, 1, "打开一次"))
     ),
     AchievementDef(
-        id = "overlay_tinter", title = "Overlay Tinter",
-        desc = "Give the overlay a custom color", icon = Icons.Outlined.ColorLens,
+        id = "overlay_tinter", title = "悬浮窗调色",
+        desc = "为悬浮窗自定义颜色", icon = Icons.Outlined.ColorLens,
         category = AchievementCategory.EXPLORER,
-        thresholds = listOf(TierThreshold(ProfileTier.I, 1, "Custom once"))
+        thresholds = listOf(TierThreshold(ProfileTier.I, 1, "自定义一次"))
     ),
     AchievementDef(
-        id = "schedule_keeper", title = "Schedule Keeper",
-        desc = "Create a focus schedule", icon = Icons.Outlined.EventRepeat,
+        id = "schedule_keeper", title = "计划守望",
+        desc = "创建专注计划", icon = Icons.Outlined.EventRepeat,
         category = AchievementCategory.EXPLORER,
-        thresholds = listOf(TierThreshold(ProfileTier.I, 1, "1 schedule"))
+        thresholds = listOf(TierThreshold(ProfileTier.I, 1, "1 个计划"))
     ),
     AchievementDef(
-        id = "qr_collector", title = "QR Collector",
-        desc = "Pause Point QR codes saved", icon = Icons.Outlined.QrCode2,
+        id = "qr_collector", title = "二维码收藏家",
+        desc = "保存的停顿点二维码", icon = Icons.Outlined.QrCode2,
         category = AchievementCategory.ACCUMULATION,
         thresholds = listOf(
-            TierThreshold(ProfileTier.I, 1, "1 code"),
-            TierThreshold(ProfileTier.V, 2, "2 codes"),
-            TierThreshold(ProfileTier.X, 3, "3 codes"),
-            TierThreshold(ProfileTier.M, 5, "5 codes")
+            TierThreshold(ProfileTier.I, 1, "1 个二维码"),
+            TierThreshold(ProfileTier.V, 2, "2 个二维码"),
+            TierThreshold(ProfileTier.X, 3, "3 个二维码"),
+            TierThreshold(ProfileTier.M, 5, "5 个二维码")
         ),
         tierNames = listOf(
-            "First Code", "QR Collector", "Code Hoarder", "QR Master"
+            "首个二维码", "二维码收藏家", "二维码囤积", "二维码大师"
         )
     ),
     AchievementDef(
-        id = "nfc_collector", title = "NFC Collector",
-        desc = "Pause Point NFC tags saved", icon = Icons.Outlined.Nfc,
+        id = "nfc_collector", title = "NFC 收藏家",
+        desc = "保存的停顿点 NFC 标签", icon = Icons.Outlined.Nfc,
         category = AchievementCategory.ACCUMULATION,
         thresholds = listOf(
-            TierThreshold(ProfileTier.I, 1, "1 tag"),
-            TierThreshold(ProfileTier.V, 2, "2 tags"),
-            TierThreshold(ProfileTier.X, 3, "3 tags"),
-            TierThreshold(ProfileTier.M, 5, "5 tags")
+            TierThreshold(ProfileTier.I, 1, "1 个标签"),
+            TierThreshold(ProfileTier.V, 2, "2 个标签"),
+            TierThreshold(ProfileTier.X, 3, "3 个标签"),
+            TierThreshold(ProfileTier.M, 5, "5 个标签")
         ),
         tierNames = listOf(
-            "First Tap", "NFC Collector", "Tag Hoarder", "NFC Master"
+            "首次触碰", "NFC 收藏家", "标签囤积", "NFC 大师"
         )
     ),
     AchievementDef(
-        id = "preset_saver", title = "Preset Saver",
-        desc = "Save a Pomodoro preset", icon = Icons.Outlined.Save,
+        id = "preset_saver", title = "预设保存",
+        desc = "保存番茄钟预设", icon = Icons.Outlined.Save,
         category = AchievementCategory.EXPLORER,
-        thresholds = listOf(TierThreshold(ProfileTier.I, 1, "1 preset"))
+        thresholds = listOf(TierThreshold(ProfileTier.I, 1, "1 个预设"))
     ),
     AchievementDef(
-        id = "theme_stylist", title = "Theme Stylist",
-        desc = "Enable expressive colors", icon = Icons.Outlined.Palette,
+        id = "theme_stylist", title = "主题造型",
+        desc = "启用表现力配色", icon = Icons.Outlined.Palette,
         category = AchievementCategory.EXPLORER,
-        thresholds = listOf(TierThreshold(ProfileTier.I, 1, "Enabled once"))
+        thresholds = listOf(TierThreshold(ProfileTier.I, 1, "开启一次"))
     ),
     AchievementDef(
-        id = "backup_guardian", title = "Backup Guardian",
-        desc = "Protect data with a backup", icon = Icons.Outlined.Backup,
+        id = "backup_guardian", title = "备份守护",
+        desc = "用备份保护数据", icon = Icons.Outlined.Backup,
         category = AchievementCategory.EXPLORER,
-        thresholds = listOf(TierThreshold(ProfileTier.I, 1, "Backed up"))
+        thresholds = listOf(TierThreshold(ProfileTier.I, 1, "已备份"))
     ),
     AchievementDef(
-        id = "mindful_explorer", title = "Mindful Explorer",
-        desc = "Try Mindful Gateway", icon = Icons.Outlined.SelfImprovement,
+        id = "mindful_explorer", title = "正念探索",
+        desc = "试用正念入口", icon = Icons.Outlined.SelfImprovement,
         category = AchievementCategory.EXPLORER,
-        thresholds = listOf(TierThreshold(ProfileTier.I, 1, "Enabled once"))
+        thresholds = listOf(TierThreshold(ProfileTier.I, 1, "开启一次"))
     ),
     AchievementDef(
-        id = "glimpse_user", title = "Glimpse User",
-        desc = "Enable Usage Glimpse", icon = Icons.Outlined.Visibility,
+        id = "glimpse_user", title = "瞥见用量",
+        desc = "启用用量速览", icon = Icons.Outlined.Visibility,
         category = AchievementCategory.EXPLORER,
-        thresholds = listOf(TierThreshold(ProfileTier.I, 1, "Enabled once"))
+        thresholds = listOf(TierThreshold(ProfileTier.I, 1, "开启一次"))
     ),
     AchievementDef(
-        id = "loyal_tracker", title = "Loyal Tracker",
-        desc = "Total time tracked by Zenith",
+        id = "loyal_tracker", title = "忠实记录",
+        desc = "Zenith 累计统计时长",
         icon = Icons.Outlined.History, category = AchievementCategory.ACCUMULATION,
         thresholds = listOf(
             TierThreshold(ProfileTier.I, 36_000_000L, "10h"),
@@ -1389,44 +1389,44 @@ fun buildAchievementDefs(): List<AchievementDef> = listOf(
             TierThreshold(ProfileTier.M, 7_200_000_000L, "2000h")
         ),
         tierNames = listOf(
-            "Newcomer", "Loyal Tracker", "Loyal Regular", "Loyal Veteran",
-            "Loyal Pillar", "Loyal Legend", "Zenith Soul"
+            "新来者", "忠实记录", "忠实常客", "忠实老兵",
+            "忠实支柱", "忠实传奇", "Zenith 之魂"
         )
     ),
     AchievementDef(
-        id = "night_guardian", title = "Night Guardian",
-        desc = "Grow your best bedtime streak",
+        id = "night_guardian", title = "夜间守卫",
+        desc = "拉长你的最佳睡眠连续天数",
         icon = Icons.Outlined.Bedtime, category = AchievementCategory.ACCUMULATION,
         thresholds = listOf(
-            TierThreshold(ProfileTier.I, 7, "7 nights"),
-            TierThreshold(ProfileTier.V, 14, "14 nights"),
-            TierThreshold(ProfileTier.X, 30, "30 nights"),
-            TierThreshold(ProfileTier.L, 60, "60 nights"),
-            TierThreshold(ProfileTier.C, 100, "100 nights"),
-            TierThreshold(ProfileTier.D, 200, "200 nights"),
-            TierThreshold(ProfileTier.M, 365, "365 nights")
+            TierThreshold(ProfileTier.I, 7, "7 晚"),
+            TierThreshold(ProfileTier.V, 14, "14 晚"),
+            TierThreshold(ProfileTier.X, 30, "30 晚"),
+            TierThreshold(ProfileTier.L, 60, "60 晚"),
+            TierThreshold(ProfileTier.C, 100, "100 晚"),
+            TierThreshold(ProfileTier.D, 200, "200 晚"),
+            TierThreshold(ProfileTier.M, 365, "365 晚")
         ),
         tierNames = listOf(
-            "Night Owl", "Night Guardian", "Night Watch", "Night Warden",
-            "Night Sentinel", "Dream Keeper", "Sandman"
+            "夜猫子", "夜间守卫", "守夜人", "夜巡者",
+            "夜间哨卫", "守梦人", "睡神"
         )
     ),
     AchievementDef(
-        id = "fortress_builder", title = "Fortress Builder",
-        desc = "Apps protected by shields and goals",
+        id = "fortress_builder", title = "堡垒建造者",
+        desc = "受屏蔽与目标保护的应用",
         icon = Icons.Outlined.Security, category = AchievementCategory.ACCUMULATION,
         thresholds = listOf(
-            TierThreshold(ProfileTier.I, 1, "1 app"),
-            TierThreshold(ProfileTier.V, 3, "3 apps"),
-            TierThreshold(ProfileTier.X, 5, "5 apps"),
-            TierThreshold(ProfileTier.L, 10, "10 apps"),
-            TierThreshold(ProfileTier.C, 15, "15 apps"),
-            TierThreshold(ProfileTier.D, 20, "20 apps"),
-            TierThreshold(ProfileTier.M, 30, "30 apps")
+            TierThreshold(ProfileTier.I, 1, "1 个应用"),
+            TierThreshold(ProfileTier.V, 3, "3 个应用"),
+            TierThreshold(ProfileTier.X, 5, "5 个应用"),
+            TierThreshold(ProfileTier.L, 10, "10 个应用"),
+            TierThreshold(ProfileTier.C, 15, "15 个应用"),
+            TierThreshold(ProfileTier.D, 20, "20 个应用"),
+            TierThreshold(ProfileTier.M, 30, "30 个应用")
         ),
         tierNames = listOf(
-            "First Brick", "Fortress Builder", "Wall Raiser", "Gatekeeper",
-            "Bastion", "Citadel", "Eternal Fortress"
+            "第一块砖", "堡垒建造者", "筑墙者", "守门人",
+            "坚垒", "要塞", "永恒堡垒"
         )
     )
 )
@@ -1566,7 +1566,7 @@ fun buildAchievementStates(stats: ProfileAchievementStats): List<AchievementStat
 }
 
 fun achievementProgressLabel(state: AchievementState): String {
-    val next = state.next ?: return "Max tier ${state.earnedTier?.name ?: ""}"
+    val next = state.next ?: return "最高等级 ${state.earnedTier?.name ?: ""}"
     return if (state.def.id in MILLIS_ACHIEVEMENTS) {
         "${formatCompactDuration(state.current)} / ${next.requireLabel}"
     } else {

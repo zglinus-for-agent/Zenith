@@ -92,12 +92,12 @@ fun ShieldSettingsBottomSheet(
     }
 
     val refreshOptions = listOf(
-        "Every 30 Minutes" to 30,
-        "Every 1 Hour" to 60,
-        "Every 2 Hours" to 120,
-        "Every 6 Hours" to 360,
-        "Every 12 Hours" to 720,
-        "Every 24 Hours" to 1440
+        "每 30 分钟" to 30,
+        "每 1 小时" to 60,
+        "每 2 小时" to 120,
+        "每 6 小时" to 360,
+        "每 12 小时" to 720,
+        "每 24 小时" to 1440
     )
 
     var isLockDetailExpanded by remember { mutableStateOf(false) }
@@ -163,12 +163,12 @@ fun ShieldSettingsBottomSheet(
                         )
                         Spacer(modifier = Modifier.height(4.dp))
                         Text(
-                            text = "Shield Settings",
+                            text = "屏蔽设置",
                             style = MaterialTheme.typography.bodyMedium,
                             color = MaterialTheme.colorScheme.primary
                         )
                         Text(
-                            text = "Today: ${formatRemainingTime(usageToday)}",
+                            text = "今日：${formatRemainingTime(usageToday)}",
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                             fontWeight = FontWeight.Medium
@@ -193,7 +193,7 @@ fun ShieldSettingsBottomSheet(
                             val isDaily = selectedPeriod == LimitPeriod.DAILY
                             ZenithButtonWeighted(
                                 onClick = { selectedPeriod = LimitPeriod.DAILY },
-                                text = "Daily",
+                                text = "每日",
                                 type = if (isDaily) ZenithButtonType.Filled else ZenithButtonType.Tonal,
                                 selected = isDaily,
                                 size = ZenithButtonSize.Medium,
@@ -205,7 +205,7 @@ fun ShieldSettingsBottomSheet(
                             )
                             ZenithButtonWeighted(
                                 onClick = { selectedPeriod = LimitPeriod.WEEKLY },
-                                text = "Weekly",
+                                text = "每周",
                                 type = if (!isDaily) ZenithButtonType.Filled else ZenithButtonType.Tonal,
                                 selected = !isDaily,
                                 size = ZenithButtonSize.Medium,
@@ -231,7 +231,7 @@ fun ShieldSettingsBottomSheet(
                                     horizontalAlignment = Alignment.CenterHorizontally
                                 ) {
                                     Text(
-                                        text = "Hours",
+                                        text = "小时",
                                         style = MaterialTheme.typography.labelMedium,
                                         color = MaterialTheme.colorScheme.primary,
                                         fontWeight = FontWeight.Bold
@@ -267,7 +267,7 @@ fun ShieldSettingsBottomSheet(
                                     horizontalAlignment = Alignment.CenterHorizontally
                                 ) {
                                     Text(
-                                        text = "Minutes",
+                                        text = "分钟",
                                         style = MaterialTheme.typography.labelMedium,
                                         color = MaterialTheme.colorScheme.primary,
                                         fontWeight = FontWeight.Bold
@@ -325,7 +325,7 @@ fun ShieldSettingsBottomSheet(
 
                 Spacer(modifier = Modifier.height(4.dp))
 
-                val dayNames = listOf("S", "M", "T", "W", "T", "F", "S")
+                val dayNames = listOf("日", "一", "二", "三", "四", "五", "六")
                 ZenithGroupedButton(size = ZenithButtonSize.Small) {
                     dayNames.forEachIndexed { index, dayLabel ->
                         val dayNum = index + 1
@@ -357,7 +357,7 @@ fun ShieldSettingsBottomSheet(
 
                 Spacer(modifier = Modifier.height(16.dp))
 
-                PreferenceCategory(title = "Limits")
+                PreferenceCategory(title = "限制")
 
                 CardGroup(shape = topShape, containerColor = containerColor) {
                     Row(
@@ -382,12 +382,12 @@ fun ShieldSettingsBottomSheet(
                         Spacer(modifier = Modifier.width(16.dp))
                         Column(modifier = Modifier.weight(1f)) {
                             Text(
-                                text = "Times of Uses",
+                                text = "打开次数",
                                 style = MaterialTheme.typography.titleMedium,
                                 fontWeight = FontWeight.Bold
                             )
                             Text(
-                                text = "Daily opening limit",
+                                text = "每日打开上限",
                                 style = MaterialTheme.typography.bodySmall,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant
                             )
@@ -439,12 +439,12 @@ fun ShieldSettingsBottomSheet(
                         Spacer(modifier = Modifier.width(16.dp))
                         Column(modifier = Modifier.weight(1f)) {
                             Text(
-                                text = "Refresh Period",
+                                text = "刷新周期",
                                 style = MaterialTheme.typography.titleMedium,
                                 fontWeight = FontWeight.Bold
                             )
                             Text(
-                                text = "Usage reset interval",
+                                text = "使用量重置间隔",
                                 style = MaterialTheme.typography.bodySmall,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant
                             )
@@ -483,12 +483,12 @@ fun ShieldSettingsBottomSheet(
                         Spacer(modifier = Modifier.width(16.dp))
                         Column(modifier = Modifier.weight(1f)) {
                             Text(
-                                text = "Emergency Uses",
+                                text = "应急次数",
                                 style = MaterialTheme.typography.titleMedium,
                                 fontWeight = FontWeight.Bold
                             )
                             Text(
-                                text = "Emergency access uses",
+                                text = "应急使用额度",
                                 style = MaterialTheme.typography.bodySmall,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant
                             )
@@ -517,12 +517,12 @@ fun ShieldSettingsBottomSheet(
 
                 Spacer(modifier = Modifier.height(24.dp))
 
-                PreferenceCategory(title = "Settings")
+                PreferenceCategory(title = "设置")
 
                 CardGroup(shape = topShape, containerColor = containerColor) {
                     SettingsToggle(
-                        title = "Show Reminders",
-                        description = "Get notified before limit is reached",
+                        title = "显示提醒",
+                        description = "接近上限时提前通知",
                         checked = remindersEnabled,
                         onCheckedChange = { remindersEnabled = it },
                         icon = Icons.Outlined.NotificationsActive,
@@ -534,8 +534,8 @@ fun ShieldSettingsBottomSheet(
 
                 CardGroup(shape = middleShape, containerColor = containerColor) {
                     SettingsToggle(
-                        title = "Strict Mode",
-                        description = "No extensions allowed after limit",
+                        title = "严格模式",
+                        description = "达到上限后不允许延时",
                         checked = strictModeEnabled,
                         onCheckedChange = { strictModeEnabled = it },
                         icon = Icons.Outlined.GppGood,
@@ -547,8 +547,8 @@ fun ShieldSettingsBottomSheet(
 
                 CardGroup(shape = middleShape, containerColor = containerColor) {
                     SettingsToggle(
-                        title = "Pause Point",
-                        description = "Guard this app with a Pause Point task",
+                        title = "停顿点",
+                        description = "用停顿点任务守护此应用",
                         checked = pausePointEnabled,
                         onCheckedChange = { pausePointEnabled = it },
                         icon = Icons.Outlined.PauseCircle,
@@ -560,8 +560,8 @@ fun ShieldSettingsBottomSheet(
 
                 CardGroup(shape = middleShape, containerColor = containerColor) {
                     SettingsToggle(
-                        title = "End Overlay",
-                        description = "Show shield screen when a session ends",
+                        title = "结束遮罩",
+                        description = "时段结束时显示屏蔽页",
                         checked = endOverlayEnabled,
                         onCheckedChange = { value ->
                             endOverlayEnabled = value
@@ -576,8 +576,8 @@ fun ShieldSettingsBottomSheet(
 
                 CardGroup(shape = middleShape, containerColor = containerColor) {
                     SettingsToggle(
-                        title = "Auto Quit",
-                        description = "Exit app automatically when session ends",
+                        title = "自动退出",
+                        description = "时段结束时自动退出应用",
                         checked = autoQuitEnabled,
                         onCheckedChange = { value ->
                             autoQuitEnabled = value
@@ -592,8 +592,8 @@ fun ShieldSettingsBottomSheet(
 
                 CardGroup(shape = bottomShape, containerColor = containerColor) {
                     SettingsToggle(
-                        title = "Delay App",
-                        description = "Wait before reopening after being kicked out",
+                        title = "延迟开启",
+                        description = "被请出后等待一段时间再打开",
                         checked = isDelayAppEnabled,
                         onCheckedChange = { isDelayAppEnabled = it },
                         icon = Icons.Outlined.History,
@@ -711,7 +711,7 @@ fun ShieldSettingsBottomSheet(
                                 )
                                 Spacer(modifier = Modifier.width(12.dp))
                                 Text(
-                                    text = "Settings are currently restricted",
+                                    text = "设置当前受限",
                                     style = MaterialTheme.typography.labelLarge,
                                     fontWeight = FontWeight.Bold,
                                     modifier = Modifier.weight(1f)
@@ -726,7 +726,7 @@ fun ShieldSettingsBottomSheet(
                                 Column {
                                     Spacer(modifier = Modifier.height(8.dp))
                                     Text(
-                                        text = "Shield settings are locked because your remaining limit is less than 50%. You can only save changes that make the shield more restrictive (e.g., lower limit) to prevent bypassing.",
+                                        text = "剩余额度不足 50%，屏蔽设置已锁定。你只能保存让屏蔽更严格的改动（例如调低上限），以防绕过。",
                                         style = MaterialTheme.typography.bodySmall,
                                         color = MaterialTheme.colorScheme.onSurfaceVariant
                                     )
@@ -757,7 +757,7 @@ fun ShieldSettingsBottomSheet(
                         }
                     },
                     modifier = Modifier.fillMaxWidth(),
-                    text = "Save Shield",
+                    text = "保存屏蔽",
                     enabled = canSave
                 )
             }

@@ -64,12 +64,12 @@ fun AppGoalTestBottomSheet(
                 .navigationBarsPadding()
         ) {
             Text(
-                text = "Debug Goal Overlay",
+                text = "调试目标浮层",
                 style = MaterialTheme.typography.headlineSmall,
                 fontWeight = FontWeight.ExtraBold
             )
             Text(
-                text = "Select a scenario to test the full screen goal caller UI.",
+                text = "选一种场景，测试全屏目标提示界面。",
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant
             )
@@ -77,7 +77,7 @@ fun AppGoalTestBottomSheet(
             Spacer(modifier = Modifier.height(24.dp))
 
             val options = listOf(
-                Triple("Test with Zenith", "Single app scenario using the current app", Icons.Outlined.FilterCenterFocus) to {
+                Triple("用 Zenith 测试", "用当前应用跑单应用场景", Icons.Outlined.FilterCenterFocus) to {
                     scope.launch {
                         try {
                             sheetState.hide()
@@ -88,10 +88,10 @@ fun AppGoalTestBottomSheet(
                     }
                     Unit
                 },
-                Triple("Test with selected app", "Pick an app to test the overlay", Icons.Outlined.AppRegistration) to {
+                Triple("用所选应用测试", "挑一个应用来测试浮层", Icons.Outlined.AppRegistration) to {
                     showAppPicker = true
                 },
-                Triple("Test more than 2 Apps", "Multiple apps scenario (Zenith, Settings, and Phone)", Icons.Outlined.Apps) to {
+                Triple("测试 2 个以上应用", "多应用场景（Zenith、设置和电话）", Icons.Outlined.Apps) to {
                     scope.launch {
                         try {
                             sheetState.hide()
@@ -105,7 +105,7 @@ fun AppGoalTestBottomSheet(
                     }
                     Unit
                 },
-                Triple("Test with random app", "Picks a random installed launcher app", Icons.Outlined.BugReport) to {
+                Triple("用随机应用测试", "随机挑一个已安装的桌面应用", Icons.Outlined.BugReport) to {
                     scope.launch {
                         val randomPackage = getRandomInstalledApp(context)
                         try {
@@ -146,7 +146,7 @@ fun AppGoalTestBottomSheet(
     if (showAppPicker) {
         AppPickerBottomSheet(
             uiState = focusUiState,
-            title = "Select App to Test",
+            title = "选择要测试的应用",
             onDismiss = { showAppPicker = false },
             onAppSelected = { app ->
                 showAppPicker = false

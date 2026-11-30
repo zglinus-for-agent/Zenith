@@ -107,8 +107,8 @@ fun AlarmOverlayContent(
         val diffHours = diffMinutes / 60
         val remainMinutes = kotlin.math.abs(diffMinutes) % 60
         val overdue = diffMinutes >= 0
-        val diffText = if (kotlin.math.abs(diffMinutes) < 1) "Now" else {
-            val sign = if (overdue) "Overdue by" else "In"
+        val diffText = if (kotlin.math.abs(diffMinutes) < 1) "现在" else {
+            val sign = if (overdue) "已超时" else "还有"
             val absMin = kotlin.math.abs(diffMinutes)
             if (absMin < 60) "$sign ${absMin}m"
             else "$sign ${diffHours}h ${remainMinutes}m"
@@ -219,7 +219,7 @@ fun AlarmOverlayContent(
                     verticalArrangement = Arrangement.Center
                 ) {
                     Text(
-                        text = if (alarmName == "Alarm") "It's Time!" else alarmName,
+                        text = if (alarmName == "Alarm") "时间到！" else alarmName,
                         style = MaterialTheme.typography.displaySmall,
                         fontWeight = FontWeight.Black,
                         textAlign = TextAlign.Center,
@@ -227,7 +227,7 @@ fun AlarmOverlayContent(
                     )
 
                     Text(
-                        text = "Your scheduled alarm is active",
+                        text = "已到预设闹钟时间",
                         style = MaterialTheme.typography.titleMedium,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                         textAlign = TextAlign.Center,
@@ -288,7 +288,7 @@ fun AlarmOverlayContent(
                 Spacer(modifier = Modifier.height(32.dp))
 
                 Text(
-                    text = if (alarmName == "Alarm") "It's Time!" else alarmName,
+                    text = if (alarmName == "Alarm") "时间到！" else alarmName,
                     style = MaterialTheme.typography.displaySmall,
                     fontWeight = FontWeight.Black,
                     textAlign = TextAlign.Center,
@@ -296,7 +296,7 @@ fun AlarmOverlayContent(
                 )
 
                 Text(
-                    text = "Your scheduled alarm is active",
+                    text = "已到预设闹钟时间",
                     style = MaterialTheme.typography.titleMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     textAlign = TextAlign.Center,
@@ -415,7 +415,7 @@ private fun WakeUpAppBottomSheet(
             Spacer(modifier = Modifier.height(20.dp))
 
             Text(
-                text = if (isComplete) "Wake-Up Verified!" else "Wake-Up Verification",
+                text = if (isComplete) "起床已确认！" else "起床确认",
                 style = MaterialTheme.typography.headlineSmall,
                 fontWeight = FontWeight.Black,
                 color = MaterialTheme.colorScheme.onSurface
@@ -424,8 +424,8 @@ private fun WakeUpAppBottomSheet(
             Spacer(modifier = Modifier.height(8.dp))
 
             Text(
-                text = if (isComplete) "You proved you're awake!"
-                       else "Open the apps below to prove you're awake",
+                text = if (isComplete) "已确认你醒了！"
+                       else "打开下面的应用，证明你已醒",
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 textAlign = TextAlign.Center
@@ -441,21 +441,21 @@ private fun WakeUpAppBottomSheet(
                 ) {
                     Column(modifier = Modifier.padding(16.dp)) {
                         Text(
-                            text = "Usage Access required",
+                            text = "需要使用情况访问权限",
                             style = MaterialTheme.typography.titleSmall,
                             fontWeight = FontWeight.Bold,
                             color = MaterialTheme.colorScheme.onErrorContainer
                         )
                         Spacer(modifier = Modifier.height(4.dp))
                         Text(
-                            text = "Zenith can't track usage without this permission. Progress stays at 0.",
+                            text = "没有这项权限，Zenith 无法统计使用情况，进度会停在 0。",
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onErrorContainer
                         )
                         Spacer(modifier = Modifier.height(12.dp))
                         ZenithButton(
                             onClick = onOpenUsageSettings,
-                            text = "Open Settings",
+                            text = "打开设置",
                             type = ZenithButtonType.Filled,
                             size = ZenithButtonSize.Medium,
                             fillMaxWidth = true
@@ -479,7 +479,7 @@ private fun WakeUpAppBottomSheet(
                 Spacer(modifier = Modifier.height(8.dp))
 
                 Text(
-                    text = "$accumulatedSeconds / $requiredSeconds seconds",
+                    text = "$accumulatedSeconds / $requiredSeconds 秒",
                     style = MaterialTheme.typography.titleMedium,
                     fontWeight = FontWeight.Bold,
                     color = MaterialTheme.colorScheme.onSurface
@@ -528,13 +528,13 @@ private fun WakeUpAppBottomSheet(
                         if (!isComplete) {
                             Icon(
                                 Icons.AutoMirrored.Filled.ArrowForward,
-                                contentDescription = "Open",
+                                contentDescription = "打开",
                                 tint = MaterialTheme.colorScheme.primary
                             )
                         } else {
                             Icon(
                                 Icons.Default.Check,
-                                contentDescription = "Done",
+                                contentDescription = "完成",
                                 tint = MaterialTheme.colorScheme.primary
                             )
                         }
@@ -548,7 +548,7 @@ private fun WakeUpAppBottomSheet(
                 ZenithButton(
                     onClick = { scope.launch { sheetState.hide(); onDone() } },
                     modifier = Modifier.fillMaxWidth(),
-                    text = "Done, I'm Awake!",
+                    text = "我醒了",
                     type = ZenithButtonType.Filled,
                     size = ZenithButtonSize.ExtraLarge,
                     fillMaxWidth = true
@@ -557,7 +557,7 @@ private fun WakeUpAppBottomSheet(
                 ZenithButton(
                     onClick = { onBackToAlarm() },
                     modifier = Modifier.fillMaxWidth(),
-                    text = "Back to Alarm",
+                    text = "返回闹钟",
                     type = ZenithButtonType.Outlined,
                     size = ZenithButtonSize.ExtraLarge,
                     fillMaxWidth = true
@@ -661,7 +661,7 @@ private fun AlarmActionGroup(
                 Icon(Icons.Default.AlarmOff, contentDescription = null, tint = MaterialTheme.colorScheme.error)
                 Spacer(modifier = Modifier.width(12.dp))
                 Text(
-                    text = "Stop Alarm",
+                    text = "停止闹钟",
                     fontWeight = FontWeight.Bold,
                     color = MaterialTheme.colorScheme.onErrorContainer
                 )
@@ -689,7 +689,7 @@ private fun AlarmActionGroup(
                 Icon(Icons.Default.Alarm, contentDescription = null, tint = MaterialTheme.colorScheme.onPrimary)
                 Spacer(modifier = Modifier.width(12.dp))
                 Text(
-                    text = "I'm Awake!",
+                    text = "我醒了",
                     fontWeight = FontWeight.ExtraBold,
                     color = MaterialTheme.colorScheme.onPrimary
                 )
@@ -750,8 +750,8 @@ private fun SnoozeButton(
                 )
                 Spacer(modifier = Modifier.width(12.dp))
                 Text(
-                    text = if (canSnooze) "Snooze for $snoozeDurationMinutes minutes"
-                           else "Snooze Used Up",
+                    text = if (canSnooze) "小睡 $snoozeDurationMinutes 分钟"
+                           else "小睡次数已用尽",
                     style = MaterialTheme.typography.labelLarge,
                     fontWeight = FontWeight.Bold,
                     color = if (canSnooze) MaterialTheme.colorScheme.onSurface
@@ -789,7 +789,7 @@ private fun AlarmInfoCard(
                     horizontalAlignment = Alignment.CenterHorizontally
                 ) {
                     Text(
-                        text = "Alarm",
+                        text = "闹钟",
                         style = MaterialTheme.typography.labelMedium,
                         fontWeight = FontWeight.Bold,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
@@ -812,7 +812,7 @@ private fun AlarmInfoCard(
                     horizontalAlignment = Alignment.CenterHorizontally
                 ) {
                     Text(
-                        text = "Now",
+                        text = "现在",
                         style = MaterialTheme.typography.labelMedium,
                         fontWeight = FontWeight.Bold,
                         color = MaterialTheme.colorScheme.tertiary
@@ -827,8 +827,8 @@ private fun AlarmInfoCard(
             }
         }
 
-        if (diffText != "Now") {
-            val isOverdue = diffText.startsWith("Overdue")
+        if (diffText != "现在") {
+            val isOverdue = diffText.startsWith("已超时")
             Surface(
                 shape = RoundedCornerShape(16.dp),
                 color = if (isOverdue) MaterialTheme.colorScheme.errorContainer 
@@ -910,7 +910,7 @@ private fun DismissMissionSheet(
             Spacer(modifier = Modifier.height(8.dp))
 
             Text(
-                text = "Complete the mission to dismiss the alarm",
+                text = "完成任务才能关闭闹钟",
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 textAlign = TextAlign.Center
@@ -928,7 +928,7 @@ private fun DismissMissionSheet(
             ZenithButton(
                 onClick = { closeThen(onBackToAlarm) },
                 modifier = Modifier.fillMaxWidth(),
-                text = "Back to Alarm",
+                text = "返回闹钟",
                 type = ZenithButtonType.Outlined,
                 size = ZenithButtonSize.ExtraLarge,
                 fillMaxWidth = true

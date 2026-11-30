@@ -377,14 +377,14 @@ fun AppCategoryCard(
             Column(modifier = Modifier.weight(1f)) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Text(
-                        text = "Category",
+                        text = "分类",
                         style = MaterialTheme.typography.labelMedium,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
                     if (isSuggested) {
                         Spacer(modifier = Modifier.width(6.dp))
                         Text(
-                            text = "Suggested",
+                            text = "建议",
                             style = MaterialTheme.typography.labelSmall,
                             fontWeight = FontWeight.Bold,
                             color = MaterialTheme.colorScheme.primary
@@ -403,7 +403,7 @@ fun AppCategoryCard(
                 )
             }
             Text(
-                text = "Change",
+                text = "更改",
                 style = MaterialTheme.typography.labelLarge,
                 fontWeight = FontWeight.Bold,
                 color = MaterialTheme.colorScheme.primary
@@ -412,7 +412,7 @@ fun AppCategoryCard(
                 IconButton(onClick = onDetailsClick) {
                     Icon(
                         imageVector = Icons.AutoMirrored.Outlined.ArrowForward,
-                        contentDescription = "Category details",
+                        contentDescription = "分类详情",
                         modifier = Modifier.size(18.dp),
                         tint = MaterialTheme.colorScheme.onSurfaceVariant
                     )
@@ -446,7 +446,7 @@ fun AppCategoryPickerSheet(
                 .padding(bottom = 32.dp)
         ) {
             Text(
-                text = "Categorize App",
+                text = "设置应用分类",
                 style = MaterialTheme.typography.headlineSmall,
                 fontWeight = FontWeight.Bold
             )
@@ -460,7 +460,7 @@ fun AppCategoryPickerSheet(
                 val website = com.etrisad.zenith.data.website.WebsiteRepository.isWebsitePackageName(packageName)
                 Text(
                     text = if (website) {
-                        "Website · ${com.etrisad.zenith.data.website.WebsiteRepository.extractDomainFromPackageName(packageName)}"
+                        "网站 · ${com.etrisad.zenith.data.website.WebsiteRepository.extractDomainFromPackageName(packageName)}"
                     } else {
                         packageName
                     },
@@ -469,7 +469,7 @@ fun AppCategoryPickerSheet(
                 )
             }
             Text(
-                text = "Zenith suggests a category for well-known apps and sites. Pick one to override it, or choose Uncategorized to clear your choice.",
+                text = "Zenith 会为常见应用和网站推荐分类。可另选一个覆盖推荐，或选「未分类」清空选择。",
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 modifier = Modifier.padding(top = 4.dp)
@@ -536,7 +536,7 @@ fun AppCategoryPickerSheet(
                         if (isSelected) {
                             Icon(
                                 imageVector = Icons.Outlined.Check,
-                                contentDescription = "Selected",
+                                contentDescription = "已选择",
                                 tint = MaterialTheme.colorScheme.primary
                             )
                         }
@@ -565,7 +565,7 @@ fun AppCategoryPickerSheet(
                         )
                         Spacer(modifier = Modifier.width(12.dp))
                         Text(
-                            text = "New category",
+                            text = "新建分类",
                             style = MaterialTheme.typography.titleSmall,
                             fontWeight = FontWeight.Bold,
                             color = MaterialTheme.colorScheme.onSecondaryContainer
@@ -582,7 +582,7 @@ fun CategoryDonutChart(
     slices: List<Pair<AppCategory, Long>>,
     total: Long,
     centerLabel: String,
-    centerCaption: String = "screen time",
+    centerCaption: String = "屏幕时间",
     modifier: Modifier = Modifier
 ) {
     val visible = remember(slices) { slices.filter { it.second > 0 } }
@@ -711,12 +711,12 @@ fun CategoryBreakdownCard(
                 Spacer(modifier = Modifier.width(16.dp))
                 Column(modifier = Modifier.weight(1f)) {
                     Text(
-                        text = "Categories",
+                        text = "分类",
                         style = MaterialTheme.typography.titleMedium,
                         fontWeight = FontWeight.Bold
                     )
                     Text(
-                        text = "$categorizedCount of $visibleAppCount apps categorized · Tap a category for details",
+                        text = "已为 $visibleAppCount 个应用中的 $categorizedCount 个设置分类 · 点按分类查看详情",
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
@@ -792,7 +792,7 @@ private fun CategoryStatRow(
                     fontWeight = FontWeight.Bold
                 )
                 Text(
-                    text = "$appCount ${if (appCount == 1) "app" else "apps"} · ${(share * 100).roundToInt()}%",
+                    text = "$appCount ${if (appCount == 1) "个应用" else "个应用"} · ${(share * 100).roundToInt()}%",
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
@@ -841,7 +841,7 @@ fun CreateCategoryDialog(
 
     AlertDialog(
         onDismissRequest = onDismiss,
-        title = { Text("New category") },
+        title = { Text("新建分类") },
         text = {
             Column(
                 modifier = Modifier
@@ -851,13 +851,13 @@ fun CreateCategoryDialog(
                 OutlinedTextField(
                     value = name,
                     onValueChange = { name = it.take(24) },
-                    label = { Text("Name") },
+                    label = { Text("名称") },
                     singleLine = true,
                     modifier = Modifier.fillMaxWidth()
                 )
                 Spacer(modifier = Modifier.height(16.dp))
                 Text(
-                    text = "Icon",
+                    text = "图标",
                     style = MaterialTheme.typography.labelLarge,
                     fontWeight = FontWeight.Bold
                 )
@@ -894,7 +894,7 @@ fun CreateCategoryDialog(
                     Spacer(modifier = Modifier.height(8.dp))
                 }
                 Text(
-                    text = "Color",
+                    text = "颜色",
                     style = MaterialTheme.typography.labelLarge,
                     fontWeight = FontWeight.Bold
                 )
@@ -914,7 +914,7 @@ fun CreateCategoryDialog(
                                 if (selectedColor) {
                                     Icon(
                                         imageVector = Icons.Outlined.Check,
-                                        contentDescription = "Selected color",
+                                        contentDescription = "已选颜色",
                                         modifier = Modifier.size(16.dp),
                                         tint = Color.White
                                     )
@@ -931,12 +931,12 @@ fun CreateCategoryDialog(
                 onClick = { onCreate(name.trim(), iconKey, colorArgb) },
                 enabled = name.isNotBlank()
             ) {
-                Text("Create")
+                Text("创建")
             }
         },
         dismissButton = {
             TextButton(onClick = onDismiss) {
-                Text("Cancel")
+                Text("取消")
             }
         }
     )

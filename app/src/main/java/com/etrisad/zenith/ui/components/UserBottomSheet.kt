@@ -70,7 +70,7 @@ fun UserBottomSheet(
                     .padding(bottom = 100.dp)
             ) {
                 Text(
-                    text = "Profile Identity",
+                    text = "个人身份",
                     style = MaterialTheme.typography.titleLarge,
                     fontWeight = FontWeight.Bold,
                     modifier = Modifier.padding(bottom = 16.dp)
@@ -119,7 +119,7 @@ fun UserBottomSheet(
                     .padding(24.dp),
                 containerColor = MaterialTheme.colorScheme.primary
             ) {
-                Icon(Icons.AutoMirrored.Outlined.ArrowForward, contentDescription = "Save Changes")
+                Icon(Icons.AutoMirrored.Outlined.ArrowForward, contentDescription = "保存更改")
             }
         }
     }
@@ -133,9 +133,9 @@ fun StreakCard(
     expressiveColors: Boolean,
     shape: RoundedCornerShape,
     modifier: Modifier = Modifier,
-    title: String = "Screen Time Streak",
-    bestLabel: String = "Best Personal Streak",
-    currentLabel: String = "days today",
+    title: String = "屏幕时间连续天数",
+    bestLabel: String = "最佳个人连续天数",
+    currentLabel: String = "今日天数",
     showDivider: Boolean = true,
     footer: (@Composable () -> Unit)? = null,
     containerColor: Color? = null
@@ -311,7 +311,7 @@ fun NameEditCard(
                 )
                 Spacer(modifier = Modifier.width(12.dp))
                 Text(
-                    text = "User Identity",
+                    text = "用户身份",
                     style = MaterialTheme.typography.titleSmall,
                     fontWeight = FontWeight.Bold,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
@@ -324,7 +324,7 @@ fun NameEditCard(
                 value = name,
                 onValueChange = onNameChange,
                 modifier = Modifier.fillMaxWidth(),
-                placeholder = { Text("How should we call you?") },
+                placeholder = { Text("怎么称呼你？") },
                 singleLine = true,
                 shape = RoundedCornerShape(16.dp),
                 colors = OutlinedTextFieldDefaults.colors(

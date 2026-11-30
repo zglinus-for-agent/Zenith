@@ -94,11 +94,11 @@ fun DeveloperSettings(
 
     if (preferences.developerModeEnabled) {
         Column {
-            PreferenceCategory(title = "Database Editor")
+            PreferenceCategory(title = "数据库编辑")
 
             SettingsActionItem(
-                title = "Edit App Streak",
-                summary = "Manually override current streak for any shielded app",
+                title = "编辑应用连续天数",
+                summary = "手动覆盖任一受屏蔽应用的当前连续天数",
                 onClick = { showAppPickerForStreak = true },
                 icon = Icons.AutoMirrored.Outlined.TrendingUp,
                 shape = RoundedCornerShape(topStart = 24.dp, topEnd = 24.dp, bottomStart = 8.dp, bottomEnd = 8.dp)
@@ -106,8 +106,8 @@ fun DeveloperSettings(
 
             Spacer(modifier = Modifier.height(4.dp))
             SettingsActionItem(
-                title = "Edit Global Screen Time",
-                summary = "Override total screen time for today",
+                title = "编辑全局屏幕时间",
+                summary = "覆盖今天的总屏幕时间",
                 onClick = { showGlobalUsageDialog = true },
                 icon = Icons.Outlined.Public,
                 shape = RoundedCornerShape(8.dp)
@@ -115,8 +115,8 @@ fun DeveloperSettings(
 
             Spacer(modifier = Modifier.height(4.dp))
             SettingsActionItem(
-                title = "Edit App Screen Time",
-                summary = "Override today's usage for a specific app",
+                title = "编辑应用屏幕时间",
+                summary = "覆盖某个应用今天的用量",
                 onClick = { showAppPickerForUsage = true },
                 icon = Icons.Outlined.Smartphone,
                 shape = RoundedCornerShape(8.dp)
@@ -124,8 +124,8 @@ fun DeveloperSettings(
 
             Spacer(modifier = Modifier.height(4.dp))
             SettingsActionItem(
-                title = "Edit Profile Level",
-                summary = "Level ${levelForXp(preferences.userXpTotal)} (${preferences.userXpTotal} XP) - jump to any level; XP achievements stay frozen at pre-debug value",
+                title = "编辑个人等级",
+                summary = "等级 ${levelForXp(preferences.userXpTotal)}（${preferences.userXpTotal} 经验值），可跳到任意等级；经验值成就会停在调试前的值",
                 onClick = { showProfileLevelDialog = true },
                 icon = Icons.Outlined.EmojiEvents,
                 shape = if (preferences.userXpDebugBase >= 0L) RoundedCornerShape(8.dp)
@@ -134,8 +134,8 @@ fun DeveloperSettings(
             if (preferences.userXpDebugBase >= 0L) {
                 Spacer(modifier = Modifier.height(4.dp))
                 SettingsActionItem(
-                    title = "Reset XP Debug Override",
-                    summary = "Restore pre-debug XP (${preferences.userXpDebugBase} XP) and drop the override",
+                    title = "重置经验值调试覆盖",
+                    summary = "恢复调试前的经验值（${preferences.userXpDebugBase} 经验值）并取消覆盖",
                     onClick = onResetXpDebug,
                     icon = Icons.Outlined.RestartAlt,
                     shape = RoundedCornerShape(topStart = 8.dp, topEnd = 8.dp, bottomStart = 24.dp, bottomEnd = 24.dp)
@@ -143,11 +143,11 @@ fun DeveloperSettings(
             }
 
             Spacer(modifier = Modifier.height(16.dp))
-            PreferenceCategory(title = "Database & Data")
+            PreferenceCategory(title = "数据库与数据")
 
             SettingsToggle(
-                title = "Database Source Indicator",
-                description = "Show indicator for database records in usage graphs",
+                title = "数据库来源标记",
+                description = "在使用情况图表里标出来自数据库的记录",
                 checked = preferences.showDatabaseIndicator,
                 onCheckedChange = onShowDatabaseIndicatorChange,
                 icon = Icons.Outlined.Storage,
@@ -156,8 +156,8 @@ fun DeveloperSettings(
 
             Spacer(modifier = Modifier.height(4.dp))
             SettingsToggle(
-                title = "Smart Repair on Refresh",
-                description = "Enable resetCarryover() when pulling to refresh on dashboard",
+                title = "刷新时智能修复",
+                description = "在主页下拉刷新时执行 resetCarryover()",
                 checked = preferences.smartRepairOnRefresh,
                 onCheckedChange = onSmartRepairOnRefreshChange,
                 icon = Icons.Outlined.AutoFixHigh,
@@ -166,8 +166,8 @@ fun DeveloperSettings(
 
             Spacer(modifier = Modifier.height(4.dp))
             SettingsActionItem(
-                title = "Database Records",
-                summary = "View and manage all recorded usage data",
+                title = "数据库记录",
+                summary = "查看并管理所有已记录的使用数据",
                 onClick = onNavigateToDatabaseDebug,
                 icon = Icons.Outlined.SdStorage,
                 shape = RoundedCornerShape(8.dp)
@@ -175,8 +175,8 @@ fun DeveloperSettings(
 
             Spacer(modifier = Modifier.height(4.dp))
             SettingsActionItem(
-                title = "View System Usage Fetch",
-                summary = "View 1:1 usage history duplication from system only",
+                title = "查看系统使用情况抓取",
+                summary = "仅查看系统侧 1:1 复制的使用历史",
                 onClick = onNavigateToSystemUsageDebug,
                 icon = Icons.Outlined.Analytics,
                 shape = RoundedCornerShape(8.dp)
@@ -184,19 +184,19 @@ fun DeveloperSettings(
 
             Spacer(modifier = Modifier.height(4.dp))
             SettingsActionItem(
-                title = "Data Repairment",
-                summary = "Fix missing or incorrect usage history",
+                title = "数据修复",
+                summary = "修复缺失或错误的使用历史",
                 onClick = onNavigateToDataRepairment,
                 icon = Icons.Outlined.Build,
                 shape = RoundedCornerShape(topStart = 8.dp, topEnd = 8.dp, bottomStart = 24.dp, bottomEnd = 24.dp)
             )
 
             Spacer(modifier = Modifier.height(16.dp))
-            PreferenceCategory(title = "Logs")
+            PreferenceCategory(title = "日志")
 
             SettingsActionItem(
-                title = "DB Log Viewer",
-                summary = "View database and goal/shield operation logs in real-time",
+                title = "数据库日志",
+                summary = "实时查看数据库与目标/屏蔽操作日志",
                 onClick = onShowDbLogViewer,
                 icon = Icons.Outlined.BugReport,
                 shape = RoundedCornerShape(topStart = 24.dp, topEnd = 24.dp, bottomStart = 8.dp, bottomEnd = 8.dp)
@@ -204,19 +204,19 @@ fun DeveloperSettings(
 
             Spacer(modifier = Modifier.height(4.dp))
             SettingsActionItem(
-                title = "Overlay Log Viewer",
-                summary = "View overlay show/hide lifecycle and detection logs in real-time",
+                title = "悬浮窗日志",
+                summary = "实时查看悬浮窗显示/隐藏与检测日志",
                 onClick = onShowOverlayLogViewer,
                 icon = Icons.Outlined.Visibility,
                 shape = RoundedCornerShape(topStart = 8.dp, topEnd = 8.dp, bottomStart = 24.dp, bottomEnd = 24.dp)
             )
 
             Spacer(modifier = Modifier.height(16.dp))
-            PreferenceCategory(title = "Onboarding Triggers")
+            PreferenceCategory(title = "引导触发")
 
             SettingsActionItem(
-                title = "Trigger Permission Sheet",
-                summary = "Open the initial permission onboarding sheet",
+                title = "触发权限面板",
+                summary = "打开首次的权限引导面板",
                 onClick = onTriggerOnboardingPermissions,
                 icon = Icons.Outlined.AdminPanelSettings,
                 shape = RoundedCornerShape(topStart = 24.dp, topEnd = 24.dp, bottomStart = 8.dp, bottomEnd = 8.dp)
@@ -224,8 +224,8 @@ fun DeveloperSettings(
 
             Spacer(modifier = Modifier.height(4.dp))
             SettingsActionItem(
-                title = "Reset & Trigger Stats Onboarding",
-                summary = "Reset flag and show statistic experience choice",
+                title = "重置并触发统计引导",
+                summary = "重置标记并重新显示统计展示方式选择",
                 onClick = onTriggerOnboardingStats,
                 icon = Icons.Outlined.BarChart,
                 shape = RoundedCornerShape(8.dp)
@@ -234,8 +234,8 @@ fun DeveloperSettings(
             if (com.etrisad.zenith.BuildConfig.SHOW_UPDATES) {
                 Spacer(modifier = Modifier.height(4.dp))
                 SettingsActionItem(
-                    title = "Reset & Trigger Update Onboarding",
-                    summary = "Reset flag and show update preference choice",
+                    title = "重置并触发更新引导",
+                    summary = "重置标记并显示更新偏好选择",
                     onClick = onTriggerOnboardingUpdate,
                     icon = Icons.Outlined.Update,
                     shape = RoundedCornerShape(8.dp)
@@ -244,8 +244,8 @@ fun DeveloperSettings(
 
             Spacer(modifier = Modifier.height(4.dp))
             SettingsActionItem(
-                title = "Reset Guided Path",
-                summary = "Clear chapter progress, badges and the guide version",
+                title = "重置引导路径",
+                summary = "清除章节进度、徽章与引导版本",
                 onClick = onResetOnboardingGuide,
                 icon = Icons.Outlined.Explore,
                 shape = RoundedCornerShape(8.dp)
@@ -253,8 +253,8 @@ fun DeveloperSettings(
 
             Spacer(modifier = Modifier.height(4.dp))
             SettingsActionItem(
-                title = "Reset Bedtime Streak",
-                summary = "Reset current and best bedtime streaks to 0",
+                title = "重置睡眠连续天数",
+                summary = "把当前与最佳睡眠连续天数归零",
                 onClick = onResetBedtimeStreak,
                 icon = Icons.Outlined.Bedtime,
                 shape = RoundedCornerShape(8.dp)
@@ -262,19 +262,19 @@ fun DeveloperSettings(
 
             Spacer(modifier = Modifier.height(4.dp))
             SettingsActionItem(
-                title = "Run Streak Recovery",
-                summary = "Manually verify and restore streaks from system history",
+                title = "运行连续天数恢复",
+                summary = "按系统历史手动校验并恢复连续天数",
                 onClick = onResetStreakRecovery,
                 icon = Icons.Outlined.RestartAlt,
                 shape = RoundedCornerShape(topStart = 8.dp, topEnd = 8.dp, bottomStart = 24.dp, bottomEnd = 24.dp)
             )
 
             Spacer(modifier = Modifier.height(16.dp))
-            PreferenceCategory(title = "Recap & Story Testing")
+            PreferenceCategory(title = "回顾与故事测试")
 
             SettingsToggle(
-                title = "Force Unlock Recap",
-                description = "Bypass rules and force monthly/yearly recap to be unlocked and playable",
+                title = "强制解锁回顾",
+                description = "跳过规则，强制解锁并播放月度/年度回顾",
                 checked = preferences.recapDebugForce,
                 onCheckedChange = onSetRecapDebugForce,
                 icon = Icons.Outlined.LockOpen,
@@ -284,22 +284,22 @@ fun DeveloperSettings(
             Spacer(modifier = Modifier.height(4.dp))
             val toastContext = LocalContext.current
             SettingsActionItem(
-                title = "Reset Recap Last Opened",
-                summary = "Clear last opened record so 'Your recap is here' banner appears on HomeScreen (last week test)",
+                title = "重置回顾最近打开",
+                summary = "清除最近打开记录，让「你的回顾来了」横幅出现在主页（上周测试）",
                 onClick = {
                     onResetRecapLastOpened()
-                    Toast.makeText(toastContext, "Recap last opened reset", Toast.LENGTH_SHORT).show()
+                    Toast.makeText(toastContext, "已重置回顾最近打开记录", Toast.LENGTH_SHORT).show()
                 },
                 icon = Icons.Outlined.Restore,
                 shape = RoundedCornerShape(topStart = 8.dp, topEnd = 8.dp, bottomStart = 24.dp, bottomEnd = 24.dp)
             )
 
             Spacer(modifier = Modifier.height(16.dp))
-            PreferenceCategory(title = "UI & Functional Testing")
+            PreferenceCategory(title = "界面与功能测试")
 
             SettingsActionItem(
-                title = "Test Goal Overlay",
-                summary = "Immediately trigger the full screen caller overlay",
+                title = "测试目标浮层",
+                summary = "立即触发全屏的目标呼叫浮层",
                 onClick = onTestGoalOverlay,
                 icon = Icons.Outlined.BugReport,
                 shape = RoundedCornerShape(topStart = 24.dp, topEnd = 24.dp, bottomStart = 8.dp, bottomEnd = 8.dp)
@@ -307,8 +307,8 @@ fun DeveloperSettings(
 
             Spacer(modifier = Modifier.height(4.dp))
             SettingsActionItem(
-                title = "Test Goal Caller (10 min)",
-                summary = "Schedule a test goal caller alarm to fire after 10 minutes (tests screen-off behavior)",
+                title = "测试目标呼叫（10 分钟）",
+                summary = "安排一个 10 分钟后触发的测试目标呼叫闹钟（用于测试息屏行为）",
                 onClick = onTestGoalCallerDelayed,
                 icon = Icons.Outlined.Alarm,
                 shape = RoundedCornerShape(8.dp)
@@ -316,8 +316,8 @@ fun DeveloperSettings(
 
             Spacer(modifier = Modifier.height(4.dp))
             SettingsActionItem(
-                title = "Test Usage Glimpse",
-                summary = "Show the 5-minute usage glimpse HUD immediately",
+                title = "测试使用速览",
+                summary = "立即显示 5 分钟使用速览浮层",
                 onClick = onTestUsageGlimpse,
                 icon = Icons.Outlined.Visibility,
                 shape = RoundedCornerShape(8.dp)
@@ -325,8 +325,8 @@ fun DeveloperSettings(
 
             Spacer(modifier = Modifier.height(4.dp))
             SettingsActionItem(
-                title = "Test Achievement Banner",
-                summary = "Queue a fake unlock and open Profile to see the in-app notification",
+                title = "测试成就横幅",
+                summary = "排入一个假解锁，打开「个人」查看应用内通知",
                 onClick = onTestAchievementBanner,
                 icon = Icons.Outlined.EmojiEvents,
                 shape = RoundedCornerShape(8.dp)
@@ -335,8 +335,8 @@ fun DeveloperSettings(
             if (com.etrisad.zenith.BuildConfig.SHOW_UPDATES) {
                 Spacer(modifier = Modifier.height(4.dp))
                 SettingsActionItem(
-                    title = "Test Update Sheet",
-                    summary = "Immediately trigger the new update bottom sheet",
+                    title = "测试更新面板",
+                    summary = "立即触发新版本更新底部面板",
                     onClick = onTestUpdateSheet,
                     icon = Icons.Outlined.NewReleases,
                     shape = RoundedCornerShape(8.dp)
@@ -345,8 +345,8 @@ fun DeveloperSettings(
 
             Spacer(modifier = Modifier.height(4.dp))
             SettingsActionItem(
-                title = "Test Variable Font",
-                summary = "Demo variable axes with Google Sans Flex",
+                title = "测试可变字体",
+                summary = "用 Google Sans Flex 演示可变轴",
                 onClick = onNavigateToFontTest,
                 icon = Icons.Outlined.FontDownload,
                 shape = RoundedCornerShape(topStart = 8.dp, topEnd = 8.dp, bottomStart = 8.dp, bottomEnd = 8.dp)
@@ -354,8 +354,8 @@ fun DeveloperSettings(
 
             Spacer(modifier = Modifier.height(4.dp))
             SettingsActionItem(
-                title = "Test Bottom Sheet Expand",
-                summary = "Interactive test for InterceptBottomSheet expand behavior",
+                title = "测试底部面板展开",
+                summary = "交互测试 InterceptBottomSheet 的展开行为",
                 onClick = { showBottomSheetTest = true },
                 icon = Icons.Outlined.OpenInFull,
                 shape = RoundedCornerShape(topStart = 8.dp, topEnd = 8.dp, bottomStart = 8.dp, bottomEnd = 8.dp)
@@ -363,8 +363,8 @@ fun DeveloperSettings(
 
             Spacer(modifier = Modifier.height(4.dp))
             SettingsActionItem(
-                title = "Test TTS",
-                summary = "Test Text-to-Speech engine with custom text",
+                title = "测试语音合成",
+                summary = "用自定义文本测试语音合成引擎",
                 onClick = { showTtsTestSheet = true },
                 icon = Icons.AutoMirrored.Outlined.VolumeUp,
                 shape = RoundedCornerShape(8.dp)
@@ -374,8 +374,8 @@ fun DeveloperSettings(
             var showTestAlarmDialog by remember { mutableStateOf(false) }
 
             SettingsActionItem(
-                title = "Test Alarm Overlay",
-                summary = "Immediately trigger the alarm full screen overlay",
+                title = "测试闹钟浮层",
+                summary = "立即触发全屏闹钟浮层",
                 onClick = { showTestAlarmDialog = true },
                 icon = Icons.Outlined.Alarm,
                 shape = RoundedCornerShape(topStart = 8.dp, topEnd = 8.dp, bottomStart = 8.dp, bottomEnd = 8.dp)
@@ -395,12 +395,12 @@ fun DeveloperSettings(
 
             Spacer(modifier = Modifier.height(16.dp))
 
-            PreferenceCategory(title = "Crash & Safety")
+            PreferenceCategory(title = "崩溃与安全")
 
             val crashContext = LocalContext.current
             SettingsActionItem(
-                title = "Test Crash (Main Thread)",
-                summary = "Throw an uncaught exception on the UI thread and open the crash screen",
+                title = "测试崩溃（主线程）",
+                summary = "在界面线程抛出未捕获异常并打开崩溃页面",
                 onClick = { throw RuntimeException("Zenith test crash (main thread)") },
                 icon = Icons.Outlined.BugReport,
                 shape = RoundedCornerShape(topStart = 24.dp, topEnd = 24.dp, bottomStart = 8.dp, bottomEnd = 8.dp)
@@ -408,8 +408,8 @@ fun DeveloperSettings(
 
             Spacer(modifier = Modifier.height(4.dp))
             SettingsActionItem(
-                title = "Test Crash (Background Thread)",
-                summary = "Throw an uncaught exception on a worker thread and open the crash screen",
+                title = "测试崩溃（后台线程）",
+                summary = "在工作线程抛出未捕获异常并打开崩溃页面",
                 onClick = {
                     Thread { throw RuntimeException("Zenith test crash (background thread)") }.start()
                 },
@@ -419,8 +419,8 @@ fun DeveloperSettings(
 
             Spacer(modifier = Modifier.height(4.dp))
             SettingsActionItem(
-                title = "Test Crash (Background, 5s)",
-                summary = "Crashes 5 seconds after you leave the app; verifies the background notification fallback",
+                title = "测试崩溃（后台，5 秒）",
+                summary = "离开应用 5 秒后崩溃，用于验证后台通知兜底",
                 onClick = {
                     Thread {
                         try {
@@ -436,8 +436,8 @@ fun DeveloperSettings(
 
             Spacer(modifier = Modifier.height(4.dp))
             SettingsActionItem(
-                title = "Test Crash (Composition)",
-                summary = "Throw while this screen recomposes and open the crash screen",
+                title = "测试崩溃（组合）",
+                summary = "在此页面重组时抛出异常并打开崩溃页面",
                 onClick = { triggerComposeCrash = true },
                 icon = Icons.Outlined.Warning,
                 shape = RoundedCornerShape(8.dp)
@@ -445,11 +445,11 @@ fun DeveloperSettings(
 
             Spacer(modifier = Modifier.height(4.dp))
             SettingsActionItem(
-                title = "Open Last Crash Report",
+                title = "打开上次崩溃报告",
                 summary = if (com.etrisad.zenith.crash.CrashStore.hasAnyCrash(crashContext)) {
-                    "View the most recent crash caught by Zenith"
+                    "查看 Zenith 最近捕获的崩溃"
                 } else {
-                    "No crash has been caught yet"
+                    "还没有捕获到崩溃"
                 },
                 onClick = {
                     crashContext.startActivity(
@@ -465,8 +465,8 @@ fun DeveloperSettings(
 
             Spacer(modifier = Modifier.height(4.dp))
             SettingsActionItem(
-                title = "Restart in Safe Mode",
-                summary = "Bootstrap without loading user data; useful when the app keeps crashing",
+                title = "以安全模式重启",
+                summary = "不加载用户数据启动，适合应用反复崩溃时使用",
                 onClick = {
                     com.etrisad.zenith.crash.SafeMode.setEnabled(crashContext, true)
                     com.etrisad.zenith.crash.SafeMode.restartApp(crashContext)
@@ -520,13 +520,13 @@ fun DeveloperSettings(
                             )
 
                             Text(
-                                text = "Content B, Shield",
+                                text = "内容 B：屏蔽",
                                 style = MaterialTheme.typography.titleLarge,
                                 fontWeight = FontWeight.Bold
                             )
 
                             Text(
-                                text = "This demonstrates content transition.\nTap the button below to toggle.",
+                                text = "这里演示内容切换。\n点按下方按钮切换。",
                                 style = MaterialTheme.typography.bodyMedium,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant
                             )
@@ -539,13 +539,13 @@ fun DeveloperSettings(
                             )
 
                             Text(
-                                text = "Content A, Pause Point",
+                                text = "内容 A：停顿点",
                                 style = MaterialTheme.typography.titleLarge,
                                 fontWeight = FontWeight.Bold
                             )
 
                             Text(
-                                text = "Slide to adjust height.\nBottom stays fixed, top expands.",
+                                text = "滑动调整高度。\n底部固定，顶部展开。",
                                 style = MaterialTheme.typography.bodyMedium,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant
                             )
@@ -554,7 +554,7 @@ fun DeveloperSettings(
                         Spacer(modifier = Modifier.weight(1f))
 
                         Text(
-                            text = "Height: ${(30 + bottomSheetExpandValue * 60).toInt()}% of screen",
+                            text = "高度：占屏幕 ${(30 + bottomSheetExpandValue * 60).toInt()}%",
                             style = MaterialTheme.typography.labelMedium,
                             fontWeight = FontWeight.SemiBold
                         )
@@ -578,7 +578,7 @@ fun DeveloperSettings(
                             shape = RoundedCornerShape(16.dp)
                         ) {
                             Text(
-                                text = if (key == true) "Show Content A" else "Show Content B",
+                                text = if (key == true) "显示内容 A" else "显示内容 B",
                                 fontWeight = FontWeight.Bold
                             )
                         }
@@ -590,7 +590,7 @@ fun DeveloperSettings(
                             modifier = Modifier.fillMaxWidth(),
                             shape = RoundedCornerShape(16.dp)
                         ) {
-                            Text("Close", fontWeight = FontWeight.Medium)
+                            Text("关闭", fontWeight = FontWeight.Medium)
                         }
 
                         Spacer(modifier = Modifier.height(8.dp))
@@ -603,7 +603,7 @@ fun DeveloperSettings(
     if (showAppPickerForStreak) {
         AppPickerBottomSheet(
             uiState = focusUiState.copy(selectedFocusType = FocusType.SHIELD),
-            title = "Select App for Streak Edit",
+            title = "选择要编辑连续天数的应用",
             onDismiss = { showAppPickerForStreak = false },
             onAppSelected = {
                 selectedAppInfo = it
@@ -617,7 +617,7 @@ fun DeveloperSettings(
     if (showAppPickerForUsage) {
         AppPickerBottomSheet(
             uiState = focusUiState.copy(selectedFocusType = FocusType.SHIELD),
-            title = "Select App for Usage Edit",
+            title = "选择要编辑用量的应用",
             onDismiss = { showAppPickerForUsage = false },
             onAppSelected = {
                 selectedAppInfo = it
@@ -633,10 +633,10 @@ fun DeveloperSettings(
             ?: focusUiState.activeGoals.find { it.packageName == selectedAppInfo!!.packageName }
 
         EditValueBottomSheet(
-            title = "Edit Streak: ${selectedAppInfo!!.appName}",
-            currentValueLabel = "Current Streak",
-            currentValue = "${shield?.currentStreak ?: 0} days",
-            inputValueLabel = "New Streak (days)",
+            title = "编辑连续天数：${selectedAppInfo!!.appName}",
+            currentValueLabel = "当前连续天数",
+            currentValue = "${shield?.currentStreak ?: 0} 天",
+            inputValueLabel = "新连续天数（天）",
             initialValue = shield?.currentStreak?.toString() ?: "0",
             onDismiss = { showStreakEditSheet = false },
             onConfirm = { newValue ->
@@ -650,10 +650,10 @@ fun DeveloperSettings(
         val currentGlobalUsage = preferences.lastKnownDailyUsage
 
         EditValueBottomSheet(
-            title = "Edit Global Screen Time",
-            currentValueLabel = "Recorded Today",
+            title = "编辑全局屏幕时间",
+            currentValueLabel = "今日记录",
             currentValue = formatMillis(currentGlobalUsage),
-            inputValueLabel = "New Usage (minutes)",
+            inputValueLabel = "新用量（分钟）",
             initialValue = (currentGlobalUsage / 60000).toString(),
             onDismiss = { showGlobalUsageDialog = false },
             onConfirm = { newValue ->
@@ -667,10 +667,10 @@ fun DeveloperSettings(
     if (showProfileLevelDialog) {
         val currentLevel = levelForXp(preferences.userXpTotal)
         EditValueBottomSheet(
-            title = "Edit Profile Level",
-            currentValueLabel = "Current",
-            currentValue = "Level $currentLevel (${preferences.userXpTotal} XP)",
-            inputValueLabel = "New Level",
+            title = "编辑个人等级",
+            currentValueLabel = "当前",
+            currentValue = "等级 $currentLevel（${preferences.userXpTotal} 经验值）",
+            inputValueLabel = "新等级",
             initialValue = currentLevel.toString(),
             onDismiss = { showProfileLevelDialog = false },
             onConfirm = { newValue ->
@@ -688,10 +688,10 @@ fun DeveloperSettings(
         }
 
         EditValueBottomSheet(
-            title = "Edit Usage: ${selectedAppInfo!!.appName}",
-            currentValueLabel = "System Recorded",
+            title = "编辑用量：${selectedAppInfo!!.appName}",
+            currentValueLabel = "系统记录",
             currentValue = formatMillis(todayUsage),
-            inputValueLabel = "New Usage (minutes)",
+            inputValueLabel = "新用量（分钟）",
             initialValue = (todayUsage / 60000).toString(),
             onDismiss = { showAppUsageEditSheet = false },
             onConfirm = { newValue ->
@@ -788,7 +788,7 @@ fun EditValueBottomSheet(
                 shape = RoundedCornerShape(16.dp),
                 contentPadding = PaddingValues(16.dp)
             ) {
-                Text("Update Data", fontWeight = FontWeight.Bold)
+                Text("更新数据", fontWeight = FontWeight.Bold)
             }
         }
     }
@@ -825,12 +825,12 @@ private fun TestAlarmBottomSheet(
                 .navigationBarsPadding()
         ) {
             Text(
-                text = "Debug Alarm Overlay",
+                text = "调试闹钟浮层",
                 style = MaterialTheme.typography.headlineSmall,
                 fontWeight = FontWeight.ExtraBold
             )
             Text(
-                text = "Configure and trigger a test alarm overlay.",
+                text = "配置并触发测试闹钟浮层。",
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant
             )
@@ -856,12 +856,12 @@ private fun TestAlarmBottomSheet(
                     Spacer(modifier = Modifier.width(16.dp))
                     Column(modifier = Modifier.weight(1f)) {
                         Text(
-                            text = "Math Challenge",
+                            text = "算术验证",
                             style = MaterialTheme.typography.titleMedium,
                             fontWeight = FontWeight.Bold
                         )
                         Text(
-                            text = "Solve a math problem to dismiss",
+                            text = "解一道算术题才能关闭",
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
@@ -894,12 +894,12 @@ private fun TestAlarmBottomSheet(
                     Spacer(modifier = Modifier.width(16.dp))
                     Column(modifier = Modifier.weight(1f)) {
                         Text(
-                            text = "Gradual Volume",
+                            text = "音量渐强",
                             style = MaterialTheme.typography.titleMedium,
                             fontWeight = FontWeight.Bold
                         )
                         Text(
-                            text = "Ramp up volume over 30 seconds",
+                            text = "30 秒内逐渐升高音量",
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
@@ -938,7 +938,7 @@ private fun TestAlarmBottomSheet(
                     }
                 },
                 modifier = Modifier.fillMaxWidth(),
-                text = "Test Alarm",
+                text = "测试闹钟",
                 type = ZenithButtonType.Filled,
                 size = ZenithButtonSize.ExtraLarge,
                 fillMaxWidth = true
@@ -954,7 +954,7 @@ private fun TestAlarmBottomSheet(
                     }
                 },
                 modifier = Modifier.fillMaxWidth(),
-                text = "Cancel",
+                text = "取消",
                 type = ZenithButtonType.Outlined,
                 size = ZenithButtonSize.ExtraLarge,
                 fillMaxWidth = true
@@ -969,7 +969,7 @@ private fun TtsTestBottomSheet(
     onDismiss: () -> Unit
 ) {
     val context = LocalContext.current
-    var textInput by remember { mutableStateOf("Welcome to Zenith. This is a Text-to-Speech test.") }
+    var textInput by remember { mutableStateOf("欢迎使用 Zenith。这是一次语音合成测试。") }
     var tts by remember { mutableStateOf<android.speech.tts.TextToSpeech?>(null) }
     var ttsStatus by remember { mutableStateOf("Initializing...") }
     var availableLocales by remember { mutableStateOf<List<java.util.Locale>>(emptyList()) }
@@ -1029,12 +1029,12 @@ private fun TtsTestBottomSheet(
                 .navigationBarsPadding()
         ) {
             Text(
-                text = "TTS Test",
+                text = "语音合成测试",
                 style = MaterialTheme.typography.headlineSmall,
                 fontWeight = FontWeight.ExtraBold
             )
             Text(
-                text = "Test Android Text-to-Speech engine compatibility",
+                text = "测试 Android 语音合成引擎的兼容性",
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant
             )
@@ -1069,7 +1069,7 @@ private fun TtsTestBottomSheet(
                         Spacer(modifier = Modifier.width(16.dp))
                         Column(modifier = Modifier.weight(1f)) {
                             Text(
-                                text = "TTS Engine",
+                                text = "语音引擎",
                                 style = MaterialTheme.typography.titleMedium,
                                 fontWeight = FontWeight.Bold
                             )
@@ -1084,7 +1084,7 @@ private fun TtsTestBottomSheet(
                         Spacer(modifier = Modifier.height(12.dp))
                         Text(
                             modifier = Modifier.padding(horizontal = 16.dp),
-                            text = "Zenith uses your device's built-in Text-to-Speech engine. If a language is missing, consider installing Google Speech Services from the Play Store.",
+                            text = "Zenith 使用的是设备内置的语音合成引擎。若缺少某种语言，可从应用商店安装 Google 语音服务。",
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
@@ -1111,7 +1111,7 @@ private fun TtsTestBottomSheet(
                                 )
                                 Spacer(modifier = Modifier.width(8.dp))
                                 Text(
-                                    text = "Open TTS Settings",
+                                    text = "打开语音设置",
                                     style = MaterialTheme.typography.labelLarge,
                                     fontWeight = FontWeight.Bold,
                                     color = MaterialTheme.colorScheme.primary
@@ -1128,7 +1128,7 @@ private fun TtsTestBottomSheet(
             OutlinedTextField(
                 value = textInput,
                 onValueChange = { textInput = it },
-                label = { Text("Text to speak") },
+                label = { Text("要朗读的文本") },
                 modifier = Modifier.fillMaxWidth(),
                 shape = RoundedCornerShape(16.dp),
                 minLines = 3,
@@ -1159,7 +1159,7 @@ private fun TtsTestBottomSheet(
                         modifier = Modifier.size(20.dp)
                     )
                     Spacer(modifier = Modifier.width(8.dp))
-                    Text("Speak", fontWeight = FontWeight.Bold)
+                    Text("朗读", fontWeight = FontWeight.Bold)
                 }
 
                 OutlinedButton(
@@ -1177,7 +1177,7 @@ private fun TtsTestBottomSheet(
                         modifier = Modifier.size(20.dp)
                     )
                     Spacer(modifier = Modifier.width(8.dp))
-                    Text("Stop", fontWeight = FontWeight.Medium)
+                    Text("停止", fontWeight = FontWeight.Medium)
                 }
             }
 
@@ -1217,12 +1217,12 @@ private fun TtsTestBottomSheet(
                         Spacer(modifier = Modifier.width(16.dp))
                         Column(modifier = Modifier.weight(1f)) {
                             Text(
-                                text = "Voice Language",
+                                text = "播报语言",
                                 style = MaterialTheme.typography.titleMedium,
                                 fontWeight = FontWeight.Bold
                             )
                             Text(
-                                text = "Language for spoken alarm alerts",
+                                text = "闹钟语音提醒所用语言",
                                 style = MaterialTheme.typography.bodySmall,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant
                             )
@@ -1258,7 +1258,7 @@ private fun TtsTestBottomSheet(
                     }
                 },
                 modifier = Modifier.fillMaxWidth(),
-                text = "Close",
+                text = "关闭",
                 type = ZenithButtonType.Outlined,
                 size = ZenithButtonSize.ExtraLarge,
                 fillMaxWidth = true
@@ -1271,5 +1271,5 @@ private fun formatMillis(millis: Long): String {
     val totalSeconds = millis / 1000
     val hours = totalSeconds / 3600
     val minutes = (totalSeconds % 3600) / 60
-    return if (hours > 0) "${hours}h ${minutes}m" else "${minutes}m"
+    return if (hours > 0) "${hours}小时${minutes}分" else "${minutes}分"
 }

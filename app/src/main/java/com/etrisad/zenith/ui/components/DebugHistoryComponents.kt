@@ -181,7 +181,7 @@ fun UsageHistoryGroupCard(
                                 modifier = Modifier.padding(start = 8.dp)
                             ) {
                                 Text(
-                                    "LIVE",
+                                    "实时",
                                     style = MaterialTheme.typography.labelSmall,
                                     color = MaterialTheme.colorScheme.onTertiary,
                                     modifier = Modifier.padding(horizontal = 6.dp, vertical = 2.dp)
@@ -191,10 +191,10 @@ fun UsageHistoryGroupCard(
                     }
                     Text(
                         text = when {
-                            group.isMissing -> "No data found anywhere"
-                            group.isLive -> "Live monitoring data"
-                            group.hasDatabaseRecord -> "Saved in Database"
-                            else -> "Found in System Stats only"
+                            group.isMissing -> "未找到任何数据"
+                            group.isLive -> "实时监控数据"
+                            group.hasDatabaseRecord -> "已存入数据库"
+                            else -> "仅在使用情况统计中找到"
                         },
                         style = MaterialTheme.typography.bodySmall,
                         color = statusColor
@@ -231,7 +231,7 @@ fun UsageHistoryGroupCard(
                                             tint = MaterialTheme.colorScheme.primary
                                         )
                                         Text(
-                                            "SNAPSHOT",
+                                            "快照",
                                             style = MaterialTheme.typography.labelSmall,
                                             fontWeight = FontWeight.Bold,
                                             color = MaterialTheme.colorScheme.primary,
@@ -266,7 +266,7 @@ fun UsageHistoryGroupCard(
                                             tint = MaterialTheme.colorScheme.secondary
                                         )
                                         Text(
-                                            "HOURLY",
+                                            "每小时",
                                             style = MaterialTheme.typography.labelSmall,
                                             fontWeight = FontWeight.Bold,
                                             color = MaterialTheme.colorScheme.secondary,
@@ -301,7 +301,7 @@ fun UsageHistoryGroupCard(
                                             tint = MaterialTheme.colorScheme.tertiary
                                         )
                                         Text(
-                                            "PIECHART",
+                                            "饼图",
                                             style = MaterialTheme.typography.labelSmall,
                                             fontWeight = FontWeight.Bold,
                                             color = MaterialTheme.colorScheme.tertiary,
@@ -317,7 +317,7 @@ fun UsageHistoryGroupCard(
                 if (!group.isMissing) {
                     Icon(
                         imageVector = Icons.Outlined.ExpandMore,
-                        contentDescription = "Expand",
+                        contentDescription = "展开",
                         modifier = Modifier.rotate(rotation),
                         tint = MaterialTheme.colorScheme.onSurfaceVariant
                     )
@@ -354,7 +354,7 @@ fun UsageHistoryGroupCard(
                                 UsageRecordListItem(
                                     packageName = record.packageName,
                                     formattedDuration = formatDuration(record.usageTimeMillis),
-                                    formattedTime = "Now",
+                                    formattedTime = "现在",
                                     isDatabase = false,
                                     isFirst = isFirstRec,
                                     isLast = isLastRec
@@ -384,10 +384,10 @@ fun UsageRecordListItem(
 ) {
     val displayName = remember(packageName) {
         when (packageName) {
-            "TOTAL" -> "Total Screen Time"
-            "SHIELD_TOTAL" -> "Shielded Apps Snapshot"
-            "GOAL_TOTAL" -> "Goal Apps Snapshot"
-            "OTHER_TOTAL" -> "Other Apps Snapshot"
+            "TOTAL" -> "屏幕使用总时长"
+            "SHIELD_TOTAL" -> "被屏蔽应用快照"
+            "GOAL_TOTAL" -> "目标应用快照"
+            "OTHER_TOTAL" -> "其他应用快照"
             else -> packageName
         }
     }
@@ -442,7 +442,7 @@ fun UsageRecordListItem(
                     fontWeight = FontWeight.Bold
                 )
                 Text(
-                    text = if (isDatabase) "Saved in Database: $formattedTime" else "Fetched from App Usage",
+                    text = if (isDatabase) "已存入数据库：$formattedTime" else "取自应用使用记录",
                     style = MaterialTheme.typography.labelSmall,
                     fontSize = MaterialTheme.typography.labelSmall.fontSize * 0.9f,
                     color = MaterialTheme.colorScheme.onSurfaceVariant

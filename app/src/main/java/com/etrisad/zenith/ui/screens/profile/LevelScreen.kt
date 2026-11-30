@@ -241,7 +241,7 @@ fun LevelScreen(
                             }
                             Spacer(modifier = Modifier.height(8.dp))
                             Text(
-                                text = "level",
+                                text = "等级",
                                 style = MaterialTheme.typography.labelLarge,
                                 fontWeight = FontWeight.ExtraBold,
                                 color = MaterialTheme.colorScheme.secondary
@@ -250,14 +250,14 @@ fun LevelScreen(
                         Spacer(modifier = Modifier.width(16.dp))
                         Column(modifier = Modifier.weight(1f)) {
                             Text(
-                                text = "Level Progress",
+                                text = "等级进度",
                                 style = MaterialTheme.typography.labelLarge,
                                 color = MaterialTheme.colorScheme.primary,
                                 fontWeight = FontWeight.ExtraBold
                             )
                             Spacer(modifier = Modifier.height(4.dp))
                             Text(
-                                text = "${formatXp(state.xpTotal)} XP",
+                                text = "${formatXp(state.xpTotal)} 经验值",
                                 style = MaterialTheme.typography.displaySmall,
                                 fontWeight = FontWeight.Black,
                                 color = MaterialTheme.colorScheme.onSurface,
@@ -279,7 +279,7 @@ fun LevelScreen(
                             )
                             Spacer(modifier = Modifier.height(8.dp))
                             Text(
-                                text = "${formatXp(xpToNextLevel(state.xpTotal))} XP to Lvl ${level + 1} • ${nextReward?.let { (_, name) -> "Next: $name" } ?: "Max level"}",
+                                text = "距 ${level + 1} 级还需 ${formatXp(xpToNextLevel(state.xpTotal))} 经验值 • ${nextReward?.let { (_, name) -> "下一个：$name" } ?: "已满级"}",
                                 style = MaterialTheme.typography.labelMedium,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.7f),
                                 fontWeight = FontWeight.Medium,
@@ -295,7 +295,7 @@ fun LevelScreen(
         item(key = "titles") {
             StaggeredItem(index = 0, staggerStage = staggerStage) {
                 Column {
-                    PreferenceCategory(title = "Titles")
+                    PreferenceCategory(title = "称号")
                 Box(
                     modifier = Modifier
                         .fillMaxWidth()
@@ -366,7 +366,7 @@ fun LevelScreen(
                                         modifier = Modifier.weight(1f)
                                     )
                                     Text(
-                                        text = "Lv ${title.requiredLevel}",
+                                        text = "等级 ${title.requiredLevel}",
                                         style = MaterialTheme.typography.labelSmall,
                                         color = when {
                                             equipped -> MaterialTheme.colorScheme.onPrimary.copy(alpha = 0.75f)
@@ -382,14 +382,14 @@ fun LevelScreen(
                                         if (equipped) {
                                             Icon(
                                                 imageVector = Icons.Outlined.CheckCircleOutline,
-                                                contentDescription = "Equipped",
+                                                contentDescription = "已装备",
                                                 tint = MaterialTheme.colorScheme.onPrimary,
                                                 modifier = Modifier.size(16.dp)
                                             )
                                         } else if (!unlocked) {
                                             Icon(
                                                 imageVector = Icons.Outlined.Lock,
-                                                contentDescription = "Locked",
+                                                contentDescription = "未解锁",
                                                 tint = MaterialTheme.colorScheme.outline,
                                                 modifier = Modifier.size(14.dp)
                                             )
@@ -407,7 +407,7 @@ fun LevelScreen(
     item(key = "borders") {
             StaggeredItem(index = 1, staggerStage = staggerStage) {
                 Column {
-                    PreferenceCategory(title = "Avatar Borders")
+                    PreferenceCategory(title = "头像边框")
                 Box(
                     modifier = Modifier
                         .fillMaxWidth()
@@ -465,7 +465,7 @@ fun LevelScreen(
                                         if (!unlocked) {
                                             Icon(
                                                 imageVector = Icons.Outlined.Lock,
-                                                contentDescription = "Locked",
+                                                contentDescription = "未解锁",
                                                 tint = MaterialTheme.colorScheme.outline,
                                                 modifier = Modifier.size(14.dp)
                                             )
@@ -487,8 +487,8 @@ fun LevelScreen(
                                         modifier = Modifier.weight(1f)
                                     )
                                     Text(
-                                        text = "Lv ${border.requiredLevel} - ${border.colors.size} color" +
-                                            if (border.colors.size > 1) "s" else "",
+                                        text = "等级 ${border.requiredLevel} · ${border.colors.size} 色" +
+                                            if (border.colors.size > 1) "" else "",
                                         style = MaterialTheme.typography.labelSmall,
                                         color = when {
                                             equipped -> MaterialTheme.colorScheme.onPrimary.copy(alpha = 0.75f)
@@ -505,7 +505,7 @@ fun LevelScreen(
                                         if (equipped) {
                                             Icon(
                                                 imageVector = Icons.Outlined.CheckCircleOutline,
-                                                contentDescription = "Equipped",
+                                                contentDescription = "已装备",
                                                 tint = MaterialTheme.colorScheme.onPrimary,
                                                 modifier = Modifier.size(16.dp)
                                             )
@@ -523,7 +523,7 @@ fun LevelScreen(
     item(key = "shapes") {
             StaggeredItem(index = 2, staggerStage = staggerStage) {
                 Column {
-                    PreferenceCategory(title = "Profile Shapes")
+                    PreferenceCategory(title = "头像形状")
                 Box(
                     modifier = Modifier
                         .fillMaxWidth()
@@ -574,7 +574,7 @@ fun LevelScreen(
                                         if (!unlocked) {
                                             Icon(
                                                 imageVector = Icons.Outlined.Lock,
-                                                contentDescription = "Locked",
+                                                contentDescription = "未解锁",
                                                 tint = MaterialTheme.colorScheme.outline,
                                                 modifier = Modifier.size(14.dp)
                                             )
@@ -606,7 +606,7 @@ fun LevelScreen(
                                         modifier = Modifier.weight(1f)
                                     )
                                     Text(
-                                        text = "Lv ${pShapeDef.requiredLevel}",
+                                        text = "等级 ${pShapeDef.requiredLevel}",
                                         style = MaterialTheme.typography.labelSmall,
                                         color = when {
                                             equipped -> MaterialTheme.colorScheme.onPrimary.copy(alpha = 0.75f)
@@ -622,7 +622,7 @@ fun LevelScreen(
                                         if (equipped) {
                                             Icon(
                                                 imageVector = Icons.Outlined.CheckCircleOutline,
-                                                contentDescription = "Equipped",
+                                                contentDescription = "已装备",
                                                 tint = MaterialTheme.colorScheme.onPrimary,
                                                 modifier = Modifier.size(16.dp)
                                             )
@@ -640,7 +640,7 @@ fun LevelScreen(
     item(key = "hero-shapes") {
         StaggeredItem(index = 3, staggerStage = staggerStage) {
             Column {
-                PreferenceCategory(title = "Background Shapes")
+                PreferenceCategory(title = "背景形状")
                 Box(
                     modifier = Modifier
                         .fillMaxWidth()
@@ -691,7 +691,7 @@ fun LevelScreen(
                                         if (!unlocked) {
                                             Icon(
                                                 imageVector = Icons.Outlined.Lock,
-                                                contentDescription = "Locked",
+                                                contentDescription = "未解锁",
                                                 tint = MaterialTheme.colorScheme.outline,
                                                 modifier = Modifier.size(14.dp)
                                             )
@@ -723,7 +723,7 @@ fun LevelScreen(
                                         modifier = Modifier.weight(1f)
                                     )
                                     Text(
-                                        text = "Lv ${heroDef.requiredLevel}",
+                                        text = "等级 ${heroDef.requiredLevel}",
                                         style = MaterialTheme.typography.labelSmall,
                                         color = when {
                                             equipped -> MaterialTheme.colorScheme.onSecondary.copy(alpha = 0.75f)
@@ -739,7 +739,7 @@ fun LevelScreen(
                                         if (equipped) {
                                             Icon(
                                                 imageVector = Icons.Outlined.CheckCircleOutline,
-                                                contentDescription = "Equipped",
+                                                contentDescription = "已装备",
                                                 tint = MaterialTheme.colorScheme.onSecondary,
                                                 modifier = Modifier.size(16.dp)
                                             )
@@ -757,7 +757,7 @@ fun LevelScreen(
     item(key = "history") {
         StaggeredItem(index = 4, staggerStage = staggerStage) {
             Column {
-                PreferenceCategory(title = "Daily XP")
+                PreferenceCategory(title = "每日经验值")
                 XpHistorySection(
                     days = state.xpHistory,
                     totalSavedMillis = state.totalSavedMillis
@@ -874,13 +874,13 @@ private fun BorderDetailSheet(
                 )
                 Spacer(modifier = Modifier.height(4.dp))
                 Text(
-                    text = "Border",
+                    text = "边框",
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.primary
                 )
                 Spacer(modifier = Modifier.height(4.dp))
                 Text(
-                    text = if (unlocked) "Unlocked • Level ${border.requiredLevel}" else "Locked • Requires Level ${border.requiredLevel}",
+                    text = if (unlocked) "已解锁 • 等级 ${border.requiredLevel}" else "未解锁 • 需要等级 ${border.requiredLevel}",
                     style = MaterialTheme.typography.bodySmall,
                     color = if (unlocked) MaterialTheme.colorScheme.tertiary else MaterialTheme.colorScheme.onSurfaceVariant,
                     fontWeight = FontWeight.Medium,
@@ -906,7 +906,7 @@ private fun BorderDetailSheet(
                             verticalAlignment = Alignment.CenterVertically
                         ) {
                             Text(
-                                text = if (unlocked) "Unlocked" else "Progress to Unlock",
+                                text = if (unlocked) "已解锁" else "解锁进度",
                                 style = MaterialTheme.typography.titleSmall,
                                 fontWeight = FontWeight.Bold,
                                 modifier = Modifier.weight(1f)
@@ -931,8 +931,8 @@ private fun BorderDetailSheet(
                         )
                         Spacer(modifier = Modifier.height(12.dp))
                         Text(
-                            text = if (unlocked) "You have unlocked this avatar border. Equip it to display on your profile avatar."
-                            else "${formatXp(remainingXp)} XP needed (Target: ${formatXp(requiredXp)} XP) to reach Level ${border.requiredLevel}.",
+                            text = if (unlocked) "已解锁此头像边框。装备后会显示在个人资料头像上。"
+                            else "还需 ${formatXp(remainingXp)} 经验值（目标 ${formatXp(requiredXp)} 经验值）才能升到 ${border.requiredLevel} 级。",
                             style = MaterialTheme.typography.bodyMedium,
                             color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
@@ -954,9 +954,9 @@ private fun BorderDetailSheet(
                     size = ZenithButtonSize.ExtraLarge,
                     type = if (equipped) ZenithButtonType.Outlined else ZenithButtonType.Filled,
                     icon = if (equipped) Icons.Outlined.CheckCircleOutline else Icons.Outlined.WorkspacePremium,
-                    text = if (equipped) "Equipped (Tap to Unequip)"
-                    else if (unlocked) "Equip Border"
-                    else "Locked (Reach Level ${border.requiredLevel})"
+                    text = if (equipped) "已装备（点按卸下）"
+                    else if (unlocked) "装备边框"
+                    else "未解锁（需 ${border.requiredLevel} 级）"
                 )
             }
         }

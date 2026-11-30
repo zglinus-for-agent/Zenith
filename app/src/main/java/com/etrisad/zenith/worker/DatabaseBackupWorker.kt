@@ -32,7 +32,7 @@ class DatabaseBackupWorker(
             val backupFolder = DocumentFile.fromTreeUri(applicationContext, directoryUri)
             
             if (backupFolder == null || !backupFolder.exists() || !backupFolder.canWrite()) {
-                sendNotification("Backup Failed", "Backup location is not accessible.")
+                sendNotification("备份失败", "备份位置不可访问。")
                 return@withContext Result.failure()
             }
 
@@ -46,7 +46,7 @@ class DatabaseBackupWorker(
                 app.userPreferencesRepository.setLastBackupTimestamp(System.currentTimeMillis())
 
                 cleanupOldBackups(backupFolder)
-                sendNotification("Backup Successful", "Your data has been automatically backed up as $fileName")
+                sendNotification("备份成功", "数据已自动备份为 $fileName")
                 Result.success()
             } else {
                 targetFile.delete()
@@ -54,7 +54,7 @@ class DatabaseBackupWorker(
             }
         } catch (e: Exception) {
             e.printStackTrace()
-            sendNotification("Backup Failed", "An error occurred during automatic backup.")
+            sendNotification("备份失败", "自动备份时出错。")
             Result.retry()
         }
     }
@@ -67,10 +67,10 @@ class DatabaseBackupWorker(
             if (notificationManager.getNotificationChannel(channelId) == null) {
                 val channel = NotificationChannel(
                     channelId,
-                    "Database Backups",
+                    "数据库备份",
                     NotificationManager.IMPORTANCE_LOW
                 ).apply {
-                    description = "Notifications for automatic database backups"
+                    description = "自动数据库备份的通知"
                 }
                 notificationManager.createNotificationChannel(channel)
             }

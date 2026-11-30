@@ -55,7 +55,7 @@ fun ZenithHeader(
     currentRoute: String?,
     scrollBehavior: TopAppBarScrollBehavior,
     isNavRailVisible: Boolean = false,
-    userName: String = "User",
+    userName: String = "用户",
     categoryName: String? = null,
     categoryDetailName: String? = null,
     pausePointTypeName: String? = null,
@@ -168,45 +168,45 @@ fun ZenithHeader(
 
             val title = when {
                 isHome -> "home_header"
-                currentRoute == Screen.Focus.route -> "Focus"
-                currentRoute == Screen.Settings.route -> "Settings"
-                currentRoute == Screen.UsageStats.route -> "Usage Stats"
-                currentRoute == Screen.Bedtime.route -> "Bedtime"
-                currentRoute == Screen.GracePeriod.route -> "Grace Period"
-                currentRoute == Screen.EyeCare.route -> "Eye Care"
-                currentRoute == Screen.ReelsShield.route -> "Reels Shield"
-                currentRoute == Screen.RedirectShield.route -> "Redirect Shield"
-                currentRoute == Screen.AppCategories.route -> "App Categories"
-                currentRoute == Screen.Lockdown.route -> "Lockdown"
-                currentRoute == Screen.TamperProtection.route -> "Tamper Protection"
-                currentRoute == Screen.DatabaseDebug.route -> "Database"
-                currentRoute == Screen.DataRepairment.route -> "Data Repairment"
-                currentRoute == Screen.FontTest.route -> "M3 Expressive Editor"
-                currentRoute == Screen.GSFlexCustomizer.route -> "GS Flex Designer"
-                currentRoute == Screen.SystemUsageDebug.route -> "System Usage Fetch"
-                currentRoute == Screen.OverlayAppearance.route -> "Overlay Appearance"
-                currentRoute == Screen.Alarm.route -> "Alarm"
-                currentRoute == Screen.Pomodoro.route -> "Pomodoro"
-                currentRoute == Screen.PausePoint.route -> "Pause Point"
-        currentRoute == Screen.Profile.route -> "Profile"
-        currentRoute == Screen.Achievements.route -> "Achievements"
-        currentRoute == Screen.Level.route -> "Level"
-                currentRoute == Screen.Recap.route -> "Recap"
+                currentRoute == Screen.Focus.route -> "专注"
+                currentRoute == Screen.Settings.route -> "设置"
+                currentRoute == Screen.UsageStats.route -> "使用情况访问"
+                currentRoute == Screen.Bedtime.route -> "睡眠模式"
+                currentRoute == Screen.GracePeriod.route -> "宽限期"
+                currentRoute == Screen.EyeCare.route -> "护眼"
+                currentRoute == Screen.ReelsShield.route -> "短视频屏蔽"
+                currentRoute == Screen.RedirectShield.route -> "跳转屏蔽"
+                currentRoute == Screen.AppCategories.route -> "应用分类"
+                currentRoute == Screen.Lockdown.route -> "锁定模式"
+                currentRoute == Screen.TamperProtection.route -> "防篡改"
+                currentRoute == Screen.DatabaseDebug.route -> "数据库"
+                currentRoute == Screen.DataRepairment.route -> "数据修复"
+                currentRoute == Screen.FontTest.route -> "M3 表现力编辑器"
+                currentRoute == Screen.GSFlexCustomizer.route -> "GS Flex 设计器"
+                currentRoute == Screen.SystemUsageDebug.route -> "系统使用情况抓取"
+                currentRoute == Screen.OverlayAppearance.route -> "悬浮窗外观"
+                currentRoute == Screen.Alarm.route -> "闹钟"
+                currentRoute == Screen.Pomodoro.route -> "番茄钟"
+                currentRoute == Screen.PausePoint.route -> "停顿点"
+        currentRoute == Screen.Profile.route -> "个人资料"
+        currentRoute == Screen.Achievements.route -> "成就"
+        currentRoute == Screen.Level.route -> "等级"
+                currentRoute == Screen.Recap.route -> "回顾"
                 currentRoute?.startsWith("pause_point_type") == true ->
-                    pausePointTypeName?.ifEmpty { null } ?: "Pause Point"
+                    pausePointTypeName?.ifEmpty { null } ?: "停顿点"
                 currentRoute?.startsWith("settings_category") == true -> {
                     val raw = categoryName ?: ""
                     when (raw.lowercase()) {
-                        "developer" -> "Developer"
-                        "features" -> "Features"
-                        "appearance" -> "Appearance"
-                        "performance" -> "Performance"
-                        "data management" -> "Data Management"
+                        "developer" -> "开发者"
+                        "features" -> "功能"
+                        "appearance" -> "外观"
+                        "performance" -> "性能"
+                        "data management" -> "数据管理"
                         else -> raw.replaceFirstChar { if (it.isLowerCase()) it.uppercase() else it.toString() }
-                    }.ifEmpty { "Settings" }
+                    }.ifEmpty { "设置" }
                 }
-                currentRoute?.startsWith("app_detail") == true -> "App Detail"
-                currentRoute?.startsWith("category_detail") == true -> "Category Detail"
+                currentRoute?.startsWith("app_detail") == true -> "应用详情"
+                currentRoute?.startsWith("category_detail") == true -> "分类详情"
                 else -> "Zenith"
             }
 
@@ -221,11 +221,11 @@ fun ZenithHeader(
                 if (state == "home_header") {
                     val greeting = remember {
                         listOf(
-                            "Welcome Back",
-                            "Stay Focused",
-                            "Keep Going",
-                            "Stay Strong",
-                            "You Got This"
+                            "欢迎回来",
+                            "保持专注",
+                            "继续加油",
+                            "坚持下去",
+                            "你能做到"
                         ).random()
                     }
                     var stage by remember { mutableStateOf(0) }
@@ -274,7 +274,7 @@ fun ZenithHeader(
                             val coroutineScope = rememberCoroutineScope()
                             val tooltipState = rememberTooltipState(isPersistent = true)
                             ZenithTooltipBox(
-                                tooltipText = "Beta",
+                                tooltipText = "测试版",
                                 state = tooltipState,
                                 arrowPosition = TooltipArrowPosition.TopCenter
                             ) {
@@ -411,7 +411,7 @@ fun ZenithHeader(
                 ) {
                     Icon(
                         imageVector = Icons.Outlined.Info,
-                        contentDescription = "Screen info",
+                        contentDescription = "功能信息",
                         tint = MaterialTheme.colorScheme.onSurfaceVariant,
                         modifier = Modifier.size(24.dp)
                     )

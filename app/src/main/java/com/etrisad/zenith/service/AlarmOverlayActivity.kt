@@ -217,7 +217,7 @@ class AlarmOverlayActivity : ComponentActivity() {
                 ) {
                     AlarmOverlayContent(
                         alarmTime = alarmTime,
-                        alarmName = currentAlarm?.name ?: "Alarm",
+                        alarmName = currentAlarm?.name ?: "闹钟",
                         snoozeDurationMinutes = currentAlarm?.snoozeDurationMinutes ?: 5,
                         onDismiss = {
                             dismissWithAutoRepeat()
@@ -556,10 +556,10 @@ class AlarmOverlayActivity : ComponentActivity() {
             try {
                 startActivity(intent)
             } catch (_: Exception) {
-                android.widget.Toast.makeText(this, "Couldn't open app", android.widget.Toast.LENGTH_SHORT).show()
+                android.widget.Toast.makeText(this, "无法打开应用", android.widget.Toast.LENGTH_SHORT).show()
             }
         } else {
-            android.widget.Toast.makeText(this, "App couldn't be opened", android.widget.Toast.LENGTH_SHORT).show()
+            android.widget.Toast.makeText(this, "无法打开该应用", android.widget.Toast.LENGTH_SHORT).show()
             requestUnlockForExternalLaunch()
             try {
                 startActivity(Intent(android.provider.Settings.ACTION_APPLICATION_DETAILS_SETTINGS).apply {
