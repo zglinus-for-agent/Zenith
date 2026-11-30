@@ -1616,7 +1616,7 @@ fun BatteryUsageCard(
     val lastResetText = remember(lastResetTimestamp) {
         if (lastResetTimestamp <= 0L) "从未"
         else {
-            val sdf = java.text.SimpleDateFormat("MMM d, HH:mm", java.util.Locale.getDefault())
+            val sdf = java.text.SimpleDateFormat("M月d日 HH:mm", java.util.Locale.CHINA)
             sdf.format(java.util.Date(lastResetTimestamp))
         }
     }

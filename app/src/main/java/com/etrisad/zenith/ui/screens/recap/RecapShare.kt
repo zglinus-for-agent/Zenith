@@ -26,7 +26,7 @@ internal fun recapShareText(stats: RecapStats): String = buildString {
         appendLine("最长连续天数：${stats.longestStreak} 天")
     }
     stats.busiestDay?.let { day ->
-        val label = day.format(DateTimeFormatter.ofPattern("d MMM", Locale.getDefault()))
+        val label = day.format(DateTimeFormatter.ofPattern("M月d日", Locale.CHINA))
         appendLine("最忙的一天：$label，${formatHoursMinutes(stats.busiestDayMs)}")
     }
     if (stats.peakHour >= 0) {
@@ -39,7 +39,7 @@ internal fun recapShareText(stats: RecapStats): String = buildString {
         appendLine("屏蔽应用用时：${formatHoursMinutes(stats.shieldTimeMs)}")
     }
     stats.firstTrackedDate?.let { first ->
-        appendLine("自 ${first.format(DateTimeFormatter.ofPattern("d MMM yyyy", Locale.getDefault()))} 起追踪")
+        appendLine("自 ${first.format(DateTimeFormatter.ofPattern("yyyy年M月d日", Locale.CHINA))} 起追踪")
     }
     appendLine()
     append("全部在本机统计，数据不外传")

@@ -102,7 +102,7 @@ fun CrashScreen(
         )
         Spacer(Modifier.height(6.dp))
         val dateText = record?.let {
-            SimpleDateFormat("MMM d, yyyy HH:mm", Locale.US).format(Date(it.timestamp))
+            SimpleDateFormat("yyyy年M月d日 HH:mm", Locale.CHINA).format(Date(it.timestamp))
         }.orEmpty()
         Text(
             text = listOfNotNull(

@@ -2404,7 +2404,7 @@ fun prettyProfileDate(raw: String): String {
     return try {
         val parsed = java.text.SimpleDateFormat("yyyy-MM-dd", java.util.Locale.ENGLISH).parse(raw)
             ?: return raw
-        java.text.SimpleDateFormat("d MMM yyyy", java.util.Locale.ENGLISH).format(parsed)
+        java.text.SimpleDateFormat("yyyy年M月d日", java.util.Locale.CHINA).format(parsed)
     } catch (_: Exception) {
         raw
     }

@@ -397,7 +397,7 @@ private fun formatReleaseDate(dateString: String?): String {
     if (dateString == null) return ""
     return try {
         val instant = java.time.Instant.parse(dateString)
-        val formatter = java.time.format.DateTimeFormatter.ofPattern("MMM dd, yyyy")
+        val formatter = java.time.format.DateTimeFormatter.ofPattern("yyyy年M月d日")
             .withZone(java.time.ZoneId.systemDefault())
         formatter.format(instant)
     } catch (e: Exception) {

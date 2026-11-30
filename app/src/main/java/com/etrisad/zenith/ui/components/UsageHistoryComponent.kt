@@ -657,7 +657,7 @@ fun UsageGraph(
                                     verticalArrangement = Arrangement.Center
                                 ) {
                                     Text(
-                                        text = dayFormat.format(usage.date).first().toString(),
+                                        text = com.etrisad.zenith.util.DateTimeUtils.weekdayShort(usage.date.time),
                                         style = MaterialTheme.typography.labelSmall,
                                         color = if (isSelected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant,
                                         fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Normal,

@@ -139,7 +139,7 @@ fun CategoryDetailScreen(
         if (uiState.selectedDateMillis == 0L) {
             "今天"
         } else {
-            java.text.SimpleDateFormat("d MMM yyyy", Locale.getDefault())
+            java.text.SimpleDateFormat("M月d日", java.util.Locale.CHINA)
                 .format(java.util.Date(uiState.selectedDateMillis))
         }
     }

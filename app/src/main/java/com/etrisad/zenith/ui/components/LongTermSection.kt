@@ -108,7 +108,7 @@ fun LongTermSection(
         }
     }
     val weeks = remember(periodDays, selectedRange) {
-        buildCalWeeks(periodDays, if (selectedRange == StatsRange.YEARLY) "MMM" else "MMM yyyy")
+        buildCalWeeks(periodDays, if (selectedRange == StatsRange.YEARLY) "M月" else "yyyy年M月")
     }
     val weekByDay = remember(weeks) {
         weeks.flatMap { w -> w.days.filterNotNull().map { it to w.days.filterNotNull() } }.toMap()
@@ -116,7 +116,7 @@ fun LongTermSection(
     val periodStatTotals = remember(dayMap, periodDays) { periodDays.map { dayMap[it]?.totalTime ?: 0L } }
     val weekStatTotals = remember(selectedWeek, dayMap) { selectedWeek?.map { dayMap[it]?.totalTime ?: 0L } ?: emptyList() }
     val eeFmt = remember { java.text.SimpleDateFormat("EEE", java.util.Locale.ENGLISH) }
-    val dayDateFmt = remember { java.text.SimpleDateFormat("d MMM yyyy", java.util.Locale.ENGLISH) }
+    val dayDateFmt = remember { java.text.SimpleDateFormat("M月d日", java.util.Locale.CHINA) }
 
     val selectedWeekValue = selectedWeek
     val headerTotal = if (selectedWeekValue != null) {

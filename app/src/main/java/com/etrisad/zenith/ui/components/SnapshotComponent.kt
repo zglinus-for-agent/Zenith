@@ -643,7 +643,7 @@ fun SnapshotCard(
                                     val indexInStamps = pageIndex * 7 + appIndex
                                     val daysAgo = (stamps.size - 1) - indexInStamps
                                     cal.add(Calendar.DAY_OF_YEAR, -daysAgo)
-                                    SimpleDateFormat("E", Locale.getDefault()).format(cal.time).first().toString()
+                                    com.etrisad.zenith.util.DateTimeUtils.weekdayShort(cal.timeInMillis)
                                 }
                                 Text(
                                     text = dayLabel,

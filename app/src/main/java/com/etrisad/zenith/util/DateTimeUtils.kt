@@ -82,24 +82,50 @@ object DateTimeUtils {
     fun formatDateRange(
         startMillis: Long,
         endMillis: Long,
-        locale: Locale = Locale.ENGLISH
+        locale: Locale = Locale.CHINA
     ): String {
         val startCal = Calendar.getInstance().apply { timeInMillis = startMillis }
         val endCal = Calendar.getInstance().apply { timeInMillis = endMillis }
-        val dayFmt = SimpleDateFormat("d", locale)
-        val dayMonthFmt = SimpleDateFormat("d MMM", locale)
-        val fullFmt = SimpleDateFormat("d MMM yyyy", locale)
+        val endYear = endCal.get(Calendar.YEAR)
+        val yearPrefix = if (endYear == Calendar.getInstance().get(Calendar.YEAR)) "" else "${endYear}年"
         val sameDay = startCal.get(Calendar.YEAR) == endCal.get(Calendar.YEAR) &&
                 startCal.get(Calendar.DAY_OF_YEAR) == endCal.get(Calendar.DAY_OF_YEAR)
-        if (sameDay) return fullFmt.format(Date(endMillis))
+        if (sameDay) {
+            return "${yearPrefix}${endCal.get(Calendar.MONTH) + 1}月${endCal.get(Calendar.DAY_OF_MONTH)}日"
+        }
         val sameMonth = startCal.get(Calendar.YEAR) == endCal.get(Calendar.YEAR) &&
                 startCal.get(Calendar.MONTH) == endCal.get(Calendar.MONTH)
         return if (sameMonth) {
-            "${dayFmt.format(Date(startMillis))} - ${fullFmt.format(Date(endMillis))}"
+            "${yearPrefix}${startCal.get(Calendar.MONTH) + 1}月${startCal.get(Calendar.DAY_OF_MONTH)}日 - ${endCal.get(Calendar.DAY_OF_MONTH)}日"
         } else {
-            "${dayMonthFmt.format(Date(startMillis))} - ${fullFmt.format(Date(endMillis))}"
+            "${yearPrefix}${startCal.get(Calendar.MONTH) + 1}月${startCal.get(Calendar.DAY_OF_MONTH)}日 - ${endCal.get(Calendar.MONTH) + 1}月${endCal.get(Calendar.DAY_OF_MONTH)}日"
         }
     }
+
+    /** 周几单字，形如「一」「日」，用于图表横轴。 */
+    fun weekdayShort(dateMillis: Long): String {
+        val cal = Calendar.getInstance().apply { timeInMillis = dateMillis }
+        return arrayOf("日", "一", "二", "三", "四", "五", "六")[cal.get(Calendar.DAY_OF_WEEK) - 1]
+    }
+
+    /** 形如「12月1日」。 */
+    fun monthDay(dateMillis: Long): String {
+        val cal = Calendar.getInstance().apply { timeInMillis = dateMillis }
+        return "${cal.get(Calendar.MONTH) + 1}月${cal.get(Calendar.DAY_OF_MONTH)}日"
+    }
+
+    /** 形如「2026年12月」。 */
+    fun yearMonth(dateMillis: Long): String {
+        val cal = Calendar.getInstance().apply { timeInMillis = dateMillis }
+        return "${cal.get(Calendar.YEAR)}年${cal.get(Calendar.MONTH) + 1}月"
+    }
+
+    /** 形如「12月」。 */
+    fun monthOnly(dateMillis: Long): String {
+        val cal = Calendar.getInstance().apply { timeInMillis = dateMillis }
+        return "${cal.get(Calendar.MONTH) + 1}月"
+    }
+
     fun isPastScheduleEnd(startMinutes: Int, endMinutes: Int, currentTotalMinutes: Int): Boolean = when {
         startMinutes == endMinutes -> false
         startMinutes < endMinutes -> currentTotalMinutes >= endMinutes

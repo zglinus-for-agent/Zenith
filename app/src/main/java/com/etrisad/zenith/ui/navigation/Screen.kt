@@ -30,27 +30,27 @@ sealed class Screen(
     val selectedIcon: ImageVector,
     val unselectedIcon: ImageVector
 ) {
-    object Home : Screen("home", "Home", Icons.Filled.Home, Icons.Outlined.Home)
-    object Focus : Screen("focus", "Focus", Icons.Filled.Shield, Icons.Outlined.Shield)
-    object Settings : Screen("settings", "Settings", Icons.Filled.Settings, Icons.Outlined.Settings)
+    object Home : Screen("home", "首页", Icons.Filled.Home, Icons.Outlined.Home)
+    object Focus : Screen("focus", "专注", Icons.Filled.Shield, Icons.Outlined.Shield)
+    object Settings : Screen("settings", "设置", Icons.Filled.Settings, Icons.Outlined.Settings)
     object UsageStats :
-        Screen("usage_stats", "Usage Stats", Icons.AutoMirrored.Filled.List, Icons.AutoMirrored.Outlined.List)
+        Screen("usage_stats", "使用情况", Icons.AutoMirrored.Filled.List, Icons.AutoMirrored.Outlined.List)
 
-    object Bedtime : Screen("bedtime", "Bedtime", Icons.Filled.Bedtime, Icons.Outlined.Bedtime)
+    object Bedtime : Screen("bedtime", "睡眠", Icons.Filled.Bedtime, Icons.Outlined.Bedtime)
 
-    object Alarm : Screen("alarm", "Alarm", Icons.Filled.Alarm, Icons.Outlined.Alarm)
+    object Alarm : Screen("alarm", "闹钟", Icons.Filled.Alarm, Icons.Outlined.Alarm)
 
-    object GracePeriod : Screen("grace_period", "Grace Period", Icons.Filled.FreeBreakfast, Icons.Outlined.FreeBreakfast)
+    object GracePeriod : Screen("grace_period", "宽限期", Icons.Filled.FreeBreakfast, Icons.Outlined.FreeBreakfast)
 
-    object EyeCare : Screen("eye_care", "Eye Care", Icons.Filled.Settings, Icons.Outlined.RemoveRedEye)
+    object EyeCare : Screen("eye_care", "护眼", Icons.Filled.Settings, Icons.Outlined.RemoveRedEye)
 
-    object ReelsShield : Screen("reels_shield", "Reels Shield", Icons.Filled.Shield, Icons.Outlined.Shield)
+    object ReelsShield : Screen("reels_shield", "短视频屏蔽", Icons.Filled.Shield, Icons.Outlined.Shield)
 
-    object RedirectShield : Screen("redirect_shield", "Redirect Shield", Icons.Filled.Shield, Icons.Outlined.Shield)
+    object RedirectShield : Screen("redirect_shield", "跳转屏蔽", Icons.Filled.Shield, Icons.Outlined.Shield)
 
-    object AppCategories : Screen("app_categories", "App Categories", Icons.Filled.Settings, Icons.Outlined.Settings)
+    object AppCategories : Screen("app_categories", "应用分类", Icons.Filled.Settings, Icons.Outlined.Settings)
 
-    object CategoryDetail : Screen("category_detail/{category}", "Category", Icons.Filled.Settings, Icons.Outlined.Settings) {
+    object CategoryDetail : Screen("category_detail/{category}", "分类详情", Icons.Filled.Settings, Icons.Outlined.Settings) {
         fun createRoute(category: String) = "category_detail/$category"
     }
 
@@ -87,53 +87,53 @@ sealed class Screen(
         }
     }
 
-    object DatabaseDebug : Screen("database_debug", "Database Records", Icons.Filled.Settings, Icons.Outlined.Settings)
+    object DatabaseDebug : Screen("database_debug", "数据库记录", Icons.Filled.Settings, Icons.Outlined.Settings)
 
-    object DataRepairment : Screen("data_repairment", "Data Repairment", Icons.Filled.Settings, Icons.Outlined.Settings)
+    object DataRepairment : Screen("data_repairment", "数据修复", Icons.Filled.Settings, Icons.Outlined.Settings)
 
-    object FontTest : Screen("font_test", "Font Test", Icons.Filled.Settings, Icons.Outlined.Settings)
+    object FontTest : Screen("font_test", "字体测试", Icons.Filled.Settings, Icons.Outlined.Settings)
 
-    object GSFlexCustomizer : Screen("gs_flex_customizer", "GS Flex Customizer", Icons.Filled.Settings, Icons.Outlined.Settings)
+    object GSFlexCustomizer : Screen("gs_flex_customizer", "GS Flex 设计器", Icons.Filled.Settings, Icons.Outlined.Settings)
 
-    object SystemUsageDebug : Screen("system_usage_debug", "System Usage Fetch", Icons.Filled.Settings, Icons.Outlined.Settings)
+    object SystemUsageDebug : Screen("system_usage_debug", "系统使用情况抓取", Icons.Filled.Settings, Icons.Outlined.Settings)
 
-    object OverlayAppearance : Screen("overlay_appearance", "Overlay Appearance", Icons.Filled.Settings, Icons.Outlined.Settings)
+    object OverlayAppearance : Screen("overlay_appearance", "悬浮窗外观", Icons.Filled.Settings, Icons.Outlined.Settings)
 
-    object SettingsCategory : Screen("settings_category/{category}", "Settings", Icons.Filled.Settings, Icons.Outlined.Settings) {
+    object SettingsCategory : Screen("settings_category/{category}", "设置", Icons.Filled.Settings, Icons.Outlined.Settings) {
         fun createRoute(category: String) = "settings_category/$category"
     }
 
-    object Lockdown : Screen("lockdown", "Lockdown", Icons.Filled.Settings, Icons.Outlined.Settings)
+    object Lockdown : Screen("lockdown", "锁定模式", Icons.Filled.Settings, Icons.Outlined.Settings)
 
     object TamperProtection :
-        Screen("tamper_protection", "Tamper Protection", Icons.Filled.Settings, Icons.Outlined.Settings)
+        Screen("tamper_protection", "防篡改", Icons.Filled.Settings, Icons.Outlined.Settings)
 
     object Pomodoro :
-        Screen("pomodoro", "Pomodoro", Icons.Filled.Settings, Icons.Outlined.Settings)
+        Screen("pomodoro", "番茄钟", Icons.Filled.Settings, Icons.Outlined.Settings)
 
     object PausePoint :
-        Screen("pause_point", "Pause Point", Icons.Filled.Settings, Icons.Outlined.Settings)
+        Screen("pause_point", "停顿点", Icons.Filled.Settings, Icons.Outlined.Settings)
 
     object PausePointTypeSettings :
-        Screen("pause_point_type/{type}", "Pause Point", Icons.Filled.Settings, Icons.Outlined.Settings) {
+        Screen("pause_point_type/{type}", "停顿点", Icons.Filled.Settings, Icons.Outlined.Settings) {
         fun createRoute(type: String) = "pause_point_type/$type"
     }
 
     object Profile :
-        Screen("profile", "Profile", Icons.Filled.Person, Icons.Outlined.PersonOutline)
+        Screen("profile", "个人资料", Icons.Filled.Person, Icons.Outlined.PersonOutline)
 
     object Recap :
-        Screen("recap", "Recap", Icons.Filled.AutoAwesome, Icons.Outlined.AutoAwesome)
+        Screen("recap", "回顾", Icons.Filled.AutoAwesome, Icons.Outlined.AutoAwesome)
 
     object Achievements :
-        Screen("achievements?highlightId={highlightId}", "Achievements", Icons.Filled.EmojiEvents, Icons.Outlined.EmojiEvents) {
+        Screen("achievements?highlightId={highlightId}", "成就", Icons.Filled.EmojiEvents, Icons.Outlined.EmojiEvents) {
         fun createRoute(highlightId: String? = null) =
             if (highlightId.isNullOrBlank()) "achievements"
             else "achievements?highlightId=$highlightId"
     }
 
     object Level :
-        Screen("level", "Level", Icons.Filled.EmojiEvents, Icons.Outlined.EmojiEvents)
+        Screen("level", "等级", Icons.Filled.EmojiEvents, Icons.Outlined.EmojiEvents)
 }
 
 val navItems = listOf(
