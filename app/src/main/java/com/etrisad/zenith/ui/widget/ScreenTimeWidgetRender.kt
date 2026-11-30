@@ -36,7 +36,7 @@ internal object ScreenTimeWidgetRender {
     private const val MIN_HOUR_MINUTES = 60f
     private const val GOAL_STROKE_DP = 1.2f
     private const val GRID_STROKE_DP = 1f
-    private const val BAR_WIDTH_DP = 6f
+    private const val BAR_WIDTH_DP = 10f
     private const val BAR_CORNER_DP = 2f
 
     // 图例一格（4×2 与 4×4 共用同一张 item 布局）：
@@ -206,8 +206,8 @@ internal object ScreenTimeWidgetRender {
         }
 
         val barPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply { style = Paint.Style.FILL }
-        val barWidth = minOf(BAR_WIDTH_DP * dp, slot * 0.62f).coerceAtLeast(1f)
-        val corner = BAR_CORNER_DP * dp
+        val barWidth = minOf(BAR_WIDTH_DP * dp, slot * 0.72f).coerceAtLeast(1f)
+        val corner = minOf(BAR_CORNER_DP * dp, barWidth / 2f)
 
         for (hour in 0 until 24) {
             val totalMinutes = hourTotals[hour]
