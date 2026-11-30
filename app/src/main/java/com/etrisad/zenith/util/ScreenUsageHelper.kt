@@ -3,7 +3,7 @@ package com.etrisad.zenith.util
 import android.app.usage.UsageEvents
 import android.app.usage.UsageStatsManager
 import android.content.Context
-import android.util.SparseArray
+import android.content.Intent
 import com.etrisad.zenith.service.SharedMonitoringState
 import java.time.Instant
 import java.time.ZoneId
@@ -13,14 +13,17 @@ object ScreenUsageHelper {
     data class UsageResult(
         val appUsageMap: Map<String, Long>,
         val hourlyUsageMap: Map<Int, Map<String, Long>>,
+        /** 会话次数，来自 [DayUsageUnits.sessionCounts]（同一次事件遍历顺手数出，不是另一套解析）。 */
         val sessionCounts: Map<String, Int>,
+        /** 最后使用时间，来自 [DayUsageUnits.lastUsedByPackage]。 */
         val lastUsedMap: Map<String, Long> = emptyMap(),
         val totalGlobalUsage: Long = 0L
     )
 
     /**
      * 「今日用量单元」：一份 `pkg -> hour -> 时长` 的表，外加由它派生的每包总时长与今日总量。
-     * 小部件的总量 / 分类 / 应用榜 / 柱状图全部从这一份单元派生，所以四者之和必然相等。
+     * 小部件的总量 / 分类 / 应用榜 / 柱状图全部从这一份单元派生，所以四者之和必然相等；
+     * 会话次数与最后使用时间也是**同一轮事件遍历**里顺手记下的，不额外扫事件。
      */
     data class DayUsageUnits(
         /** 包名 -> 小时(0..23) -> 时长(ms)。 */
@@ -30,13 +33,26 @@ object ScreenUsageHelper {
         /** 今日总量 = 每包总时长之和 = 各小时之和。 */
         val totalMillis: Long,
         /** 数据异常说明（事件流读失败、总量超上限被裁剪等），不参与计算，只留痕。 */
-        val notes: List<String> = emptyList()
+        val notes: List<String> = emptyList(),
+        /** 包名 -> 会话次数：每次 RESUMED→PAUSED（含收尾时的未闭合会话）记 1 次。 */
+        val sessionCounts: Map<String, Int> = emptyMap(),
+        /** 包名 -> 该包最后一次 RESUMED 或 PAUSED 的时间戳。 */
+        val lastUsedByPackage: Map<String, Long> = emptyMap()
     )
 
+    /** 应用内页面结果（[UsageResult]）的缓存，与今日单元同源、同寿命。 */
     @Volatile
     private var lastResult: UsageResult? = null
     @Volatile
     private var lastQueryTime = 0L
+
+    /** [lastResult] 对应的「今日 0 点」；日切后必须重算（不再维护日期字符串）。 */
+    @Volatile
+    private var lastResultTodayStart = 0L
+
+    /** [lastResult] 是用哪份包集合算出来的；集合变了（隐私包增删）必须重算。 */
+    @Volatile
+    private var lastResultFilterHash: Int? = null
     @Volatile
     var cacheDuration = 60000L
         private set
@@ -45,11 +61,6 @@ object ScreenUsageHelper {
         cacheDuration = durationMs
     }
     private val refreshLock = Any()
-
-    private const val MIDNIGHT_LOOKBACK_MS = 600000L
-    private const val SESSION_MIN_DURATION = 4000L
-    private const val MIN_SEGMENT_DURATION = 100L
-    private const val SESSION_TIMEOUT_MS = 60000L
 
     /**
      * 今日单元的事件查询在「今日 0 点」之前多拉一段：跨零点的会话（昨晚 23:50 起的视频）
@@ -67,18 +78,24 @@ object ScreenUsageHelper {
      */
     private const val DAY_UNITS_MAX_CACHE_MS = 60_000L
 
-    private val accumulatedUsageMap = mutableMapOf<String, Long>()
-    private val accumulatedHourlyMap = SparseArray<HashMap<String, Long>>()
-    private val accumulatedSessionCounts = mutableMapOf<String, Int>()
-    private var lastParsedTimestamp = 0L
-    private var currentActivePkg: String? = null
-    private var currentActiveStartTime = 0L
-    private var currentIsScreenOn = true
-    private var lastTotalGlobalUsage = 0L
-    private var lastParsedDate: String? = null
+    /**
+     * 应用内页面结果缓存的上限：与今日单元同一条寿命（[DAY_UNITS_MAX_CACHE_MS]）。
+     *
+     * 两条路径现在读的是同一份今日单元，页面结果的寿命就不能比单元更长 —— 否则页面
+     * 抱着 10 分钟前的数、小部件读的是 1 分钟内的数，「同一时刻两个数」会以缓存不同步
+     * 的形式回来。`cacheDuration` 仍然生效，只是在这里封顶到 60s。
+     */
+    private const val PAGE_RESULT_MAX_CACHE_MS = DAY_UNITS_MAX_CACHE_MS
 
-    // 今日单元（小部件口径）自己的缓存槽：与上面的增量解析互不覆盖，
-    // 只在「清缓存」这件事上同步（见 clearIncrementalState），TTL 见 DAY_UNITS_MAX_CACHE_MS。
+    /**
+     * 会话计数的门槛，沿用旧页面实现（`SESSION_MIN_DURATION = 4s`）：只有超过 4 秒的一段
+     * 前台才算「一次使用」。不设门槛的话，快速切换会把使用次数刷上天。
+     * 想严格「每对 RESUMED→PAUSED 都算 1 次」，把它改成 0 即可。
+     */
+    private const val SESSION_MIN_DURATION_MS = 4000L
+
+    // 今日单元（小部件与页面共用的唯一口径）自己的缓存槽：与页面结果互不覆盖，
+    // 只在「清缓存」这件事上同步（见 clearCache），TTL 见 DAY_UNITS_MAX_CACHE_MS。
     @Volatile
     private var lastUnitsResult: DayUsageUnits? = null
     @Volatile
@@ -89,82 +106,162 @@ object ScreenUsageHelper {
     private var lastUnitsFilterHash: Int? = null
     private val unitsLock = Any()
 
+    /**
+     * 应用上下文。由 [com.etrisad.zenith.ZenithApplication.onCreate] 调 [install] 注入，
+     * 只用来构造「今日包集合」—— [fetchDetailedUsageToday] 的签名里没有 Context，而它必须
+     * 和小部件用同一个集合，所以这里存一份 applicationContext。
+     */
+    @Volatile
+    private var appContext: Context? = null
+
+    /** 见 [appContext]。 */
+    fun install(context: Context) {
+        appContext = context.applicationContext
+    }
+
+    @Volatile
+    private var filterCache: Set<String>? = null
+    @Volatile
+    private var filterCacheTime = 0L
+    @Volatile
+    private var filterCachePrivacyHash = 0
+    private val filterLock = Any()
+
+    /** 包集合缓存的寿命：`queryIntentActivities` 不贵，但页面刷新很频繁。 */
+    private const val PACKAGE_FILTER_TTL_MS = 60_000L
+
+    /**
+     * 「今日」包集合 —— 页面与小部件共用的**唯一**构造。
+     *
+     * = 有 launcher 入口的包 − 本包 − 用户标记的隐私包。
+     * 今日总量是 `fetchDayUsageUnits(packageFilter=...)` 按这个集合累计出来的；两边各写一遍
+     * 集合构造，数字就会「差一点」，所以只留这一个函数，页面与小部件都从这里取。
+     *
+     * 隐私包（[SharedMonitoringState.privatePackages]）在这里一并剔掉：页面与小部件都不把它
+     * 算进总量，Shield / Goal 覆盖层的「今日总时长」也就不会因为隐私包而虚高。
+     */
+    fun todayPackageFilter(context: Context): Set<String> {
+        val app = context.applicationContext
+        val privacyHash = SharedMonitoringState.privatePackages.hashCode()
+        val now = System.currentTimeMillis()
+
+        filterCache?.let { cached ->
+            if (now - filterCacheTime < PACKAGE_FILTER_TTL_MS && filterCachePrivacyHash == privacyHash) {
+                return cached
+            }
+        }
+
+        synchronized(filterLock) {
+            filterCache?.let { cached ->
+                if (now - filterCacheTime < PACKAGE_FILTER_TTL_MS && filterCachePrivacyHash == privacyHash) {
+                    return cached
+                }
+            }
+            val launcherPackages = try {
+                app.packageManager.queryIntentActivities(
+                    Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_LAUNCHER),
+                    0
+                ).mapNotNull { it.activityInfo?.packageName }.toSet()
+            } catch (e: Exception) {
+                emptySet()
+            }
+            val set = launcherPackages - app.packageName - SharedMonitoringState.privatePackages
+            filterCache = set
+            filterCacheTime = now
+            filterCachePrivacyHash = privacyHash
+            return set
+        }
+    }
+
+    /** [fetchDetailedUsageToday] 用：没注入 [install] 时返回 null（退化成不过滤）。 */
+    private fun todayPackageFilterOrNull(): Set<String>? = appContext?.let { todayPackageFilter(it) }
+
+    /**
+     * 应用内页面的「今日用量」—— 现在是 [fetchDayUsageUnits] 的**映射层**。
+     *
+     * 页面与小部件共用的那个「今日总量」只有一份实现（[collectDayUsageUnits]）：这里不再
+     * 自己扫事件、不做增量、不做二次取整，只把同一份今日单元换成 [UsageResult] 的形状，
+     * 所以同一时刻两边的总量 / 每包 / 每小时必然相等（相等的是本函数的返回值；调用点
+     * 自己的后处理，比如与历史库取 max，不在此列）。
+     *
+     * 缓存：与今日单元同一段寿命（`min(cacheDuration, 60s)`，见 [PAGE_RESULT_MAX_CACHE_MS]），
+     * 页面最多读到 60s 之前的用量，小部件读的是同一份单元。
+     */
     fun fetchDetailedUsageToday(
         usageStatsManager: UsageStatsManager,
         includeHourly: Boolean = false,
         dayStartHour: Int = 0,
         dayStartMinute: Int = 0
     ): UsageResult {
-        val currentTime = System.currentTimeMillis()
-        val zoneId = ZoneId.systemDefault()
-        val todayStart = DateTimeUtils.getDayStartTime(currentTime, dayStartHour, dayStartMinute)
-        val todayDateStr = DateTimeUtils.getDayStartDateString(currentTime, dayStartHour, dayStartMinute)
+        val now = System.currentTimeMillis()
+        val todayStart = DateTimeUtils.getDayStartTime(now, dayStartHour, dayStartMinute)
+        val ttl = minOf(cacheDuration, PAGE_RESULT_MAX_CACHE_MS)
+        // 包集合也进缓存键：用户把某个应用标成隐私后，「今日总量」必须立刻按新集合算。
+        val filter = todayPackageFilterOrNull()
+        val filterHash = filter?.hashCode()
 
-        val cached = lastResult
-        if (cached != null && currentTime - lastQueryTime < cacheDuration &&
-            (!includeHourly || cached.hourlyUsageMap.isNotEmpty()) &&
-            lastParsedDate == todayDateStr) {
-            return cached
-        }
-
-        synchronized(refreshLock) {
-            val reCached = lastResult
-            if (reCached != null && currentTime - lastQueryTime < cacheDuration &&
-                (!includeHourly || reCached.hourlyUsageMap.isNotEmpty()) &&
-                lastParsedDate == todayDateStr) {
-                return reCached
-            }
-
-            if (lastParsedDate != todayDateStr || lastParsedTimestamp < todayStart - MIDNIGHT_LOOKBACK_MS) {
-                clearIncrementalState()
-                lastParsedDate = todayDateStr
-            }
-
-            val startQuery = if (lastParsedTimestamp == 0L) todayStart - MIDNIGHT_LOOKBACK_MS else lastParsedTimestamp
-            val endQuery = currentTime
-
-            if (endQuery > startQuery) {
-                val events = try {
-                    usageStatsManager.queryEvents(startQuery, endQuery)
-                } catch (e: Exception) {
-                    null
-                }
-
-                val event = UsageEvents.Event()
-                while (events?.hasNextEvent() == true) {
-                    events.getNextEvent(event)
-                    val pkg = event.packageName
-                    val time = event.timeStamp.coerceAtMost(endQuery)
-                    if (time < lastParsedTimestamp) continue
-                    processEvent(event, pkg, time, todayStart, endQuery, zoneId, true)
-                    lastParsedTimestamp = time
-                }
-                lastParsedTimestamp = maxOf(lastParsedTimestamp, endQuery)
-            }
-
-            val aggregatedStats = try {
-                usageStatsManager.queryAndAggregateUsageStats(todayStart, endQuery)
-            } catch (e: Exception) {
+        fun cached(): UsageResult? {
+            val result = lastResult ?: return null
+            return if (now - lastQueryTime < ttl &&
+                lastResultTodayStart == todayStart &&
+                lastResultFilterHash == filterHash &&
+                (!includeHourly || result.hourlyUsageMap.isNotEmpty())
+            ) {
+                result
+            } else {
                 null
             }
-            val lastUsedMap = mutableMapOf<String, Long>()
-            val visibleStats = aggregatedStats?.filterKeys { !SharedMonitoringState.isPrivatePackage(it) }
-            visibleStats?.forEach { (pkg, stats) ->
-                lastUsedMap[pkg] = stats.lastTimeUsed
-            }
-
-            val rawResult = buildResult(currentTime, todayStart, zoneId, includeHourly, lastUsedMap, visibleStats)
-            val rounded = rawResult.copy(
-                appUsageMap = rawResult.appUsageMap.mapValues { (it.value / 1000L) * 1000L },
-                hourlyUsageMap = rawResult.hourlyUsageMap.mapValues { hEntry ->
-                    hEntry.value.mapValues { (it.value / 1000L) * 1000L }
-                },
-                totalGlobalUsage = (rawResult.totalGlobalUsage / 1000L) * 1000L
-            )
-            lastResult = rounded
-            lastQueryTime = currentTime
-            return rounded
         }
+
+        cached()?.let { return it }
+
+        synchronized(refreshLock) {
+            cached()?.let { return it }
+            val units = fetchDayUsageUnits(
+                usageStatsManager,
+                dayStartHour = dayStartHour,
+                dayStartMinute = dayStartMinute,
+                // 与小部件同一份包集合（唯一构造见 todayPackageFilter）。
+                packageFilter = filter
+            )
+            val mapped = mapToUsageResult(units, includeHourly)
+            lastResult = mapped
+            lastQueryTime = now
+            lastResultTodayStart = todayStart
+            lastResultFilterHash = filterHash
+            return mapped
+        }
+    }
+
+    /**
+     * [DayUsageUnits] → [UsageResult] 的唯一映射，只换形状、不重算任何时长。
+     *
+     * - `appUsageMap` = `totalByPackage`（每包总时长 = 该包各小时之和）
+     * - `totalGlobalUsage` = `totalMillis`（= 各包之和 = 各小时之和）
+     * - `hourlyUsageMap` = `hourlyByPackage` 的转置（单元按「包 → 小时」，这里按「小时 → 包」）
+     * - `sessionCounts` / `lastUsedMap` = 单元在同一轮事件遍历里顺手记下的
+     *   `sessionCounts` / `lastUsedByPackage`（不是另扫一遍事件）
+     */
+    private fun mapToUsageResult(units: DayUsageUnits, includeHourly: Boolean): UsageResult {
+        val hourlyByHour: Map<Int, Map<String, Long>> = if (includeHourly) {
+            val byHour = HashMap<Int, MutableMap<String, Long>>(48)
+            for ((pkg, hours) in units.hourlyByPackage) {
+                for ((hour, millis) in hours) {
+                    if (millis <= 0L) continue
+                    byHour.getOrPut(hour) { HashMap() }[pkg] = millis
+                }
+            }
+            byHour
+        } else {
+            emptyMap()
+        }
+        return UsageResult(
+            appUsageMap = units.totalByPackage,
+            hourlyUsageMap = hourlyByHour,
+            sessionCounts = units.sessionCounts,
+            lastUsedMap = units.lastUsedByPackage,
+            totalGlobalUsage = units.totalMillis
+        )
     }
 
     /**
@@ -219,237 +316,6 @@ object ScreenUsageHelper {
 
     /** 是否已授予「使用情况访问」权限（小部件只从这里问，不再自己查 AppOps）。 */
     fun hasUsageAccess(context: Context): Boolean = hasUsageStatsPermission(context)
-
-    private fun processEvent(
-        event: UsageEvents.Event,
-        pkg: String?,
-        time: Long,
-        todayStart: Long,
-        endQuery: Long,
-        zoneId: ZoneId,
-        includeHourly: Boolean
-    ) {
-        if (currentActivePkg?.let { SharedMonitoringState.isPrivatePackage(it) } == true) {
-            currentActivePkg = null
-            currentActiveStartTime = 0L
-        }
-        val isAppTransition = event.eventType == UsageEvents.Event.ACTIVITY_RESUMED ||
-            event.eventType == UsageEvents.Event.MOVE_TO_FOREGROUND ||
-            event.eventType == UsageEvents.Event.ACTIVITY_PAUSED ||
-            event.eventType == UsageEvents.Event.MOVE_TO_BACKGROUND
-        if (isAppTransition && pkg != null && SharedMonitoringState.isPrivatePackage(pkg)) {
-            if (event.eventType == UsageEvents.Event.ACTIVITY_RESUMED ||
-                event.eventType == UsageEvents.Event.MOVE_TO_FOREGROUND
-            ) {
-                currentActivePkg?.let { active ->
-                    commitSegment(active, currentActiveStartTime, time, todayStart, endQuery, zoneId, includeHourly)
-                }
-                currentActivePkg = null
-                currentActiveStartTime = 0L
-            }
-            return
-        }
-        when (event.eventType) {
-            UsageEvents.Event.SCREEN_INTERACTIVE -> currentIsScreenOn = true
-            UsageEvents.Event.SCREEN_NON_INTERACTIVE -> {
-                currentIsScreenOn = false
-                currentActivePkg?.let { p ->
-                    commitSegment(p, currentActiveStartTime, time, todayStart, endQuery, zoneId, includeHourly)
-                }
-                currentActivePkg = null
-                currentActiveStartTime = 0L
-            }
-            UsageEvents.Event.ACTIVITY_RESUMED,
-            UsageEvents.Event.MOVE_TO_FOREGROUND -> {
-                if (currentIsScreenOn && pkg != null) {
-                    val className = event.className
-                    if (className != null && (className.contains("Notification") ||
-                                className.contains("notification") ||
-                                className.contains("Toast") ||
-                                className.contains("toast"))) {
-                        return
-                    }
-
-                    if (currentActivePkg != null) {
-                        commitSegment(currentActivePkg!!, currentActiveStartTime, time, todayStart, endQuery, zoneId, includeHourly)
-                    }
-                    currentActivePkg = pkg
-                    currentActiveStartTime = time
-                }
-            }
-            UsageEvents.Event.ACTIVITY_PAUSED,
-            UsageEvents.Event.MOVE_TO_BACKGROUND -> {
-                if (pkg != null && currentActivePkg == pkg) {
-                    commitSegment(pkg, currentActiveStartTime, time, todayStart, endQuery, zoneId, includeHourly)
-                    currentActivePkg = null
-                    currentActiveStartTime = 0L
-                }
-            }
-        }
-    }
-
-    private fun commitSegment(
-        pkg: String,
-        startTime: Long,
-        endTime: Long,
-        todayStart: Long,
-        endQuery: Long,
-        zoneId: ZoneId,
-        includeHourly: Boolean
-    ) {
-        val segmentStart = maxOf(startTime, todayStart)
-        val segmentEnd = minOf(endTime, endQuery)
-        if (segmentStart < segmentEnd) {
-            val duration = segmentEnd - segmentStart
-            if (duration > MIN_SEGMENT_DURATION) {
-                accumulatedUsageMap[pkg] = (accumulatedUsageMap[pkg] ?: 0L) + duration
-                lastTotalGlobalUsage += duration
-                if (duration > SESSION_MIN_DURATION) {
-                    accumulatedSessionCounts[pkg] = (accumulatedSessionCounts[pkg] ?: 0) + 1
-                }
-                if (includeHourly) {
-                    var currentMillis = segmentStart
-                    var currentZdt = Instant.ofEpochMilli(currentMillis).atZone(zoneId)
-                    var nextHourZdt = currentZdt.plusHours(1).withMinute(0).withSecond(0).withNano(0)
-                    var nextHourMillis = nextHourZdt.toInstant().toEpochMilli()
-                    while (currentMillis < segmentEnd) {
-                        val hour = currentZdt.hour
-                        val segEnd = if (nextHourMillis < segmentEnd) nextHourMillis else segmentEnd
-                        val duration = segEnd - currentMillis
-                        if (duration > 0) {
-                            var pkgMap = accumulatedHourlyMap.get(hour)
-                            if (pkgMap == null) {
-                                pkgMap = HashMap()
-                                accumulatedHourlyMap.put(hour, pkgMap)
-                            }
-                            pkgMap[pkg] = (pkgMap[pkg] ?: 0L) + duration
-                        }
-                        currentMillis = segEnd
-                        if (currentMillis < segmentEnd) {
-                            currentZdt = nextHourZdt
-                            nextHourZdt = currentZdt.plusHours(1)
-                            nextHourMillis = nextHourZdt.toInstant().toEpochMilli()
-                        }
-                    }
-                }
-            }
-        }
-    }
-
-    private fun buildResult(
-        currentTime: Long,
-        todayStart: Long,
-        zoneId: ZoneId,
-        includeHourly: Boolean,
-        lastUsedMap: Map<String, Long>,
-        aggregatedStats: Map<String, android.app.usage.UsageStats>?
-    ): UsageResult {
-        val finalUsageMap = accumulatedUsageMap.toMutableMap()
-        val finalSessionCounts = accumulatedSessionCounts.toMutableMap()
-        var finalTotalGlobalUsage = lastTotalGlobalUsage
-
-        if (currentIsScreenOn && currentActivePkg != null) {
-            val p = currentActivePkg!!
-            val segmentStart = maxOf(currentActiveStartTime, todayStart)
-            var segmentEnd = currentTime
-
-            val stats = aggregatedStats?.get(p)
-            if (stats != null) {
-                val lastActivity = if (stats.lastTimeUsed > stats.lastTimeVisible) stats.lastTimeUsed else stats.lastTimeVisible
-                if (lastActivity in (segmentStart + 1) until segmentEnd && (currentTime - lastActivity) > SESSION_TIMEOUT_MS) {
-                    segmentEnd = lastActivity
-                }
-            }
-
-            if (segmentStart < segmentEnd) {
-                val duration = segmentEnd - segmentStart
-                if (duration > MIN_SEGMENT_DURATION) {
-                    finalUsageMap[p] = (finalUsageMap[p] ?: 0L) + duration
-                    finalTotalGlobalUsage += duration
-                    if (duration > SESSION_MIN_DURATION) {
-                        finalSessionCounts[p] = (finalSessionCounts[p] ?: 0) + 1
-                    }
-                }
-            }
-        }
-
-        val resultHourlyMap = if (includeHourly) {
-            val hMap = mutableMapOf<Int, MutableMap<String, Long>>()
-            for (i in 0 until accumulatedHourlyMap.size()) {
-                val h = accumulatedHourlyMap.keyAt(i)
-                hMap[h] = accumulatedHourlyMap.valueAt(i).toMutableMap()
-            }
-            if (currentIsScreenOn && currentActivePkg != null) {
-                val p = currentActivePkg!!
-                val segmentStart = maxOf(currentActiveStartTime, todayStart)
-                var segmentEnd = currentTime
-                val stats = aggregatedStats?.get(p)
-                if (stats != null) {
-                    val lastActivity = if (stats.lastTimeUsed > stats.lastTimeVisible) stats.lastTimeUsed else stats.lastTimeVisible
-                    if (lastActivity in (segmentStart + 1) until segmentEnd && (currentTime - lastActivity) > SESSION_TIMEOUT_MS) {
-                        segmentEnd = lastActivity
-                    }
-                }
-                if (segmentStart < segmentEnd) {
-                    addHourlyUsage(hMap, p, segmentStart, segmentEnd, zoneId)
-                }
-            }
-            hMap
-        } else emptyMap<Int, Map<String, Long>>()
-
-        return UsageResult(finalUsageMap, resultHourlyMap, finalSessionCounts, lastUsedMap, finalTotalGlobalUsage)
-    }
-
-    private fun clearIncrementalState() {
-        accumulatedUsageMap.clear()
-        accumulatedHourlyMap.clear()
-        accumulatedSessionCounts.clear()
-        lastParsedTimestamp = 0L
-        currentActivePkg = null
-        currentActiveStartTime = 0L
-        currentIsScreenOn = true
-        lastTotalGlobalUsage = 0L
-        lastResult = null
-        // 今日单元那份缓存也一起作废：口径变了（排除应用、日切时间）两边必须同步失效。
-        synchronized(unitsLock) {
-            lastUnitsResult = null
-            lastUnitsQueryTime = 0L
-            lastUnitsTodayStart = 0L
-            lastUnitsFilterHash = null
-        }
-    }
-
-    private fun addHourlyUsage(
-        hourlyMap: MutableMap<Int, MutableMap<String, Long>>,
-        packageName: String,
-        start: Long,
-        end: Long,
-        zoneId: ZoneId
-    ) {
-        var currentMillis = start
-        var currentZdt = Instant.ofEpochMilli(currentMillis).atZone(zoneId)
-
-        var nextHourZdt = currentZdt.plusHours(1).withMinute(0).withSecond(0).withNano(0)
-        var nextHourMillis = nextHourZdt.toInstant().toEpochMilli()
-
-        while (currentMillis < end) {
-            val hour = currentZdt.hour
-            val segmentEnd = if (nextHourMillis < end) nextHourMillis else end
-            val duration = segmentEnd - currentMillis
-
-            if (duration > 0) {
-                val pkgMap = hourlyMap.getOrPut(hour) { hashMapOf() }
-                pkgMap[packageName] = (pkgMap[packageName] ?: 0L) + duration
-            }
-
-            currentMillis = segmentEnd
-            if (currentMillis < end) {
-                currentZdt = nextHourZdt
-                nextHourZdt = currentZdt.plusHours(1)
-                nextHourMillis = nextHourZdt.toInstant().toEpochMilli()
-            }
-        }
-    }
 
     fun fetchAppUsageTodayTillNow(usageStatsManager: UsageStatsManager, dayStartHour: Int = 0, dayStartMinute: Int = 0): Map<String, Long> {
         return fetchDetailedUsageToday(usageStatsManager, dayStartHour = dayStartHour, dayStartMinute = dayStartMinute).appUsageMap
@@ -536,11 +402,17 @@ object ScreenUsageHelper {
 
     /**
      * 今日单元的唯一采集实现：`queryEvents` 配对 RESUMED/PAUSED，每段裁到 [start, end]
-     * 再按小时切开。返回的单元是总量 / 分类 / 应用榜 / 柱状图的公共来源。
+     * 再按小时切开；会话次数与最后使用时间也在**同一轮遍历**里顺手记下（不额外扫事件）。
      *
      * 不用 `queryUsageStats(INTERVAL_DAILY)` 求总量：它的桶按自然日切、
      * `totalTimeInForeground` 覆盖整桶，跨到昨天的桶会被整块算进「今天」，
      * 凌晨看着就像把昨天的量也吞了。
+     *
+     * **锁屏**：这里只认前台/后台（RESUMED/PAUSED）事件，**不认 SCREEN_INTERACTIVE /
+     * SCREEN_NON_INTERACTIVE**。被删掉的旧页面实现会在灭屏那一刻收口，等于把锁屏时长剔掉；
+     * 这份单元不做这件事 —— 灭屏时系统一般会给前台应用下发 ACTIVITY_PAUSED，那时会话自然
+     * 收口；但若某个机型/场景（例如全屏播放）灭屏不下发 PAUSED，这段锁屏时间会被算进前台
+     * 时长。这是有意的取舍：两处数字一致优先。**这段说明不要删掉。**
      */
     private fun collectDayUsageUnits(
         usageStatsManager: UsageStatsManager,
@@ -564,15 +436,24 @@ object ScreenUsageHelper {
         // 这样「A 还没 PAUSED 就被 B 的 RESUMED 顶掉」也能正确收口。
         // 过滤放在累计处而不是查询处：open 始终按真实前台切换收口，边界不受过滤影响。
         val open = HashMap<String, Long>()
+        // 同一轮遍历顺手记：会话次数、最后使用时间（过滤集合与时长单元格保持同一份）。
+        val sessions = HashMap<String, Int>()
+        val lastUsed = HashMap<String, Long>()
         val zoneId = ZoneId.systemDefault()
+
+        fun accepted(pkg: String): Boolean = packageFilter == null || pkg in packageFilter
 
         fun closeSession(pkg: String, upto: Long) {
             val from = open.remove(pkg) ?: return
-            if (packageFilter != null && pkg !in packageFilter) return
+            if (!accepted(pkg)) return
             val segmentFrom = maxOf(from, start)
             val segmentTo = minOf(upto, end)
             if (segmentTo > segmentFrom) {
                 addHourCells(cells, pkg, segmentFrom, segmentTo, zoneId)
+                // 会话计数：一次 RESUMED→收口记 1 次，门槛见 SESSION_MIN_DURATION_MS。
+                if (segmentTo - segmentFrom > SESSION_MIN_DURATION_MS) {
+                    sessions[pkg] = (sessions[pkg] ?: 0) + 1
+                }
             }
         }
 
@@ -591,13 +472,17 @@ object ScreenUsageHelper {
                     // 同一包重复 RESUMED：先收口旧会话，不重复计时。
                     closeSession(pkg, stamp)
                     open[pkg] = stamp
+                    if (accepted(pkg)) lastUsed[pkg] = stamp
                 }
 
                 UsageEvents.Event.ACTIVITY_PAUSED,
-                UsageEvents.Event.MOVE_TO_BACKGROUND -> closeSession(pkg, stamp)
+                UsageEvents.Event.MOVE_TO_BACKGROUND -> {
+                    closeSession(pkg, stamp)
+                    if (accepted(pkg)) lastUsed[pkg] = stamp
+                }
             }
         }
-        // 收尾：遍历结束时仍在前台的会话，按 now 截断计入。
+        // 收尾：遍历结束时仍在前台的会话，按 now 截断计入（同时算 1 次会话）。
         for (pkg in open.keys.toList()) closeSession(pkg, end)
 
         // 防御：今天还没过完，总量不可能超过「当前时刻距零点」。
@@ -616,9 +501,9 @@ object ScreenUsageHelper {
             }
             notes += "事件流合计 ${raw / 60_000} 分钟超过今日已过 ${elapsed / 60_000} 分钟，" +
                 "已按比例裁到上限（数据异常）"
-            return unitsOf(scaled, notes)
+            return unitsOf(scaled, notes, sessions, lastUsed)
         }
-        return unitsOf(cells, notes)
+        return unitsOf(cells, notes, sessions, lastUsed)
     }
 
     /** 把一段 [from, to) 按自然小时切开，累加到 `包 -> 小时 -> 时长` 的单元里。 */
@@ -644,7 +529,9 @@ object ScreenUsageHelper {
     /** 把 `包 -> 小时 -> 时长` 折算成对外单元：每包总时长与今日总量都从同一份 cells 求和。 */
     private fun unitsOf(
         cells: Map<String, HashMap<Int, Long>>,
-        notes: List<String>
+        notes: List<String>,
+        sessions: Map<String, Int> = emptyMap(),
+        lastUsed: Map<String, Long> = emptyMap()
     ): DayUsageUnits {
         val hourlyByPackage = LinkedHashMap<String, Map<Int, Long>>(cells.size)
         val totalByPackage = LinkedHashMap<String, Long>(cells.size)
@@ -656,12 +543,35 @@ object ScreenUsageHelper {
             totalByPackage[pkg] = millis
             total += millis
         }
-        return DayUsageUnits(hourlyByPackage, totalByPackage, total, notes)
+        // 会话数 / 最后使用时间只保留真正入账的包，三个 map 的 key 集合保持一致。
+        return DayUsageUnits(
+            hourlyByPackage = hourlyByPackage,
+            totalByPackage = totalByPackage,
+            totalMillis = total,
+            notes = notes,
+            sessionCounts = sessions.filterKeys { it in totalByPackage },
+            lastUsedByPackage = lastUsed.filterKeys { it in totalByPackage }
+        )
     }
 
+    /**
+     * 作废所有口径缓存：页面结果与今日单元一起清。
+     *
+     * 口径变更（排除应用、日切时间、隐私包）后必须两边同步失效，否则页面会拿着
+     * 旧集合映射出的数，和小部件对不上。
+     */
     fun clearCache() {
         synchronized(refreshLock) {
-            clearIncrementalState()
+            lastResult = null
+            lastQueryTime = 0L
+            lastResultTodayStart = 0L
+            lastResultFilterHash = null
+            synchronized(unitsLock) {
+                lastUnitsResult = null
+                lastUnitsQueryTime = 0L
+                lastUnitsTodayStart = 0L
+                lastUnitsFilterHash = null
+            }
         }
     }
 }

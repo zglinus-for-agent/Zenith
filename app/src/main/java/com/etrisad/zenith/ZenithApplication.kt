@@ -82,6 +82,9 @@ class ZenithApplication : Application(), ImageLoaderFactory {
     override fun onCreate() {
         super.onCreate()
         CrashHandler.install(this)
+        // 「今日」包集合只此一份构造（launcher 包 − 本包 − 隐私包），页面与小部件共用；
+        // 页面侧 fetchDetailedUsageToday 的签名里没有 Context，这里把 applicationContext 交给它。
+        com.etrisad.zenith.util.ScreenUsageHelper.install(this)
 
         lastUiMode = resources.configuration.uiMode and Configuration.UI_MODE_NIGHT_MASK
 

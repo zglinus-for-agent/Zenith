@@ -2,7 +2,6 @@ package com.etrisad.zenith.ui.widget
 
 import android.app.usage.UsageStatsManager
 import android.content.Context
-import android.content.Intent
 import com.etrisad.zenith.R
 import com.etrisad.zenith.data.model.AppCategory
 import com.etrisad.zenith.data.model.CategoryCatalog
@@ -186,7 +185,6 @@ internal data class WidgetSnapshot(
 internal object ScreenTimeWidgetData {
 
     private const val MAX_APPS = 6
-    private const val LAUNCHER_QUERY_FLAGS = 0
 
     suspend fun load(context: Context): WidgetSnapshot {
         val appContext = context.applicationContext
@@ -210,9 +208,10 @@ internal object ScreenTimeWidgetData {
         val usm = appContext.getSystemService(Context.USAGE_STATS_SERVICE) as? UsageStatsManager
             ?: return WidgetSnapshot(false, 0L, emptyList(), emptyMap(), emptyList(), targetMinutes)
 
-        // 小部件口径的两条过滤在这里定：只算有 launcher 入口的应用、排除本包。
-        // 过滤集合必须交给采集者（不是拿回结果再筛）：总量上限防御要按同一个集合算比例。
-        val accepted = launcherPackages(appContext) - appContext.packageName
+        // 包集合统一从 ScreenUsageHelper.todayPackageFilter 取 —— 页面用同一份，
+        // 两边的「今日总量」按构造就相等。过滤集合必须交给采集者（不是拿回结果再筛）：
+        // 总量上限防御要按同一个集合算比例。
+        val accepted = ScreenUsageHelper.todayPackageFilter(appContext)
         val usage = ScreenUsageHelper.fetchDayUsageUnits(
             usm,
             dayStartHour = 0,
@@ -296,17 +295,6 @@ internal object ScreenTimeWidgetData {
         AppCategory.UNCATEGORIZED.id -> category.id
 
         else -> if (category.isCustom) category.id else AppCategory.UNCATEGORIZED.id
-    }
-
-    private fun launcherPackages(context: Context): Set<String> {
-        val pm = context.packageManager
-        val intent = Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_LAUNCHER)
-        val resolved = try {
-            pm.queryIntentActivities(intent, LAUNCHER_QUERY_FLAGS)
-        } catch (_: Exception) {
-            emptyList()
-        }
-        return resolved.mapNotNull { it.activityInfo?.packageName }.toSet()
     }
 
     private fun appLabel(context: Context, packageName: String): String {
