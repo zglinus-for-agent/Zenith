@@ -441,7 +441,7 @@ private fun JourneyPage(s: StoryState, data: RecapStoryData) {
                 )
                 Spacer(Modifier.height(3.dp))
                 Text(
-                    text = started?.format(DateTimeFormatter.ofPattern("M月d日", Locale.CHINA)) ?: "第 1 天",
+                    text = started?.format(DateTimeFormatter.ofPattern("M月d日", java.util.Locale.CHINA)) ?: "第 1 天",
                     style = MaterialTheme.typography.labelMedium.copy(
                         fontWeight = FontWeight.Bold,
                         color = highContrastText.copy(alpha = 0.85f)
@@ -2646,7 +2646,7 @@ private fun BusiestPage(s: StoryState, data: RecapStoryData) {
                         )
                         Spacer(Modifier.height(2.dp))
                         Text(
-                            text = busiest?.format(DateTimeFormatter.ofPattern("yyyy年M月d日", Locale.CHINA)) ?: "",
+                            text = busiest?.format(DateTimeFormatter.ofPattern("yyyy年M月d日", java.util.Locale.CHINA)) ?: "",
                             style = MaterialTheme.typography.bodyMedium.copy(
                                 fontWeight = FontWeight.Medium,
                                 color = highContrastText.copy(alpha = 0.82f)
