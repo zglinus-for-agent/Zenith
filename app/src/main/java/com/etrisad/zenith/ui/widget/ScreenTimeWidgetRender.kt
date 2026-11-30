@@ -6,6 +6,8 @@ import android.graphics.Canvas
 import android.graphics.DashPathEffect
 import android.graphics.Paint
 import android.graphics.Path
+import android.graphics.PorterDuff
+import android.graphics.PorterDuffXfermode
 import android.graphics.Rect
 import android.graphics.RectF
 import android.graphics.Typeface
@@ -232,26 +234,38 @@ internal object ScreenTimeWidgetRender {
             }
             if (segColors.isEmpty()) continue
 
-            // 除最上面一段外，全部画成方角矩形（抗锯齿无所谓，边界都是水平/垂直）
-            for (i in 0 until segColors.size - 1) {
+            // 整根柱先按分段画成方角矩形，最后统一套一层「顶部圆角」的面罩。
+            // 这样圆角半径只跟柱宽/柱高有关，不再受「最上面那一段有多高」影响——
+            // 之前半径会被最上段的高度夹住，顶部那段只有 1~2px 的柱子就成了直角。
+            val barTop = segTops[segColors.size - 1]
+            val saveCount = canvas.saveLayer(
+                left - 1f,
+                barTop - 1f,
+                right + 1f,
+                plotBottom + 1f,
+                null
+            )
+            for (i in segColors.indices) {
                 barPaint.color = segColors[i]
                 canvas.drawRect(left, segTops[i], right, segBottoms[i], barPaint)
             }
 
-            // 最上面一段：只把上面两个角做成圆角，底部保持方角。
-            // 用 Path 填充而不是 clipPath —— 硬件 Canvas 的 clipPath 不做抗锯齿，
-            // 那样柱顶会是硬台阶；Path 填充自带 ANTI_ALIAS，边缘才是平滑的。
-            val topIndex = segColors.size - 1
-            val radius = minOf(barWidth / 4f, segBottoms[topIndex] - segTops[topIndex])
-            val capPath = Path().apply {
+            // 面罩：整根柱的轮廓，上面两个角圆角、底部方角（DST_IN 只保留面罩内像素）。
+            val radius = minOf(barWidth / 4f, barHeight)
+            val silhouette = Path().apply {
                 addRoundRect(
-                    RectF(left, segTops[topIndex], right, segBottoms[topIndex]),
+                    RectF(left, barTop, right, plotBottom),
                     floatArrayOf(radius, radius, radius, radius, 0f, 0f, 0f, 0f),
                     Path.Direction.CW
                 )
             }
-            barPaint.color = segColors[topIndex]
-            canvas.drawPath(capPath, barPaint)
+            val maskPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+                style = Paint.Style.FILL
+                color = 0xFFFFFFFF.toInt()
+                xfermode = PorterDuffXfermode(PorterDuff.Mode.DST_IN)
+            }
+            canvas.drawPath(silhouette, maskPaint)
+            canvas.restoreToCount(saveCount)
         }
         return bitmap
     }
