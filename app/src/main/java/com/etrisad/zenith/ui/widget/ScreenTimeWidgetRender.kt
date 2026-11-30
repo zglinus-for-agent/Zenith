@@ -207,7 +207,8 @@ internal object ScreenTimeWidgetRender {
 
         val barPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply { style = Paint.Style.FILL }
         val barWidth = minOf(BAR_WIDTH_DP * dp, slot * 0.72f).coerceAtLeast(1f)
-        val corner = minOf(BAR_CORNER_DP * dp, barWidth / 2f)
+        // 柱顶做成半圆：半径 = 柱宽一半，但不超过柱高（矮柱退化成圆角矩形）
+            val corner = minOf(barWidth / 2f, barHeight)
 
         for (hour in 0 until 24) {
             val totalMinutes = hourTotals[hour]
@@ -261,7 +262,9 @@ internal object ScreenTimeWidgetRender {
         heightPx: Int,
         dp: Float,
         nameSp: Float = LEGEND_NAME_SP,
-        durationSp: Float = LEGEND_DURATION_SP
+        durationSp: Float = LEGEND_DURATION_SP,
+        nameBaselineRatio: Float = 0.45f,
+        durationBaselineRatio: Float = 0.90f
     ): Bitmap {
         val bitmap = bitmapOf(widthPx, heightPx)
         val canvas = Canvas(bitmap)
@@ -287,8 +290,8 @@ internal object ScreenTimeWidgetRender {
         // 圆点 + 间距 = 文字相对格左的偏移
         val textOffset = startPad + dotSize + dotGap
 
-        val nameBaseline = bitmap.height * 0.45f
-        val durationBaseline = bitmap.height * 0.90f
+        val nameBaseline = bitmap.height * nameBaselineRatio
+        val durationBaseline = bitmap.height * durationBaselineRatio
         // 圆点与名字的字面（不是行框）垂直居中
         val dotCenterY = nameBaseline - nameSp * 0.72f * dp / 2f
 

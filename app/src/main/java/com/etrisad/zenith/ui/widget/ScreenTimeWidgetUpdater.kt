@@ -385,7 +385,11 @@ internal object ScreenTimeWidgetUpdater {
                     palette = palette,
                     widthPx = contentWidthPx(widthDp, LEGEND_4X4_INSET_DP, scale),
                     heightPx = dpPx(LEGEND_4X4_HEIGHT_DP, scale),
-                    dp = scale
+                    dp = scale,
+                    // 4×4 图例行只有 36dp，文字按 0.34 / 0.79 基线整体上移约 4dp，
+                    // 与卡片其余部分的光学重心对齐（4×2 的 38dp 行不动）。
+                    nameBaselineRatio = 0.34f,
+                    durationBaselineRatio = 0.79f
                 )
             )
         }
