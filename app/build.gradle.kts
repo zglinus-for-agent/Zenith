@@ -24,6 +24,15 @@ android {
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
 
+    signingConfigs {
+        create("zh") {
+            storeFile = rootProject.file("keystore/zenith-signing.jks")
+            storePassword = "zenith2026"
+            keyAlias = "zenith"
+            keyPassword = "zenith2026"
+        }
+    }
+
     flavorDimensions += "distribution"
     productFlavors {
         create("full") {
@@ -43,6 +52,7 @@ android {
 
     buildTypes {
         release {
+            signingConfig = signingConfigs.getByName("zh")
             isMinifyEnabled = true
             isShrinkResources = true
             proguardFiles(
@@ -53,7 +63,7 @@ android {
         create("perf") {
             initWith(getByName("release"))
             isDebuggable = false
-            signingConfig = signingConfigs.getByName("debug")
+            signingConfig = signingConfigs.getByName("zh")
             matchingFallbacks += listOf("release")
             isMinifyEnabled = false
             isShrinkResources = false
