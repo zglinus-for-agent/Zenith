@@ -27,4 +27,11 @@
     <color name="zenith_surface_variant">#E3E1EC</color>
     <color name="zenith_on_surface">#1B1B21</color>
     <color name="zenith_on_surface_variant">#46464F</color>
+
+    <!-- 屏幕时间小部件（日夜两套；night 覆盖在 values-night/colors.xml） -->
+    <color name="widget_card_bg">#FFFFFFFF</color>
+    <color name="widget_block_bg">#FFF4F4F4</color>
+    <color name="widget_text_primary">#D9000000</color>
+    <color name="widget_text_unit">#70000000</color>
+    <color name="widget_text_secondary">#99000000</color>
 </resources>

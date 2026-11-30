@@ -41,7 +41,7 @@
             android:includeFontPadding="false"
             android:maxLines="1"
             android:text="@string/screen_time_widget_today"
-            android:textColor="#D9000000"
+            android:textColor="@color/widget_text_primary"
             android:textSize="20sp"
             android:textStyle="normal" />
 
@@ -58,7 +58,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:includeFontPadding="false"
-                android:textColor="#D9000000"
+                android:textColor="@color/widget_text_primary"
                 android:textSize="24sp"
                 android:textStyle="normal"
                 android:visibility="gone" />
@@ -69,7 +69,7 @@
                 android:layout_height="wrap_content"
                 android:includeFontPadding="false"
                 android:text="@string/screen_time_widget_unit_hour"
-                android:textColor="#70000000"
+                android:textColor="@color/widget_text_unit"
                 android:textSize="10sp"
                 android:textStyle="normal"
                 android:visibility="gone" />
@@ -80,7 +80,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginStart="5dp"
                 android:includeFontPadding="false"
-                android:textColor="#D9000000"
+                android:textColor="@color/widget_text_primary"
                 android:textSize="24sp"
                 android:textStyle="normal"
                 android:visibility="gone" />
@@ -91,7 +91,7 @@
                 android:layout_height="wrap_content"
                 android:includeFontPadding="false"
                 android:text="@string/screen_time_widget_unit_minute"
-                android:textColor="#70000000"
+                android:textColor="@color/widget_text_unit"
                 android:textSize="10sp"
                 android:textStyle="normal"
                 android:visibility="gone" />
@@ -103,7 +103,7 @@
                 android:ellipsize="end"
                 android:includeFontPadding="false"
                 android:maxLines="1"
-                android:textColor="#70000000"
+                android:textColor="@color/widget_text_unit"
                 android:textSize="13sp"
                 android:textStyle="normal"
                 android:visibility="gone" />
@@ -192,7 +192,7 @@
                             android:ellipsize="end"
                             android:includeFontPadding="false"
                             android:maxLines="1"
-                            android:textColor="#D9000000"
+                            android:textColor="@color/widget_text_primary"
                             android:textSize="15sp"
                             android:textStyle="normal" />
 
@@ -204,7 +204,7 @@
                             android:ellipsize="end"
                             android:includeFontPadding="false"
                             android:maxLines="1"
-                            android:textColor="#99000000"
+                            android:textColor="@color/widget_text_secondary"
                             android:textSize="12sp"
                             android:textStyle="normal" />
                     </LinearLayout>
@@ -241,7 +241,7 @@
                             android:ellipsize="end"
                             android:includeFontPadding="false"
                             android:maxLines="1"
-                            android:textColor="#D9000000"
+                            android:textColor="@color/widget_text_primary"
                             android:textSize="15sp"
                             android:textStyle="normal" />
 
@@ -253,7 +253,7 @@
                             android:ellipsize="end"
                             android:includeFontPadding="false"
                             android:maxLines="1"
-                            android:textColor="#99000000"
+                            android:textColor="@color/widget_text_secondary"
                             android:textSize="12sp"
                             android:textStyle="normal" />
                     </LinearLayout>
@@ -290,7 +290,7 @@
                             android:ellipsize="end"
                             android:includeFontPadding="false"
                             android:maxLines="1"
-                            android:textColor="#D9000000"
+                            android:textColor="@color/widget_text_primary"
                             android:textSize="15sp"
                             android:textStyle="normal" />
 
@@ -302,7 +302,7 @@
                             android:ellipsize="end"
                             android:includeFontPadding="false"
                             android:maxLines="1"
-                            android:textColor="#99000000"
+                            android:textColor="@color/widget_text_secondary"
                             android:textSize="12sp"
                             android:textStyle="normal" />
                     </LinearLayout>
@@ -350,7 +350,7 @@
                             android:ellipsize="end"
                             android:includeFontPadding="false"
                             android:maxLines="1"
-                            android:textColor="#D9000000"
+                            android:textColor="@color/widget_text_primary"
                             android:textSize="15sp"
                             android:textStyle="normal" />
 
@@ -362,7 +362,7 @@
                             android:ellipsize="end"
                             android:includeFontPadding="false"
                             android:maxLines="1"
-                            android:textColor="#99000000"
+                            android:textColor="@color/widget_text_secondary"
                             android:textSize="12sp"
                             android:textStyle="normal" />
                     </LinearLayout>
@@ -399,7 +399,7 @@
                             android:ellipsize="end"
                             android:includeFontPadding="false"
                             android:maxLines="1"
-                            android:textColor="#D9000000"
+                            android:textColor="@color/widget_text_primary"
                             android:textSize="15sp"
                             android:textStyle="normal" />
 
@@ -411,7 +411,7 @@
                             android:ellipsize="end"
                             android:includeFontPadding="false"
                             android:maxLines="1"
-                            android:textColor="#99000000"
+                            android:textColor="@color/widget_text_secondary"
                             android:textSize="12sp"
                             android:textStyle="normal" />
                     </LinearLayout>
@@ -448,7 +448,7 @@
                             android:ellipsize="end"
                             android:includeFontPadding="false"
                             android:maxLines="1"
-                            android:textColor="#D9000000"
+                            android:textColor="@color/widget_text_primary"
                             android:textSize="15sp"
                             android:textStyle="normal" />
 
@@ -460,7 +460,7 @@
                             android:ellipsize="end"
                             android:includeFontPadding="false"
                             android:maxLines="1"
-                            android:textColor="#99000000"
+                            android:textColor="@color/widget_text_secondary"
                             android:textSize="12sp"
                             android:textStyle="normal" />
                     </LinearLayout>
@@ -475,7 +475,7 @@
             android:layout_gravity="center"
             android:includeFontPadding="false"
             android:text="@string/screen_time_widget_no_data"
-            android:textColor="#99000000"
+            android:textColor="@color/widget_text_secondary"
             android:textSize="13sp"
             android:textStyle="normal"
             android:visibility="gone" />

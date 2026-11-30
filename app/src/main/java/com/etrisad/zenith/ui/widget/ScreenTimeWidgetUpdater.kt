@@ -216,28 +216,18 @@ internal object ScreenTimeWidgetUpdater {
     }
 
     /**
-     * 深色卡 / 深色底块 / 两套字色，全在这一处落到 RemoteViews 上。
-     * 字色走 setInt("setTextColor") 而不是 RemoteViews.setTextColor —— 后者 API 31 才有，
-     * 本工程 minSdk 30，走反射式 setInt 在 30/31+ 上行为一致。
+     * 颜色不再运行时下发：卡片/底块/字色全部走 @color 资源（values-night 自动反色），
+     * 布局里就是 @color/widget_card_bg 这类引用。原因：RemoteViews 的
+     * setInt("setBackgroundResource") 依赖方法是否 @RemotableViewMethod，
+     * 实测在真机上不生效（卡片变透明、底块留白），所以改成资源层解决。
      */
+    @Suppress("UNUSED_PARAMETER")
     private fun applyPalette(
         views: RemoteViews,
         palette: WidgetPalette,
         variant: ScreenTimeWidgetVariant
     ) {
-        views.setInt(R.id.widget_root, "setBackgroundResource", palette.cardBackgroundRes)
-        BASE_PRIMARY_IDS.forEach { views.setInt(it, "setTextColor", palette.textPrimary) }
-        BASE_UNIT_IDS.forEach { views.setInt(it, "setTextColor", palette.textUnit) }
-        BASE_SECONDARY_IDS.forEach { views.setInt(it, "setTextColor", palette.textSecondary) }
-        if (variant == ScreenTimeWidgetVariant.DETAILS) {
-            views.setInt(
-                R.id.widget_apps_block,
-                "setBackgroundResource",
-                palette.panelBackgroundRes
-            )
-            APP_NAME_IDS.forEach { views.setInt(it, "setTextColor", palette.textPrimary) }
-            APP_SECONDARY_IDS.forEach { views.setInt(it, "setTextColor", palette.textSecondary) }
-        }
+        // 故意留空：配色由 XML 资源按 night 配置解析。
     }
 
     private fun bindHeader(context: Context, views: RemoteViews, snapshot: WidgetSnapshot) {
