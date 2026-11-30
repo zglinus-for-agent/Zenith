@@ -230,24 +230,24 @@ fun SnapshotInsightCard(
     val (icon, message, accentColor) = when (dominantType) {
         FocusType.SHIELD -> Triple(
             Icons.Outlined.Warning,
-            "Usage of ${dominantApp?.appName} is very intense. It might be time to tighten the limits.",
+            "${dominantApp?.appName} 用得有点猛，也许该收紧限制了。",
             MaterialTheme.colorScheme.primary
         )
         FocusType.GOAL -> Triple(
             Icons.Outlined.TrendingUp,
-            "Fantastic! You're consistently staying focused on ${dominantApp?.appName}. Keep going!",
+            "很棒！你一直在 ${dominantApp?.appName} 上保持专注，继续保持！",
             MaterialTheme.colorScheme.tertiary
         )
         else -> if (dominantApp != null) {
             Triple(
                 Icons.Outlined.AutoAwesome,
-                "It looks like ${dominantApp.appName} is grabbing your attention. Let's try to limit it for better focus.",
+                "${dominantApp.appName} 很吸引你的注意力，试着限制一下，专注会更好。",
                 MaterialTheme.colorScheme.onSurfaceVariant
             )
         } else {
             Triple(
                 Icons.Outlined.Camera,
-                "Not enough data yet for a snapshot insight. Keep using Zenith!",
+                "数据还不够，暂时无法生成快照洞察。继续使用 Zenith 吧！",
                 MaterialTheme.colorScheme.outline
             )
         }
@@ -326,7 +326,7 @@ fun SnapshotInsightCard(
                     ) {
                         Icon(
                             imageVector = Icons.Outlined.Add,
-                            contentDescription = "Shield this app",
+                            contentDescription = "屏蔽这个应用",
                             modifier = Modifier.size(20.dp)
                         )
                     }
@@ -420,7 +420,7 @@ fun SnapshotCard(
                     )
                     Spacer(modifier = Modifier.width(8.dp))
                     Text(
-                        text = "Snapshot",
+                        text = "快照",
                         style = MaterialTheme.typography.titleSmall,
                         fontWeight = FontWeight.Bold
                     )
@@ -457,7 +457,7 @@ fun SnapshotCard(
                         )
                     } else if (isPendingTodaySelected) {
                         Text(
-                            text = "Pending (9 PM)",
+                            text = "待生成（晚 9 点）",
                             style = MaterialTheme.typography.labelMedium,
                             fontWeight = FontWeight.Bold,
                             color = MaterialTheme.colorScheme.primary.copy(alpha = 0.6f)

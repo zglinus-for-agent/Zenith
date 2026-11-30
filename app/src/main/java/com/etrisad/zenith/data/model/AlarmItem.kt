@@ -8,7 +8,7 @@ data class AlarmItem(
     val id: Long,
     val hour: Int = 7,
     val minute: Int = 0,
-    val name: String = "Alarm",
+    val name: String = "闹钟",
     val enabled: Boolean = true,
     val days: Set<Int> = emptySet(),
     val soundUri: String? = null,
@@ -45,17 +45,17 @@ data class AlarmItem(
     companion object {
         private val idCounter = AtomicLong(System.currentTimeMillis())
 
-        fun createNew(hour: Int = 7, minute: Int = 0, name: String = "Alarm") =
+        fun createNew(hour: Int = 7, minute: Int = 0, name: String = "闹钟") =
             AlarmItem(id = idCounter.getAndIncrement(), hour = hour, minute = minute, name = name)
 
         fun nextName(existingAlarms: List<AlarmItem>): String {
             val takenNumbers = existingAlarms.mapNotNull { alarm ->
-                val match = Regex("""^Alarm #(\d+)$""").find(alarm.name)
+                val match = Regex("""^闹钟 #(\d+)$""").find(alarm.name)
                 match?.groupValues?.get(1)?.toIntOrNull()
             }.toSet()
             var num = 1
             while (num in takenNumbers) num++
-            return "Alarm #$num"
+            return "闹钟 #$num"
         }
     }
 }

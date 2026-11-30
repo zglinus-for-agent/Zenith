@@ -112,7 +112,7 @@ class TotalScreenTimeWidget : GlanceAppWidget() {
 
         val hours = totalMillis / 3600000
         val minutes = (totalMillis % 3600000) / 60000
-        val timeText = if (hours > 0) "${hours}h ${minutes}m" else "${minutes}m"
+        val timeText = if (hours > 0) "${hours}小时${minutes}分" else "${minutes}分钟"
 
         val mainFontSize = when {
             timeText.length >= 7 -> (16 * scaleFactor).sp
@@ -172,7 +172,7 @@ class TotalScreenTimeWidget : GlanceAppWidget() {
                             )
                         )
                         Text(
-                            text = "TODAY",
+                            text = "今天",
                             style = TextStyle(
                                 fontSize = labelFontSize,
                                 fontWeight = FontWeight.Medium,

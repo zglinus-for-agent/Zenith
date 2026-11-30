@@ -1717,7 +1717,7 @@ private fun XpCard(
                     )
                     Spacer(modifier = Modifier.height(4.dp))
                     Text(
-                        text = "${formatXp(xpTotal)} XP",
+                        text = "${formatXp(xpTotal)} 经验值",
                         style = MaterialTheme.typography.displaySmall,
                         fontWeight = FontWeight.Black,
                         color = MaterialTheme.colorScheme.onSurface,
@@ -1739,7 +1739,7 @@ private fun XpCard(
                     )
                     Spacer(modifier = Modifier.height(8.dp))
                     Text(
-                        text = "${formatXp(xpToNext)} XP 升至 ${level + 1} 级 • ${nextReward?.let { (_, name) -> "下一个：$name" } ?: "已满级"}",
+                        text = "还差 ${formatXp(xpToNext)} 经验值升至 ${level + 1} 级 • ${nextReward?.let { (_, name) -> "下一个：$name" } ?: "已满级"}",
                         style = MaterialTheme.typography.labelMedium,
                         color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.7f),
                         fontWeight = FontWeight.Medium,
@@ -2411,10 +2411,10 @@ fun prettyProfileDate(raw: String): String {
 }
 
 private fun formatShareDuration(millis: Long): String {
-    if (millis <= 0L) return "0m"
+    if (millis <= 0L) return "0 分钟"
     val mins = millis / 60_000L
     val h = mins / 60
-    return if (h > 0) "${h}h ${mins % 60}m" else "${mins}m"
+    return if (h > 0) "${h}小时${mins % 60}分钟" else "${mins}分钟"
 }
 private fun renderAndShareProfile(
     context: android.content.Context,
@@ -2470,7 +2470,7 @@ private fun renderAndShareProfile(
             canvas.drawText(userTitle, 64f, y, accent)
             y += 70f
         }
-        canvas.drawText("等级 $level  -  ${formatXp(xpTotal)} XP  -  最长连续 $streakBest 天", 64f, y, sub)
+        canvas.drawText("等级 $level · ${formatXp(xpTotal)} 经验值 · 最长连续 $streakBest 天", 64f, y, sub)
 
         y += 120f
         canvas.drawText("最常使用（累计）", 64f, y, section)
@@ -2510,7 +2510,7 @@ private fun renderAndShareProfile(
             putExtra(Intent.EXTRA_STREAM, uri)
             putExtra(
                 Intent.EXTRA_TEXT,
-                "$userName${if (userTitle.isNotBlank()) "（$userTitle）" else ""} - Zenith 等级 $level（$xpTotal XP），最长连续 $streakBest 天"
+                "$userName${if (userTitle.isNotBlank()) "（$userTitle）" else ""} · Zenith 等级 $level（${xpTotal} 经验值），最长连续 $streakBest 天"
             )
             addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
         }

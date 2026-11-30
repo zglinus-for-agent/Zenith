@@ -227,14 +227,14 @@ private fun AlarmSettingsSheetContent(
                         val result = e.setLanguage(locale)
                         ttsEngineStatus = when (result) {
                             android.speech.tts.TextToSpeech.LANG_COUNTRY_AVAILABLE,
-                            android.speech.tts.TextToSpeech.LANG_AVAILABLE -> "Ready"
-                            android.speech.tts.TextToSpeech.LANG_MISSING_DATA -> "Missing data"
-                            android.speech.tts.TextToSpeech.LANG_NOT_SUPPORTED -> "Not supported"
-                            else -> "Ready"
+                            android.speech.tts.TextToSpeech.LANG_AVAILABLE -> "就绪"
+                            android.speech.tts.TextToSpeech.LANG_MISSING_DATA -> "缺少语音数据"
+                            android.speech.tts.TextToSpeech.LANG_NOT_SUPPORTED -> "不支持"
+                            else -> "就绪"
                         }
                     }
                 } else {
-                    ttsEngineStatus = "Init failed"
+                    ttsEngineStatus = "初始化失败"
                 }
             }
             ttsEngine = engine
@@ -870,7 +870,7 @@ private fun AlarmSettingsSheetContent(
                                                                 Text(
                                                                     text = buildString {
                                                                         topAppNames.forEachIndexed { index, name ->
-                                                                            if (index > 0) append(", ")
+                                                                            if (index > 0) append("、")
                                                                             append(name)
                                                                         }
                                                                         if (selectedCount > 2) append(" 及其他 ${selectedCount - 2} 个应用")
@@ -1560,7 +1560,7 @@ private fun AlarmSettingsSheetContent(
                                                     contentAlignment = Alignment.Center
                                                 ) {
                                                     Icon(
-                                                        imageVector = if (ttsEngineStatus == "Ready") Icons.Outlined.CheckCircle else Icons.Outlined.Warning,
+                                                        imageVector = if (ttsEngineStatus == "就绪") Icons.Outlined.CheckCircle else Icons.Outlined.Warning,
                                                         contentDescription = null,
                                                         tint = MaterialTheme.colorScheme.onPrimaryContainer,
                                                         modifier = Modifier.size(20.dp)
@@ -1574,13 +1574,13 @@ private fun AlarmSettingsSheetContent(
                                                         fontWeight = FontWeight.Bold
                                                     )
                                                     Text(
-                                                        text = if (ttsEngineStatus == "Ready" && selectedLocale != null) "Ready (${selectedLocale!!.displayName})" else ttsEngineStatus,
+                                                        text = if (ttsEngineStatus == "就绪" && selectedLocale != null) "就绪（${selectedLocale!!.displayName}）" else ttsEngineStatus,
                                                         style = MaterialTheme.typography.bodySmall,
                                                         color = MaterialTheme.colorScheme.onSurfaceVariant
                                                     )
                                                 }
                                             }
-                                            if (!ttsEngineStatus.startsWith("Ready")) {
+                                            if (!ttsEngineStatus.startsWith("就绪")) {
                                                 Spacer(modifier = Modifier.height(12.dp))
                                                 Text(
                                                     modifier = Modifier.padding(horizontal = 16.dp),
@@ -1673,7 +1673,7 @@ private fun AlarmSettingsSheetContent(
                                                         selectedLocale = locale
                                                         ttsLanguage = tag
                                                         ttsEngine?.setLanguage(locale)
-                                                        ttsEngineStatus = "Ready"
+                                                        ttsEngineStatus = "就绪"
                                                     },
                                                     width = 200.dp
                                                 )

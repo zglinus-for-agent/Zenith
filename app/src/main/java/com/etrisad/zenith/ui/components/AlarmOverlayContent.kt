@@ -43,7 +43,7 @@ import androidx.graphics.shapes.toPath
 @Composable
 fun AlarmOverlayContent(
     alarmTime: String = "07:00",
-    alarmName: String = "Alarm",
+    alarmName: String = "闹钟",
     snoozeDurationMinutes: Int = 5,
     onDismiss: () -> Unit,
     onStopAlarm: () -> Unit,
@@ -110,8 +110,8 @@ fun AlarmOverlayContent(
         val diffText = if (kotlin.math.abs(diffMinutes) < 1) "现在" else {
             val sign = if (overdue) "已超时" else "还有"
             val absMin = kotlin.math.abs(diffMinutes)
-            if (absMin < 60) "$sign ${absMin}m"
-            else "$sign ${diffHours}h ${remainMinutes}m"
+            if (absMin < 60) "$sign ${absMin} 分钟"
+            else "$sign ${diffHours} 小时 ${remainMinutes} 分钟"
         }
         val currentFormatted = String.format("%02d:%02d", nowCal.get(java.util.Calendar.HOUR_OF_DAY), nowCal.get(java.util.Calendar.MINUTE))
         Triple(currentFormatted, alarmTime, diffText)
@@ -219,7 +219,7 @@ fun AlarmOverlayContent(
                     verticalArrangement = Arrangement.Center
                 ) {
                     Text(
-                        text = if (alarmName == "Alarm") "时间到！" else alarmName,
+                        text = if (alarmName == "闹钟") "时间到！" else alarmName,
                         style = MaterialTheme.typography.displaySmall,
                         fontWeight = FontWeight.Black,
                         textAlign = TextAlign.Center,
@@ -288,7 +288,7 @@ fun AlarmOverlayContent(
                 Spacer(modifier = Modifier.height(32.dp))
 
                 Text(
-                    text = if (alarmName == "Alarm") "时间到！" else alarmName,
+                    text = if (alarmName == "闹钟") "时间到！" else alarmName,
                     style = MaterialTheme.typography.displaySmall,
                     fontWeight = FontWeight.Black,
                     textAlign = TextAlign.Center,

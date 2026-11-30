@@ -92,7 +92,7 @@ fun RestoreConfirmationBottomSheet(
                 Spacer(modifier = Modifier.height(16.dp))
 
                 Text(
-                    text = "Restore Data?",
+                    text = "恢复数据？",
                     style = MaterialTheme.typography.headlineSmall,
                     fontWeight = FontWeight.Bold
                 )
@@ -100,7 +100,7 @@ fun RestoreConfirmationBottomSheet(
                 Spacer(modifier = Modifier.height(8.dp))
                 
                 Text(
-                    text = "Restoring will permanently overwrite your current settings and data with the selected backup.",
+                    text = "恢复将用所选备份永久覆盖当前的设置和数据。",
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     textAlign = androidx.compose.ui.text.style.TextAlign.Center
@@ -117,7 +117,7 @@ fun RestoreConfirmationBottomSheet(
                 ) {
                     Column(modifier = Modifier.padding(16.dp)) {
                         Text(
-                            text = "Backup Contents",
+                            text = "备份内容",
                             style = MaterialTheme.typography.labelLarge,
                             color = MaterialTheme.colorScheme.primary,
                             fontWeight = FontWeight.Bold
@@ -126,8 +126,8 @@ fun RestoreConfirmationBottomSheet(
                         
                         BackupDetailItem(
                             icon = Icons.Outlined.Storage,
-                            label = "Database",
-                            status = if (metadata.hasDatabase) "Available" else "Not found",
+                            label = "数据库",
+                            status = if (metadata.hasDatabase) "可用" else "未找到",
                             isAvailable = metadata.hasDatabase
                         )
                         
@@ -135,8 +135,8 @@ fun RestoreConfirmationBottomSheet(
                         
                         BackupDetailItem(
                             icon = Icons.Outlined.Settings,
-                            label = "User Preferences",
-                            status = if (metadata.hasPreferences) "Available" else "Not found",
+                            label = "用户偏好",
+                            status = if (metadata.hasPreferences) "可用" else "未找到",
                             isAvailable = metadata.hasPreferences
                         )
 
@@ -144,7 +144,7 @@ fun RestoreConfirmationBottomSheet(
                             Spacer(modifier = Modifier.height(8.dp))
                             BackupDetailItem(
                                 icon = Icons.Outlined.History,
-                                label = "Latest Record",
+                                label = "最新记录",
                                 status = "${metadata.latestUsageDate} - ${formatDuration(metadata.latestUsageMillis)}",
                                 isAvailable = true
                             )
@@ -156,20 +156,20 @@ fun RestoreConfirmationBottomSheet(
                             modifier = Modifier.fillMaxWidth(),
                             horizontalArrangement = Arrangement.spacedBy(8.dp)
                         ) {
-                            BackupBadge(label = "History", isAvailable = metadata.historySnapshot.isNotEmpty())
-                            BackupBadge(label = "Snapshot", isAvailable = metadata.topAppsHistory.isNotEmpty())
-                            BackupBadge(label = "Hourly", isAvailable = metadata.hasHourly)
-                            BackupBadge(label = "Piechart", isAvailable = metadata.hasPiechart)
+                            BackupBadge(label = "历史", isAvailable = metadata.historySnapshot.isNotEmpty())
+                            BackupBadge(label = "快照", isAvailable = metadata.topAppsHistory.isNotEmpty())
+                            BackupBadge(label = "小时", isAvailable = metadata.hasHourly)
+                            BackupBadge(label = "饼图", isAvailable = metadata.hasPiechart)
                         }
 
                         Spacer(modifier = Modifier.height(16.dp))
 
                         ZenithToggleButtonGroup(
                             options = listOf(
-                                ZenithToggleOption(text = "History"),
-                                ZenithToggleOption(text = "Snapshot"),
-                                ZenithToggleOption(text = "Hourly"),
-                                ZenithToggleOption(text = "Piechart")
+                                ZenithToggleOption(text = "历史"),
+                                ZenithToggleOption(text = "快照"),
+                                ZenithToggleOption(text = "小时"),
+                                ZenithToggleOption(text = "饼图")
                             ),
                             selectedIndices = setOf(selectedTab),
                             onToggle = { selectedTab = it },
@@ -206,7 +206,7 @@ fun RestoreConfirmationBottomSheet(
                             horizontalArrangement = Arrangement.SpaceBetween
                         ) {
                             Text(
-                                text = "Total Size",
+                                text = "总大小",
                                 style = MaterialTheme.typography.bodyMedium,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant
                             )
@@ -236,7 +236,7 @@ fun RestoreConfirmationBottomSheet(
                                 onDismiss()
                             }
                         },
-                        text = "Cancel",
+                        text = "取消",
                         type = ZenithButtonType.Outlined,
                         isLast = false,
                         size = ZenithButtonSize.ExtraLarge
@@ -249,7 +249,7 @@ fun RestoreConfirmationBottomSheet(
                                 onConfirm()
                             }
                         },
-                        text = "Restore",
+                        text = "恢复",
                         type = ZenithButtonType.Filled,
                         containerColor = MaterialTheme.colorScheme.primary,
                         contentColor = MaterialTheme.colorScheme.onPrimary,
@@ -333,7 +333,7 @@ private fun HistoryDetail(
         selectedDateMillis = history.lastOrNull()?.date,
         containerColor = Color.Transparent,
         shape = RoundedCornerShape(0.dp),
-        title = "Last 21 Days (Global)"
+        title = "最近 21 天（全局）"
     )
 }
 
@@ -416,7 +416,7 @@ private fun HourlyDetail(preferences: UserPreferences, metadata: BackupUtils.Bac
             modifier = Modifier.fillMaxWidth().padding(32.dp),
             contentAlignment = Alignment.Center
         ) {
-            Text("No hourly data available", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            Text("暂无小时数据", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
         }
     } else {
         val dateFormat = remember { SimpleDateFormat("yyyy-MM-dd", Locale.getDefault()) }
@@ -430,7 +430,7 @@ private fun HourlyDetail(preferences: UserPreferences, metadata: BackupUtils.Bac
 
         Column {
             Text(
-                text = "Usage on ${metadata.latestUsageDate ?: "Latest Day"}",
+                text = "${metadata.latestUsageDate ?: "最新一天"} 的使用情况",
                 style = MaterialTheme.typography.labelMedium,
                 color = MaterialTheme.colorScheme.primary,
                 fontWeight = FontWeight.Bold,
@@ -467,7 +467,7 @@ private fun PiechartDetail(preferences: UserPreferences, metadata: BackupUtils.B
             modifier = Modifier.fillMaxWidth().padding(32.dp),
             contentAlignment = Alignment.Center
         ) {
-            Text("No app breakdown available", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            Text("暂无应用分布数据", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
         }
     } else {
         val context = LocalContext.current
@@ -488,7 +488,7 @@ private fun PiechartDetail(preferences: UserPreferences, metadata: BackupUtils.B
         
         Column {
             Text(
-                text = "Breakdown on ${metadata.latestUsageDate ?: "Latest Day"}",
+                text = "${metadata.latestUsageDate ?: "最新一天"} 的应用分布",
                 style = MaterialTheme.typography.labelMedium,
                 color = MaterialTheme.colorScheme.primary,
                 fontWeight = FontWeight.Bold,
@@ -512,7 +512,7 @@ private fun PiechartDetail(preferences: UserPreferences, metadata: BackupUtils.B
             if (metadata.latestPiechartData.isNotEmpty()) {
                 Spacer(modifier = Modifier.height(20.dp))
                 Text(
-                    text = "Top Apps in Backup",
+                    text = "备份中的常用应用",
                     style = MaterialTheme.typography.labelSmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     fontWeight = FontWeight.Bold,
@@ -591,7 +591,7 @@ fun HourlyStatsContent(
                 )
                 Spacer(modifier = Modifier.width(8.dp))
                 Text(
-                    text = "Hourly Usage",
+                    text = "小时使用情况",
                     style = MaterialTheme.typography.titleSmall,
                     fontWeight = FontWeight.Bold
                 )
@@ -780,11 +780,11 @@ fun ZenithDashboard(
             modifier = Modifier.weight(1f),
             verticalArrangement = Arrangement.Center
         ) {
-            CategorySmallPreview(icon = Icons.Outlined.Shield, label = "Shield", value = formatDuration(shieldUsage), color = MaterialTheme.colorScheme.primary)
+            CategorySmallPreview(icon = Icons.Outlined.Shield, label = "屏蔽", value = formatDuration(shieldUsage), color = MaterialTheme.colorScheme.primary)
             Spacer(modifier = Modifier.height(8.dp))
-            CategorySmallPreview(icon = Icons.Outlined.TrackChanges, label = "Goal", value = formatDuration(goalUsage), color = MaterialTheme.colorScheme.tertiary)
+            CategorySmallPreview(icon = Icons.Outlined.TrackChanges, label = "目标", value = formatDuration(goalUsage), color = MaterialTheme.colorScheme.tertiary)
             Spacer(modifier = Modifier.height(8.dp))
-            CategorySmallPreview(icon = Icons.Outlined.Android, label = "Other", value = formatDuration(otherUsage), color = MaterialTheme.colorScheme.secondary)
+            CategorySmallPreview(icon = Icons.Outlined.Android, label = "其他", value = formatDuration(otherUsage), color = MaterialTheme.colorScheme.secondary)
         }
     }
 }

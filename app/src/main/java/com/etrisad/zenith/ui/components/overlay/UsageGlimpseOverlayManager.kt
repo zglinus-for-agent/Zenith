@@ -276,7 +276,7 @@ fun UsageGlimpseHUD(
                     verticalArrangement = Arrangement.Center
                 ) {
                     Text(
-                        text = "Today",
+                        text = "今日",
                         style = MaterialTheme.typography.labelSmall,
                         color = hudColors.onSurface.copy(alpha = 0.7f),
                         fontWeight = FontWeight.Medium,

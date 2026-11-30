@@ -157,11 +157,11 @@ fun AlarmScreen(
             targets.forEach { orig ->
                 val freshId = AlarmItem.createNew(hour = orig.hour, minute = orig.minute, name = orig.name).id
                 val baseName = orig.name.trim()
-                val genericNumber = Regex("""^Alarm #(\d+)$""").find(baseName)?.groupValues?.get(1)?.toIntOrNull()
+                val genericNumber = Regex("""^闹钟 #(\d+)$""").find(baseName)?.groupValues?.get(1)?.toIntOrNull()
                 val newName = if (genericNumber != null) {
                     AlarmItem.nextName(allAlarms + created)
                 } else {
-                    val copyBase = if (baseName.endsWith(" (Copy)")) baseName else "$baseName (Copy)"
+                    val copyBase = if (baseName.endsWith("（副本）")) baseName else "$baseName（副本）"
                     var candidate = copyBase
                     var suffix = 2
                     val taken = (allAlarms.map { it.name } + created.map { it.name }).toSet()
@@ -881,7 +881,7 @@ private fun AlarmListItem(
                         ) {
                             val hours = timeUntilMillis / (3600 * 1000)
                             val minutes = (timeUntilMillis % (3600 * 1000)) / (60 * 1000)
-                            val countdownText = if (hours > 0) "${hours}h ${minutes}m" else "${minutes}m"
+                            val countdownText = if (hours > 0) "${hours}小时${minutes}分" else "${minutes}分钟"
                             
                             Text(
                                 text = "还有 $countdownText",

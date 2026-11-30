@@ -135,7 +135,7 @@ fun CategorySetupWizardSheet(
                 Spacer(modifier = Modifier.width(14.dp))
                 Column(modifier = Modifier.weight(1f)) {
                     Text(
-                        text = "Setup Wizard",
+                        text = "设置向导",
                         style = MaterialTheme.typography.labelMedium,
                         color = MaterialTheme.colorScheme.primary,
                         fontWeight = FontWeight.ExtraBold
@@ -148,7 +148,7 @@ fun CategorySetupWizardSheet(
                         overflow = TextOverflow.Ellipsis
                     )
                     Text(
-                        text = if (isWebsite) "Website" else packageName,
+                        text = if (isWebsite) "网站" else packageName,
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                         maxLines = 1,
@@ -178,7 +178,7 @@ fun CategorySetupWizardSheet(
                             color = MaterialTheme.colorScheme.primary
                         )
                         Text(
-                            text = "left",
+                            text = "剩余",
                             style = MaterialTheme.typography.labelSmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
@@ -188,7 +188,7 @@ fun CategorySetupWizardSheet(
 
             Spacer(modifier = Modifier.height(16.dp))
             Text(
-                text = "Pick a category for this app",
+                text = "为这个应用选个分类",
                 style = MaterialTheme.typography.labelLarge,
                 fontWeight = FontWeight.Bold,
                 color = MaterialTheme.colorScheme.onSurfaceVariant
@@ -293,7 +293,7 @@ fun CategorySetupWizardSheet(
                                 modifier = Modifier
                                     .weight(1f)
                                     .focusRequester(nameFocusRequester),
-                                placeholder = { Text("Category name") },
+                                placeholder = { Text("分类名称") },
                                 singleLine = true,
                                 shape = RoundedCornerShape(20.dp)
                             )
@@ -306,7 +306,7 @@ fun CategorySetupWizardSheet(
                                 },
                                 enabled = customName.isNotBlank()
                             ) {
-                                Text("Add")
+                                Text("添加")
                             }
                         }
                     } else {
@@ -341,13 +341,13 @@ fun CategorySetupWizardSheet(
                                 Spacer(modifier = Modifier.width(14.dp))
                                 Column(modifier = Modifier.weight(1f)) {
                                     Text(
-                                        text = "Create new category",
+                                        text = "新建分类",
                                         style = MaterialTheme.typography.titleMedium,
                                         fontWeight = FontWeight.Bold,
                                         color = MaterialTheme.colorScheme.onPrimaryContainer
                                     )
                                     Text(
-                                        text = "Just name it - Zenith picks a random icon and color",
+                                        text = "只需起个名字，Zenith 会随机配图标和颜色",
                                         style = MaterialTheme.typography.bodySmall,
                                         color = MaterialTheme.colorScheme.onPrimaryContainer.copy(alpha = 0.8f),
                                         maxLines = 1,

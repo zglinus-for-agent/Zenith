@@ -128,14 +128,14 @@ fun AllowedBedAppsBottomSheet(
                         .padding(top = 24.dp)
                 ) {
                     Text(
-                        text = "Allowed Bedtime Apps",
+                        text = "睡前允许应用",
                         style = MaterialTheme.typography.titleLarge,
                         fontWeight = FontWeight.Bold,
                         modifier = Modifier.padding(bottom = 16.dp)
                     )
                     Text(
-                        text = if (generalWhitelisted.isEmpty()) "Select apps that stay accessible during bedtime."
-                               else "Select apps that stay accessible during bedtime. Apps that already bypass restrictions are excluded.",
+                        text = if (generalWhitelisted.isEmpty()) "选择睡眠时段仍可使用的应用。"
+                               else "选择睡眠时段仍可使用的应用。已不受限制的应用不在此列。",
                         style = MaterialTheme.typography.bodyMedium,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                         modifier = Modifier.padding(bottom = 12.dp)
@@ -149,12 +149,12 @@ fun AllowedBedAppsBottomSheet(
                                 onSearch = { },
                                 expanded = false,
                                 onExpandedChange = {},
-                                placeholder = { Text("Search apps...") },
+                                placeholder = { Text("搜索应用…") },
                                 leadingIcon = { Icon(Icons.Outlined.Search, contentDescription = null) },
                                 trailingIcon = {
                                     if (searchQuery.isNotEmpty()) {
                                         IconButton(onClick = { searchQuery = "" }) {
-                                            Icon(Icons.Outlined.Close, contentDescription = "Clear search")
+                                            Icon(Icons.Outlined.Close, contentDescription = "清除搜索")
                                         }
                                     }
                                 }
@@ -244,7 +244,7 @@ fun AllowedBedAppsBottomSheet(
                     .padding(24.dp),
                 containerColor = MaterialTheme.colorScheme.primary
             ) {
-                Icon(Icons.AutoMirrored.Outlined.ArrowForward, contentDescription = "Save selection")
+                Icon(Icons.AutoMirrored.Outlined.ArrowForward, contentDescription = "保存选择")
             }
         }
     }
@@ -290,7 +290,7 @@ fun AllowedAppItem(
                     Text(app.packageName, style = MaterialTheme.typography.bodySmall)
                     if (app.isPreinstalledApp) {
                         Text(
-                            text = "Preinstalled",
+                            text = "预装",
                             style = MaterialTheme.typography.labelSmall,
                             color = MaterialTheme.colorScheme.secondary
                         )

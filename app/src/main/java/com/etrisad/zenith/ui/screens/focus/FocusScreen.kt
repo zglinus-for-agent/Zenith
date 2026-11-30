@@ -234,7 +234,7 @@ fun FocusScreen(
                         )
                         Spacer(modifier = Modifier.width(12.dp))
                         Text(
-                            "Editing is currently restricted",
+                            "当前不可编辑",
                             style = MaterialTheme.typography.labelLarge,
                             fontWeight = FontWeight.Bold,
                             color = MaterialTheme.colorScheme.onErrorContainer,
@@ -251,7 +251,7 @@ fun FocusScreen(
                         Column {
                             Spacer(modifier = Modifier.height(8.dp))
                             Text(
-                                "Editing shields, goals, and schedules is restricted during your set lockdown hours. Disable lockdown in settings to make changes.",
+                                "锁定模式时段内，无法编辑屏蔽、目标和计划。要修改，请先在设置中关闭锁定模式。",
                                 style = MaterialTheme.typography.bodySmall,
                                 color = MaterialTheme.colorScheme.onErrorContainer
                             )
@@ -292,7 +292,7 @@ fun FocusScreen(
                         ) {
                             Icon(
                                 imageVector = Icons.Outlined.Add,
-                                contentDescription = if (isFabMenuExpanded) "Close Menu" else "Add Shield",
+                                contentDescription = if (isFabMenuExpanded) "关闭菜单" else "添加屏蔽",
                                 modifier = Modifier
                                     .size(iconSize)
                                     .rotate(rotation),
@@ -310,7 +310,7 @@ fun FocusScreen(
                             isAppPickerOpen.value = true
                         },
                         icon = { Icon(Icons.Outlined.Shield, contentDescription = null) },
-                        text = { Text("Add Shield") }
+                        text = { Text("添加屏蔽") }
                     )
                 }
 
@@ -322,7 +322,7 @@ fun FocusScreen(
                             isAppPickerOpen.value = true
                         },
                         icon = { Icon(Icons.Outlined.Flag, contentDescription = null) },
-                        text = { Text("Add Goal") }
+                        text = { Text("添加目标") }
                     )
                 }
 
@@ -333,7 +333,7 @@ fun FocusScreen(
                             viewModel.openSchedulePicker()
                         },
                         icon = { Icon(Icons.Outlined.Schedule, contentDescription = null) },
-                        text = { Text("Add Schedule") }
+                        text = { Text("添加计划") }
                     )
                 }
             }
@@ -547,7 +547,7 @@ fun FocusScreenContent(
 
                 activeShieldSection(
                     key = "goals",
-                title = "Active Goals",
+                title = "进行中的目标",
                 shields = uiState.activeGoals,
                 sortType = uiState.goalSortType,
                 onSortTypeChange = onGoalSortTypeChange,
@@ -570,7 +570,7 @@ fun FocusScreenContent(
     
             item(key = "shields_header") {
                 ShieldSortHeader(
-                    title = "Active Shields",
+                    title = "进行中的屏蔽",
                     currentSortType = uiState.shieldSortType,
                     onSortTypeChange = onShieldSortTypeChange
                 )
@@ -586,10 +586,10 @@ fun FocusScreenContent(
                     ) {
                         Column(modifier = Modifier.padding(16.dp)) {
                             val tierLabel = when {
-                                uiState.incentiveProgress < 0.25f -> "Locked"
-                                uiState.incentiveProgress < 0.5f -> "Limited Access"
-                                uiState.incentiveProgress < 0.75f -> "Moderate Access"
-                                else -> "Almost Unlocked"
+                                uiState.incentiveProgress < 0.25f -> "已锁定"
+                                uiState.incentiveProgress < 0.5f -> "有限开放"
+                                uiState.incentiveProgress < 0.75f -> "部分开放"
+                                else -> "即将解锁"
                             }
                             val animatedProgress by animateFloatAsState(
                                 targetValue = uiState.incentiveProgress,
@@ -606,7 +606,7 @@ fun FocusScreenContent(
                                         val total = uiState.incentiveTier.bonusUses
                                         Surface(shape = RoundedCornerShape(8.dp), color = if (uiState.bonusUsesLeft > 0) MaterialTheme.colorScheme.tertiary else MaterialTheme.colorScheme.surfaceVariant, tonalElevation = 2.dp, shadowElevation = 2.dp, modifier = Modifier.align(Alignment.BottomCenter).offset(y = 3.dp)) {
                                             Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.padding(horizontal = 4.dp, vertical = 1.dp)) {
-                                                Icon(imageVector = Icons.Outlined.Timer, contentDescription = "Bonus", modifier = Modifier.size(10.dp), tint = if (uiState.bonusUsesLeft > 0) MaterialTheme.colorScheme.onTertiary else MaterialTheme.colorScheme.onSurfaceVariant)
+                                                Icon(imageVector = Icons.Outlined.Timer, contentDescription = "奖励次数", modifier = Modifier.size(10.dp), tint = if (uiState.bonusUsesLeft > 0) MaterialTheme.colorScheme.onTertiary else MaterialTheme.colorScheme.onSurfaceVariant)
                                                 Text(text = "${uiState.bonusUsesLeft}/$total", style = MaterialTheme.typography.labelSmall, fontSize = 8.sp, fontWeight = FontWeight.Bold, color = if (uiState.bonusUsesLeft > 0) MaterialTheme.colorScheme.onTertiary else MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(start = 2.dp))
                                             }
                                         }
@@ -614,8 +614,8 @@ fun FocusScreenContent(
                                 }
                                 Spacer(modifier = Modifier.width(16.dp))
                                 Column(modifier = Modifier.weight(1f)) {
-                                    Text(text = "Shields: $tierLabel", style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.onSurface)
-                                    Text(text = "Complete your app goals to earn shield access.", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                                    Text(text = "屏蔽权限：$tierLabel", style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.onSurface)
+                                    Text(text = "完成应用目标，就能解锁屏蔽。", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                                 }
                                 Spacer(modifier = Modifier.width(8.dp))
                                 Text(text = "$percentage%", style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.onSurfaceVariant)
@@ -636,7 +636,7 @@ fun FocusScreenContent(
 
             activeShieldSection(
                 key = "shields",
-                title = "Active Shields",
+                title = "进行中的屏蔽",
                 shields = uiState.activeShields,
                 sortType = uiState.shieldSortType,
                 onSortTypeChange = onShieldSortTypeChange,

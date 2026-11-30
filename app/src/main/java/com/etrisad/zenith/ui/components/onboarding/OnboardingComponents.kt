@@ -98,7 +98,7 @@ fun OptionCard(
                 
                 Column(modifier = Modifier.weight(1f)) {
                     Text(
-                        text = "Pros",
+                        text = "优点",
                         style = MaterialTheme.typography.labelMedium,
                         fontWeight = FontWeight.Bold,
                         color = MaterialTheme.colorScheme.primary
@@ -113,7 +113,7 @@ fun OptionCard(
                 }
                 Column(modifier = Modifier.weight(1f)) {
                     Text(
-                        text = "Cons",
+                        text = "缺点",
                         style = MaterialTheme.typography.labelMedium,
                         fontWeight = FontWeight.Bold,
                         color = MaterialTheme.colorScheme.error

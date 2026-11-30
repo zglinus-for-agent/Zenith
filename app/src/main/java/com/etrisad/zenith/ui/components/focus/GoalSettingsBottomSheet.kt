@@ -336,7 +336,7 @@ fun GoalSettingsBottomSheet(
                                         hourText = (preset / 60).toString()
                                         minuteText = (preset % 60).toString()
                                     },
-                                    text = if (preset >= 60) "${preset / 60}h" else "${preset}m",
+                                    text = if (preset >= 60) "${preset / 60}小时" else "${preset}分钟",
                                     type = if (isPresetSelected) ZenithButtonType.Filled else ZenithButtonType.Tonal,
                                     size = ZenithButtonSize.Small,
                                     selected = isPresetSelected,

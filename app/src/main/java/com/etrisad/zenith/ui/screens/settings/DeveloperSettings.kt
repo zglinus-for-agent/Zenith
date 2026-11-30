@@ -971,7 +971,7 @@ private fun TtsTestBottomSheet(
     val context = LocalContext.current
     var textInput by remember { mutableStateOf("欢迎使用 Zenith。这是一次语音合成测试。") }
     var tts by remember { mutableStateOf<android.speech.tts.TextToSpeech?>(null) }
-    var ttsStatus by remember { mutableStateOf("Initializing...") }
+    var ttsStatus by remember { mutableStateOf("初始化中…") }
     var availableLocales by remember { mutableStateOf<List<java.util.Locale>>(emptyList()) }
     var selectedLocale by remember { mutableStateOf(java.util.Locale.getDefault()) }
     val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
@@ -987,20 +987,20 @@ private fun TtsTestBottomSheet(
                         selectedLocale = java.util.Locale.getDefault()
                         val result = e.setLanguage(selectedLocale)
                         ttsStatus = when (result) {
-                            android.speech.tts.TextToSpeech.LANG_COUNTRY_AVAILABLE -> "Ready (${selectedLocale.displayName})"
-                            android.speech.tts.TextToSpeech.LANG_AVAILABLE -> "Ready (${selectedLocale.displayName})"
-                            android.speech.tts.TextToSpeech.LANG_MISSING_DATA -> "Missing language data"
-                            android.speech.tts.TextToSpeech.LANG_NOT_SUPPORTED -> "Language not supported"
-                            else -> "Ready"
+                            android.speech.tts.TextToSpeech.LANG_COUNTRY_AVAILABLE -> "就绪（${selectedLocale.displayName}）"
+                            android.speech.tts.TextToSpeech.LANG_AVAILABLE -> "就绪（${selectedLocale.displayName}）"
+                            android.speech.tts.TextToSpeech.LANG_MISSING_DATA -> "缺少语言数据"
+                            android.speech.tts.TextToSpeech.LANG_NOT_SUPPORTED -> "不支持该语言"
+                            else -> "就绪"
                         }
                     }
                 } else {
-                    ttsStatus = "TTS init failed (status: $status)"
+                    ttsStatus = "TTS 初始化失败（状态：$status）"
                 }
             }
             tts = engine
         } catch (e: Exception) {
-            ttsStatus = "TTS error: ${e.message}"
+            ttsStatus = "TTS 出错：${e.message}"
         }
     }
 
@@ -1060,7 +1060,7 @@ private fun TtsTestBottomSheet(
                             contentAlignment = Alignment.Center
                         ) {
                             Icon(
-                                imageVector = if (ttsStatus.startsWith("Ready")) Icons.Outlined.CheckCircle else Icons.Outlined.Warning,
+                                imageVector = if (ttsStatus.startsWith("就绪")) Icons.Outlined.CheckCircle else Icons.Outlined.Warning,
                                 contentDescription = null,
                                 tint = MaterialTheme.colorScheme.onPrimaryContainer,
                                 modifier = Modifier.size(20.dp)
@@ -1080,7 +1080,7 @@ private fun TtsTestBottomSheet(
                             )
                         }
                     }
-                    if (!ttsStatus.startsWith("Ready")) {
+                    if (!ttsStatus.startsWith("就绪")) {
                         Spacer(modifier = Modifier.height(12.dp))
                         Text(
                             modifier = Modifier.padding(horizontal = 16.dp),
@@ -1151,7 +1151,7 @@ private fun TtsTestBottomSheet(
                     modifier = Modifier.weight(1f),
                     shape = RoundedCornerShape(16.dp),
                     contentPadding = PaddingValues(16.dp),
-                    enabled = ttsStatus.startsWith("Ready") && textInput.isNotBlank()
+                    enabled = ttsStatus.startsWith("就绪") && textInput.isNotBlank()
                 ) {
                     Icon(
                         imageVector = Icons.AutoMirrored.Outlined.VolumeUp,
@@ -1169,7 +1169,7 @@ private fun TtsTestBottomSheet(
                     modifier = Modifier.weight(1f),
                     shape = RoundedCornerShape(16.dp),
                     contentPadding = PaddingValues(16.dp),
-                    enabled = ttsStatus.startsWith("Ready")
+                    enabled = ttsStatus.startsWith("就绪")
                 ) {
                     Icon(
                         imageVector = Icons.Outlined.Stop,
@@ -1235,7 +1235,7 @@ private fun TtsTestBottomSheet(
                                 val locale = java.util.Locale.forLanguageTag(tag)
                                 selectedLocale = locale
                                 tts?.setLanguage(locale)
-                                ttsStatus = "Ready (${locale.displayName})"
+                                ttsStatus = "就绪（${locale.displayName}）"
                             },
                             width = 200.dp
                         )

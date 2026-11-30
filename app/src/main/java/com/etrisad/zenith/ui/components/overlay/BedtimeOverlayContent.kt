@@ -75,7 +75,7 @@ fun BedtimeOverlayContent(
     }
 
     val bedtimeUiState by produceState(
-        initialValue = Triple(0f, "0m", ""),
+        initialValue = Triple(0f, "0 分钟", ""),
         key1 = userPreferences
     ) {
         val cal = Calendar.getInstance()
@@ -109,7 +109,7 @@ fun BedtimeOverlayContent(
             val h = remaining / 60
             val m = remaining % 60
             
-            val formattedTime = if (h > 0) "${h}h ${m}m" else "${m}m"
+            val formattedTime = if (h > 0) "${h}小时${m}分" else "${m}分钟"
             
             value = Triple(progress, formattedTime, userPreferences.bedtimeEndTime)
             delay(60_000L)

@@ -110,20 +110,20 @@ enum class QuickActionType(
     val icon: ImageVector,
     val route: String? = null
 ) {
-    ALARM("alarm", "Alarm", Icons.Outlined.Alarm),
-    POMODORO("pomodoro", "Pomodoro", Icons.Outlined.Timer),
-    STATS("stats", "Stats", Icons.Outlined.Insights),
-    BEDTIME("bedtime", "Bedtime", Icons.Outlined.Bedtime),
+    ALARM("alarm", "闹钟", Icons.Outlined.Alarm),
+    POMODORO("pomodoro", "番茄钟", Icons.Outlined.Timer),
+    STATS("stats", "统计", Icons.Outlined.Insights),
+    BEDTIME("bedtime", "睡眠", Icons.Outlined.Bedtime),
     REELS_SHIELD(
-        "reels_shield", "Reels Shield", Icons.Outlined.SwapVert,
+        "reels_shield", "短视频屏蔽", Icons.Outlined.SwapVert,
         Screen.ReelsShield.route
     ),
-    FOCUS("focus", "Focus", Icons.Outlined.Shield, Screen.Focus.route),
-    SETTINGS("settings", "Settings", Icons.Outlined.Settings, Screen.Settings.route),
-    EYE_CARE("eye_care", "Eye Care", Icons.Outlined.RemoveRedEye, Screen.EyeCare.route),
-    GRACE_PERIOD("grace_period", "Grace Period", Icons.Outlined.FreeBreakfast, Screen.GracePeriod.route),
-    LOCKDOWN("lockdown", "Lockdown", Icons.Outlined.Lock, Screen.Lockdown.route),
-    PAUSE_POINT("pause_point", "Pause Point", Icons.Outlined.PauseCircle, Screen.PausePoint.route);
+    FOCUS("focus", "专注", Icons.Outlined.Shield, Screen.Focus.route),
+    SETTINGS("settings", "设置", Icons.Outlined.Settings, Screen.Settings.route),
+    EYE_CARE("eye_care", "护眼", Icons.Outlined.RemoveRedEye, Screen.EyeCare.route),
+    GRACE_PERIOD("grace_period", "宽限期", Icons.Outlined.FreeBreakfast, Screen.GracePeriod.route),
+    LOCKDOWN("lockdown", "锁定模式", Icons.Outlined.Lock, Screen.Lockdown.route),
+    PAUSE_POINT("pause_point", "停顿点", Icons.Outlined.PauseCircle, Screen.PausePoint.route);
 
     companion object {
         val ALL: List<QuickActionType> = entries.toList()
@@ -331,15 +331,15 @@ internal fun QuickActionsEditSheet(
         ) {
             Column(modifier = Modifier.weight(1f)) {
                 Text(
-                    text = "Quick Actions",
+                    text = "快捷操作",
                     style = MaterialTheme.typography.titleMedium,
                     color = MaterialTheme.colorScheme.onSurface
                 )
                 Text(
                     text = if (full) {
-                        "Row is full · remove a tile before adding another"
+                        "这一排已放满，先移除一块再加"
                     } else {
-                        "Hold a tile and drag it onto the row · up to ${HomeQuickActionsDefaults.MAX}"
+                        "长按图标并拖到这一排，最多 ${HomeQuickActionsDefaults.MAX} 个"
                     },
                     style = MaterialTheme.typography.bodySmall,
                     color = if (full) MaterialTheme.colorScheme.primary
@@ -359,7 +359,7 @@ internal fun QuickActionsEditSheet(
             ) {
                 Icon(
                     imageVector = Icons.Outlined.Close,
-                    contentDescription = "Close editor",
+                    contentDescription = "关闭编辑",
                     tint = MaterialTheme.colorScheme.onSurfaceVariant,
                     modifier = Modifier.size(18.dp)
                 )
@@ -453,7 +453,7 @@ internal fun QuickActionsEditSheet(
 
         if (available.isEmpty()) {
             Text(
-                text = "Every quick action is already on the row.",
+                text = "所有快捷操作都已在排上。",
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 modifier = Modifier.padding(horizontal = 20.dp)
@@ -467,7 +467,7 @@ internal fun QuickActionsEditSheet(
             type = ZenithButtonType.Filled,
             size = ZenithButtonSize.Large,
             fillMaxWidth = true,
-            text = "Save"
+            text = "保存"
         )
     }
 }
@@ -555,7 +555,7 @@ internal fun QuickActionDragLayer(
             }
             Spacer(modifier = Modifier.height(6.dp * densityScale))
             Text(
-                text = type?.label ?: "Move",
+                text = type?.label ?: "移动",
                 style = MaterialTheme.typography.labelMedium,
                 fontWeight = FontWeight.Bold,
                 color = MaterialTheme.colorScheme.onSurfaceVariant
@@ -592,7 +592,7 @@ internal fun HomeCustomizeMenuSheet(
     ) {
         Column(modifier = Modifier.fillMaxWidth().padding(bottom = 32.dp)) {
             Text(
-                text = "Customize Home",
+                text = "自定义首页",
                 style = MaterialTheme.typography.titleMedium,
                 color = MaterialTheme.colorScheme.onSurface,
                 modifier = Modifier.padding(horizontal = 20.dp, vertical = 4.dp)
@@ -600,14 +600,14 @@ internal fun HomeCustomizeMenuSheet(
             Spacer(modifier = Modifier.height(8.dp))
             HomeCustomizeMenuItem(
                 icon = Icons.Outlined.Tune,
-                title = "Daily Screen Time Target",
-                subtitle = "Change the goal shown on your dashboard",
+                title = "每日屏幕时间目标",
+                subtitle = "修改看板上显示的目标",
                 onClick = { hideThen(onEditTarget) }
             )
             HomeCustomizeMenuItem(
                 icon = Icons.Outlined.SwapVert,
-                title = "Edit Quick Actions",
-                subtitle = "Add, remove or reorder the shortcuts below",
+                title = "编辑快捷操作",
+                subtitle = "添加、移除或调整下方快捷方式",
                 onClick = { hideThen(onEditQuickActions) }
             )
         }
@@ -1031,7 +1031,7 @@ internal fun QuickActionsEditRow(
                             ) {
                                 Icon(
                                     imageVector = Icons.Outlined.Close,
-                                    contentDescription = "Remove quick action",
+                                    contentDescription = "移除快捷操作",
                                     tint = if (canRemove) MaterialTheme.colorScheme.primary
                                     else MaterialTheme.colorScheme.outline.copy(alpha = 0.45f),
                                     modifier = Modifier.size(14.dp)

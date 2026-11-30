@@ -142,7 +142,7 @@ internal class RecapStoryData(
     val profileShapeId: String = "circle",
     val expressiveColors: Boolean = false
 ) {
-    val name: String get() = username.trim().ifEmpty { "you" }
+    val name: String get() = username.trim().ifEmpty { "你" }
 
     val periodName: String get() = stats.range.label
 
@@ -843,7 +843,7 @@ private fun StoryTapPrompt(
             pillCornerRadius = 20.dp,
             content = {
                 Text(
-                    text = if (s.page == P_END) "Finish" else "Next",
+                    text = if (s.page == P_END) "完成" else "下一步",
                     style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold),
                     color = colors.text.copy(alpha = 0.95f)
                 )

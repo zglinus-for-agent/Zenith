@@ -127,7 +127,7 @@ fun ConfirmBottomSheet(
                     }
                 },
                 modifier = Modifier.fillMaxWidth(),
-                text = "Nevermind",
+                text = "取消",
                 type = ZenithButtonType.Text,
                 contentColor = MaterialTheme.colorScheme.outline
             )
@@ -166,14 +166,14 @@ fun PhaseOnePuzzle(
 
     Column(horizontalAlignment = Alignment.CenterHorizontally) {
         Text(
-            "Phase 1: Security Puzzle",
+            "第 1 步：安全谜题",
             style = MaterialTheme.typography.titleLarge,
             fontWeight = FontWeight.Bold
         )
         if (timeoutSeconds != null) {
             Spacer(modifier = Modifier.height(4.dp))
             Text(
-                "Time remaining: ${timeLeft}s",
+                "剩余时间：${timeLeft} 秒",
                 style = MaterialTheme.typography.labelLarge,
                 color = if (timeLeft < 5) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.primary,
                 fontWeight = FontWeight.Black
@@ -181,7 +181,7 @@ fun PhaseOnePuzzle(
         }
         Spacer(modifier = Modifier.height(8.dp))
         Text(
-            "Match the sequence",
+            "按顺序匹配",
             style = MaterialTheme.typography.bodyMedium,
             color = MaterialTheme.colorScheme.onSurfaceVariant
         )
@@ -203,7 +203,7 @@ fun PhaseOnePuzzle(
                 ) {
                     Box(contentAlignment = Alignment.Center) {
                         Text(
-                            if (isOn) "ON" else "OFF",
+                            if (isOn) "开" else "关",
                             style = MaterialTheme.typography.labelSmall,
                             fontWeight = FontWeight.Bold,
                             color = if (isOn) MaterialTheme.colorScheme.onPrimaryContainer else MaterialTheme.colorScheme.onSurfaceVariant
@@ -335,9 +335,9 @@ fun PhaseTwoHold(durationMillis: Long, onComplete: () -> Unit) {
     }
 
     Column(horizontalAlignment = Alignment.CenterHorizontally) {
-        Text("Phase 2: Verification", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
+        Text("第 2 步：验证", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
         Spacer(modifier = Modifier.height(8.dp))
-        Text("Hold the circle for ${durationMillis / 1000} seconds", style = MaterialTheme.typography.bodyMedium)
+        Text("按住圆圈 ${durationMillis / 1000} 秒", style = MaterialTheme.typography.bodyMedium)
         Spacer(modifier = Modifier.height(48.dp))
 
         Box(
@@ -392,9 +392,9 @@ fun PhaseThreeLoading(durationMillis: Long, onComplete: () -> Unit) {
     }
 
     Column(horizontalAlignment = Alignment.CenterHorizontally) {
-        Text("Phase 3: Processing", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
+        Text("第 3 步：处理中", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
         Spacer(modifier = Modifier.height(8.dp))
-        Text("Finalizing permission...", style = MaterialTheme.typography.bodyMedium)
+        Text("正在完成授权…", style = MaterialTheme.typography.bodyMedium)
         Spacer(modifier = Modifier.height(48.dp))
 
         CircularWavyProgressIndicator(
@@ -408,16 +408,16 @@ fun PhaseThreeLoading(durationMillis: Long, onComplete: () -> Unit) {
 @Composable
 fun PhaseFourSelection(onConfirm: (Int?) -> Unit) {
     Column(horizontalAlignment = Alignment.CenterHorizontally) {
-        Text("Access Granted", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
+        Text("授权成功", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
         Spacer(modifier = Modifier.height(8.dp))
-        Text("How long should we pause?", style = MaterialTheme.typography.bodyMedium)
+        Text("暂停多久？", style = MaterialTheme.typography.bodyMedium)
         Spacer(modifier = Modifier.height(32.dp))
 
         val options = listOf(
-            "1 Hour" to 1,
-            "6 Hours" to 6,
-            "24 Hours" to 24,
-            "Until I resume" to null
+            "1 小时" to 1,
+            "6 小时" to 6,
+            "24 小时" to 24,
+            "直到我恢复" to null
         )
 
         options.forEachIndexed { index, (label, value) ->

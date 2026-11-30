@@ -88,7 +88,7 @@ fun CategorySettingsBottomSheet(
 
     val existingColor = if (existingCategory != null) appCategoryColor(existingCategory) else null
     var name by remember { mutableStateOf(existingCategory?.label ?: "") }
-    var description by remember { mutableStateOf(existingCategory?.description ?: "Your custom category") }
+    var description by remember { mutableStateOf(existingCategory?.description ?: "你的自定义分类") }
     var iconKey by remember { mutableStateOf(categoryIconPickerKey(existingCategory)) }
     var colorArgb by remember {
         mutableStateOf(existingCategory?.colorArgb ?: existingColor?.toArgb() ?: customCategoryColors.first())
@@ -108,7 +108,7 @@ fun CategorySettingsBottomSheet(
 
     val previewCategory = AppCategory(
         id = existingCategory?.id ?: "preview",
-        label = name.ifEmpty { "Category" },
+        label = name.ifEmpty { "分类" },
         description = description,
         iconKey = iconKey,
         colorArgb = colorArgb,
@@ -176,7 +176,7 @@ fun CategorySettingsBottomSheet(
                             ) {
                                 if (name.isEmpty()) {
                                     Text(
-                                        text = "Name your category",
+                                        text = "给分类起个名字",
                                         style = MaterialTheme.typography.displayLarge.copy(
                                             fontSize = 24.sp,
                                             fontWeight = FontWeight.Bold
@@ -192,7 +192,7 @@ fun CategorySettingsBottomSheet(
                     )
                     Spacer(modifier = Modifier.height(4.dp))
                     Text(
-                        text = "Category Settings",
+                        text = "分类设置",
                         style = MaterialTheme.typography.bodyMedium,
                         color = MaterialTheme.colorScheme.primary
                     )
@@ -240,12 +240,12 @@ fun CategorySettingsBottomSheet(
                                 Spacer(modifier = Modifier.width(16.dp))
                                 Column(modifier = Modifier.weight(1f)) {
                                     Text(
-                                        text = "Description",
+                                        text = "描述",
                                         style = MaterialTheme.typography.titleMedium,
                                         fontWeight = FontWeight.Bold
                                     )
                                     Text(
-                                        text = "Describe what this category is for",
+                                        text = "说明这个分类的用途",
                                         style = MaterialTheme.typography.bodySmall,
                                         color = MaterialTheme.colorScheme.onSurfaceVariant
                                     )
@@ -291,12 +291,12 @@ fun CategorySettingsBottomSheet(
                                         Spacer(modifier = Modifier.width(16.dp))
                                         Column(modifier = Modifier.weight(1f)) {
                                             Text(
-                                                text = "Select Apps",
+                                                text = "选择应用",
                                                 style = MaterialTheme.typography.titleMedium,
                                                 fontWeight = FontWeight.Bold
                                             )
                                             Text(
-                                                text = "Apps that belong to this category",
+                                                text = "属于这个分类的应用",
                                                 style = MaterialTheme.typography.bodySmall,
                                                 color = MaterialTheme.colorScheme.onSurfaceVariant
                                             )
@@ -337,7 +337,7 @@ fun CategorySettingsBottomSheet(
                                         if (isEmpty) {
                                             ZenithButton(
                                                 onClick = { showAppPicker = true },
-                                                text = "Choose Apps",
+                                                text = "选择应用",
                                                 type = ZenithButtonType.Outlined,
                                                 size = ZenithButtonSize.Medium,
                                                 fillMaxWidth = true,
@@ -371,18 +371,18 @@ fun CategorySettingsBottomSheet(
                                                     Spacer(modifier = Modifier.width(16.dp))
                                                     Column(modifier = Modifier.weight(1f)) {
                                                         Text(
-                                                            text = "$selectedCount selected",
+                                                            text = "已选 $selectedCount 个",
                                                             style = MaterialTheme.typography.titleMedium,
                                                             fontWeight = FontWeight.Bold
                                                         )
                                                         Text(
                                                             text = buildString {
                                                                 topAppNames.forEachIndexed { index, appNameText ->
-                                                                    if (index > 0) append(", ")
+                                                                    if (index > 0) append("、")
                                                                     append(appNameText)
                                                                 }
                                                                 if (selectedCount > 2) {
-                                                                    append(" +${selectedCount - 2} Other Apps")
+                                                                    append("，另有 ${selectedCount - 2} 个应用")
                                                                 }
                                                             },
                                                             style = MaterialTheme.typography.bodySmall,
@@ -394,7 +394,7 @@ fun CategorySettingsBottomSheet(
                                                     Spacer(modifier = Modifier.width(8.dp))
                                                     Icon(
                                                         imageVector = Icons.Outlined.Edit,
-                                                        contentDescription = "Edit",
+                                                        contentDescription = "编辑",
                                                         tint = MaterialTheme.colorScheme.primary,
                                                         modifier = Modifier.size(20.dp)
                                                     )
@@ -416,13 +416,13 @@ fun CategorySettingsBottomSheet(
                             Column(modifier = Modifier.padding(16.dp)) {
                                 Row(verticalAlignment = Alignment.CenterVertically) {
                                     Text(
-                                        text = "Icon",
+                                        text = "图标",
                                         style = MaterialTheme.typography.labelLarge,
                                         fontWeight = FontWeight.Bold,
                                         modifier = Modifier.weight(1f)
                                     )
                                     Text(
-                                        text = "Swipe for more",
+                                        text = "滑动查看更多",
                                         style = MaterialTheme.typography.bodySmall,
                                         color = MaterialTheme.colorScheme.onSurfaceVariant
                                     )
@@ -475,13 +475,13 @@ fun CategorySettingsBottomSheet(
                             Column(modifier = Modifier.padding(16.dp)) {
                                 Row(verticalAlignment = Alignment.CenterVertically) {
                                     Text(
-                                        text = "Color",
+                                        text = "颜色",
                                         style = MaterialTheme.typography.labelLarge,
                                         fontWeight = FontWeight.Bold,
                                         modifier = Modifier.weight(1f)
                                     )
                                     Text(
-                                        text = "Swipe or pick custom",
+                                        text = "滑动选择，或自定义",
                                         style = MaterialTheme.typography.bodySmall,
                                         color = MaterialTheme.colorScheme.onSurfaceVariant
                                     )
@@ -510,7 +510,7 @@ fun CategorySettingsBottomSheet(
                                             if (selectedColor) {
                                                 Icon(
                                                     imageVector = Icons.Outlined.Check,
-                                                    contentDescription = "Selected color",
+                                                    contentDescription = "已选颜色",
                                                     modifier = Modifier.size(18.dp),
                                                     tint = Color.White
                                                 )
@@ -553,7 +553,7 @@ fun CategorySettingsBottomSheet(
                                     }
                                     Spacer(modifier = Modifier.width(12.dp))
                                     Text(
-                                        text = "Custom color",
+                                        text = "自定义颜色",
                                         style = MaterialTheme.typography.titleSmall,
                                         fontWeight = FontWeight.Bold,
                                         modifier = Modifier.weight(1f)
@@ -577,14 +577,14 @@ fun CategorySettingsBottomSheet(
                                             )
                                             Spacer(modifier = Modifier.width(12.dp))
                                             Text(
-                                                text = "Hue ${hue.toInt()}° · Saturation ${(saturation * 100).toInt()}% · Brightness ${(brightness * 100).toInt()}%",
+                                                text = "色相 ${hue.toInt()}° · 饱和度 ${(saturation * 100).toInt()}% · 亮度 ${(brightness * 100).toInt()}%",
                                                 style = MaterialTheme.typography.bodySmall,
                                                 color = MaterialTheme.colorScheme.onSurfaceVariant
                                             )
                                         }
                                         Spacer(modifier = Modifier.height(12.dp))
                                         Text(
-                                            text = "Hue",
+                                            text = "色相",
                                             style = MaterialTheme.typography.labelMedium,
                                             fontWeight = FontWeight.Bold
                                         )
@@ -597,7 +597,7 @@ fun CategorySettingsBottomSheet(
                                         )
                                         Spacer(modifier = Modifier.height(4.dp))
                                         Text(
-                                            text = "Saturation",
+                                            text = "饱和度",
                                             style = MaterialTheme.typography.labelMedium,
                                             fontWeight = FontWeight.Bold
                                         )
@@ -610,7 +610,7 @@ fun CategorySettingsBottomSheet(
                                             valueRange = 0f..1f
                                         )
                                         Text(
-                                            text = "Brightness",
+                                            text = "亮度",
                                             style = MaterialTheme.typography.labelMedium,
                                             fontWeight = FontWeight.Bold
                                         )
@@ -667,7 +667,7 @@ fun CategorySettingsBottomSheet(
                                     onDelete()
                                 }
                             },
-                            text = if (customCategory) "Delete" else "Reset",
+                            text = if (customCategory) "删除" else "重置",
                             type = ZenithButtonType.Tonal,
                             containerColor = if (customCategory) {
                                 MaterialTheme.colorScheme.errorContainer
@@ -693,7 +693,7 @@ fun CategorySettingsBottomSheet(
                                     onSave(name.trim(), description.trim(), iconKey, colorArgb)
                                 }
                             },
-                            text = "Save",
+                            text = "保存",
                             type = ZenithButtonType.Filled,
                             enabled = name.isNotBlank(),
                             weight = 1f,
@@ -711,7 +711,7 @@ fun CategorySettingsBottomSheet(
                                     onSave(name.trim(), description.trim(), iconKey, colorArgb)
                                 }
                             },
-                            text = "Save",
+                            text = "保存",
                             type = ZenithButtonType.Filled,
                             enabled = name.isNotBlank(),
                             weight = 1f,
@@ -770,7 +770,7 @@ fun CategorySettingsBottomSheet(
                 }
             },
             showTabs = true,
-            title = "Select Apps & Websites",
+            title = "选择应用与网站",
             allowEmptySelection = true
         )
     }

@@ -138,12 +138,12 @@ fun AppTypeTabRow(
         Tab(
             selected = selectedTab == AppTypeTab.APPS,
             onClick = { onTabChange(AppTypeTab.APPS) },
-            text = { Text("Apps") }
+            text = { Text("应用") }
         )
         Tab(
             selected = selectedTab == AppTypeTab.WEBSITES,
             onClick = { onTabChange(AppTypeTab.WEBSITES) },
-            text = { Text("Websites") }
+            text = { Text("网站") }
         )
     }
 }
@@ -384,7 +384,7 @@ fun ActiveShieldCard(
                             ) {
                                 Icon(
                                     imageVector = Icons.Outlined.LocalFireDepartment,
-                                    contentDescription = "Streak",
+                                    contentDescription = "连续天数",
                                     modifier = Modifier.size(10.dp),
                                     tint = MaterialTheme.colorScheme.onTertiary
                                 )
@@ -481,14 +481,14 @@ fun ActiveShieldCard(
                     if (!isHomeScreen) {
                         val hours = shield.timeLimitMinutes / 60
                         val mins = shield.timeLimitMinutes % 60
-                        val typeText = if (shield.type == FocusType.GOAL) "target" else "limit"
+                        val typeText = if (shield.type == FocusType.GOAL) "目标" else "上限"
                         val periodText = when (shield.limitPeriod) {
-                            LimitPeriod.DAILY -> "/day"
-                            LimitPeriod.WEEKLY -> "/week"
+                            LimitPeriod.DAILY -> "/天"
+                            LimitPeriod.WEEKLY -> "/周"
                         }
-                        val limitText = if (hours > 0) "${hours}h ${mins}m $typeText" else "${mins}m $typeText"
-                        val statusText = if (shield.type == FocusType.GOAL) "Productive" else {
-                            if (shield.isStrictModeEnabled) "Strict" else "Normal"
+                        val limitText = if (hours > 0) "${hours}小时${mins}分$typeText" else "${mins}分钟$typeText"
+                        val statusText = if (shield.type == FocusType.GOAL) "正向使用" else {
+                            if (shield.isStrictModeEnabled) "严格" else "普通"
                         }
                         Text(
                             text = "$limitText$periodText • $statusText",
@@ -497,7 +497,7 @@ fun ActiveShieldCard(
                         )
                     }
 
-                    val timeLabel = if (shield.type == FocusType.GOAL) "To Go" else "Left"
+                    val timeLabel = if (shield.type == FocusType.GOAL) "还差" else "剩余"
                     AnimatedContent(
                         targetState = Triple(usesExhausted, remainingMillis, remainingResetMillis),
                         transitionSpec = {
@@ -506,9 +506,9 @@ fun ActiveShieldCard(
                         label = "ShieldRemainingTimeAnimation"
                     ) { (isExhausted, remaining, resetMillis) ->
                         val displayText = if (isExhausted && resetMillis > 0) {
-                            "Reset in ${formatRemainingTime(resetMillis)}"
+                            "${formatRemainingTime(resetMillis)} 后重置"
                         } else {
-                            "${formatRemainingTime(remaining)} $timeLabel"
+                            "$timeLabel ${formatRemainingTime(remaining)}"
                         }
                         Text(
                             text = displayText,
@@ -548,7 +548,7 @@ fun ActiveShieldCard(
                         if (!isSelectionMode) {
                             if (onEdit != null) {
                                 IconButton(onClick = onEdit) {
-                                    Icon(Icons.Outlined.Edit, contentDescription = "Edit", tint = if (isSelected) contentColor else MaterialTheme.colorScheme.primary)
+                                    Icon(Icons.Outlined.Edit, contentDescription = "编辑", tint = if (isSelected) contentColor else MaterialTheme.colorScheme.primary)
                                 }
                             }
                         } else {
@@ -697,15 +697,15 @@ fun ActiveScheduleCard(
                 supportingContent = {
                     val modeText = schedule.mode.name.lowercase().replaceFirstChar { it.uppercase() }
                     val statusText = when {
-                        !schedule.isActive -> "Inactive"
-                        isGoalCompleted -> "Completed"
-                        isActiveNow -> "Active"
-                        isGoalLockActive -> "Goal Lock"
-                        else -> "Inactive"
+                        !schedule.isActive -> "未启用"
+                        isGoalCompleted -> "已完成"
+                        isActiveNow -> "生效中"
+                        isGoalLockActive -> "目标锁定"
+                        else -> "未启用"
                     }
                     Column {
                         Text(
-                            text = "${schedule.startTime} - ${schedule.endTime} • $modeText • $statusText • ${schedule.packageNames.size} apps",
+                            text = "${schedule.startTime} - ${schedule.endTime} • $modeText • $statusText • ${schedule.packageNames.size} 个应用",
                             style = MaterialTheme.typography.bodySmall,
                             color = if (isEnforcingNow) {
                                 if (isSelected) contentColor else MaterialTheme.colorScheme.primary
@@ -720,7 +720,7 @@ fun ActiveScheduleCard(
                             )
                             Spacer(modifier = Modifier.width(4.dp))
                             Text(
-                                text = "${schedule.emergencyUseCount}/${schedule.maxEmergencyUses} emergency uses left",
+                                text = "剩余应急使用额度 ${schedule.emergencyUseCount}/${schedule.maxEmergencyUses}",
                                 style = MaterialTheme.typography.labelSmall,
                                 color = secondaryColor
                             )
@@ -761,11 +761,11 @@ fun ActiveScheduleCard(
                     if (!isHomeScreen && !isSelectionMode) {
                         Row {
                             IconButton(onClick = onEdit) {
-                                Icon(Icons.Outlined.Edit, contentDescription = "Edit", tint = if (isSelected) contentColor else MaterialTheme.colorScheme.primary)
+                                Icon(Icons.Outlined.Edit, contentDescription = "编辑", tint = if (isSelected) contentColor else MaterialTheme.colorScheme.primary)
                             }
                             if (onDelete != null) {
                                 IconButton(onClick = onDelete) {
-                                    Icon(Icons.Outlined.Delete, contentDescription = "Delete", tint = if (isSelected) contentColor else MaterialTheme.colorScheme.error)
+                                    Icon(Icons.Outlined.Delete, contentDescription = "删除", tint = if (isSelected) contentColor else MaterialTheme.colorScheme.error)
                                 }
                             }
                         }
@@ -898,7 +898,7 @@ fun LazyListScope.activeShieldSection(
                 shape = RoundedCornerShape(24.dp),
                 colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerLow)
             ) {
-                EmptyFocusMessage(message = "No active $title. Go to Focus to add one!")
+                EmptyFocusMessage(message = "暂无生效的${title}。到「专注」添加一个吧！")
             }
         }
     } else {
@@ -998,7 +998,7 @@ fun LazyListScope.activeScheduleSection(
 
     item(key = "${key}_header") {
         Text(
-            text = "Active Schedules",
+            text = "生效中的计划",
             style = MaterialTheme.typography.titleMedium,
             fontWeight = FontWeight.Bold,
             color = MaterialTheme.colorScheme.primary,
@@ -1013,7 +1013,7 @@ fun LazyListScope.activeScheduleSection(
                 shape = RoundedCornerShape(24.dp),
                 colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerLow)
             ) {
-                EmptyFocusMessage(message = "No active schedules yet")
+                EmptyFocusMessage(message = "暂无生效中的计划")
             }
         }
     } else {
@@ -1126,7 +1126,7 @@ fun ShieldSectionContent(
                 shape = RoundedCornerShape(24.dp),
                 colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerLow)
             ) {
-                EmptyFocusMessage(message = "No active $title. Go to Focus to add one!")
+                EmptyFocusMessage(message = "暂无生效的${title}。到「专注」添加一个吧！")
             }
         } else {
             filteredShields.forEachIndexed { index, shield ->

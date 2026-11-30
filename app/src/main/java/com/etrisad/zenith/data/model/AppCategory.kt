@@ -14,32 +14,32 @@ data class AppCategory(
     companion object {
         val PRODUCTIVE = AppCategory(
             id = "PRODUCTIVE",
-            label = "Productive",
-            description = "Work, study, and tools that move you forward",
+            label = "高效",
+            description = "工作、学习，以及帮你向前走的工具",
             iconKey = "productive"
         )
         val SOCIAL = AppCategory(
             id = "SOCIAL",
-            label = "Social",
-            description = "Messaging, social feeds, and communities",
+            label = "社交",
+            description = "聊天、社交信息流和社区",
             iconKey = "social"
         )
         val LEISURE = AppCategory(
             id = "LEISURE",
-            label = "Leisure",
-            description = "Games, video, and time-wasting scrolling",
+            label = "娱乐",
+            description = "游戏、视频和无谓的刷屏",
             iconKey = "leisure"
         )
         val UTILITIES = AppCategory(
             id = "UTILITIES",
-            label = "Utilities",
-            description = "System tools and everyday essentials",
+            label = "工具",
+            description = "系统工具与日常必备",
             iconKey = "utilities"
         )
         val UNCATEGORIZED = AppCategory(
             id = "UNCATEGORIZED",
-            label = "Uncategorized",
-            description = "No category assigned yet",
+            label = "未分类",
+            description = "尚未分配分类",
             iconKey = "uncategorized"
         )
 

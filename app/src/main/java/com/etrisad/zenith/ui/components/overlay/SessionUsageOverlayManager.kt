@@ -819,7 +819,7 @@ fun SessionUsageHUD(
         val animationBuffer = 24.dp
 
         ZenithTooltipBox(
-            tooltipText = "Double click to\nhide for 30s",
+            tooltipText = "双击可隐藏\n30 秒",
             state = tooltipState,
             arrowPosition = TooltipArrowPosition.StartCenter
         ) {
@@ -945,9 +945,9 @@ private fun HUDTimerText(
         derivedStateOf {
             val snappedSeconds = secondsProvider()
             if (snappedSeconds >= 60) {
-                "${snappedSeconds / 60}m"
+                "${snappedSeconds / 60}分"
             } else {
-                "${snappedSeconds}s"
+                "${snappedSeconds}秒"
             }
         }
     }

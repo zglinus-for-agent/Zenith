@@ -116,7 +116,7 @@ class PhoneFreeTimeWidget : GlanceAppWidget() {
 
         val idleHours = idleMillis / 3600000
         val idleMinutes = (idleMillis % 3600000) / 60000
-        val timeText = if (idleHours > 0) "${idleHours}h ${idleMinutes}m" else "${idleMinutes}m"
+        val timeText = if (idleHours > 0) "${idleHours}小时${idleMinutes}分" else "${idleMinutes}分钟"
 
         val mainFontSize = when {
             timeText.length >= 7 -> (16 * scaleFactor).sp
@@ -176,7 +176,7 @@ class PhoneFreeTimeWidget : GlanceAppWidget() {
                             )
                         )
                         Text(
-                            text = "AWAY",
+                            text = "未使用",
                             style = TextStyle(
                                 fontSize = labelFontSize,
                                 fontWeight = FontWeight.Medium,

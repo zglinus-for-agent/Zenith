@@ -109,10 +109,10 @@ object CrashHandler {
             try {
                 val channel = NotificationChannel(
                     CRASH_CHANNEL_ID,
-                    "Crash reports",
+                    "崩溃报告",
                     NotificationManager.IMPORTANCE_HIGH
                 ).apply {
-                    description = "Shown when Zenith stops unexpectedly"
+                    description = "Zenith 意外停止时显示"
                 }
                 manager.createNotificationChannel(channel)
             } catch (_: Throwable) {
@@ -125,8 +125,8 @@ object CrashHandler {
             )
             val notification = NotificationCompat.Builder(context, CRASH_CHANNEL_ID)
                 .setSmallIcon(R.drawable.ic_zenith)
-                .setContentTitle("Zenith stopped unexpectedly")
-                .setContentText("Tap to view the error details and send a report")
+                .setContentTitle("Zenith 意外停止")
+                .setContentText("点按查看错误详情并发送报告")
                 .setPriority(NotificationCompat.PRIORITY_HIGH)
                 .setAutoCancel(true)
                 .setContentIntent(pending)

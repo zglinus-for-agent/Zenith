@@ -60,7 +60,7 @@ fun ScheduleSettingsBottomSheet(
         label = "containerColor"
     )
 
-    var name by remember { mutableStateOf(editingSchedule?.name ?: "My Schedule") }
+    var name by remember { mutableStateOf(editingSchedule?.name ?: "我的计划") }
     var mode by remember { mutableStateOf(editingSchedule?.mode ?: ScheduleMode.BLOCK) }
     var maxEmergencyUses by remember { mutableStateOf(editingSchedule?.maxEmergencyUses?.toString() ?: "3") }
     var interceptNotifications by remember { mutableStateOf(editingSchedule?.interceptNotifications ?: false) }
@@ -164,7 +164,7 @@ fun ScheduleSettingsBottomSheet(
                         )
                         Spacer(modifier = Modifier.height(4.dp))
                         Text(
-                            text = "Schedule Settings",
+                            text = "计划设置",
                             style = MaterialTheme.typography.bodyMedium,
                             color = MaterialTheme.colorScheme.primary,
                             modifier = Modifier.fillMaxWidth(),
@@ -190,7 +190,7 @@ fun ScheduleSettingsBottomSheet(
                             val isBlock = mode == ScheduleMode.BLOCK
                             ZenithButtonWeighted(
                                 onClick = { mode = ScheduleMode.BLOCK },
-                                text = "Block",
+                                text = "屏蔽",
                                 type = if (isBlock) ZenithButtonType.Filled else ZenithButtonType.Tonal,
                                 selected = isBlock,
                                 size = ZenithButtonSize.Medium,
@@ -202,7 +202,7 @@ fun ScheduleSettingsBottomSheet(
                             )
                             ZenithButtonWeighted(
                                 onClick = { mode = ScheduleMode.ALLOW },
-                                text = "Allow",
+                                text = "允许",
                                 type = if (!isBlock) ZenithButtonType.Filled else ZenithButtonType.Tonal,
                                 selected = !isBlock,
                                 size = ZenithButtonSize.Medium,
@@ -231,7 +231,7 @@ fun ScheduleSettingsBottomSheet(
                                     horizontalAlignment = Alignment.CenterHorizontally
                                 ) {
                                     Text(
-                                        text = "Start Time",
+                                        text = "开始时间",
                                         style = MaterialTheme.typography.labelLarge,
                                         color = MaterialTheme.colorScheme.primary,
                                         fontWeight = FontWeight.Bold
@@ -263,7 +263,7 @@ fun ScheduleSettingsBottomSheet(
                                     horizontalAlignment = Alignment.CenterHorizontally
                                 ) {
                                     Text(
-                                        text = "End Time",
+                                        text = "结束时间",
                                         style = MaterialTheme.typography.labelLarge,
                                         color = MaterialTheme.colorScheme.primary,
                                         fontWeight = FontWeight.Bold
@@ -319,7 +319,7 @@ fun ScheduleSettingsBottomSheet(
 
                         Spacer(modifier = Modifier.height(24.dp))
 
-                        PreferenceCategory(title = "Limits")
+                        PreferenceCategory(title = "限制")
 
                         CardGroup(shape = RoundedCornerShape(28.dp), containerColor = containerColor) {
                             Row(
@@ -344,12 +344,12 @@ fun ScheduleSettingsBottomSheet(
                                 Spacer(modifier = Modifier.width(16.dp))
                                 Column(modifier = Modifier.weight(1f)) {
                                     Text(
-                                        text = "Emergency Uses",
+                                        text = "应急使用额度",
                                         style = MaterialTheme.typography.titleMedium,
                                         fontWeight = FontWeight.Bold
                                     )
                                     Text(
-                                        text = if (mode == ScheduleMode.ALLOW) "Uses for restricted apps" else "Uses for blocked apps",
+                                        text = if (mode == ScheduleMode.ALLOW) "受限应用的使用次数" else "被屏蔽应用的使用次数",
                                         style = MaterialTheme.typography.bodySmall,
                                         color = MaterialTheme.colorScheme.onSurfaceVariant
                                     )
@@ -378,7 +378,7 @@ fun ScheduleSettingsBottomSheet(
 
                         Spacer(modifier = Modifier.height(24.dp))
 
-                        PreferenceCategory(title = "Settings")
+                        PreferenceCategory(title = "设置")
 
                         CardGroup(
                             shape = topShape,
@@ -386,12 +386,12 @@ fun ScheduleSettingsBottomSheet(
                             enabled = mode == ScheduleMode.BLOCK
                         ) {
                             SettingsToggle(
-                                title = "Intercept Notifications",
-                                description = "Hold notifications until schedule ends",
+                                title = "拦截通知",
+                                description = "计划结束前暂缓显示通知",
                                 checked = if (mode == ScheduleMode.BLOCK) interceptNotifications else false,
                                 onCheckedChange = { 
                                     if (it && !com.etrisad.zenith.util.isNotificationListenerEnabled(context)) {
-                                        android.widget.Toast.makeText(context, "Please grant Notification Access in settings", android.widget.Toast.LENGTH_LONG).show()
+                                        android.widget.Toast.makeText(context, "请在系统设置中授予通知使用权", android.widget.Toast.LENGTH_LONG).show()
                                         context.startActivity(android.content.Intent(android.provider.Settings.ACTION_NOTIFICATION_LISTENER_SETTINGS).apply {
                                             addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK)
                                         })
@@ -407,7 +407,7 @@ fun ScheduleSettingsBottomSheet(
 
                         Spacer(modifier = Modifier.height(24.dp))
 
-                        PreferenceCategory(title = "Goal Unlock")
+                        PreferenceCategory(title = "目标解锁")
 
                         CardGroup(shape = RoundedCornerShape(28.dp), containerColor = containerColor) {
                             Row(
@@ -432,12 +432,12 @@ fun ScheduleSettingsBottomSheet(
                                 Spacer(modifier = Modifier.width(16.dp))
                                 Column(modifier = Modifier.weight(1f)) {
                                     Text(
-                                        text = "Link a Goal",
+                                        text = "关联目标",
                                         style = MaterialTheme.typography.titleMedium,
                                         fontWeight = FontWeight.Bold
                                     )
                                     Text(
-                                        text = "Apps stay blocked until the goal is completed, even after the window ends",
+                                        text = "计划时段结束后，应用仍会保持屏蔽，直到目标完成",
                                         style = MaterialTheme.typography.bodySmall,
                                         color = MaterialTheme.colorScheme.onSurfaceVariant
                                     )
@@ -445,13 +445,13 @@ fun ScheduleSettingsBottomSheet(
                                 val goals = uiState.activeGoals
                                 if (goals.isEmpty()) {
                                     Text(
-                                        text = "No goals",
+                                        text = "暂无目标",
                                         style = MaterialTheme.typography.bodySmall,
                                         color = MaterialTheme.colorScheme.onSurfaceVariant
                                     )
                                 } else {
-                                    val goalOptions = listOf("None" to "") +
-                                            goals.map { "${it.appName} (${it.timeLimitMinutes}min)" to it.packageName }
+                                    val goalOptions = listOf("无" to "") +
+                                            goals.map { "${it.appName}（${it.timeLimitMinutes} 分钟）" to it.packageName }
                                     ZenithDropdown(
                                         options = goalOptions,
                                         selectedOption = linkedGoalPackageName,
@@ -511,7 +511,7 @@ fun ScheduleSettingsBottomSheet(
                         }
                     },
                     modifier = Modifier.fillMaxWidth(),
-                    text = if (editingSchedule != null) "Update Schedule" else "Save Schedule",
+                    text = if (editingSchedule != null) "更新计划" else "保存计划",
                     enabled = uiState.selectedAppsForSchedule.isNotEmpty()
                 )
             }

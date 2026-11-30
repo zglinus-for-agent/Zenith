@@ -685,71 +685,71 @@ fun ZenithButtonGallery() {
                 .verticalScroll(scrollState),
             verticalArrangement = Arrangement.spacedBy(24.dp)
         ) {
-            Text("Zenith Button Gallery", style = MaterialTheme.typography.headlineMedium, fontWeight = FontWeight.Bold)
+            Text("Zenith 按钮画廊", style = MaterialTheme.typography.headlineMedium, fontWeight = FontWeight.Bold)
 
             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                Text("Button Types", style = MaterialTheme.typography.titleMedium)
+                Text("按钮类型", style = MaterialTheme.typography.titleMedium)
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    ZenithButton(onClick = {}, type = ZenithButtonType.Filled, text = "Filled", modifier = Modifier.weight(1f), size = ZenithButtonSize.Medium)
-                    ZenithButton(onClick = {}, type = ZenithButtonType.Tonal, text = "Tonal", modifier = Modifier.weight(1f), size = ZenithButtonSize.Medium)
+                    ZenithButton(onClick = {}, type = ZenithButtonType.Filled, text = "填充", modifier = Modifier.weight(1f), size = ZenithButtonSize.Medium)
+                    ZenithButton(onClick = {}, type = ZenithButtonType.Tonal, text = "色调", modifier = Modifier.weight(1f), size = ZenithButtonSize.Medium)
                 }
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    ZenithButton(onClick = {}, type = ZenithButtonType.Elevated, text = "Elevated", modifier = Modifier.weight(1f), size = ZenithButtonSize.Medium)
-                    ZenithButton(onClick = {}, type = ZenithButtonType.Outlined, text = "Outlined", modifier = Modifier.weight(1f), size = ZenithButtonSize.Medium)
+                    ZenithButton(onClick = {}, type = ZenithButtonType.Elevated, text = "浮动", modifier = Modifier.weight(1f), size = ZenithButtonSize.Medium)
+                    ZenithButton(onClick = {}, type = ZenithButtonType.Outlined, text = "描边", modifier = Modifier.weight(1f), size = ZenithButtonSize.Medium)
                 }
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    ZenithButton(onClick = {}, type = ZenithButtonType.Text, text = "Text", modifier = Modifier.weight(1f), size = ZenithButtonSize.Medium)
-                    ZenithButton(onClick = {}, type = ZenithButtonType.Hold, text = "Hold", modifier = Modifier.weight(1f), size = ZenithButtonSize.Medium)
+                    ZenithButton(onClick = {}, type = ZenithButtonType.Text, text = "文字", modifier = Modifier.weight(1f), size = ZenithButtonSize.Medium)
+                    ZenithButton(onClick = {}, type = ZenithButtonType.Hold, text = "长按", modifier = Modifier.weight(1f), size = ZenithButtonSize.Medium)
                 }
             }
 
             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                Text("Button Sizes", style = MaterialTheme.typography.titleMedium)
-                ZenithButton(onClick = {}, size = ZenithButtonSize.ExtraLarge, text = "Extra Large", fillMaxWidth = true)
-                ZenithButton(onClick = {}, size = ZenithButtonSize.Large, text = "Large", fillMaxWidth = true)
-                ZenithButton(onClick = {}, size = ZenithButtonSize.Medium, text = "Medium", fillMaxWidth = true)
-                ZenithButton(onClick = {}, size = ZenithButtonSize.Small, text = "Small", fillMaxWidth = true)
+                Text("按钮尺寸", style = MaterialTheme.typography.titleMedium)
+                ZenithButton(onClick = {}, size = ZenithButtonSize.ExtraLarge, text = "超大", fillMaxWidth = true)
+                ZenithButton(onClick = {}, size = ZenithButtonSize.Large, text = "大", fillMaxWidth = true)
+                ZenithButton(onClick = {}, size = ZenithButtonSize.Medium, text = "中", fillMaxWidth = true)
+                ZenithButton(onClick = {}, size = ZenithButtonSize.Small, text = "小", fillMaxWidth = true)
             }
 
             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                Text("With Icons", style = MaterialTheme.typography.titleMedium)
-                ZenithButton(onClick = {}, icon = Icons.Default.Add, text = "Add Item", fillMaxWidth = true)
-                ZenithButton(onClick = {}, icon = Icons.Default.Settings, text = "Settings", type = ZenithButtonType.Outlined, fillMaxWidth = true)
+                Text("带图标", style = MaterialTheme.typography.titleMedium)
+                ZenithButton(onClick = {}, icon = Icons.Default.Add, text = "添加项目", fillMaxWidth = true)
+                ZenithButton(onClick = {}, icon = Icons.Default.Settings, text = "设置", type = ZenithButtonType.Outlined, fillMaxWidth = true)
                 ZenithButton(onClick = {}, icon = Icons.Default.Delete, type = ZenithButtonType.Tonal, contentColor = MaterialTheme.colorScheme.error)
             }
 
             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                Text("States", style = MaterialTheme.typography.titleMedium)
-                ZenithButton(onClick = {}, text = "Loading Indeterminate", isLoading = true, fillMaxWidth = true)
-                ZenithButton(onClick = {}, text = "Loading Progress 60%", isLoading = true, loadingProgress = 0.6f, fillMaxWidth = true)
-                ZenithButton(onClick = {}, text = "Background Progress 40%", backgroundProgress = 0.4f, fillMaxWidth = true)
-                ZenithButton(onClick = {}, text = "Disabled", enabled = false, fillMaxWidth = true)
+                Text("状态", style = MaterialTheme.typography.titleMedium)
+                ZenithButton(onClick = {}, text = "加载中", isLoading = true, fillMaxWidth = true)
+                ZenithButton(onClick = {}, text = "加载进度 60%", isLoading = true, loadingProgress = 0.6f, fillMaxWidth = true)
+                ZenithButton(onClick = {}, text = "背景进度 40%", backgroundProgress = 0.4f, fillMaxWidth = true)
+                ZenithButton(onClick = {}, text = "禁用", enabled = false, fillMaxWidth = true)
             }
 
             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                Text("Grouped Buttons", style = MaterialTheme.typography.titleMedium)
+                Text("分组按钮", style = MaterialTheme.typography.titleMedium)
                 ZenithGroupedButton {
-                    ZenithButtonWeighted(onClick = {}, text = "Left", isLast = false)
-                    ZenithButtonWeighted(onClick = {}, text = "Center", isFirst = false, isLast = false, type = ZenithButtonType.Tonal)
-                    ZenithButtonWeighted(onClick = {}, text = "Right", isFirst = false)
+                    ZenithButtonWeighted(onClick = {}, text = "左", isLast = false)
+                    ZenithButtonWeighted(onClick = {}, text = "中", isFirst = false, isLast = false, type = ZenithButtonType.Tonal)
+                    ZenithButtonWeighted(onClick = {}, text = "右", isFirst = false)
                 }
             }
 
             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                Text("Toggle Groups", style = MaterialTheme.typography.titleMedium)
+                Text("切换组", style = MaterialTheme.typography.titleMedium)
                 var selectedSingle by remember { mutableStateOf(setOf(0)) }
                 ZenithToggleButtonGroup(
-                    options = listOf(ZenithToggleOption("Morning"), ZenithToggleOption("Noon"), ZenithToggleOption("Night")),
+                    options = listOf(ZenithToggleOption("早晨"), ZenithToggleOption("中午"), ZenithToggleOption("夜晚")),
                     selectedIndices = selectedSingle,
                     onToggle = { selectedSingle = setOf(it) }
                 )
             }
 
             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                Text("Custom Overrides", style = MaterialTheme.typography.titleMedium)
+                Text("自定义覆盖", style = MaterialTheme.typography.titleMedium)
                 ZenithButton(
                     onClick = {},
-                    text = "Custom Colors & Radius",
+                    text = "自定义颜色与圆角",
                     containerColor = Color(0xFF6200EE),
                     contentColor = Color.White,
                     pillCornerRadius = 8.dp,
@@ -757,7 +757,7 @@ fun ZenithButtonGallery() {
                 )
                 ZenithButton(
                     onClick = {},
-                    text = "Delayed Enable (3s)",
+                    text = "延迟启用（3 秒）",
                     enableAfterDelayMillis = 3000L,
                     fillMaxWidth = true
                 )

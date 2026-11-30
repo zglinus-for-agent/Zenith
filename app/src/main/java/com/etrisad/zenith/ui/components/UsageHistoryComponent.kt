@@ -55,7 +55,7 @@ fun UsageHistoryCard(
     showGoalMarkers: Boolean = true,
     shape: Shape = RoundedCornerShape(24.dp),
     containerColor: Color = MaterialTheme.colorScheme.surfaceContainerLow,
-    title: String = "History",
+    title: String = "历史",
     modifier: Modifier = Modifier
 ) {
     var internalSelectedDate by rememberSaveable { mutableStateOf<Long?>(null) }
@@ -198,7 +198,7 @@ fun WeekStepperIndicator(
                     ) {
                         Icon(
                             imageVector = Icons.AutoMirrored.Filled.KeyboardArrowLeft,
-                            contentDescription = "Previous week",
+                            contentDescription = "上一周",
                             modifier = Modifier.size(20.dp)
                         )
                     }
@@ -255,7 +255,7 @@ fun WeekStepperIndicator(
                 ) {
                     Icon(
                         imageVector = Icons.AutoMirrored.Filled.KeyboardArrowRight,
-                        contentDescription = "Next week",
+                        contentDescription = "下一周",
                         modifier = Modifier.size(20.dp)
                     )
                 }
@@ -481,10 +481,10 @@ fun UsageGraph(
                                 currentMillis == 0L -> "0"
                                 currentMillis >= 3600000L -> {
                                     val hours = currentMillis.toFloat() / 3600000f
-                                    if (hours % 1f == 0f) "${hours.toInt()}h"
-                                    else String.format(Locale.getDefault(), "%.1fh", hours)
+                                    if (hours % 1f == 0f) "${hours.toInt()}小时"
+                                    else String.format(Locale.getDefault(), "%.1f小时", hours)
                                 }
-                                else -> "${currentMillis / 60000L}m"
+                                else -> "${currentMillis / 60000L}分"
                             }
 
                             Box(
@@ -730,7 +730,7 @@ fun UsageGraph(
                         ) {
                             Icon(
                                 imageVector = Icons.Default.Today,
-                                contentDescription = "Today",
+                                contentDescription = "今天",
                                 modifier = Modifier.size(16.dp)
                             )
                             Icon(

@@ -85,17 +85,17 @@ fun WindDownOverlayContent(
 
     val motivationalMessages = remember {
         listOf(
-            "Time for a quick stretch!",
-            "Have you had enough water today?",
-            "Take 3 deep breaths...",
-            "Ready to crush your goals?",
-            "Productivity is a marathon, not a sprint.",
-            "Check your to-do list for a quick win!",
-            "A small step today is a big leap tomorrow.",
-            "Stay focused, stay mindful.",
-            "Remember your homework or tasks!",
-            "Do one small productive thing now.",
-            "Do 15 Pushups"
+            "起来伸展一下！",
+            "今天水喝够了吗？",
+            "深呼吸三次…",
+            "准备好拿下目标了吗？",
+            "高效是马拉松，不是短跑。",
+            "看看待办清单，先做一件小事！",
+            "今天一小步，明天一大步。",
+            "保持专注，保持正念。",
+            "别忘了作业或待办！",
+            "现在就动手做一件小事。",
+            "做 15 个俯卧撑"
         )
     }
     val randomMessage = remember(isDelaying) {
@@ -458,7 +458,7 @@ private fun WindDownHeader(
     Spacer(modifier = Modifier.height(16.dp))
 
     Text(
-        text = "Wind Down",
+        text = "睡前放松",
         style = MaterialTheme.typography.labelLarge,
         color = MaterialTheme.colorScheme.primary,
         fontWeight = FontWeight.Bold
@@ -475,8 +475,8 @@ private fun WindDownHeader(
 
     Text(
         text = if (sessionUsed) 
-            "You've used your Wind Down session for this app. It's time to rest." 
-            else "Bedtime is approaching. Take a final look before we lock things down.",
+            "这个应用的睡前放松次数已用完，该休息了。" 
+            else "睡眠时间快到了，再看最后一眼，之后就要锁定了。",
         style = MaterialTheme.typography.bodyMedium,
         color = MaterialTheme.colorScheme.onSurfaceVariant,
         textAlign = TextAlign.Center
@@ -520,7 +520,7 @@ private fun WindDownActionSection(
             )
             Spacer(modifier = Modifier.height(16.dp))
             Text(
-                text = "No more sessions available tonight.",
+                text = "今晚没有可用的次数了。",
                 style = MaterialTheme.typography.bodyLarge,
                 color = MaterialTheme.colorScheme.error,
                 fontWeight = FontWeight.Bold,
@@ -567,7 +567,7 @@ fun WindDownDelaySection(
                 derivedStateOf { ceil((1f - progressAnimatable.value) * durationSeconds).toInt() }
             }
             Text(
-                text = "${secondsLeft}s",
+                text = "${secondsLeft} 秒",
                 style = MaterialTheme.typography.headlineSmall,
                 fontWeight = FontWeight.Black,
                 color = MaterialTheme.colorScheme.tertiary
@@ -583,7 +583,7 @@ fun WindDownDurationSection(onAllowUse: (Int) -> Unit) {
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
         Text(
-            text = "Select your final session duration:",
+            text = "选择此次可用时长：",
             style = MaterialTheme.typography.titleMedium,
             fontWeight = FontWeight.SemiBold
         )
@@ -667,7 +667,7 @@ fun WindDownDurationButton(
         )
     ) {
         Text(
-            text = "$minutes mins",
+            text = "$minutes 分钟",
             fontWeight = FontWeight.Bold,
             style = MaterialTheme.typography.bodyLarge
         )

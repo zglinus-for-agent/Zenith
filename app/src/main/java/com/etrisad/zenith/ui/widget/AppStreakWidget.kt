@@ -176,7 +176,7 @@ class AppStreakWidget : GlanceAppWidget() {
                                 colorFilter = ColorFilter.tint(GlanceTheme.colors.surface)
                             )
                             Text(
-                                text = "Tap to select app",
+                                text = "点按选择应用",
                                 style = TextStyle(color = GlanceTheme.colors.secondary)
                             )
                         }

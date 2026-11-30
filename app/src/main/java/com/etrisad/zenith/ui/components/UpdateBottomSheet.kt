@@ -152,8 +152,8 @@ fun ChangelogBottomSheet(
     releases: List<GitHubRelease>,
     useExpressiveColors: Boolean,
     isDark: Boolean = isSystemInDarkTheme(),
-    title: String = "Changelog History",
-    subtitle: String = "Updates & Improvements",
+    title: String = "更新历史",
+    subtitle: String = "更新与改进",
     onDismiss: () -> Unit
 ) {
     val configuration = LocalConfiguration.current
@@ -495,7 +495,7 @@ fun UpdateBottomSheetContent(
                 ZenithButtonWeighted(
                     onClick = { onDismiss() },
                     weight = 1f,
-                    text = "Later",
+                    text = "稍后",
                     type = ZenithButtonType.Tonal,
                     size = ZenithButtonSize.ExtraLarge,
                     isFirst = true,
@@ -505,7 +505,7 @@ fun UpdateBottomSheetContent(
                 ZenithButtonWeighted(
                     onClick = { onUpdate() },
                     weight = 1.5f,
-                    text = "Update",
+                    text = "更新",
                     icon = Icons.Outlined.Download,
                     type = ZenithButtonType.Filled,
                     size = ZenithButtonSize.ExtraLarge,
@@ -550,7 +550,7 @@ private fun UpdateHeaderSection(
         Spacer(modifier = Modifier.height(24.dp))
 
         Text(
-            text = "New Version Available",
+            text = "发现新版本",
             style = MaterialTheme.typography.headlineSmall,
             fontWeight = FontWeight.ExtraBold,
             textAlign = TextAlign.Center
@@ -618,12 +618,12 @@ private fun formatTimeAgo(dateString: String?): String {
         val now = java.time.Instant.now()
         val duration = java.time.Duration.between(instant, now)
         when {
-            duration.toDays() > 365 -> "${duration.toDays() / 365}y ago"
-            duration.toDays() > 30 -> "${duration.toDays() / 30}mo ago"
-            duration.toDays() > 0 -> "${duration.toDays()}d ago"
-            duration.toHours() > 0 -> "${duration.toHours()}h ago"
-            duration.toMinutes() > 0 -> "${duration.toMinutes()}m ago"
-            else -> "Just now"
+            duration.toDays() > 365 -> "${duration.toDays() / 365} 年前"
+            duration.toDays() > 30 -> "${duration.toDays() / 30} 个月前"
+            duration.toDays() > 0 -> "${duration.toDays()} 天前"
+            duration.toHours() > 0 -> "${duration.toHours()} 小时前"
+            duration.toMinutes() > 0 -> "${duration.toMinutes()} 分钟前"
+            else -> "刚刚"
         }
     } catch (e: Exception) {
         ""
@@ -1163,12 +1163,12 @@ private fun extractUpdateBadge(body: String?, name: String?): String? {
 private fun normalizeCategory(input: String): String {
     val lower = input.lowercase().trim()
     return when {
-        lower.contains("critical") || lower.contains("hotfix") -> "Critical Fix"
-        lower.contains("bug") || lower.contains("fix") -> "Bug Fixes"
-        lower.contains("feature") || lower.contains("new") -> "Features"
-        lower.contains("perf") -> "Performances"
-        lower.contains("cosmetic") || lower.contains("ui") -> "Cosmetics"
-        lower.contains("qol") || lower.contains("quality") -> "QOL"
+        lower.contains("critical") || lower.contains("hotfix") -> "重要修复"
+        lower.contains("bug") || lower.contains("fix") -> "问题修复"
+        lower.contains("feature") || lower.contains("new") -> "新功能"
+        lower.contains("perf") -> "性能优化"
+        lower.contains("cosmetic") || lower.contains("ui") -> "界面优化"
+        lower.contains("qol") || lower.contains("quality") -> "体验优化"
         else -> input.replaceFirstChar { it.uppercase() }
     }
 }
@@ -1182,12 +1182,12 @@ private fun cleanMarkdownBody(body: String?): String {
 private fun getBadgeColor(type: String): Color {
     val isDark = isSystemInDarkTheme()
     return when (type.lowercase()) {
-        "critical fix" -> MaterialTheme.colorScheme.errorContainer
-        "bug fixes" -> MaterialTheme.colorScheme.tertiaryContainer
-        "features" -> MaterialTheme.colorScheme.primaryContainer
-        "performances" -> Color(0xFF2196F3).copy(alpha = if (isDark) 0.25f else 0.15f)
-        "cosmetics" -> Color(0xFF9C27B0).copy(alpha = if (isDark) 0.25f else 0.15f)
-        "qol" -> Color(0xFFFFC107).copy(alpha = if (isDark) 0.25f else 0.2f)
+        "重要修复" -> MaterialTheme.colorScheme.errorContainer
+        "问题修复" -> MaterialTheme.colorScheme.tertiaryContainer
+        "新功能" -> MaterialTheme.colorScheme.primaryContainer
+        "性能优化" -> Color(0xFF2196F3).copy(alpha = if (isDark) 0.25f else 0.15f)
+        "界面优化" -> Color(0xFF9C27B0).copy(alpha = if (isDark) 0.25f else 0.15f)
+        "体验优化" -> Color(0xFFFFC107).copy(alpha = if (isDark) 0.25f else 0.2f)
         else -> MaterialTheme.colorScheme.secondaryContainer
     }
 }
@@ -1196,12 +1196,12 @@ private fun getBadgeColor(type: String): Color {
 private fun getBadgeTextColor(type: String): Color {
     val isDark = isSystemInDarkTheme()
     return when (type.lowercase()) {
-        "critical fix" -> MaterialTheme.colorScheme.onErrorContainer
-        "bug fixes" -> MaterialTheme.colorScheme.onTertiaryContainer
-        "features" -> MaterialTheme.colorScheme.onPrimaryContainer
-        "performances" -> if (isDark) Color(0xFF90CAF9) else Color(0xFF1976D2)
-        "cosmetics" -> if (isDark) Color(0xFFCE93D8) else Color(0xFF7B1FA2)
-        "qol" -> if (isDark) Color(0xFFFFD54F) else Color(0xFFF57F17)
+        "重要修复" -> MaterialTheme.colorScheme.onErrorContainer
+        "问题修复" -> MaterialTheme.colorScheme.onTertiaryContainer
+        "新功能" -> MaterialTheme.colorScheme.onPrimaryContainer
+        "性能优化" -> if (isDark) Color(0xFF90CAF9) else Color(0xFF1976D2)
+        "界面优化" -> if (isDark) Color(0xFFCE93D8) else Color(0xFF7B1FA2)
+        "体验优化" -> if (isDark) Color(0xFFFFD54F) else Color(0xFFF57F17)
         else -> MaterialTheme.colorScheme.onSecondaryContainer
     }
 }
