@@ -37,7 +37,6 @@ internal object ScreenTimeWidgetRender {
     private const val GOAL_STROKE_DP = 1.2f
     private const val GRID_STROKE_DP = 1f
     private const val BAR_WIDTH_DP = 10f
-    private const val BAR_CORNER_DP = 2f
 
     // 图例一格（4×2 与 4×4 共用同一张 item 布局）：
     // 圆点 ⌀6dp、距左 3dp；类别名 13sp 紧贴圆点右侧 3dp、与圆点垂直居中；
@@ -106,7 +105,7 @@ internal object ScreenTimeWidgetRender {
      *   最后一条 24 点收右边的口，右侧同样合围）；
      * - 横向 3 条虚线：顶部 / 中间 / 基线；
      * - 目标线按每日目标均摊到每小时，绿色虚线（#6DD19A）。
-     * 柱子宽 6dp、圆角 2dp，按小时堆叠，颜色取切片自带的固定类别色。
+     * 柱子宽 min(10dp, 0.72·slot)、柱顶圆角 = 柱宽四分之一，按小时堆叠，颜色取切片自带的固定类别色。
      */
     fun hourlyChart(
         snapshot: WidgetSnapshot,
@@ -207,41 +206,52 @@ internal object ScreenTimeWidgetRender {
 
         val barPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply { style = Paint.Style.FILL }
         val barWidth = minOf(BAR_WIDTH_DP * dp, slot * 0.72f).coerceAtLeast(1f)
-        // 柱顶做成半圆：半径 = 柱宽一半；矮柱在循环里再按柱高收敛
-        val maxCorner = barWidth / 2f
 
         for (hour in 0 until 24) {
             val totalMinutes = hourTotals[hour]
             if (totalMinutes <= 0f) continue
             val barHeight = (totalMinutes / maxMinutes) * plotHeight
             if (barHeight < 1f) continue
-            val corner = minOf(maxCorner, barHeight)
             val left = hour * slot + (slot - barWidth) / 2f
             val right = left + barWidth
-            val top = plotBottom - barHeight
 
-            canvas.save()
-            val clip = Path().apply {
-                addRoundRect(
-                    RectF(left, top - corner, right, plotBottom + corner),
-                    corner,
-                    corner,
-                    Path.Direction.CW
-                )
-            }
-            canvas.clipPath(clip)
-
+            // 先把该小时的分段按「从基线往上」的顺序收集起来
+            val segTops = ArrayList<Float>(slices.size)
+            val segBottoms = ArrayList<Float>(slices.size)
+            val segColors = ArrayList<Int>(slices.size)
             var cursorY = plotBottom
             slices.forEachIndexed { index, slice ->
                 val segmentMinutes = sliceMinutes[hour][index]
                 if (segmentMinutes <= 0f) return@forEachIndexed
                 val segmentHeight = (segmentMinutes / maxMinutes) * plotHeight
                 if (segmentHeight <= 0f) return@forEachIndexed
-                barPaint.color = slice.color
-                canvas.drawRect(left, cursorY - segmentHeight, right, cursorY, barPaint)
+                segTops += cursorY - segmentHeight
+                segBottoms += cursorY
+                segColors += slice.color
                 cursorY -= segmentHeight
             }
-            canvas.restore()
+            if (segColors.isEmpty()) continue
+
+            // 除最上面一段外，全部画成方角矩形（抗锯齿无所谓，边界都是水平/垂直）
+            for (i in 0 until segColors.size - 1) {
+                barPaint.color = segColors[i]
+                canvas.drawRect(left, segTops[i], right, segBottoms[i], barPaint)
+            }
+
+            // 最上面一段：只把上面两个角做成圆角，底部保持方角。
+            // 用 Path 填充而不是 clipPath —— 硬件 Canvas 的 clipPath 不做抗锯齿，
+            // 那样柱顶会是硬台阶；Path 填充自带 ANTI_ALIAS，边缘才是平滑的。
+            val topIndex = segColors.size - 1
+            val radius = minOf(barWidth / 4f, segBottoms[topIndex] - segTops[topIndex])
+            val capPath = Path().apply {
+                addRoundRect(
+                    RectF(left, segTops[topIndex], right, segBottoms[topIndex]),
+                    floatArrayOf(radius, radius, radius, radius, 0f, 0f, 0f, 0f),
+                    Path.Direction.CW
+                )
+            }
+            barPaint.color = segColors[topIndex]
+            canvas.drawPath(capPath, barPaint)
         }
         return bitmap
     }
