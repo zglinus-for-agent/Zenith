@@ -564,9 +564,9 @@ private fun PgPhaseOne(leverCount: Int, onComplete: () -> Unit, onFailure: () ->
     }
 
     Column(horizontalAlignment = Alignment.CenterHorizontally) {
-        Text("Phase 1: Security Puzzle", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
+        Text("第 1 步：安全谜题", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
         Spacer(modifier = Modifier.height(8.dp))
-        Text("Match the sequence", style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        Text("按顺序匹配", style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
         Spacer(modifier = Modifier.height(16.dp))
 
         Row(
@@ -695,9 +695,9 @@ private fun PgPhaseTwoHold(durationMillis: Long, onComplete: () -> Unit) {
     }
 
     Column(horizontalAlignment = Alignment.CenterHorizontally) {
-        Text("Phase 2: Verification", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
+        Text("第 2 步：验证", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
         Spacer(modifier = Modifier.height(8.dp))
-        Text("Hold the circle for ${durationMillis / 1000} seconds", style = MaterialTheme.typography.bodyMedium)
+        Text("按住圆圈 ${durationMillis / 1000} 秒", style = MaterialTheme.typography.bodyMedium)
         Spacer(modifier = Modifier.height(48.dp))
         Box(
             contentAlignment = Alignment.Center,
@@ -735,9 +735,9 @@ private fun PgPhaseTwoHold(durationMillis: Long, onComplete: () -> Unit) {
 private fun PgPhaseThreeLoading(durationMillis: Long, onComplete: () -> Unit) {
     LaunchedEffect(Unit) { delay(durationMillis); onComplete() }
     Column(horizontalAlignment = Alignment.CenterHorizontally) {
-        Text("Phase 3: Processing", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
+        Text("第 3 步：处理中", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
         Spacer(modifier = Modifier.height(8.dp))
-        Text("Finalizing permission...", style = MaterialTheme.typography.bodyMedium)
+        Text("正在完成授权…", style = MaterialTheme.typography.bodyMedium)
         Spacer(modifier = Modifier.height(48.dp))
         CircularWavyProgressIndicator(modifier = Modifier.size(120.dp), color = MaterialTheme.colorScheme.tertiary, wavelength = 32.dp)
     }

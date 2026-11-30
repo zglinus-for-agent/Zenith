@@ -753,7 +753,7 @@ fun MainScreen(
                                 ) {
                                     Icon(
                                         imageVector = Icons.Outlined.Tune,
-                                        contentDescription = "Customize Home",
+                                        contentDescription = "自定义首页",
                                         tint = MaterialTheme.colorScheme.onSurfaceVariant,
                                         modifier = Modifier.size(24.dp)
                                     )
@@ -779,7 +779,7 @@ fun MainScreen(
                                 ) {
                                     Icon(
                                         imageVector = if (isSelected) Icons.Outlined.Close else Icons.Outlined.Checklist,
-                                        contentDescription = "Select",
+                                        contentDescription = "选择",
                                         tint = if (isSelected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant,
                                         modifier = Modifier.size(24.dp)
                                     )
@@ -825,7 +825,7 @@ fun MainScreen(
                                             ) {
                                                 Icon(
                                                     imageVector = Icons.Outlined.PauseCircle,
-                                                    contentDescription = "Pause Selected",
+                                                    contentDescription = "暂停所选",
                                                     tint = if (focusUiState.selectedShields.isNotEmpty()) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.outline
                                                 )
                                             }
@@ -836,7 +836,7 @@ fun MainScreen(
                                             ) {
                                                 Icon(
                                                     imageVector = Icons.Outlined.Delete,
-                                                    contentDescription = "Delete Selected",
+                                                    contentDescription = "删除所选",
                                                     tint = if (hasSelection) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.outline
                                                 )
                                             }
@@ -872,7 +872,7 @@ fun MainScreen(
                                             if (preferences.userAvatarUri.isEmpty()) {
                                                 Icon(
                                                     imageVector = Icons.Outlined.AccountCircle,
-                                                    contentDescription = "User Profile",
+                                                    contentDescription = "个人资料",
                                                     modifier = Modifier.size(24.dp)
                                                 )
                                             } else {
@@ -882,7 +882,7 @@ fun MainScreen(
                                                 if (headerImgError) {
                                                     Icon(
                                                         imageVector = Icons.Outlined.AccountCircle,
-                                                        contentDescription = "User Profile",
+                                                        contentDescription = "个人资料",
                                                         modifier = Modifier.size(24.dp)
                                                     )
                                                 } else {
@@ -890,7 +890,7 @@ fun MainScreen(
                                                         model = ImageRequest.Builder(context)
                                                             .data(preferences.userAvatarUri)
                                                             .crossfade(300).build(),
-                                                        contentDescription = "User Profile",
+                                                        contentDescription = "个人资料",
                                                         contentScale = ContentScale.Crop,
                                                         onError = { headerImgError = true },
                                                         modifier = Modifier
@@ -2079,7 +2079,7 @@ private fun NotificationCenterSheet(
                 TextButton(
                     onClick = onClearAll,
                     enabled = pending.isNotEmpty()
-                ) { Text("Clear all") }
+                ) { Text("全部清除") }
             }
             Spacer(modifier = Modifier.height(12.dp))
             Text(
@@ -2165,7 +2165,7 @@ private fun NotificationCenterSheet(
                                 ) {
                                     Icon(
                                         imageVector = Icons.Outlined.Close,
-                                        contentDescription = "Dismiss",
+                                        contentDescription = "关闭",
                                         tint = MaterialTheme.colorScheme.onSurfaceVariant,
                                         modifier = Modifier.size(18.dp)
                                     )
