@@ -205,78 +205,17 @@
         </receiver>
 
 
-        <activity
-            android:name=".ui.widget.AppStreakWidgetConfigurationActivity"
-            android:exported="true"
-            android:theme="@style/Theme.Zenith">
-            <intent-filter>
-                <action android:name="android.appwidget.action.APPWIDGET_CONFIGURE" />
-            </intent-filter>
-        </activity>
-
         <receiver
-            android:name=".ui.widget.GlobalStreakWidgetReceiver"
-            android:label="Global Streak"
-            android:exported="false">
+            android:name=".ui.widget.ScreenTimeWidgetProvider"
+            android:label="@string/screen_time_widget_label"
+            android:exported="true">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
                 <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
             </intent-filter>
             <meta-data
                 android:name="android.appwidget.provider"
-                android:resource="@xml/global_streak_widget_info" />
-        </receiver>
-
-        <receiver
-            android:name=".ui.widget.AppStreakWidgetReceiver"
-            android:label="App Streak"
-            android:exported="false">
-            <intent-filter>
-                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
-                <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
-            </intent-filter>
-            <meta-data
-                android:name="android.appwidget.provider"
-                android:resource="@xml/app_streak_widget_info" />
-        </receiver>
-
-        <receiver
-            android:name=".ui.widget.TotalScreenTimeWidgetReceiver"
-            android:label="Total Screen Time"
-            android:exported="false">
-            <intent-filter>
-                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
-                <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
-            </intent-filter>
-            <meta-data
-                android:name="android.appwidget.provider"
-                android:resource="@xml/total_screen_time_widget_info" />
-        </receiver>
-
-        <receiver
-            android:name=".ui.widget.RemainingTargetWidgetReceiver"
-            android:label="Remaining Target"
-            android:exported="false">
-            <intent-filter>
-                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
-                <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
-            </intent-filter>
-            <meta-data
-                android:name="android.appwidget.provider"
-                android:resource="@xml/remaining_target_widget_info" />
-        </receiver>
-
-        <receiver
-            android:name=".ui.widget.PhoneFreeTimeWidgetReceiver"
-            android:label="Phone Free Time"
-            android:exported="false">
-            <intent-filter>
-                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
-                <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
-            </intent-filter>
-            <meta-data
-                android:name="android.appwidget.provider"
-                android:resource="@xml/phone_free_time_widget_info" />
+                android:resource="@xml/screen_time_widget_info" />
         </receiver>
 
     </application>

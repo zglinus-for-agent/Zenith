@@ -6,12 +6,7 @@ import androidx.work.WorkerParameters
 import com.etrisad.zenith.data.preferences.UserPreferencesRepository
 import com.etrisad.zenith.util.AlarmTasksSchedulingHelper
 import com.etrisad.zenith.util.SharedPrefsHelper
-import androidx.glance.appwidget.updateAll
-import com.etrisad.zenith.ui.widget.GlobalStreakWidget
-import com.etrisad.zenith.ui.widget.AppStreakWidget
-import com.etrisad.zenith.ui.widget.TotalScreenTimeWidget
-import com.etrisad.zenith.ui.widget.RemainingTargetWidget
-import com.etrisad.zenith.ui.widget.PhoneFreeTimeWidget
+import com.etrisad.zenith.ui.widget.ScreenTimeWidgetUpdater
 import kotlinx.coroutines.flow.first
 
 class MidnightResetWorker(context: Context, params: WorkerParameters) : CoroutineWorker(context, params) {
@@ -62,11 +57,11 @@ class MidnightResetWorker(context: Context, params: WorkerParameters) : Coroutin
             AlarmTasksSchedulingHelper.scheduleMidnightResetTask(applicationContext, prefs.dayStartHour, prefs.dayStartMinute)
         }
         
-        GlobalStreakWidget().updateAll(applicationContext)
-        AppStreakWidget().updateAll(applicationContext)
-        TotalScreenTimeWidget().updateAll(applicationContext)
-        RemainingTargetWidget().updateAll(applicationContext)
-        PhoneFreeTimeWidget().updateAll(applicationContext)
+        try {
+            ScreenTimeWidgetUpdater.refreshNow(applicationContext)
+        } catch (t: Throwable) {
+            android.util.Log.w("ScreenTimeWidget", "midnight refresh failed", t)
+        }
         
         return Result.success()
     }

@@ -77,6 +77,12 @@ class MainActivity : ComponentActivity() {
                 Lifecycle.Event.ON_START -> {
                     homeViewModel.setActive(true)
                     focusViewModel.setActive(true)
+                    // 应用启动 / 回到前台时轻量刷新一次小部件，失败只记日志。
+                    try {
+                        com.etrisad.zenith.ui.widget.ScreenTimeWidgetUpdater.refreshAsync(applicationContext)
+                    } catch (t: Throwable) {
+                        android.util.Log.w("ScreenTimeWidget", "foreground refresh failed", t)
+                    }
                 }
                 Lifecycle.Event.ON_STOP -> {
                     homeViewModel.setActive(false)

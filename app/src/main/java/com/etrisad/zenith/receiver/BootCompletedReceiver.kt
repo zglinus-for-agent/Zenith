@@ -4,7 +4,6 @@ import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
 import com.etrisad.zenith.ZenithApplication
-import androidx.glance.appwidget.updateAll
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.first
@@ -30,12 +29,6 @@ class BootCompletedReceiver : BroadcastReceiver() {
                     AlarmBroadcastReceiver.rescheduleAllAlarms(context, enabledAlarms)
                 } else {
                 }
-                val hasWidgets = try {
-                    androidx.glance.appwidget.GlanceAppWidgetManager(context)
-                        .getGlanceIds(com.etrisad.zenith.ui.widget.TotalScreenTimeWidget::class.java).isNotEmpty() ||
-                    androidx.glance.appwidget.GlanceAppWidgetManager(context)
-                        .getGlanceIds(com.etrisad.zenith.ui.widget.GlobalStreakWidget::class.java).isNotEmpty()
-                } catch (_: Exception) { false }
                 try {
                     if (prefs.alarmMasterEnabled || prefs.bedtimeEnabled) {
                         com.etrisad.zenith.util.AlarmTasksSchedulingHelper.scheduleMidnightResetTask(
@@ -65,14 +58,10 @@ class BootCompletedReceiver : BroadcastReceiver() {
                     }
                 } catch (_: Exception) {}
                 try {
-                    if (hasWidgets) {
-                        com.etrisad.zenith.ui.widget.GlobalStreakWidget().updateAll(context)
-                        com.etrisad.zenith.ui.widget.AppStreakWidget().updateAll(context)
-                        com.etrisad.zenith.ui.widget.TotalScreenTimeWidget().updateAll(context)
-                        com.etrisad.zenith.ui.widget.RemainingTargetWidget().updateAll(context)
-                        com.etrisad.zenith.ui.widget.PhoneFreeTimeWidget().updateAll(context)
-                    }
-                } catch (_: Exception) {}
+                    com.etrisad.zenith.ui.widget.ScreenTimeWidgetUpdater.refreshNow(context)
+                } catch (t: Throwable) {
+                    android.util.Log.w("ScreenTimeWidget", "boot refresh failed", t)
+                }
             } catch (e: Exception) {
             } finally {
                 pendingResult.finish()

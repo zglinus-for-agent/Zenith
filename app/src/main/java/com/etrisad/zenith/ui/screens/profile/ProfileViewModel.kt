@@ -519,11 +519,7 @@ class ProfileViewModel(
                 as android.appwidget.AppWidgetManager
             val pkg = appContext.packageName
             listOf(
-                "GlobalStreakWidgetReceiver",
-                "AppStreakWidgetReceiver",
-                "TotalScreenTimeWidgetReceiver",
-                "RemainingTargetWidgetReceiver",
-                "PhoneFreeTimeWidgetReceiver"
+                "ScreenTimeWidgetProvider"
             ).sumOf { cls ->
                 manager.getAppWidgetIds(android.content.ComponentName(pkg, "$pkg.ui.widget.$cls")).size
             }

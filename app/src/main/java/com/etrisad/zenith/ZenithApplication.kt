@@ -15,12 +15,7 @@ import com.etrisad.zenith.data.local.database.ZenithDatabase
 import com.etrisad.zenith.data.local.database.DbLogBuffer
 import com.etrisad.zenith.data.repository.ShieldRepository
 import com.etrisad.zenith.data.preferences.UserPreferencesRepository
-import com.etrisad.zenith.ui.widget.AppStreakWidget
-import com.etrisad.zenith.ui.widget.GlobalStreakWidget
-import com.etrisad.zenith.ui.widget.TotalScreenTimeWidget
-import com.etrisad.zenith.ui.widget.RemainingTargetWidget
-import com.etrisad.zenith.ui.widget.PhoneFreeTimeWidget
-import androidx.glance.appwidget.updateAll
+import com.etrisad.zenith.ui.widget.ScreenTimeWidgetUpdater
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
@@ -183,12 +178,10 @@ class ZenithApplication : Application(), ImageLoaderFactory {
         applicationScope.launch {
             try {
                 kotlinx.coroutines.delay(1000)
-                AppStreakWidget().updateAll(this@ZenithApplication)
-                GlobalStreakWidget().updateAll(this@ZenithApplication)
-                TotalScreenTimeWidget().updateAll(this@ZenithApplication)
-                RemainingTargetWidget().updateAll(this@ZenithApplication)
-                PhoneFreeTimeWidget().updateAll(this@ZenithApplication)
-            } catch (_: Exception) {}
+                ScreenTimeWidgetUpdater.refreshNow(this@ZenithApplication)
+            } catch (t: Throwable) {
+                android.util.Log.w("ScreenTimeWidget", "startup refresh failed", t)
+            }
         }
     }
 
@@ -219,11 +212,6 @@ class ZenithApplication : Application(), ImageLoaderFactory {
         super.onTrimMemory(level)
         if (level >= TRIM_MEMORY_MODERATE) {
             coil.Coil.imageLoader(this).memoryCache?.clear()
-            try { TotalScreenTimeWidget.clearCache() } catch (_: Exception) {}
-            try { RemainingTargetWidget.clearCache() } catch (_: Exception) {}
-            try { PhoneFreeTimeWidget.clearCache() } catch (_: Exception) {}
-            try { GlobalStreakWidget.clearCache() } catch (_: Exception) {}
-            try { AppStreakWidget.clearCache() } catch (_: Exception) {}
         }
     }
 
@@ -235,12 +223,9 @@ class ZenithApplication : Application(), ImageLoaderFactory {
             applicationScope.launch {
                 try {
                     kotlinx.coroutines.delay(300)
-                    AppStreakWidget().updateAll(this@ZenithApplication)
-                    GlobalStreakWidget().updateAll(this@ZenithApplication)
-                    TotalScreenTimeWidget().updateAll(this@ZenithApplication)
-                    RemainingTargetWidget().updateAll(this@ZenithApplication)
-                    PhoneFreeTimeWidget().updateAll(this@ZenithApplication)
-                } catch (_: Exception) {
+                    ScreenTimeWidgetUpdater.refreshNow(this@ZenithApplication)
+                } catch (t: Throwable) {
+                    android.util.Log.w("ScreenTimeWidget", "config change refresh failed", t)
                 }
             }
         }
