@@ -31,7 +31,7 @@ internal enum class ScreenTimeWidgetVariant(
     DETAILS(
         layoutRes = R.layout.screen_time_widget_4x4,
         providerClass = ScreenTimeWidget4x4Provider::class.java,
-        cardHeightDp = 362f,
+        cardHeightDp = 374f,
         legendLimit = 4
     );
 }

@@ -5,10 +5,17 @@
     android:paddingStart="5dp"
     android:paddingEnd="5dp">
 
+  <!--
+    竖向合计（卡顶 = 0，掌心管家 1116×2480 实测 2.837 px/dp）：
+    16(内容上边距) + 3(头部上方) + 27(头部行) + 16(柱图上方) + 125(柱图) +
+    16(柱图下沿到图例) + 36(图例一行) + 0(图例下沿到底块) + 135(底块) = 374dp。
+    实测锚点：网格顶 80.4dp、基线 167.4dp（= 62 + 18 / 62 + 105，见 ScreenTimeWidgetRender）、
+    横轴标签字底约 178.7dp、图例名称 204.8–217.5dp、时长 223.1–232.3dp、底块起点 240.3dp。
+  -->
   <LinearLayout
     android:id="@+id/widget_root"
     android:layout_width="match_parent"
-    android:layout_height="355dp"
+    android:layout_height="374dp"
     android:background="@drawable/bg_screen_time_widget_card"
     android:orientation="vertical"
     android:paddingTop="16dp">
@@ -105,18 +112,20 @@
     <ImageView
         android:id="@+id/widget_chart"
         android:layout_width="match_parent"
-        android:layout_height="113dp"
+        android:layout_height="125dp"
         android:layout_marginStart="13dp"
         android:layout_marginTop="16dp"
         android:layout_marginEnd="16dp"
         android:contentDescription="@null"
         android:scaleType="fitXY" />
 
+    <!-- 图例：柱图下沿再 16dp；位图 36dp 内是「名称 13sp / 时长 9sp」两行 -->
     <ImageView
         android:id="@+id/widget_legend_row1"
         android:layout_width="match_parent"
         android:layout_height="36dp"
         android:layout_marginStart="13dp"
+        android:layout_marginTop="16dp"
         android:layout_marginEnd="13dp"
         android:contentDescription="@null"
         android:scaleType="fitXY" />
@@ -132,7 +141,6 @@
         android:id="@+id/widget_apps_block"
         android:layout_width="match_parent"
         android:layout_height="135dp"
-        android:layout_marginTop="16dp"
         android:background="@drawable/bg_screen_time_widget_apps">
 
         <LinearLayout

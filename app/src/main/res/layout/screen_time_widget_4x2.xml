@@ -5,10 +5,14 @@
     android:paddingStart="5dp"
     android:paddingEnd="5dp">
 
+  <!--
+    竖向合计（卡顶 = 0）：16(内容上边距) + 3(头部上方) + 27(头部行) + 22(分段条上方) +
+    6(分段条) + 20(图例上方) + 38(图例一行) = 132dp；卡高写资源真值 148dp，余下 16dp 留白在底部。
+  -->
   <LinearLayout
     android:id="@+id/widget_root"
     android:layout_width="match_parent"
-    android:layout_height="140dp"
+    android:layout_height="148dp"
     android:background="@drawable/bg_screen_time_widget_card"
     android:orientation="vertical"
     android:paddingTop="16dp"

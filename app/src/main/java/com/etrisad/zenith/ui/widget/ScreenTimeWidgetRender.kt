@@ -25,7 +25,14 @@ internal object ScreenTimeWidgetRender {
     // 轴标签 11sp，画在基线下方、间隔 6dp（掌心管家实测：标签在网格下面而不是上面）。
     private const val CHART_AXIS_SP = 11f
     private const val CHART_LABEL_GAP_DP = 6f
-    private const val CHART_BOTTOM_PAD_DP = 2f
+
+    // 绘图区（网格）钉死在位图里：顶部 18dp、基线 105dp（绘图区高 87dp）。
+    // 卡顶到柱图 ImageView 顶是 62dp，所以网格顶 80dp、基线 167dp，与掌心管家
+    // 真机实测的 80.4 / 167.4 重合；位图总高 125dp，基线以下的 20dp 只放
+    // 11sp 的 0/6/12/18 时标签 —— 不再拿整张 125dp 当绘图区。
+    private const val CHART_PLOT_TOP_DP = 18f
+    private const val CHART_PLOT_BOTTOM_DP = 105f
+
     private const val MIN_HOUR_MINUTES = 60f
     private const val GOAL_STROKE_DP = 1.2f
     private const val GRID_STROKE_DP = 1f
@@ -91,9 +98,11 @@ internal object ScreenTimeWidgetRender {
 
     /**
      * 24 小时堆叠柱 + 网格 + 目标线（几何照掌心管家 Details 实测）：
-     * - 竖轴刻度标签（0时/6时/12时/18时）画在**网格下方**、距基线约 6dp，11sp、次文字色，
+     * - 绘图区（网格）钉死在位图上部 **18dp → 105dp**（高 87dp）；位图高 125dp，
+     *   基线以下那 20dp 只放轴标签；
+     * - 竖轴刻度标签（0时/6时/12时/18时）画在**网格下方**、距基线 6dp，11sp、次文字色，
      *   分别居中对齐到 0/6/12/18 点的竖线（最左那条贴边时把字整体右移，不裁字）；
-     * - 竖向虚线从图表顶端画到基线，落在 0/6/12/18/24 点的位置上（与标签同 x，
+     * - 竖向虚线从绘图区顶端画到基线，落在 0/6/12/18/24 点的位置上（与标签同 x，
      *   最后一条 24 点收右边的口，掌心管家也是这样合围的）；
      * - 横向 3 条虚线：顶部 / 中间 / 基线；
      * - 目标线按每日目标均摊到每小时，绿色虚线（#6DD19A）。
@@ -113,7 +122,7 @@ internal object ScreenTimeWidgetRender {
 
         val gridStroke = GRID_STROKE_DP * dp
 
-        // 轴标签在基线下方：先按真实字形量一下高度，再决定绘图区到哪为止。
+        // 轴标签的墨迹上沿：基线下方 6dp 起画，字底线留在 20dp 那条带子里。
         val ticks = intArrayOf(0, 6, 12, 18)
         val tickText = ticks.map { tick ->
             axisLabel(if (tick == 0) "0" else String.format(java.util.Locale.US, "%02d", tick))
@@ -125,18 +134,16 @@ internal object ScreenTimeWidgetRender {
             textAlign = Paint.Align.CENTER
         }
         val ink = Rect()
-        var inkHeight = 0
         var inkTop = 0
         for (text in tickText) {
             labelPaint.getTextBounds(text, 0, text.length, ink)
-            inkHeight = maxOf(inkHeight, ink.height())
             inkTop = minOf(inkTop, ink.top)
         }
         val labelGap = CHART_LABEL_GAP_DP * dp
 
-        // 顶部留半个描边，顶部那条横向虚线才是完整的。
-        val plotTop = gridStroke / 2f
-        val plotBottom = bitmap.height - labelGap - inkHeight - CHART_BOTTOM_PAD_DP * dp
+        // 绘图区固定 18dp–105dp；位图比它高的那 20dp 是给基线下方的轴标签的。
+        val plotTop = CHART_PLOT_TOP_DP * dp
+        val plotBottom = CHART_PLOT_BOTTOM_DP * dp
         val plotHeight = (plotBottom - plotTop).coerceAtLeast(1f)
         val slot = bitmap.width / 24f
 

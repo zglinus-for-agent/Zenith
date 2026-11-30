@@ -45,9 +45,9 @@ internal object ScreenTimeWidgetUpdater {
     private const val LEGEND_4X2_INSET_DP = 29f
     private const val LEGEND_4X2_HEIGHT_DP = 38f
 
-    // 4×4：柱状图 113dp，左 13dp / 右 16dp；图例一行 36dp，左右各 13dp
+    // 4×4：柱状图 125dp（位图里绘图区 18–105dp），左 13dp / 右 16dp；图例一行 36dp，左右各 13dp
     private const val CHART_INSET_DP = 29f
-    private const val CHART_HEIGHT_DP = 113f
+    private const val CHART_HEIGHT_DP = 125f
     private const val LEGEND_4X4_INSET_DP = 26f
     private const val LEGEND_4X4_HEIGHT_DP = 36f
 
@@ -165,6 +165,8 @@ internal object ScreenTimeWidgetUpdater {
             lastFullRefreshAt = now
         }
 
+        // 采集只走 ScreenUsageHelper 这一条口径；小部件允许吃它的 60s 缓存，
+        // 所以这里拿到的数据最多比「此刻」旧 60s（30 分钟定时刷新和回前台刷新都不受影响）。
         val snapshot = ScreenTimeWidgetData.load(appContext)
         // 口径出问题时不许静默：事件流读失败、总量超上限被裁剪等都会落一条 notes。
         for (note in snapshot.notes) {
