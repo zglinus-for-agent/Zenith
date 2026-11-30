@@ -21,7 +21,7 @@ internal class WidgetPalette(
     val textPrimary: Int,
     val textUnit: Int,
     val textSecondary: Int,
-    /** 图例里「时长」那一行：实测是 #89000000 / #89FFFFFF，比次文字色淡一档。 */
+    /** 图例里「时长」那一行：取 #89000000 / #89FFFFFF，比次文字色淡一档。 */
     val legendDuration: Int,
     val grid: Int,
     val goal: Int,

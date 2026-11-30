@@ -23,7 +23,7 @@ import kotlin.math.roundToInt
  * 一次刷新只采集一份 [WidgetSnapshot]，然后按 [ScreenTimeWidgetVariant] 分别渲染
  * 4×2（General）与 4×4（Details）两个入口。
  *
- * 几何全部取自实测的 dp/sp，位图按同样的 dp × density 生成，
+ * 几何全部按设计尺寸 dp/sp，位图按同样的 dp × density 生成，
  * ImageView 用 fitXY 1:1 贴回，所以不会被拉伸。
  *
  * 深浅配色在 [WidgetPalette.resolve] 里按系统 uiMode 选一套，这里负责把
@@ -54,7 +54,7 @@ internal object ScreenTimeWidgetUpdater {
     // 图例字号不在这里定：4×2 与 4×4 共用同一张 item，
     // 名称 13sp / 时长 9sp 只在 ScreenTimeWidgetRender 里有一份（legendRow 的默认值）。
 
-    // 4×4 底部块：图标 27dp、圆角 10dp（item 实测）
+    // 4×4 底部块：图标 27dp、圆角 10dp
     private const val APP_ICON_DP = 27f
     private const val APP_ICON_CORNER_DP = 10f
 
@@ -222,7 +222,7 @@ internal object ScreenTimeWidgetUpdater {
      * 颜色不再运行时下发：卡片/底块/字色全部走 @color 资源（values-night 自动反色），
      * 布局里就是 @color/widget_card_bg 这类引用。原因：RemoteViews 的
      * setInt("setBackgroundResource") 依赖方法是否 @RemotableViewMethod，
-     * 实测在真机上不生效（卡片变透明、底块留白），所以改成资源层解决。
+     * 在真机上不生效（卡片变透明、底块留白），所以改成资源层解决。
      */
     @Suppress("UNUSED_PARAMETER")
     private fun applyPalette(

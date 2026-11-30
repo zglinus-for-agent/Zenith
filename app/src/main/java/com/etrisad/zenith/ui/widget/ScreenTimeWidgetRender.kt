@@ -22,13 +22,13 @@ import android.text.TextPaint
  */
 internal object ScreenTimeWidgetRender {
 
-    // 轴标签 11sp，画在基线下方、间隔 6dp（实测：标签在网格下面而不是上面）。
+    // 轴标签 11sp，画在基线下方、间隔 6dp（标签在网格下面而不是上面）。
     private const val CHART_AXIS_SP = 11f
     private const val CHART_LABEL_GAP_DP = 6f
 
     // 绘图区（网格）钉死在位图里：顶部 18dp、基线 105dp（绘图区高 87dp）。
-    // 卡顶到柱图 ImageView 顶是 62dp，所以网格顶 80dp、基线 167dp，与实测量值
-    // 真机实测的 80.4 / 167.4 重合；位图总高 125dp，基线以下的 20dp 只放
+    // 卡顶到柱图 ImageView 顶是 62dp，所以网格顶 80dp、基线 167dp，与设计尺寸
+    // 位图总高 125dp，基线以下的 20dp 只放
     // 11sp 的 0/6/12/18 时标签 —— 不再拿整张 125dp 当绘图区。
     private const val CHART_PLOT_TOP_DP = 18f
     private const val CHART_PLOT_BOTTOM_DP = 105f
@@ -97,7 +97,7 @@ internal object ScreenTimeWidgetRender {
     }
 
     /**
-     * 24 小时堆叠柱 + 网格 + 目标线（几何按实测值）：
+     * 24 小时堆叠柱 + 网格 + 目标线（几何按设计尺寸）：
      * - 绘图区（网格）钉死在位图上部 **18dp → 105dp**（高 87dp）；位图高 125dp，
      *   基线以下那 20dp 只放轴标签；
      * - 竖轴刻度标签（0时/6时/12时/18时）画在**网格下方**、距基线 6dp，11sp、次文字色，
