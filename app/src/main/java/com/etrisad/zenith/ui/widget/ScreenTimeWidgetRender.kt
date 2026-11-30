@@ -6,6 +6,7 @@ import android.graphics.Canvas
 import android.graphics.DashPathEffect
 import android.graphics.Paint
 import android.graphics.Path
+import android.graphics.Rect
 import android.graphics.RectF
 import android.graphics.Typeface
 import android.text.TextPaint
@@ -21,7 +22,9 @@ import android.text.TextPaint
  */
 internal object ScreenTimeWidgetRender {
 
-    private const val CHART_LABEL_DP = 13f
+    // 轴标签 11sp，画在基线下方、间隔 6dp（掌心管家实测：标签在网格下面而不是上面）。
+    private const val CHART_AXIS_SP = 11f
+    private const val CHART_LABEL_GAP_DP = 6f
     private const val CHART_BOTTOM_PAD_DP = 2f
     private const val MIN_HOUR_MINUTES = 60f
     private const val GOAL_STROKE_DP = 1.2f
@@ -29,12 +32,14 @@ internal object ScreenTimeWidgetRender {
     private const val BAR_WIDTH_DP = 6f
     private const val BAR_CORNER_DP = 2f
 
-    // 图例几何（对着掌心管家裁图量的）：圆点 ⌀4dp、类别名 14sp、时长 12sp、
-    // 圆点与名字之间 4dp、项与项之间 14dp（名字到下一个名字约 24dp）。
-    const val LEGEND_DOT_DP = 4f
-    const val LEGEND_NAME_SP = 14f
-    const val LEGEND_DURATION_SP = 12f
-    private const val DOT_GAP_DP = 4f
+    // 图例一格（4×2 与 4×4 共用同一张掌心管家 item 布局）：
+    // 圆点 ⌀6dp、距左 3dp；类别名 13sp 紧贴圆点右侧 3dp、与圆点垂直居中；
+    // 时长 9sp 在名字正下方、左对齐名字；项与项之间 14dp，整格 wrap_content。
+    const val LEGEND_DOT_DP = 6f
+    const val LEGEND_NAME_SP = 13f
+    const val LEGEND_DURATION_SP = 9f
+    private const val DOT_GAP_DP = 3f
+    private const val LEGEND_START_PAD_DP = 3f
     private const val ITEM_GAP_DP = 14f
 
     private fun bitmapOf(widthPx: Int, heightPx: Int): Bitmap =
@@ -85,11 +90,14 @@ internal object ScreenTimeWidgetRender {
     }
 
     /**
-     * 24 小时堆叠柱 + 网格 + 目标线：
-     * - 竖向 4 条虚线，画在轴标签（0时/6时/12时/18时）正下方，跟标签同 x；
+     * 24 小时堆叠柱 + 网格 + 目标线（几何照掌心管家 Details 实测）：
+     * - 竖轴刻度标签（0时/6时/12时/18时）画在**网格下方**、距基线约 6dp，11sp、次文字色，
+     *   分别居中对齐到 0/6/12/18 点的竖线（最左那条贴边时把字整体右移，不裁字）；
+     * - 竖向虚线从图表顶端画到基线，落在 0/6/12/18/24 点的位置上（与标签同 x，
+     *   最后一条 24 点收右边的口，掌心管家也是这样合围的）；
      * - 横向 3 条虚线：顶部 / 中间 / 基线；
      * - 目标线按每日目标均摊到每小时，绿色虚线（#6DD19A）。
-     * 柱子宽 6dp、圆角 2dp，按小时堆叠，颜色仍取 [slices] 的名次色。
+     * 柱子宽 6dp、圆角 2dp，按小时堆叠，颜色取切片自带的固定类别色。
      */
     fun hourlyChart(
         snapshot: WidgetSnapshot,
@@ -103,9 +111,32 @@ internal object ScreenTimeWidgetRender {
         val bitmap = bitmapOf(widthPx, heightPx)
         val canvas = Canvas(bitmap)
 
-        val labelHeight = CHART_LABEL_DP * dp * 1.6f
-        val plotTop = labelHeight
-        val plotBottom = bitmap.height - CHART_BOTTOM_PAD_DP * dp
+        val gridStroke = GRID_STROKE_DP * dp
+
+        // 轴标签在基线下方：先按真实字形量一下高度，再决定绘图区到哪为止。
+        val ticks = intArrayOf(0, 6, 12, 18)
+        val tickText = ticks.map { tick ->
+            axisLabel(if (tick == 0) "0" else String.format(java.util.Locale.US, "%02d", tick))
+        }
+        val labelPaint = TextPaint(Paint.ANTI_ALIAS_FLAG).apply {
+            color = palette.textSecondary
+            textSize = CHART_AXIS_SP * dp
+            typeface = regularTypeface()
+            textAlign = Paint.Align.CENTER
+        }
+        val ink = Rect()
+        var inkHeight = 0
+        var inkTop = 0
+        for (text in tickText) {
+            labelPaint.getTextBounds(text, 0, text.length, ink)
+            inkHeight = maxOf(inkHeight, ink.height())
+            inkTop = minOf(inkTop, ink.top)
+        }
+        val labelGap = CHART_LABEL_GAP_DP * dp
+
+        // 顶部留半个描边，顶部那条横向虚线才是完整的。
+        val plotTop = gridStroke / 2f
+        val plotBottom = bitmap.height - labelGap - inkHeight - CHART_BOTTOM_PAD_DP * dp
         val plotHeight = (plotBottom - plotTop).coerceAtLeast(1f)
         val slot = bitmap.width / 24f
 
@@ -126,15 +157,9 @@ internal object ScreenTimeWidgetRender {
 
         val gridPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
             style = Paint.Style.STROKE
-            strokeWidth = GRID_STROKE_DP * dp
+            strokeWidth = gridStroke
             color = palette.grid
             pathEffect = DashPathEffect(floatArrayOf(3f * dp, 3f * dp), 0f)
-        }
-        val labelPaint = TextPaint(Paint.ANTI_ALIAS_FLAG).apply {
-            color = palette.textSecondary
-            textSize = 11f * dp
-            typeface = regularTypeface()
-            textAlign = Paint.Align.CENTER
         }
 
         // 横向 3 条：顶、中、基线。
@@ -143,15 +168,18 @@ internal object ScreenTimeWidgetRender {
             canvas.drawLine(0f, y, bitmap.width.toFloat(), y, gridPaint)
         }
 
-        // 竖向 4 条 + 轴标签，x 用标签自己的位置（6 小时一格里居中）。
-        for (tick in intArrayOf(0, 6, 12, 18)) {
-            val centerX = (tick + 0.5f) * slot
-            canvas.drawLine(centerX, plotTop, centerX, plotBottom, gridPaint)
-            val label = if (tick == 0) "0" else String.format(java.util.Locale.US, "%02d", tick)
-            val text = axisLabel(label)
+        // 竖向 5 条（0/6/12/18/24 点）+ 基线下方 4 个标签，两者同 x。
+        for (boundary in intArrayOf(0, 6, 12, 18, 24)) {
+            val x = boundary * slot
+            canvas.drawLine(x, plotTop, x, plotBottom, gridPaint)
+        }
+        val labelBaseline = plotBottom + labelGap - inkTop
+        ticks.forEachIndexed { index, tick ->
+            val text = tickText[index]
             val half = labelPaint.measureText(text) / 2f
+            val centerX = tick * slot
             val x = centerX.coerceIn(half, (bitmap.width - half).coerceAtLeast(half))
-            canvas.drawText(text, x, labelHeight - 4f * dp, labelPaint)
+            canvas.drawText(text, x, labelBaseline, labelPaint)
         }
 
         // 每日目标：按 24 小时均摊成每小时的「准点上限」，绿色虚线。
@@ -210,9 +238,11 @@ internal object ScreenTimeWidgetRender {
     }
 
     /**
-     * 图例：[slices] 从左往右按内容自然宽度紧排，项与项之间固定 [ITEM_GAP_DP]，
-     * 每项 = 「圆点（⌀4dp，与名字中线对齐）+ 右侧两行：类别名 14sp（字色 = 名次色）、
-     * 时长 12sp（次文字色）」，时长与名字左对齐。整行靠左，右边留白。
+     * 图例（4×2 与 4×4 共用同一张掌心管家 item 布局）：
+     * 每一格 = 「左边距 3dp + 圆点 ⌀6dp + 3dp + 右侧两行」，两行是
+     * 类别名 13sp（字色 = 该类别自己的固定色，与圆点垂直居中）/ 时长 9sp
+     * （#89 次文字色，在名字正下方、左对齐名字）。整格 wrap_content、按内容
+     * 自然宽度从 LEFT 紧排，项与项之间固定 [ITEM_GAP_DP]，右边留白。
      *
      * 内容总宽超过位图宽度时才按比例截断（名字与时长都 ellipsize end），
      * 保证任何时候都不会压到下一项。
@@ -237,7 +267,7 @@ internal object ScreenTimeWidgetRender {
         }
         val durationPaint = TextPaint(Paint.ANTI_ALIAS_FLAG).apply {
             textSize = durationSp * dp
-            color = palette.textSecondary
+            color = palette.legendDuration
             typeface = regularTypeface()
             textAlign = Paint.Align.LEFT
         }
@@ -246,11 +276,14 @@ internal object ScreenTimeWidgetRender {
         val dotRadius = dotSize / 2f
         val dotGap = DOT_GAP_DP * dp
         val itemGap = ITEM_GAP_DP * dp
-        val textOffset = dotSize + dotGap
+        val startPad = LEGEND_START_PAD_DP * dp
+        // 圆点 + 间距 = 文字相对格左的偏移
+        val textOffset = startPad + dotSize + dotGap
 
         val nameBaseline = bitmap.height * 0.45f
         val durationBaseline = bitmap.height * 0.90f
-        val dotCenterY = nameBaseline - nameSp * 0.42f * dp
+        // 圆点与名字的字面（不是行框）垂直居中
+        val dotCenterY = nameBaseline - nameSp * 0.72f * dp / 2f
 
         val width = bitmap.width.toFloat()
         val totalGap = itemGap * (slices.size - 1)
@@ -271,7 +304,7 @@ internal object ScreenTimeWidgetRender {
         slices.forEachIndexed { index, slice ->
             val textWidth = naturalText[index] * scale
             dotPaint.color = slice.color
-            canvas.drawCircle(x + dotRadius, dotCenterY, dotRadius, dotPaint)
+            canvas.drawCircle(x + startPad + dotRadius, dotCenterY, dotRadius, dotPaint)
             namePaint.color = slice.color
             canvas.drawText(
                 ellipsize(slice.label, namePaint, textWidth),

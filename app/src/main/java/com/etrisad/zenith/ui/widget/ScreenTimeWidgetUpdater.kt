@@ -45,20 +45,17 @@ internal object ScreenTimeWidgetUpdater {
     private const val LEGEND_4X2_INSET_DP = 29f
     private const val LEGEND_4X2_HEIGHT_DP = 38f
 
-    // 4×4：柱状图 125dp，左 13dp / 右 16dp；图例一行 24dp，左右各 13dp
+    // 4×4：柱状图 113dp，左 13dp / 右 16dp；图例一行 36dp，左右各 13dp
     private const val CHART_INSET_DP = 29f
-    private const val CHART_HEIGHT_DP = 125f
+    private const val CHART_HEIGHT_DP = 113f
     private const val LEGEND_4X4_INSET_DP = 26f
-    private const val LEGEND_4X4_HEIGHT_DP = 24f
+    private const val LEGEND_4X4_HEIGHT_DP = 36f
 
-    // 图例字号：4×2 的 38dp 行用 14 / 12，4×4 的 24dp 行用 12 / 10（否则会裁字）
-    private const val LEGEND_4X2_NAME_SP = 14f
-    private const val LEGEND_4X2_DURATION_SP = 12f
-    private const val LEGEND_4X4_NAME_SP = 12f
-    private const val LEGEND_4X4_DURATION_SP = 10f
+    // 图例字号不在这里定：4×2 与 4×4 共用同一张掌心管家 item，
+    // 名称 13sp / 时长 9sp 只在 ScreenTimeWidgetRender 里有一份（legendRow 的默认值）。
 
-    // 4×4 底部块：图标 40dp、圆角 10dp
-    private const val APP_ICON_DP = 40f
+    // 4×4 底部块：图标 27dp、圆角 10dp（掌心管家 item 实测）
+    private const val APP_ICON_DP = 27f
     private const val APP_ICON_CORNER_DP = 10f
 
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
@@ -169,6 +166,10 @@ internal object ScreenTimeWidgetUpdater {
         }
 
         val snapshot = ScreenTimeWidgetData.load(appContext)
+        // 口径出问题时不许静默：事件流读失败、总量超上限被裁剪等都会落一条 notes。
+        for (note in snapshot.notes) {
+            Log.w(TAG, "data note: $note")
+        }
         val palette = WidgetPalette.resolve(appContext)
         for ((targetVariant, targetIds) in targets) {
             // 同一次刷新里，分段条 / 图例 / 柱状图共用这一份有序切片。
@@ -318,9 +319,7 @@ internal object ScreenTimeWidgetUpdater {
                 palette = palette,
                 widthPx = contentWidthPx(widthDp, LEGEND_4X2_INSET_DP, scale),
                 heightPx = dpPx(LEGEND_4X2_HEIGHT_DP, scale),
-                dp = scale,
-                nameSp = LEGEND_4X2_NAME_SP,
-                durationSp = LEGEND_4X2_DURATION_SP
+                dp = scale
             )
         )
     }
@@ -384,9 +383,7 @@ internal object ScreenTimeWidgetUpdater {
                     palette = palette,
                     widthPx = contentWidthPx(widthDp, LEGEND_4X4_INSET_DP, scale),
                     heightPx = dpPx(LEGEND_4X4_HEIGHT_DP, scale),
-                    dp = scale,
-                    nameSp = LEGEND_4X4_NAME_SP,
-                    durationSp = LEGEND_4X4_DURATION_SP
+                    dp = scale
                 )
             )
         }
@@ -449,7 +446,8 @@ internal object ScreenTimeWidgetUpdater {
      * 1. 数据层已按时长降序；
      * 2. 超过上限时先保住「其他」（未分类），再保内置四类，自定义类别里最小的先被合并；
      * 3. 合并出来的那一项叫「其余」，时长是剩余各项之和，排在最后；
-     * 4. 最后按位置给色：第 1 名蓝、第 2 名橙、第 3 名绿、第 4 名及以后灰。
+     * 4. 颜色**不按名次**：每项都用它自己类别的固定色（WidgetCategoryColor），
+     *    「其余」固定浅灰。排名只影响顺序，不影响颜色。
      */
     private fun orderedSlices(
         context: Context,
@@ -459,16 +457,16 @@ internal object ScreenTimeWidgetUpdater {
         val all = snapshot.categories
         if (all.isEmpty()) return emptyList()
 
-        fun sliceOf(category: WidgetCategory, index: Int): WidgetSlice = WidgetSlice(
+        fun sliceOf(category: WidgetCategory): WidgetSlice = WidgetSlice(
             key = category.key,
             label = category.label,
-            color = WidgetPalette.rankColor(index),
+            color = category.color,
             millis = category.millis,
             durationText = formatWidgetDuration(context, category.millis),
             memberKeys = setOf(category.key)
         )
 
-        if (all.size <= limit) return all.mapIndexed { index, category -> sliceOf(category, index) }
+        if (all.size <= limit) return all.map { category -> sliceOf(category) }
 
         val budget = (limit - 1).coerceAtLeast(0)
         val builtInIds = setOf(
@@ -489,13 +487,13 @@ internal object ScreenTimeWidgetUpdater {
 
         val result = ArrayList<WidgetSlice>(limit)
         kept.sortedByDescending { it.millis }
-            .forEach { result.add(sliceOf(it, result.size)) }
+            .forEach { result.add(sliceOf(it)) }
         if (merged.isNotEmpty() && mergedMillis > 0L) {
             result.add(
                 WidgetSlice(
                     key = WidgetSlice.MERGED_KEY,
                     label = context.getString(R.string.screen_time_widget_merged),
-                    color = WidgetPalette.rankColor(result.size),
+                    color = WidgetCategoryColor.MERGED,
                     millis = mergedMillis,
                     durationText = formatWidgetDuration(context, mergedMillis),
                     memberKeys = merged.map { it.key }.toSet()

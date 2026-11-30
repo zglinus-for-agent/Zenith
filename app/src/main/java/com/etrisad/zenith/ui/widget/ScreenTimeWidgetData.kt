@@ -19,13 +19,14 @@ import java.time.ZoneId
  * 小部件配色。RemoteViews 跑不了 Compose 主题，所以只在 updater 里读
  * [android.content.res.Configuration.uiMode] 选一套：[LIGHT] 或 [DARK]。
  *
- * 类别色不跟主题变，也不绑类别本身 —— 掌心管家是「按名次取色」：
- * 第 1 名蓝、第 2 名橙、第 3 名绿、第 4 名及以后灰（见 [rankColor]）。
+ * 类别色不在这里 —— 它跟主题无关、也不跟名次有关，见 [WidgetCategoryColor]。
  */
 internal class WidgetPalette(
     val textPrimary: Int,
     val textUnit: Int,
     val textSecondary: Int,
+    /** 图例里「时长」那一行：掌心管家是 #89000000 / #89FFFFFF，比次文字色淡一档。 */
+    val legendDuration: Int,
     val grid: Int,
     val goal: Int,
     /** 卡片背景 shape（12dp 圆角）；深色单独一张。 */
@@ -35,19 +36,6 @@ internal class WidgetPalette(
 ) {
 
     companion object {
-        private val RANK_BLUE = 0xFF52A0EF.toInt()
-        private val RANK_ORANGE = 0xFFFFCC68.toInt()
-        private val RANK_GREEN = 0xFF6DD19A.toInt()
-        private val RANK_GREY = 0xFFB2B2BF.toInt()
-
-        /** 名次色：0 蓝、1 橙、2 绿，3 及以后灰。分段条、图例、柱状图都用这一份。 */
-        fun rankColor(index: Int): Int = when (index) {
-            0 -> RANK_BLUE
-            1 -> RANK_ORANGE
-            2 -> RANK_GREEN
-            else -> RANK_GREY
-        }
-
         /**
          * 浅色：卡 #FFFFFF、底块 #F4F4F4、主字 #D9000000、单位 #70000000、次字 #99000000。
          * 卡与底块的颜色在两张 shape drawable 里（背景不能用色值，得保留 12dp 圆角）。
@@ -56,6 +44,7 @@ internal class WidgetPalette(
             textPrimary = 0xD9000000.toInt(),
             textUnit = 0x70000000.toInt(),
             textSecondary = 0x99000000.toInt(),
+            legendDuration = 0x89000000.toInt(),
             grid = 0xFFE0E0E0.toInt(),
             goal = 0xFF6DD19A.toInt(),
             cardBackgroundRes = R.drawable.bg_screen_time_widget_card,
@@ -70,6 +59,7 @@ internal class WidgetPalette(
             textPrimary = 0xFFFFFFFF.toInt(),
             textUnit = 0x70FFFFFF.toInt(),
             textSecondary = 0x99FFFFFF.toInt(),
+            legendDuration = 0x89FFFFFF.toInt(),
             grid = 0xFF4A4D63.toInt(),
             goal = 0xFF6DD19A.toInt(),
             cardBackgroundRes = R.drawable.bg_screen_time_widget_card_dark,
@@ -85,8 +75,58 @@ internal class WidgetPalette(
 }
 
 /**
+ * 类别色：**固定绑类别，不绑名次**。名次只决定展示顺序（时长降序），
+ * 分段条、图例、4×4 柱状图三处都取这一份，所以同一个类别任何时候都是同一个颜色。
+ *
+ * - 内置四类固定：社交 #52A0EF、娱乐 #FFCC68、高效 #6DD19A、工具 #B2B2BF；
+ * - 未分类「其他」#8E8E93；
+ * - 图例溢出合并出来的「其余」#C7C7CC；
+ * - 自定义类别优先用 `colorArgb`，没有就按 id 稳定散列到 [FALLBACK] 里取一个
+ *   （用 `String.hashCode()`，同一 id 每次都是同一个颜色）。
+ */
+internal object WidgetCategoryColor {
+
+    // 0xFFxxxxxx 是 Long 字面量，得 .toInt()，所以只能是 val 不能是 const val。
+    private val PRODUCTIVE = 0xFF6DD19A.toInt()
+    private val SOCIAL = 0xFF52A0EF.toInt()
+    private val LEISURE = 0xFFFFCC68.toInt()
+    private val UTILITIES = 0xFFB2B2BF.toInt()
+    private val UNCATEGORIZED = 0xFF8E8E93.toInt()
+
+    /** 图例里被合并掉的那些类别，统一用这个浅灰。 */
+    val MERGED = 0xFFC7C7CC.toInt()
+
+    /** 自定义类别没有自带色时的后备板。 */
+    private val FALLBACK = intArrayOf(
+        0xFFA78BFA.toInt(),
+        0xFFF472B6.toInt(),
+        0xFF38BDF8.toInt(),
+        0xFFFBBF24.toInt(),
+        0xFF34D399.toInt(),
+        0xFF94A3B8.toInt()
+    )
+
+    fun of(category: AppCategory): Int = when (category.id) {
+        AppCategory.PRODUCTIVE.id -> PRODUCTIVE
+        AppCategory.SOCIAL.id -> SOCIAL
+        AppCategory.LEISURE.id -> LEISURE
+        AppCategory.UTILITIES.id -> UTILITIES
+        AppCategory.UNCATEGORIZED.id -> UNCATEGORIZED
+        else -> custom(category)
+    }
+
+    /** 自定义类别：自带色优先（alpha 为 0 视为没有），否则按 id 散列到后备板。 */
+    private fun custom(category: AppCategory): Int {
+        val own = category.colorArgb
+        if (own != null && (own ushr 24) != 0) return own
+        val slot = ((category.id.hashCode() % FALLBACK.size) + FALLBACK.size) % FALLBACK.size
+        return FALLBACK[slot]
+    }
+}
+
+/**
  * 有序切片：分段条、图例、柱状图共用的**同一份**列表（同一次排序、同一次 Top4 +
- * 「其余」合并、同一套名次色）。key 是类别 id，合并项固定用 [MERGED_KEY]。
+ * 「其余」合并、同一套固定类别色）。key 是类别 id，合并项固定用 [MERGED_KEY]。
  */
 internal data class WidgetSlice(
     val key: String,
@@ -104,12 +144,14 @@ internal data class WidgetSlice(
 
 /**
  * 一个类别在今日的用量。key 是类别 id（"UNCATEGORIZED" 表示「其他」）。
- * 这里不带颜色：颜色按名次在 [WidgetSlice] 上给，避免数据层和图例各带一套色。
+ * color 是类别自己的固定色（见 [WidgetCategoryColor]），跟排名无关；
+ * 合并出来的「其余」不在数据层，由 updater 在 [WidgetSlice] 上给。
  */
 internal data class WidgetCategory(
     val key: String,
     val label: String,
-    val millis: Long
+    val millis: Long,
+    val color: Int
 )
 
 internal data class WidgetApp(
@@ -128,7 +170,12 @@ internal data class WidgetSnapshot(
     /** 今日使用最多的应用（已按降序，最多 6 个）。 */
     val apps: List<WidgetApp>,
     /** 每日屏幕时间目标（分钟）；0 表示未设置。 */
-    val dailyTargetMinutes: Int
+    val dailyTargetMinutes: Int,
+    /**
+     * 数据异常说明（事件流读失败、总量超上限被裁剪等）。不参与渲染，
+     * 由 updater 落到 logcat —— 口径出问题时宁可留痕，不许静默。
+     */
+    val notes: List<String> = emptyList()
 ) {
     val hasData: Boolean get() = hasUsageAccess && totalMillis > 0L
 }
@@ -137,6 +184,13 @@ internal object ScreenTimeWidgetData {
 
     private const val MAX_APPS = 6
     private const val LAUNCHER_QUERY_FLAGS = 0
+
+    /**
+     * 事件查询在「今日 0 点」之前多拉一段：跨零点的会话（昨晚 23:50 起的视频）它的
+     * RESUMED 在昨天，只查 [今日0点, now] 会整段漏掉。多拉 12 小时再按 [0点, now]
+     * 裁剪 —— 裁剪那一步保证只算零点之后的部分，不会把昨天的量算进来。
+     */
+    private const val EVENT_LOOKBACK_MS = 12L * 60L * 60L * 1_000L
 
     suspend fun load(context: Context): WidgetSnapshot {
         val appContext = context.applicationContext
@@ -164,20 +218,37 @@ internal object ScreenTimeWidgetData {
         val dayStart = DateTimeUtils.getDayStartTime(now, 0, 0)
         val launcherPackages = launcherPackages(appContext)
         val selfPackage = appContext.packageName
+        val accepted = launcherPackages - selfPackage
 
-        val perPackage = queryDailyTotals(usm, dayStart, now)
-            .filterKeys { it in launcherPackages && it != selfPackage }
-
-        if (perPackage.isEmpty()) {
-            return WidgetSnapshot(true, 0L, emptyList(), emptyMap(), emptyList(), targetMinutes)
-        }
+        // 只走一条路：UsageEvents 配对 RESUMED/PAUSED，每段裁到 [今日0点, now]。
+        // 一次遍历同时得到「每包总时长」与「每小时×每包时长」，下面的总量、分类、
+        // 应用榜、柱状图全部从这一份单元派生 —— 所以四处之和必然相等。
+        val usage = collectDayUsage(usm, dayStart, now, accepted)
 
         val labelCache = HashMap<String, String>()
         fun labelOf(pkg: String): String = labelCache.getOrPut(pkg) { appLabel(appContext, pkg) }
 
+        // 每包总时长 = 它各小时单元之和（不是独立口径）。
+        val perPackage = LinkedHashMap<String, Long>()
+        for ((pkg, hours) in usage.hourlyByPackage) {
+            val millis = hours.values.sum()
+            if (millis > 0L) perPackage[pkg] = millis
+        }
+
+        if (perPackage.isEmpty()) {
+            return WidgetSnapshot(
+                true, 0L, emptyList(), emptyMap(), emptyList(), targetMinutes, usage.notes
+            )
+        }
+
+        val packageKey = HashMap<String, String>(perPackage.size)
+        for (pkg in perPackage.keys) {
+            packageKey[pkg] = bucketKey(catalog.resolve(pkg, labelOf(pkg)))
+        }
+
         val totalsByKey = LinkedHashMap<String, Long>()
         for ((pkg, millis) in perPackage) {
-            val key = bucketKey(catalog.resolve(pkg, labelOf(pkg)))
+            val key = packageKey.getValue(pkg)
             totalsByKey[key] = (totalsByKey[key] ?: 0L) + millis
         }
 
@@ -193,19 +264,17 @@ internal object ScreenTimeWidgetData {
                     } else {
                         category.label
                     },
-                    millis = millis
+                    millis = millis,
+                    color = WidgetCategoryColor.of(category)
                 )
             }
 
-        // 逐小时分布：按 same bucket 归类，供 24 小时堆叠柱使用。
+        // 逐小时分布：同一份单元按类别归并，供 24 小时堆叠柱使用。
         val hourlyByKey = HashMap<Int, HashMap<String, Long>>()
-        val packageKey = HashMap<String, String>()
-        for (pkg in perPackage.keys) {
-            packageKey[pkg] = bucketKey(catalog.resolve(pkg, labelOf(pkg)))
-        }
-        hourlyUsage(usm, dayStart, now, packageKey).forEach { (hour, map) ->
-            val target = hourlyByKey.getOrPut(hour) { HashMap() }
-            for ((key, millis) in map) {
+        for ((pkg, hours) in usage.hourlyByPackage) {
+            val key = packageKey[pkg] ?: continue
+            for ((hour, millis) in hours) {
+                val target = hourlyByKey.getOrPut(hour) { HashMap() }
                 target[key] = (target[key] ?: 0L) + millis
             }
         }
@@ -221,7 +290,8 @@ internal object ScreenTimeWidgetData {
             categories = categories,
             hourly = hourlyByKey,
             apps = apps,
-            dailyTargetMinutes = targetMinutes
+            dailyTargetMinutes = targetMinutes,
+            notes = usage.notes
         )
     }
 
@@ -257,87 +327,101 @@ internal object ScreenTimeWidgetData {
         }
     }
 
-    private fun queryDailyTotals(usm: UsageStatsManager, start: Long, end: Long): Map<String, Long> {
-        val stats = try {
-            usm.queryUsageStats(UsageStatsManager.INTERVAL_DAILY, start, end)
-        } catch (_: Exception) {
-            null
-        } ?: return emptyMap()
-        val result = HashMap<String, Long>()
-        for (entry in stats) {
-            val millis = entry.totalTimeInForeground
-            if (millis > 0L && !entry.packageName.isNullOrEmpty()) {
-                result[entry.packageName] = (result[entry.packageName] ?: 0L) + millis
-            }
-        }
-        return result
-    }
+    /** 一次遍历的结果：每包 × 每小时的用量单元，外加数据异常说明。 */
+    private class DayUsage(
+        val hourlyByPackage: Map<String, Map<Int, Long>>,
+        val notes: List<String>
+    )
 
     /**
-     * 由 usage events 还原逐小时用量：queryUsageStats 只有日汇总，
-     * 柱状图的小时切分只能靠事件配对。
+     * 用 `queryEvents` 还原今日用量：把 RESUMED/PAUSED 配成会话，每段裁到
+     * [start, end] 再按小时切开。返回「每包 × 每小时」这一份单元，
+     * 总量 / 分类 / 应用榜 / 柱状图都从它派生，所以四处之和必然相等。
+     *
+     * 不再用 `queryUsageStats(INTERVAL_DAILY)` 求总量：它的桶按自然日切、
+     * `totalTimeInForeground` 覆盖整桶，跨到昨天的桶会被整块算进「今天」，
+     * 凌晨看着就像把昨天的量也吞了。
      */
-    private fun hourlyUsage(
+    private fun collectDayUsage(
         usm: UsageStatsManager,
         start: Long,
         end: Long,
-        packageKeys: Map<String, String>
-    ): Map<Int, Map<String, Long>> {
+        accepted: Set<String>
+    ): DayUsage {
+        val notes = ArrayList<String>(2)
         val events = try {
-            usm.queryEvents(start, end)
+            usm.queryEvents((start - EVENT_LOOKBACK_MS).coerceAtLeast(0L), end)
         } catch (_: Exception) {
             null
-        } ?: return emptyMap()
-
-        val result = HashMap<Int, HashMap<String, Long>>()
-        val zone = ZoneId.systemDefault()
-        var activeKey: String? = null
-        var activeStart = 0L
-        val event = UsageEvents.Event()
-
-        fun flush(upto: Long) {
-            val key = activeKey ?: return
-            val from = maxOf(activeStart, start)
-            val to = minOf(upto, end)
-            if (to > from) addSegments(result, key, from, to, zone)
+        }
+        if (events == null) {
+            notes += "UsageEvents 读取失败，今日用量按无数据处理"
+            return DayUsage(emptyMap(), notes)
         }
 
+        val cells = HashMap<String, HashMap<Int, Long>>()
+        // 未闭合会话：包名 -> 开始时刻。前台只有一个，但这里按包记录，
+        // 这样「A 还没 PAUSED 就被 B 的 RESUMED 顶掉」也能正确收口。
+        val open = HashMap<String, Long>()
+        val zone = ZoneId.systemDefault()
+
+        fun closeSession(pkg: String, upto: Long) {
+            val from = open.remove(pkg) ?: return
+            if (pkg !in accepted) return
+            val from2 = maxOf(from, start)
+            val to2 = minOf(upto, end)
+            if (to2 > from2) addSegments(cells, pkg, from2, to2, zone)
+        }
+
+        val event = UsageEvents.Event()
         while (events.hasNextEvent()) {
             events.getNextEvent(event)
-            val stamp = event.timeStamp
+            val pkg = event.packageName ?: continue
+            val stamp = minOf(maxOf(event.timeStamp, start), end)
             when (event.eventType) {
                 UsageEvents.Event.ACTIVITY_RESUMED,
                 UsageEvents.Event.MOVE_TO_FOREGROUND -> {
-                    flush(stamp)
-                    val pkg = event.packageName
-                    val key = pkg?.let { packageKeys[it] }
-                    if (key != null) {
-                        activeKey = key
-                        activeStart = stamp
-                    } else {
-                        activeKey = null
-                        activeStart = 0L
+                    // 前台切换：其它包的未闭合会话按此刻收口。
+                    for (other in open.keys.toList()) {
+                        if (other != pkg) closeSession(other, stamp)
                     }
+                    // 同一包重复 RESUMED：先收口旧会话，不重复计时。
+                    closeSession(pkg, stamp)
+                    open[pkg] = stamp
                 }
 
                 UsageEvents.Event.ACTIVITY_PAUSED,
-                UsageEvents.Event.MOVE_TO_BACKGROUND -> {
-                    val pkg = event.packageName
-                    if (pkg != null && activeKey != null && packageKeys[pkg] == activeKey) {
-                        flush(stamp)
-                        activeKey = null
-                        activeStart = 0L
-                    }
-                }
+                UsageEvents.Event.MOVE_TO_BACKGROUND -> closeSession(pkg, stamp)
             }
         }
-        flush(end)
-        return result
+        // 收尾：遍历结束时仍在前台的会话，按 now 截断计入。
+        for (pkg in open.keys.toList()) closeSession(pkg, end)
+
+        // 防御：今天还没过完，总量不可能超过「当前时刻距零点」。
+        val elapsed = (end - start).coerceAtLeast(0L)
+        val raw = cells.values.sumOf { hours -> hours.values.sum() }
+        if (raw > elapsed && elapsed > 0L) {
+            val ratio = elapsed.toDouble() / raw.toDouble()
+            val scaled = HashMap<String, HashMap<Int, Long>>(cells.size)
+            for ((pkg, hours) in cells) {
+                val scaledHours = HashMap<Int, Long>(hours.size)
+                for ((hour, millis) in hours) {
+                    val value = (millis * ratio).toLong()
+                    if (value > 0L) scaledHours[hour] = value
+                }
+                if (scaledHours.isNotEmpty()) scaled[pkg] = scaledHours
+            }
+            notes += "事件流合计 ${raw / 60_000} 分钟超过今日已过 ${elapsed / 60_000} 分钟，" +
+                "已按比例裁到上限（数据异常）"
+            return DayUsage(scaled, notes)
+        }
+        return DayUsage(cells, notes)
     }
 
+    /** 把一段 [from, to) 按自然小时切开，累加到 `包 -> 小时 -> 时长` 的单元里。 */
     private fun addSegments(
-        target: HashMap<Int, HashMap<String, Long>>,
-        key: String,
+        target: HashMap<String, HashMap<Int, Long>>,
+        packageName: String,
         from: Long,
         to: Long,
         zone: ZoneId
@@ -351,8 +435,8 @@ internal object ScreenTimeWidgetData {
                 .toEpochMilli()
             val segmentEnd = minOf(nextHour, to)
             val hour = zoned.hour
-            val bucket = target.getOrPut(hour) { HashMap() }
-            bucket[key] = (bucket[key] ?: 0L) + (segmentEnd - cursor)
+            val bucket = target.getOrPut(packageName) { HashMap() }
+            bucket[hour] = (bucket[hour] ?: 0L) + (segmentEnd - cursor)
             cursor = segmentEnd
         }
     }
