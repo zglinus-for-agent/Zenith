@@ -192,23 +192,34 @@ class ZenithApplication : Application(), ImageLoaderFactory {
             } catch (_: Exception) {}
         }
 
-        // 解锁/锁屏这两个广播从 Android 8 起不接受清单静态注册（不在隐式广播豁免表里），
-        // 必须在进程内动态注册，否则「回桌面刷新」的那条探针根本不会启动。
+        // 解锁：清单静态注册在 Android 8 起收不到 USER_PRESENT（隐式广播限制），必须动态注册。
         try {
             val wakeReceiver = com.etrisad.zenith.ui.widget.ScreenTimeWidgetWakeReceiver()
-            val wakeFilter = android.content.IntentFilter().apply {
-                addAction(android.content.Intent.ACTION_USER_PRESENT)
-                addAction(android.content.Intent.ACTION_SCREEN_OFF)
-            }
+            val wakeFilter = android.content.IntentFilter(android.content.Intent.ACTION_USER_PRESENT)
             if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.TIRAMISU) {
                 registerReceiver(wakeReceiver, wakeFilter, RECEIVER_NOT_EXPORTED)
             } else {
                 registerReceiver(wakeReceiver, wakeFilter)
             }
-            // 装完包 / 进程被系统重启后，USER_PRESENT 不会补发；只要屏幕亮着就把探针挂上。
-            com.etrisad.zenith.ui.widget.ScreenTimeWidgetWakeReceiver.ensureProbe(this)
         } catch (t: Throwable) {
             android.util.Log.w("ScreenTimeWidget", "register wake receiver failed", t)
+        }
+
+        // 回到桌面：工具箱的 APP_LEFT。manifest 声明那条要「订阅方」勾选才在进程死后生效，
+        // 这里再动态注册一份 —— 进程活着时不需要勾选也能收到。
+        try {
+            val homeReceiver = com.etrisad.zenith.ui.widget.HomeEventReceiver()
+            val homeFilter = android.content.IntentFilter(
+                com.etrisad.zenith.ui.widget.HomeEventReceiver.ACTION_APP_LEFT
+            )
+            androidx.core.content.ContextCompat.registerReceiver(
+                this,
+                homeReceiver,
+                homeFilter,
+                androidx.core.content.ContextCompat.RECEIVER_EXPORTED
+            )
+        } catch (t: Throwable) {
+            android.util.Log.w("ScreenTimeWidget", "register home event receiver failed", t)
         }
 
         applicationScope.launch {

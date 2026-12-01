@@ -5,8 +5,6 @@ import android.appwidget.AppWidgetManager
 import android.content.ComponentName
 import android.content.Context
 import android.content.Intent
-import android.content.pm.PackageManager
-import android.os.Build
 import android.util.Log
 import android.view.View
 import android.widget.RemoteViews
@@ -17,6 +15,7 @@ import com.etrisad.zenith.util.ScreenUsageHelper
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlin.math.roundToInt
 
@@ -25,6 +24,10 @@ import kotlin.math.roundToInt
  *
  * 一次刷新只采集一份 [WidgetSnapshot]，然后按 [ScreenTimeWidgetVariant] 分别渲染
  * 4×2（General）与 4×4（Details）两个入口。
+ *
+ * 刷新全部是**事件驱动**：回到桌面（工具箱 APP_LEFT）、解锁、回前台、改分类、
+ * 系统 30 分钟定时、开机/装包。没有周期轮询 —— 桌面切换没有公共广播，能拿到
+ * 那条事件是因为同机工具箱把它做成了显式广播（见 [HomeEventReceiver]）。
  *
  * 几何全部按设计尺寸 dp/sp，位图按同样的 dp × density 生成，
  * ImageView 用 fitXY 1:1 贴回，所以不会被拉伸。
@@ -65,21 +68,6 @@ internal object ScreenTimeWidgetUpdater {
 
     @Volatile
     private var lastFullRefreshAt = 0L
-
-    /**
-     * 上一轮扫描看到的前台包名；是「回到桌面」判定的另一半。
-     * `null` = 还不知道（进程刚起来），此时第一次探测只要数据变了就照画，不算「回来」。
-     */
-    @Volatile
-    private var lastForegroundPkg: String? = null
-
-    /** 已画出去的那份数据的指纹，用来判断「这一分钟有没有新东西可画」。 */
-    @Volatile
-    private var lastDrawnFingerprint: Int? = null
-
-    /** 桌面包集合，解析一次就够（换桌面/装新桌面时才需要重来，代价可忽略）。 */
-    @Volatile
-    private var homePackages: Set<String>? = null
 
     /** 两个布局都有的主文字控件。 */
     private val BASE_PRIMARY_IDS = intArrayOf(
@@ -131,8 +119,13 @@ internal object ScreenTimeWidgetUpdater {
      * 后者是口径变更用的「连增量状态一起丢、下次全量重扫」。force 只表示「现在就要新数」，
      * 口径没变，没有理由把整天的账本扔掉重扫 —— 那正是「越到晚上每次越贵」的来源。
      */
-    fun refreshAsync(context: Context, ids: IntArray? = null, force: Boolean = false) {
-        launch(context, null, ids, force)
+    fun refreshAsync(
+        context: Context,
+        ids: IntArray? = null,
+        force: Boolean = false,
+        delayMs: Long = 0L
+    ) {
+        launch(context, null, ids, force, delayMs)
     }
 
     /** 只刷新某一个尺寸的全部实例（AppWidgetProvider.onUpdate / options 变化）。 */
@@ -145,76 +138,20 @@ internal object ScreenTimeWidgetUpdater {
         launch(context, variant, ids, force)
     }
 
-    /**
-     * 60 秒一次的**探针**：只重扫一遍「前台是谁 + 今天的数」，**不再无条件重绘**。
-     *
-     * 重绘条件（见方法体）：
-     * - 刚刚从别的应用回到桌面 —— 这是用户真正会看小部件的时刻，必须是最新值；
-     * - 或者人已经在桌面、而数据确实变了（比如上一段会话迟到的收口）。
-     *
-     * 其余情况（人还在别的应用里、或一直停在桌面且数没变）只扫描不重绘：小部件看不见，
-     * 画了也是白画。用 [ScreenUsageHelper.invalidateResultCache] 而不是缓存，
-     * 是为了让「前台」和「时长」都来自本轮扫描，而不是上一分钟的旧账。
-     */
-    fun probeAsync(context: Context) {
-        val appContext = context.applicationContext
-        scope.launch {
-            try {
-                // 没装小部件就别扫：探针的全部意义是「回到桌面时那张图要是新的」。
-                val manager = AppWidgetManager.getInstance(appContext)
-                val installed = ScreenTimeWidgetVariant.entries.any { variant ->
-                    manager.getAppWidgetIds(ComponentName(appContext, variant.providerClass)).isNotEmpty()
-                }
-                if (!installed) {
-                    Log.i(TAG, "probe: no widget installed, skip")
-                    trace(appContext, "probe: no widget installed, skip")
-                    return@launch
-                }
-                ScreenUsageHelper.invalidateResultCache()
-                val snapshot = ScreenTimeWidgetData.load(appContext)
-                val foreground = ScreenUsageHelper.lastForegroundPackage()
-                val previous = lastForegroundPkg
-                val onHome = isHomeForeground(appContext, foreground)
-                val cameHome = onHome && previous != null && !isHomeForeground(appContext, previous)
-                val dataChanged = snapshot.hashCode() != lastDrawnFingerprint
-                lastForegroundPkg = foreground
-                if (!cameHome && !(onHome && dataChanged)) {
-                    Log.i(
-                        TAG,
-                        "probe: no redraw foreground=${foreground ?: "-"} onHome=$onHome changed=$dataChanged"
-                    )
-                    trace(
-                        appContext,
-                        "skip fg=$foreground prev=$previous onHome=$onHome came=$cameHome " +
-                            "changed=$dataChanged homes=${homePackagesSnapshot(appContext)}"
-                    )
-                    return@launch
-                }
-                trace(
-                    appContext,
-                    "DRAW fg=$foreground prev=$previous onHome=$onHome came=$cameHome changed=$dataChanged"
-                )
-                Log.i(
-                    TAG,
-                    "probe: redraw cameHome=$cameHome onHome=$onHome changed=$dataChanged"
-                )
-                refreshInternal(appContext, null, null, force = false)
-            } catch (t: Throwable) {
-                Log.w(TAG, "probe failed", t)
-            }
-        }
-    }
-
     private fun launch(
         context: Context,
         variant: ScreenTimeWidgetVariant?,
         ids: IntArray?,
-        force: Boolean = false
+        force: Boolean = false,
+        delayMs: Long = 0L
     ) {
         val appContext = context.applicationContext
         val explicitIds = ids?.takeIf { it.isNotEmpty() }?.copyOf()
         scope.launch {
             try {
+                // 回桌面那一下，UsageEvents 可能还差一条没落库：等 1 秒再读，
+                // 与系统组件在同位置的处理一致（它们也是延迟 1000ms 重画）。
+                if (delayMs > 0L) delay(delayMs)
                 refreshInternal(appContext, variant, explicitIds, force)
             } catch (t: Throwable) {
                 Log.w(TAG, "widget refresh failed", t)
@@ -272,9 +209,12 @@ internal object ScreenTimeWidgetUpdater {
         // 采集只走 ScreenUsageHelper 这一条口径；小部件允许吃它的 60s 缓存，
         // 所以这里拿到的数据最多比「此刻」旧 60s（30 分钟定时刷新和回前台刷新都不受影响）。
         val snapshot = ScreenTimeWidgetData.load(appContext)
-        // 顺手记下「这一轮扫描看到的真实前台」，给 [probeAsync] 的「回到桌面」判定用。
-        lastForegroundPkg = ScreenUsageHelper.lastForegroundPackage()
-        trace(appContext, "refresh force=$force fg=$lastForegroundPkg")
+        // 现场取证用：这轮刷新的来源、扫描结束时前台是谁、数据多少。
+        trace(
+            appContext,
+            "refresh force=$force fg=${ScreenUsageHelper.lastForegroundPackage()} " +
+                "total=${snapshot.totalMillis} notes=${snapshot.notes.size}"
+        )
         // 口径出问题时不许静默：事件流读失败、总量超上限被裁剪等都会落一条 notes。
         for (note in snapshot.notes) {
             Log.w(TAG, "data note: $note")
@@ -296,47 +236,12 @@ internal object ScreenTimeWidgetUpdater {
                 }
             }
         }
-        lastDrawnFingerprint = snapshot.hashCode()
     }
-
-    /** 前台是不是桌面。桌面包集合解析失败时按「不是」处理：宁可少刷，不可乱刷。 */
-    private fun isHomeForeground(context: Context, pkg: String?): Boolean {
-        if (pkg.isNullOrEmpty()) return false
-        val cached = homePackages ?: resolveHomePackages(context).also { homePackages = it }
-        return pkg in cached
-    }
-
-    private fun resolveHomePackages(context: Context): Set<String> {
-        val out = LinkedHashSet<String>(2)
-        val pm = context.packageManager
-        val intent = Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_HOME)
-        // 1) 默认桌面：最准的一路
-        try {
-            pm.resolveActivity(intent, PackageManager.MATCH_DEFAULT_ONLY)
-                ?.activityInfo?.packageName?.let { out += it }
-        } catch (t: Throwable) {
-            Log.w(TAG, "resolve default home failed", t)
-        }
-        // 2) 所有声明过 HOME 的包（不少 ROM 的默认标记不落在 MATCH_DEFAULT_ONLY 上）
-        try {
-            @Suppress("DEPRECATION")
-            pm.queryIntentActivities(intent, 0)
-                .mapNotNull { it.activityInfo?.packageName }
-                .forEach { out += it }
-        } catch (t: Throwable) {
-            Log.w(TAG, "query home packages failed", t)
-        }
-        if (out.isEmpty()) Log.w(TAG, "home packages empty: 回桌面判定会失效")
-        return out
-    }
-
-    /** 采样时把桌面包集合带出去，便于现场核对（只在诊断日志里用）。 */
-    private fun homePackagesSnapshot(context: Context): Set<String> =
-        homePackages ?: resolveHomePackages(context).also { homePackages = it }
 
     /**
-     * 现场取证：把探针每轮的判定写到**外部私有目录**，`adb pull` 就能看。
-     * 本机 logcat 对第三方应用不可读（连 shell 的 log 都进不了缓冲区），只能落文件。
+     * 现场取证：每次刷新写一行到**外部私有目录**（`Android/data/<pkg>/files/widget_probe.log`），
+     * `adb pull` 就能看。本机 logcat 对第三方应用不可读（连 shell 的 log 都进不了缓冲区），
+     * 只能落文件。
      */
     private fun trace(context: Context, line: String) {
         try {

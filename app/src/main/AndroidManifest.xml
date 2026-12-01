@@ -233,13 +233,14 @@
                 android:resource="@xml/screen_time_widget_4x4_info" />
         </receiver>
 
-        <!-- 解锁期每分钟探测一次前台，只在回到桌面时重绘；锁屏即停 -->
+        <!-- 回到桌面：工具箱「全局事件」发出的 APP_LEFT（reason=home）→ 立刻重算重绘。
+             进程没起来也要能收到：这要求本应用已在工具箱「全局事件 → 订阅方」里勾选
+             （隐式广播不投递给 manifest 接收者，工具箱会对勾选的包发一条显式广播）。 -->
         <receiver
-            android:name=".ui.widget.ScreenTimeWidgetWakeReceiver"
-            android:exported="false">
+            android:name=".ui.widget.HomeEventReceiver"
+            android:exported="true">
             <intent-filter>
-                <action android:name="android.intent.action.USER_PRESENT" />
-                <action android:name="android.intent.action.SCREEN_OFF" />
+                <action android:name="com.zglinus.toolbox.action.APP_LEFT" />
             </intent-filter>
         </receiver>
 
