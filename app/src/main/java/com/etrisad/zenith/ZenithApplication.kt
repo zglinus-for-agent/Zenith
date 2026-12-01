@@ -192,6 +192,23 @@ class ZenithApplication : Application(), ImageLoaderFactory {
             } catch (_: Exception) {}
         }
 
+        // 解锁/锁屏这两个广播从 Android 8 起不接受清单静态注册（不在隐式广播豁免表里），
+        // 必须在进程内动态注册，否则「解锁后每分钟刷新」根本不会启动。
+        try {
+            val wakeReceiver = com.etrisad.zenith.ui.widget.ScreenTimeWidgetWakeReceiver()
+            val wakeFilter = android.content.IntentFilter().apply {
+                addAction(android.content.Intent.ACTION_USER_PRESENT)
+                addAction(android.content.Intent.ACTION_SCREEN_OFF)
+            }
+            if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.TIRAMISU) {
+                registerReceiver(wakeReceiver, wakeFilter, RECEIVER_NOT_EXPORTED)
+            } else {
+                registerReceiver(wakeReceiver, wakeFilter)
+            }
+        } catch (t: Throwable) {
+            android.util.Log.w("ScreenTimeWidget", "register wake receiver failed", t)
+        }
+
         applicationScope.launch {
             try {
                 kotlinx.coroutines.delay(1000)
