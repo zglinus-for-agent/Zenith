@@ -23,6 +23,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.graphics.drawscope.scale
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.Matrix
 import androidx.compose.ui.graphics.Shape
@@ -498,7 +499,7 @@ private fun ForkGlyph(tint: Color, modifier: Modifier = Modifier) {
     androidx.compose.foundation.Canvas(modifier = modifier) {
         val scaleFactor = size.minDimension / 1024f
         if (scaleFactor <= 0f) return@Canvas
-        scale(scaleFactor, scaleFactor, pivot = Offset.Zero) {
+        scale(scaleX = scaleFactor, scaleY = scaleFactor, pivot = Offset.Zero) {
             drawPath(path = glyph, color = tint)
         }
     }
