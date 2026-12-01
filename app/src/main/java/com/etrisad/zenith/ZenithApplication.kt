@@ -192,6 +192,13 @@ class ZenithApplication : Application(), ImageLoaderFactory {
             } catch (_: Exception) {}
         }
 
+        // 老版本挂的 60 秒探针闹钟已删：启动时撤一次，别让它每分钟空唤醒。
+        try {
+            com.etrisad.zenith.ui.widget.ScreenTimeWidgetWakeReceiver.cancelLegacyTicker(this)
+        } catch (t: Throwable) {
+            android.util.Log.w("ScreenTimeWidget", "cancel legacy ticker failed", t)
+        }
+
         // 解锁：清单静态注册在 Android 8 起收不到 USER_PRESENT（隐式广播限制），必须动态注册。
         try {
             val wakeReceiver = com.etrisad.zenith.ui.widget.ScreenTimeWidgetWakeReceiver()
