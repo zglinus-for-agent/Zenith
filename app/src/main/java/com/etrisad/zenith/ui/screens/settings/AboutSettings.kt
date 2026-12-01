@@ -480,49 +480,26 @@ private fun ForkRepoCard(
 }
 
 /**
- * git-branch 形状：左侧竖直主干，上下各一个节点；主干中点沿竖直方向分出，
- * 平滑弯向右侧节点（右侧节点略低于上方节点），曲线与直线在分叉点切向连续。
+ * 分支图标：直接用给定的 SVG 路径（viewBox 1024×1024）绘制，
+ * 保持原始几何——左侧竖直主干上下两个节点、中间向右分出一支接到右侧节点。
  */
+private const val FORK_GLYPH_PATH =
+    "M303.146667 648.96A128.042667 128.042667 0 1 1 213.333333 647.253333V376.746667" +
+        "a128.042667 128.042667 0 1 1 85.333334 0V512c35.669333-26.794667 79.957333-42.666667" +
+        " 128-42.666667h170.666666a128.042667 128.042667 0 0 0 123.52-94.293333" +
+        " 128.042667 128.042667 0 1 1 86.698667 2.730667A213.376 213.376 0 0 1 597.333333 554.666667" +
+        "h-170.666666a128.042667 128.042667 0 0 0-123.52 94.293333z"
+
 @Composable
 private fun ForkGlyph(tint: Color, modifier: Modifier = Modifier) {
+    val glyph = androidx.compose.runtime.remember {
+        androidx.compose.ui.graphics.vector.PathParser().parsePathString(FORK_GLYPH_PATH).toPath()
+    }
     androidx.compose.foundation.Canvas(modifier = modifier) {
-        val w = size.width
-        val h = size.height
-        val r = w * 0.115f
-        val stroke = w * 0.105f
-        val cap = androidx.compose.ui.graphics.StrokeCap.Round
-
-        // 24 格坐标系：主干 x=7，上节点 y=6、下节点 y=18；分支节点 (17, 7.2)
-        val stemX = w * (7f / 24f)
-        val topNodeY = h * (6f / 24f)
-        val bottomNodeY = h * (18f / 24f)
-        val forkY = h * (12f / 24f)
-        val branchNodeX = w * (17f / 24f)
-        val branchNodeY = h * (7.2f / 24f)
-
-        // 主干：一条直线
-        drawLine(
-            color = tint,
-            start = Offset(stemX, topNodeY),
-            end = Offset(stemX, bottomNodeY),
-            strokeWidth = stroke,
-            cap = cap
-        )
-
-        // 分支：离开分叉点时切线竖直（与主干同向），末端竖直进入右节点
-        val branch = Path().apply {
-            moveTo(stemX, forkY)
-            cubicTo(
-                stemX, h * (9.2f / 24f),
-                branchNodeX, h * (9.4f / 24f),
-                branchNodeX, h * (10.2f / 24f)
-            )
+        val scaleFactor = size.minDimension / 1024f
+        if (scaleFactor <= 0f) return@Canvas
+        scale(scaleFactor, scaleFactor, pivot = Offset.Zero) {
+            drawPath(path = glyph, color = tint)
         }
-        drawPath(branch, color = tint, style = Stroke(width = stroke, cap = cap))
-
-        // 三个节点
-        drawCircle(color = tint, radius = r, center = Offset(stemX, topNodeY))
-        drawCircle(color = tint, radius = r, center = Offset(stemX, bottomNodeY))
-        drawCircle(color = tint, radius = r, center = Offset(branchNodeX, branchNodeY))
     }
 }
