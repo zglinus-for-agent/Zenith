@@ -47,6 +47,8 @@ internal object ScreenTimeWidgetRender {
     private const val DOT_GAP_DP = 3f
     private const val LEGEND_START_PAD_DP = 3f
     private const val ITEM_GAP_DP = 14f
+    private const val LEGEND_COLUMN_GAP_DP = 4f
+    private const val LEGEND_COLUMNS = 4
 
     private fun bitmapOf(widthPx: Int, heightPx: Int): Bitmap =
         Bitmap.createBitmap(
@@ -306,39 +308,31 @@ internal object ScreenTimeWidgetRender {
         val dotCenterY = nameBaseline - nameSp * 0.72f * dp / 2f
 
         val width = bitmap.width.toFloat()
-        val totalGap = itemGap * (slices.size - 1)
-        val naturalText = slices.map {
-            maxOf(namePaint.measureText(it.label), durationPaint.measureText(it.durationText))
-        }
-        val naturalTotal = naturalText.sum() + textOffset * slices.size + totalGap
-        // 放得下就自然宽度；放不下就整体按比例收，绝不越界压到下一项。
-        val scale = if (naturalTotal > width && naturalTotal > 0f) {
-            val available = (width - totalGap - textOffset * slices.size).coerceAtLeast(1f)
-            val naturalTextTotal = naturalText.sum().coerceAtLeast(1f)
-            (available / naturalTextTotal).coerceAtMost(1f)
-        } else {
-            1f
-        }
+        // 原版是 GridView：4 列等宽、列间距 4dp、每格内容左对齐。
+        // 所以这里是「等分 4 列、每列左对齐」，不是按内容自然宽度紧排。
+        val columnGap = LEGEND_COLUMN_GAP_DP * dp
+        val columns = LEGEND_COLUMNS.coerceAtLeast(1)
+        val columnWidth = ((width - columnGap * (columns - 1)) / columns).coerceAtLeast(1f)
+        val cellTextWidth = (columnWidth - textOffset).coerceAtLeast(1f)
 
-        var x = 0f
         slices.forEachIndexed { index, slice ->
-            val textWidth = naturalText[index] * scale
+            if (index >= columns) return@forEachIndexed
+            val x = index * (columnWidth + columnGap)
             dotPaint.color = slice.color
             canvas.drawCircle(x + startPad + dotRadius, dotCenterY, dotRadius, dotPaint)
             namePaint.color = slice.color
             canvas.drawText(
-                ellipsize(slice.label, namePaint, textWidth),
+                ellipsize(slice.label, namePaint, cellTextWidth),
                 x + textOffset,
                 nameBaseline,
                 namePaint
             )
             canvas.drawText(
-                ellipsize(slice.durationText, durationPaint, textWidth),
+                ellipsize(slice.durationText, durationPaint, cellTextWidth),
                 x + textOffset,
                 durationBaseline,
                 durationPaint
             )
-            x += textOffset + textWidth + itemGap
         }
         return bitmap
     }
