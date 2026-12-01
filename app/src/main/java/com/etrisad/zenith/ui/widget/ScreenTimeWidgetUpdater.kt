@@ -167,6 +167,7 @@ internal object ScreenTimeWidgetUpdater {
                 }
                 if (!installed) {
                     Log.i(TAG, "probe: no widget installed, skip")
+                    trace(appContext, "probe: no widget installed, skip")
                     return@launch
                 }
                 ScreenUsageHelper.invalidateResultCache()
@@ -182,8 +183,17 @@ internal object ScreenTimeWidgetUpdater {
                         TAG,
                         "probe: no redraw foreground=${foreground ?: "-"} onHome=$onHome changed=$dataChanged"
                     )
+                    trace(
+                        appContext,
+                        "skip fg=$foreground prev=$previous onHome=$onHome came=$cameHome " +
+                            "changed=$dataChanged homes=${homePackagesSnapshot(appContext)}"
+                    )
                     return@launch
                 }
+                trace(
+                    appContext,
+                    "DRAW fg=$foreground prev=$previous onHome=$onHome came=$cameHome changed=$dataChanged"
+                )
                 Log.i(
                     TAG,
                     "probe: redraw cameHome=$cameHome onHome=$onHome changed=$dataChanged"
@@ -264,6 +274,7 @@ internal object ScreenTimeWidgetUpdater {
         val snapshot = ScreenTimeWidgetData.load(appContext)
         // 顺手记下「这一轮扫描看到的真实前台」，给 [probeAsync] 的「回到桌面」判定用。
         lastForegroundPkg = ScreenUsageHelper.lastForegroundPackage()
+        trace(appContext, "refresh force=$force fg=$lastForegroundPkg")
         // 口径出问题时不许静默：事件流读失败、总量超上限被裁剪等都会落一条 notes。
         for (note in snapshot.notes) {
             Log.w(TAG, "data note: $note")
@@ -296,19 +307,47 @@ internal object ScreenTimeWidgetUpdater {
     }
 
     private fun resolveHomePackages(context: Context): Set<String> {
-        return try {
-            val intent = Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_HOME)
-            val pm = context.packageManager
-            val resolved = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
-                pm.queryIntentActivities(intent, PackageManager.ResolveInfoFlags.of(PackageManager.MATCH_DEFAULT_ONLY.toLong()))
-            } else {
-                @Suppress("DEPRECATION")
-                pm.queryIntentActivities(intent, PackageManager.MATCH_DEFAULT_ONLY)
-            }
-            resolved.mapNotNull { it.activityInfo?.packageName }.toSet()
+        val out = LinkedHashSet<String>(2)
+        val pm = context.packageManager
+        val intent = Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_HOME)
+        // 1) 默认桌面：最准的一路
+        try {
+            pm.resolveActivity(intent, PackageManager.MATCH_DEFAULT_ONLY)
+                ?.activityInfo?.packageName?.let { out += it }
         } catch (t: Throwable) {
-            Log.w(TAG, "resolve home packages failed", t)
-            emptySet()
+            Log.w(TAG, "resolve default home failed", t)
+        }
+        // 2) 所有声明过 HOME 的包（不少 ROM 的默认标记不落在 MATCH_DEFAULT_ONLY 上）
+        try {
+            @Suppress("DEPRECATION")
+            pm.queryIntentActivities(intent, 0)
+                .mapNotNull { it.activityInfo?.packageName }
+                .forEach { out += it }
+        } catch (t: Throwable) {
+            Log.w(TAG, "query home packages failed", t)
+        }
+        if (out.isEmpty()) Log.w(TAG, "home packages empty: 回桌面判定会失效")
+        return out
+    }
+
+    /** 采样时把桌面包集合带出去，便于现场核对（只在诊断日志里用）。 */
+    private fun homePackagesSnapshot(context: Context): Set<String> =
+        homePackages ?: resolveHomePackages(context).also { homePackages = it }
+
+    /**
+     * 现场取证：把探针每轮的判定写到**外部私有目录**，`adb pull` 就能看。
+     * 本机 logcat 对第三方应用不可读（连 shell 的 log 都进不了缓冲区），只能落文件。
+     */
+    private fun trace(context: Context, line: String) {
+        try {
+            val dir = context.getExternalFilesDir(null) ?: return
+            val file = java.io.File(dir, "widget_probe.log")
+            if (file.length() > 512 * 1024) file.delete()
+            file.appendText(
+                java.text.SimpleDateFormat("MM-dd HH:mm:ss", java.util.Locale.US)
+                    .format(java.util.Date()) + " " + line + "\n"
+            )
+        } catch (_: Throwable) {
         }
     }
 
