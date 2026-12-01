@@ -22,6 +22,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.Matrix
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.asComposePath
@@ -477,50 +479,51 @@ private fun ForkRepoCard(
     }
 }
 
-/** 自绘「分叉」图标：主干从下往上，分成左右两条支线，三个实心节点。 */
+/**
+ * 经典 fork 图标（⑂ 形）：底部一个节点，主干竖直向上，在中间分叉成左右两条
+ * 平滑曲线，各自接到顶部一个节点。三个节点等半径，线宽统一，整体是单色描边。
+ */
 @Composable
 private fun ForkGlyph(tint: Color, modifier: Modifier = Modifier) {
     androidx.compose.foundation.Canvas(modifier = modifier) {
         val w = size.width
         val h = size.height
-        val r = w * 0.16f
-        val stroke = w * 0.11f
-        val bottom = Offset(w / 2f, h - r)
-        val leftTop = Offset(r, r)
-        val rightTop = Offset(w - r, r)
-        val midY = h * 0.52f
+        val r = w * 0.115f
+        val stroke = w * 0.095f
 
-        val line = androidx.compose.ui.graphics.drawscope.Stroke(
-            width = stroke,
-            cap = androidx.compose.ui.graphics.StrokeCap.Round,
-            join = androidx.compose.ui.graphics.StrokeJoin.Round
-        )
-        // 主干：中间竖线（底部节点 → 分叉点）
+        val topY = r
+        val bottomY = h - r
+        val forkY = h * 0.46f
+        val leftX = w * 0.20f
+        val rightX = w * 0.80f
+        val stemX = w / 2f
+
+        val cap = androidx.compose.ui.graphics.StrokeCap.Round
+
+        // 左右两条支线：从分叉点用二次曲线平滑接到顶部节点
+        val leftPath = Path().apply {
+            moveTo(stemX, forkY)
+            quadraticBezierTo(stemX, topY + r * 0.6f, leftX, topY + r)
+        }
+        val rightPath = Path().apply {
+            moveTo(stemX, forkY)
+            quadraticBezierTo(stemX, topY + r * 0.6f, rightX, topY + r)
+        }
+        drawPath(leftPath, color = tint, style = Stroke(width = stroke, cap = cap))
+        drawPath(rightPath, color = tint, style = Stroke(width = stroke, cap = cap))
+
+        // 主干：竖直线，从分叉点到底部节点
         drawLine(
             color = tint,
-            start = Offset(w / 2f, midY),
-            end = bottom,
+            start = Offset(stemX, forkY),
+            end = Offset(stemX, bottomY - r),
             strokeWidth = stroke,
-            cap = androidx.compose.ui.graphics.StrokeCap.Round
+            cap = cap
         )
-        // 左支线
-        drawLine(
-            color = tint,
-            start = Offset(w / 2f, midY),
-            end = Offset(leftTop.x, leftTop.y + r),
-            strokeWidth = stroke,
-            cap = androidx.compose.ui.graphics.StrokeCap.Round
-        )
-        // 右支线
-        drawLine(
-            color = tint,
-            start = Offset(w / 2f, midY),
-            end = Offset(rightTop.x, rightTop.y + r),
-            strokeWidth = stroke,
-            cap = androidx.compose.ui.graphics.StrokeCap.Round
-        )
-        drawCircle(color = tint, radius = r, center = leftTop)
-        drawCircle(color = tint, radius = r, center = rightTop)
-        drawCircle(color = tint, radius = r, center = bottom)
+
+        // 三个节点
+        drawCircle(color = tint, radius = r, center = Offset(leftX, topY))
+        drawCircle(color = tint, radius = r, center = Offset(rightX, topY))
+        drawCircle(color = tint, radius = r, center = Offset(stemX, bottomY))
     }
 }

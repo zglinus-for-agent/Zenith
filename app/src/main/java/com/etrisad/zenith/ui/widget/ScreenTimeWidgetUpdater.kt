@@ -494,18 +494,12 @@ internal object ScreenTimeWidgetUpdater {
 
         if (all.size <= limit) return all.map { category -> sliceOf(category) }
 
+        // 只按时间取前 limit-1 名，剩下的并成「其余」。
+        // 之前是「先保未分类、再保内置四类、最后才轮到自定义类别」，
+        // 结果自定义类别（比如「游戏」）时长再长也会被并进「其余」——那是错的。
         val budget = (limit - 1).coerceAtLeast(0)
-        val builtInIds = setOf(
-            AppCategory.PRODUCTIVE.id,
-            AppCategory.SOCIAL.id,
-            AppCategory.LEISURE.id,
-            AppCategory.UTILITIES.id
-        )
         val kept = ArrayList<WidgetCategory>(limit)
-        all.firstOrNull { it.key == AppCategory.UNCATEGORIZED.id }?.let { kept.add(it) }
-        all.filter { it.key in builtInIds }.forEach { if (kept.size < budget) kept.add(it) }
-        all.filter { it.key !in builtInIds && it.key != AppCategory.UNCATEGORIZED.id }
-            .forEach { if (kept.size < budget) kept.add(it) }
+        all.take(budget).forEach { kept.add(it) }
 
         val keptKeys = kept.map { it.key }.toSet()
         val merged = all.filter { it.key !in keptKeys }
