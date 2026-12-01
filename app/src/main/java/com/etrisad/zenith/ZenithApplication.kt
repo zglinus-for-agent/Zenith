@@ -205,6 +205,8 @@ class ZenithApplication : Application(), ImageLoaderFactory {
             } else {
                 registerReceiver(wakeReceiver, wakeFilter)
             }
+            // 装完包 / 进程被系统重启后，USER_PRESENT 不会补发；只要屏幕亮着就把周期挂上。
+            com.etrisad.zenith.ui.widget.ScreenTimeWidgetWakeReceiver.ensureTicker(this)
         } catch (t: Throwable) {
             android.util.Log.w("ScreenTimeWidget", "register wake receiver failed", t)
         }
