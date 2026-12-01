@@ -19,8 +19,8 @@ android {
         applicationId = "com.etrisad.zenith"
         minSdk = 30
         targetSdk = 36
-        versionCode = 41
-        versionName = "1.6.5-zh.22"
+        versionCode = 42
+        versionName = "1.6.5-zh.23"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
 

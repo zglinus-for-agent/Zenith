@@ -480,8 +480,8 @@ private fun ForkRepoCard(
 }
 
 /**
- * 经典分支图标：一条竖直主干（上下两个节点），中间向右分出一根枝杈，枝头一个节点。
- * 三节点等径、线宽统一、单色描边。
+ * git-branch 形状：左侧竖直主干，上下各一个节点；主干中点沿竖直方向分出，
+ * 平滑弯向右侧节点（右侧节点略低于上方节点），曲线与直线在分叉点切向连续。
  */
 @Composable
 private fun ForkGlyph(tint: Color, modifier: Modifier = Modifier) {
@@ -489,38 +489,40 @@ private fun ForkGlyph(tint: Color, modifier: Modifier = Modifier) {
         val w = size.width
         val h = size.height
         val r = w * 0.115f
-        val stroke = w * 0.095f
+        val stroke = w * 0.105f
         val cap = androidx.compose.ui.graphics.StrokeCap.Round
 
-        val stemX = w * 0.27f
-        val topY = r
-        val bottomY = h - r
-        val branchY = h * 0.43f
-        val branchX = w * 0.87f
+        // 24 格坐标系：主干 x=7，上节点 y=6、下节点 y=18；分支节点 (17, 7.2)
+        val stemX = w * (7f / 24f)
+        val topNodeY = h * (6f / 24f)
+        val bottomNodeY = h * (18f / 24f)
+        val forkY = h * (12f / 24f)
+        val branchNodeX = w * (17f / 24f)
+        val branchNodeY = h * (7.2f / 24f)
 
-        // 竖直主干：上节点 → 下节点
+        // 主干：一条直线
         drawLine(
             color = tint,
-            start = Offset(stemX, topY + r),
-            end = Offset(stemX, bottomY - r),
+            start = Offset(stemX, topNodeY),
+            end = Offset(stemX, bottomNodeY),
             strokeWidth = stroke,
             cap = cap
         )
 
-        // 一根枝杈：从主干中点向右伸出，末端稍微上扬后接到右侧节点
+        // 分支：离开分叉点时切线竖直（与主干同向），末端竖直进入右节点
         val branch = Path().apply {
-            moveTo(stemX, branchY)
+            moveTo(stemX, forkY)
             cubicTo(
-                stemX + (branchX - stemX) * 0.45f, branchY,
-                branchX - (branchX - stemX) * 0.25f, branchY,
-                branchX, branchY
+                stemX, h * (9.2f / 24f),
+                branchNodeX, h * (9.4f / 24f),
+                branchNodeX, h * (10.2f / 24f)
             )
         }
         drawPath(branch, color = tint, style = Stroke(width = stroke, cap = cap))
 
-        // 三个节点：主干上下各一个，枝头一个
-        drawCircle(color = tint, radius = r, center = Offset(stemX, topY))
-        drawCircle(color = tint, radius = r, center = Offset(stemX, bottomY))
-        drawCircle(color = tint, radius = r, center = Offset(branchX, branchY))
+        // 三个节点
+        drawCircle(color = tint, radius = r, center = Offset(stemX, topNodeY))
+        drawCircle(color = tint, radius = r, center = Offset(stemX, bottomNodeY))
+        drawCircle(color = tint, radius = r, center = Offset(branchNodeX, branchNodeY))
     }
 }
