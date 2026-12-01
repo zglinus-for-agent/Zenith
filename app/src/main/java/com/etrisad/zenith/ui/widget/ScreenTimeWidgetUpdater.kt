@@ -103,22 +103,36 @@ internal object ScreenTimeWidgetUpdater {
 
     // ---------------------------------------------------------------- 入口
 
-    /** 刷新两个 provider 的全部实例（应用启动 / 回到前台 / 换机重启等）。 */
-    fun refreshAsync(context: Context, ids: IntArray? = null) {
-        launch(context, null, ids)
+    /**
+     * 刷新两个 provider 的全部实例（应用启动 / 回到前台 / 换机重启等）。
+     * [force] = true 时先丢掉采集器的 60s 缓存再重算：用户刚在应用里看过数字、
+     * 切回桌面却发现小部件没变，多半就是吃了这份缓存。
+     */
+    fun refreshAsync(context: Context, ids: IntArray? = null, force: Boolean = false) {
+        launch(context, null, ids, force)
     }
 
     /** 只刷新某一个尺寸的全部实例（AppWidgetProvider.onUpdate / options 变化）。 */
-    fun refreshAsync(context: Context, variant: ScreenTimeWidgetVariant, ids: IntArray? = null) {
-        launch(context, variant, ids)
+    fun refreshAsync(
+        context: Context,
+        variant: ScreenTimeWidgetVariant,
+        ids: IntArray? = null,
+        force: Boolean = false
+    ) {
+        launch(context, variant, ids, force)
     }
 
-    private fun launch(context: Context, variant: ScreenTimeWidgetVariant?, ids: IntArray?) {
+    private fun launch(
+        context: Context,
+        variant: ScreenTimeWidgetVariant?,
+        ids: IntArray?,
+        force: Boolean = false
+    ) {
         val appContext = context.applicationContext
         val explicitIds = ids?.takeIf { it.isNotEmpty() }?.copyOf()
         scope.launch {
             try {
-                refreshInternal(appContext, variant, explicitIds)
+                refreshInternal(appContext, variant, explicitIds, force)
             } catch (t: Throwable) {
                 Log.w(TAG, "widget refresh failed", t)
             }
@@ -136,7 +150,8 @@ internal object ScreenTimeWidgetUpdater {
     private suspend fun refreshInternal(
         context: Context,
         variant: ScreenTimeWidgetVariant?,
-        ids: IntArray?
+        ids: IntArray?,
+        force: Boolean = false
     ) {
         val appContext = context.applicationContext
         val manager = AppWidgetManager.getInstance(appContext) ?: return
@@ -161,8 +176,12 @@ internal object ScreenTimeWidgetUpdater {
         // 或前台回调连点，都只真正刷一次。
         if (variant == null) {
             val now = System.currentTimeMillis()
-            if (now - lastFullRefreshAt < COALESCE_WINDOW_MS) return
+            if (!force && now - lastFullRefreshAt < COALESCE_WINDOW_MS) return
             lastFullRefreshAt = now
+        }
+
+        if (force) {
+            ScreenUsageHelper.clearCache()
         }
 
         // 采集只走 ScreenUsageHelper 这一条口径；小部件允许吃它的 60s 缓存，

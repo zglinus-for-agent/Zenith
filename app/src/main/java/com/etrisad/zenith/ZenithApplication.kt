@@ -118,6 +118,9 @@ class ZenithApplication : Application(), ImageLoaderFactory {
             } catch (_: Exception) {
             }
         }
+        // 分类一变就让小部件重画一次：图例的名字/颜色/排序都来自分类表，
+        // 不主动刷新就要等 30 分钟定时或下次回前台，用户会以为「改了没用」。
+        var lastAppCategories: Map<String, String>? = null
         applicationScope.launch {
             try {
                 userPreferencesRepository.userPreferencesFlow.collect { prefs ->
@@ -128,6 +131,17 @@ class ZenithApplication : Application(), ImageLoaderFactory {
                     com.etrisad.zenith.service.SharedMonitoringState.notificationExcludedPackages = prefs.notificationExcludedPackages
                     com.etrisad.zenith.service.SharedMonitoringState.storeInterceptedNotificationContent = prefs.storeInterceptedNotificationContent
                     com.etrisad.zenith.service.SharedMonitoringState.updateRestrictedPackages()
+
+                    val categories = prefs.appCategories
+                    val previous = lastAppCategories
+                    if (previous != null && previous != categories) {
+                        try {
+                            ScreenTimeWidgetUpdater.refreshAsync(this@ZenithApplication, force = true)
+                        } catch (t: Throwable) {
+                            android.util.Log.w("ScreenTimeWidget", "category change refresh failed", t)
+                        }
+                    }
+                    lastAppCategories = categories
                 }
             } catch (_: Exception) {
             }

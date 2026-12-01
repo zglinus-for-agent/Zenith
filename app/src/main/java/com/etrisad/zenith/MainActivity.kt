@@ -79,7 +79,12 @@ class MainActivity : ComponentActivity() {
                     focusViewModel.setActive(true)
                     // 应用启动 / 回到前台时轻量刷新一次小部件，失败只记日志。
                     try {
-                        com.etrisad.zenith.ui.widget.ScreenTimeWidgetUpdater.refreshAsync(applicationContext)
+                        // force = true：回前台是一次明确的「用户刚看过/刚改过」，
+                        // 要绕过采集器的 60s 缓存，否则小部件会停在上一次的快照上。
+                        com.etrisad.zenith.ui.widget.ScreenTimeWidgetUpdater.refreshAsync(
+                            applicationContext,
+                            force = true
+                        )
                     } catch (t: Throwable) {
                         android.util.Log.w("ScreenTimeWidget", "foreground refresh failed", t)
                     }
