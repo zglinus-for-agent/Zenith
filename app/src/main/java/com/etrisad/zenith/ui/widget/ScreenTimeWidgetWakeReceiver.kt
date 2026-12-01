@@ -10,17 +10,20 @@ import android.os.PowerManager
 import android.util.Log
 
 /**
- * 解锁期间每分钟刷新一次小部件，锁屏即停。
+ * 解锁期间的「前台探针」：每 60 秒问一次「现在前台是谁」，**只在回到桌面时重绘**。
  *
- * 为什么必须动态注册：`USER_PRESENT` / `SCREEN_OFF` 不在 Android 8 的隐式广播豁免表里，
+ * 为什么必须动态注册：`USER_PRESENT` / `SCREEN_OFF` 不在 Android 8 起的隐式广播豁免表里，
  * 清单静态注册收不到，只能在进程内 `registerReceiver`（见 ZenithApplication）。
  *
- * 设计口径：
- * - 解锁（USER_PRESENT）或进程启动时屏幕已亮 → 挂上 60 秒周期闹钟；
- * - 到点刷新一次，并且**强制重算**（force = true：只丢结果缓存、保留增量账本，
- *   所以每次只扫「上一次截止点之后」的事件，而不是整天重扫）；
- * - 锁屏（SCREEN_OFF）→ 撤掉闹钟，不做无谓耗电；
- * - 系统 30 分钟定时刷新、回前台刷新、改分类刷新都保持不变，这里只补齐「解锁后的一分钟」。
+ * 设计口径（对齐系统原生的屏幕时间组件，不靠定时重绘）：
+ * - 解锁（USER_PRESENT）→ 立刻强制刷新一次（人在看手机了，这一眼必须新），并挂上探针；
+ * - 探针到点 → [ScreenTimeWidgetUpdater.probeAsync]：重扫一轮，**回到桌面或数据变了才画**，
+ *   否则只扫描不重绘（人在别的应用里，小部件看不见）；
+ * - 锁屏（SCREEN_OFF）→ 撤掉探针，不做无谓耗电；
+ * - 系统 30 分钟定时刷新、回前台刷新、改分类刷新都保持不变。
+ *
+ * 为什么探针不能一起拆掉：第三方应用收不到「回到桌面」这个事件（桌面切换的广播是私有约定），
+ * 只能自己隔一段时间问一次前台。没有探针，「回到桌面」就永远不会被触发。
  */
 class ScreenTimeWidgetWakeReceiver : BroadcastReceiver() {
 
@@ -28,11 +31,11 @@ class ScreenTimeWidgetWakeReceiver : BroadcastReceiver() {
         val appContext = context.applicationContext
         when (intent.action) {
             Intent.ACTION_USER_PRESENT -> {
-                startTicker(appContext)
+                startProbe(appContext)
                 refreshNow(appContext)
             }
-            Intent.ACTION_SCREEN_OFF -> stopTicker(appContext)
-            ACTION_TICK -> refreshNow(appContext)
+            Intent.ACTION_SCREEN_OFF -> stopProbe(appContext)
+            ACTION_TICK -> probe(appContext)
         }
     }
 
@@ -43,25 +46,34 @@ class ScreenTimeWidgetWakeReceiver : BroadcastReceiver() {
         private const val REQUEST_CODE = 4211
 
         /**
-         * 屏幕亮着就挂上 60 秒周期闹钟；幂等。
+         * 屏幕亮着就把探针挂上；幂等。
          * 需要它的原因：USER_PRESENT 只在解锁那一刻来一次，若那时进程没起来（刚装包、被杀），
-         * 这一轮「每分钟刷新」就永远不会被挂上。
+         * 探针就永远不会被挂上。
          */
-        fun ensureTicker(context: Context) {
+        fun ensureProbe(context: Context) {
             val power = context.getSystemService(Context.POWER_SERVICE) as? PowerManager ?: return
             if (!power.isInteractive) return
-            startTicker(context)
+            startProbe(context)
         }
 
+        /** 解锁那一下：强制重算并重绘（不走探针的「有没有变化」判断）。 */
         private fun refreshNow(context: Context) {
             try {
                 ScreenTimeWidgetUpdater.refreshAsync(context, force = true)
             } catch (t: Throwable) {
-                Log.w(TAG, "unlock tick refresh failed", t)
+                Log.w(TAG, "unlock refresh failed", t)
             }
         }
 
-        private fun startTicker(context: Context) {
+        private fun probe(context: Context) {
+            try {
+                ScreenTimeWidgetUpdater.probeAsync(context)
+            } catch (t: Throwable) {
+                Log.w(TAG, "probe tick failed", t)
+            }
+        }
+
+        private fun startProbe(context: Context) {
             val manager = context.getSystemService(Context.ALARM_SERVICE) as? AlarmManager ?: return
             try {
                 // setInexactRepeating 的最小周期就是 60 秒；解锁期间设备不在打盹，误差可接受。
@@ -72,16 +84,16 @@ class ScreenTimeWidgetWakeReceiver : BroadcastReceiver() {
                     tickPendingIntent(context)
                 )
             } catch (t: Throwable) {
-                Log.w(TAG, "start ticker failed", t)
+                Log.w(TAG, "start probe failed", t)
             }
         }
 
-        private fun stopTicker(context: Context) {
+        private fun stopProbe(context: Context) {
             val manager = context.getSystemService(Context.ALARM_SERVICE) as? AlarmManager ?: return
             try {
                 manager.cancel(tickPendingIntent(context))
             } catch (t: Throwable) {
-                Log.w(TAG, "stop ticker failed", t)
+                Log.w(TAG, "stop probe failed", t)
             }
         }
 

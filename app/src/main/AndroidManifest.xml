@@ -233,7 +233,7 @@
                 android:resource="@xml/screen_time_widget_4x4_info" />
         </receiver>
 
-        <!-- 解锁期间每分钟刷新一次小部件（force=true，直接重算最新数据）；锁屏即停 -->
+        <!-- 解锁期每分钟探测一次前台，只在回到桌面时重绘；锁屏即停 -->
         <receiver
             android:name=".ui.widget.ScreenTimeWidgetWakeReceiver"
             android:exported="false">

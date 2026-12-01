@@ -5,6 +5,8 @@ import android.appwidget.AppWidgetManager
 import android.content.ComponentName
 import android.content.Context
 import android.content.Intent
+import android.content.pm.PackageManager
+import android.os.Build
 import android.util.Log
 import android.view.View
 import android.widget.RemoteViews
@@ -63,6 +65,21 @@ internal object ScreenTimeWidgetUpdater {
 
     @Volatile
     private var lastFullRefreshAt = 0L
+
+    /**
+     * 上一轮扫描看到的前台包名；是「回到桌面」判定的另一半。
+     * `null` = 还不知道（进程刚起来），此时第一次探测只要数据变了就照画，不算「回来」。
+     */
+    @Volatile
+    private var lastForegroundPkg: String? = null
+
+    /** 已画出去的那份数据的指纹，用来判断「这一分钟有没有新东西可画」。 */
+    @Volatile
+    private var lastDrawnFingerprint: Int? = null
+
+    /** 桌面包集合，解析一次就够（换桌面/装新桌面时才需要重来，代价可忽略）。 */
+    @Volatile
+    private var homePackages: Set<String>? = null
 
     /** 两个布局都有的主文字控件。 */
     private val BASE_PRIMARY_IDS = intArrayOf(
@@ -126,6 +143,56 @@ internal object ScreenTimeWidgetUpdater {
         force: Boolean = false
     ) {
         launch(context, variant, ids, force)
+    }
+
+    /**
+     * 60 秒一次的**探针**：只重扫一遍「前台是谁 + 今天的数」，**不再无条件重绘**。
+     *
+     * 重绘条件（见方法体）：
+     * - 刚刚从别的应用回到桌面 —— 这是用户真正会看小部件的时刻，必须是最新值；
+     * - 或者人已经在桌面、而数据确实变了（比如上一段会话迟到的收口）。
+     *
+     * 其余情况（人还在别的应用里、或一直停在桌面且数没变）只扫描不重绘：小部件看不见，
+     * 画了也是白画。用 [ScreenUsageHelper.invalidateResultCache] 而不是缓存，
+     * 是为了让「前台」和「时长」都来自本轮扫描，而不是上一分钟的旧账。
+     */
+    fun probeAsync(context: Context) {
+        val appContext = context.applicationContext
+        scope.launch {
+            try {
+                // 没装小部件就别扫：探针的全部意义是「回到桌面时那张图要是新的」。
+                val manager = AppWidgetManager.getInstance(appContext)
+                val installed = ScreenTimeWidgetVariant.entries.any { variant ->
+                    manager.getAppWidgetIds(ComponentName(appContext, variant.providerClass)).isNotEmpty()
+                }
+                if (!installed) {
+                    Log.i(TAG, "probe: no widget installed, skip")
+                    return@launch
+                }
+                ScreenUsageHelper.invalidateResultCache()
+                val snapshot = ScreenTimeWidgetData.load(appContext)
+                val foreground = ScreenUsageHelper.lastForegroundPackage()
+                val previous = lastForegroundPkg
+                val onHome = isHomeForeground(appContext, foreground)
+                val cameHome = onHome && previous != null && !isHomeForeground(appContext, previous)
+                val dataChanged = snapshot.hashCode() != lastDrawnFingerprint
+                lastForegroundPkg = foreground
+                if (!cameHome && !(onHome && dataChanged)) {
+                    Log.i(
+                        TAG,
+                        "probe: no redraw foreground=${foreground ?: "-"} onHome=$onHome changed=$dataChanged"
+                    )
+                    return@launch
+                }
+                Log.i(
+                    TAG,
+                    "probe: redraw cameHome=$cameHome onHome=$onHome changed=$dataChanged"
+                )
+                refreshInternal(appContext, null, null, force = false)
+            } catch (t: Throwable) {
+                Log.w(TAG, "probe failed", t)
+            }
+        }
     }
 
     private fun launch(
@@ -195,6 +262,8 @@ internal object ScreenTimeWidgetUpdater {
         // 采集只走 ScreenUsageHelper 这一条口径；小部件允许吃它的 60s 缓存，
         // 所以这里拿到的数据最多比「此刻」旧 60s（30 分钟定时刷新和回前台刷新都不受影响）。
         val snapshot = ScreenTimeWidgetData.load(appContext)
+        // 顺手记下「这一轮扫描看到的真实前台」，给 [probeAsync] 的「回到桌面」判定用。
+        lastForegroundPkg = ScreenUsageHelper.lastForegroundPackage()
         // 口径出问题时不许静默：事件流读失败、总量超上限被裁剪等都会落一条 notes。
         for (note in snapshot.notes) {
             Log.w(TAG, "data note: $note")
@@ -215,6 +284,31 @@ internal object ScreenTimeWidgetUpdater {
                     Log.w(TAG, "update widget $id failed", t)
                 }
             }
+        }
+        lastDrawnFingerprint = snapshot.hashCode()
+    }
+
+    /** 前台是不是桌面。桌面包集合解析失败时按「不是」处理：宁可少刷，不可乱刷。 */
+    private fun isHomeForeground(context: Context, pkg: String?): Boolean {
+        if (pkg.isNullOrEmpty()) return false
+        val cached = homePackages ?: resolveHomePackages(context).also { homePackages = it }
+        return pkg in cached
+    }
+
+    private fun resolveHomePackages(context: Context): Set<String> {
+        return try {
+            val intent = Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_HOME)
+            val pm = context.packageManager
+            val resolved = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+                pm.queryIntentActivities(intent, PackageManager.ResolveInfoFlags.of(PackageManager.MATCH_DEFAULT_ONLY.toLong()))
+            } else {
+                @Suppress("DEPRECATION")
+                pm.queryIntentActivities(intent, PackageManager.MATCH_DEFAULT_ONLY)
+            }
+            resolved.mapNotNull { it.activityInfo?.packageName }.toSet()
+        } catch (t: Throwable) {
+            Log.w(TAG, "resolve home packages failed", t)
+            emptySet()
         }
     }
 

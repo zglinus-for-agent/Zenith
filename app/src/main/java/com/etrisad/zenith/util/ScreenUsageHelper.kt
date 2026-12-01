@@ -775,6 +775,19 @@ object ScreenUsageHelper {
     }
 
     /**
+     * 上一轮扫描结束时**仍然开着**的前台会话包名（没等到 PAUSED / 没被别的前台顶掉）；
+     * 不知道返回 null。
+     *
+     * 只读、不触发扫描：调用方先用 [fetchDayUsageUnits] 拿最新一轮，再读这里 —— 于是
+     * 「前台是谁」与「今日时长」出自同一次事件遍历，不会各扫一遍。
+     *
+     * 口径：这是**真实前台**，不受 `packageFilter` 影响。桌面通常不在「可统计应用」集合里，
+     * 但它照样会出现在这里 —— 「回到桌面」能被认出来，靠的就是这一点。
+     */
+    fun lastForegroundPackage(): String? =
+        synchronized(unitsLock) { incrementalState?.acc?.openPackage }
+
+    /**
      * 只作废**结果缓存**，保留增量账本：下一次读不会退化成全量，而是从上次扫描截止点
      * 继续增量（口径没变，账本可以接着用）。
      *
