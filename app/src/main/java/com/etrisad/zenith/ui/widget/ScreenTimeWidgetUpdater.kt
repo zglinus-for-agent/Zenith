@@ -106,8 +106,13 @@ internal object ScreenTimeWidgetUpdater {
 
     /**
      * 刷新两个 provider 的全部实例（应用启动 / 回到前台 / 换机重启等）。
-     * [force] = true 时先丢掉采集器的 60s 缓存再重算：用户刚在应用里看过数字、
+     * [force] = true 时先丢掉采集器的**结果缓存**再重算：用户刚在应用里看过数字、
      * 切回桌面却发现小部件没变，多半就是吃了这份缓存。
+     *
+     * 这里用的是 [ScreenUsageHelper.invalidateResultCache] 而不是 `clearCache()`：
+     * 前者只丢结果、保留增量账本（下一次从上次扫描截止点接着累加，代价≈这一分钟的事件），
+     * 后者是口径变更用的「连增量状态一起丢、下次全量重扫」。force 只表示「现在就要新数」，
+     * 口径没变，没有理由把整天的账本扔掉重扫 —— 那正是「越到晚上每次越贵」的来源。
      */
     fun refreshAsync(context: Context, ids: IntArray? = null, force: Boolean = false) {
         launch(context, null, ids, force)
@@ -182,7 +187,9 @@ internal object ScreenTimeWidgetUpdater {
         }
 
         if (force) {
-            ScreenUsageHelper.clearCache()
+            // force = 「现在就要新数」，不是「口径变了」：只丢结果缓存，增量账本接着用。
+            // 口径变更（隐私包 / 排除应用 / 日切时间）走 ScreenUsageHelper.clearCache()。
+            ScreenUsageHelper.invalidateResultCache()
         }
 
         // 采集只走 ScreenUsageHelper 这一条口径；小部件允许吃它的 60s 缓存，
