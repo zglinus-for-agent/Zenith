@@ -233,6 +233,16 @@
                 android:resource="@xml/screen_time_widget_4x4_info" />
         </receiver>
 
+        <!-- 解锁期间每分钟刷新一次小部件（force=true，直接重算最新数据）；锁屏即停 -->
+        <receiver
+            android:name=".ui.widget.ScreenTimeWidgetWakeReceiver"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="android.intent.action.USER_PRESENT" />
+                <action android:name="android.intent.action.SCREEN_OFF" />
+            </intent-filter>
+        </receiver>
+
     </application>
 
 </manifest>
