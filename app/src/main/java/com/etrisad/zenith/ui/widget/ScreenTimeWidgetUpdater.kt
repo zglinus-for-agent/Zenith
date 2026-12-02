@@ -41,6 +41,18 @@ internal object ScreenTimeWidgetUpdater {
     private const val DEFAULT_WIDTH_DP = 276f
     private const val MIN_CONTENT_WIDTH_DP = 120f
     private const val COALESCE_WINDOW_MS = 3_000L
+
+    /**
+     * 增量账本每半小时对一次账：超过这个间隔的第一次刷新强制走**全量重扫**
+     * （[ScreenUsageHelper.clearCache]，连增量状态一起丢），把账本和事件流的真相重新对齐。
+     *
+     * 为什么要有：增量只累加「上次截止点之后」的事件，漏一条（灭屏没收口、ROM 丢事件、
+     * 时钟跳变落在窗口外）就会一直差下去，而且差得静默。定时全量是唯一的自愈手段。
+     *
+     * 代价可控：只在你回桌面/解锁/回前台这些**本来就要刷新**的时刻触发，最多半小时一次；
+     * 窗口是「今日 0 点 − 12h 回看 → 现在」，与当天已经过了多久成正比。
+     */
+    private const val FULL_SCAN_INTERVAL_MS = 30 * 60 * 1000L
     private const val LEGEND_COLUMNS = 4
 
     // 头部的 13dp 内边距在布局 XML 里，这里只放位图宽度要用到的左右合计
@@ -68,6 +80,10 @@ internal object ScreenTimeWidgetUpdater {
 
     @Volatile
     private var lastFullRefreshAt = 0L
+
+    /** 上次**全量重扫**的时刻（不是上次刷新）。见 [FULL_SCAN_INTERVAL_MS]。 */
+    @Volatile
+    private var lastFullScanAt = 0L
 
     /** 两个布局都有的主文字控件。 */
     private val BASE_PRIMARY_IDS = intArrayOf(
@@ -200,10 +216,20 @@ internal object ScreenTimeWidgetUpdater {
             lastFullRefreshAt = now
         }
 
-        if (force) {
-            // force = 「现在就要新数」，不是「口径变了」：只丢结果缓存，增量账本接着用。
-            // 口径变更（隐私包 / 排除应用 / 日切时间）走 ScreenUsageHelper.clearCache()。
-            ScreenUsageHelper.invalidateResultCache()
+        // 半小时一次的全量对账优先于 force：这次要的是「和事件流重新对齐」，
+        // 不是「在旧账本上再跳一步」。
+        val nowMs = System.currentTimeMillis()
+        val fullScanDue = nowMs - lastFullScanAt >= FULL_SCAN_INTERVAL_MS
+        when {
+            fullScanDue -> {
+                ScreenUsageHelper.clearCache()
+                lastFullScanAt = nowMs
+            }
+            force -> {
+                // force = 「现在就要新数」，不是「口径变了」：只丢结果缓存，增量账本接着用。
+                // 口径变更（隐私包 / 排除应用 / 日切时间）走 ScreenUsageHelper.clearCache()。
+                ScreenUsageHelper.invalidateResultCache()
+            }
         }
 
         // 采集只走 ScreenUsageHelper 这一条口径；小部件允许吃它的 60s 缓存，
@@ -212,7 +238,7 @@ internal object ScreenTimeWidgetUpdater {
         // 现场取证用：这轮刷新的来源、扫描结束时前台是谁、数据多少。
         trace(
             appContext,
-            "refresh force=$force fg=${ScreenUsageHelper.lastForegroundPackage()} " +
+            "refresh force=$force full=$fullScanDue fg=${ScreenUsageHelper.lastForegroundPackage()} " +
                 "total=${snapshot.totalMillis} notes=${snapshot.notes.size}"
         )
         // 口径出问题时不许静默：事件流读失败、总量超上限被裁剪等都会落一条 notes。
